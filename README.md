@@ -32,6 +32,7 @@
 - [Beten](#-beten--echte-gebete-mit-quelle)
 - [Näher zu Jesus finden](#-näher-zu-jesus-finden)
 - [Aussehen, Wallpaper & Icons](#-aussehen-wallpaper--icons)
+- [Windows-Software](#-windows-software--version-1-ab-19122026)
 - [Installieren](#-installieren)
 - [Neu in 1.7](#-neu-in-17)
 
@@ -107,6 +108,19 @@
 - **Darstellung – alles kostenlos:** 36 Schriften (auch Schreibschrift: Zapfino, Savoye, Snell, Party), 24 Farbthemen, Schrift der Bibel, Größe (übernimmt beim Loslassen), fett/kursiv, **Glas-Optik**
 - **Wallpaper:** echte Gemälde + 70+ Motive + eigenes Foto
 - **Belohnungen:** 12 App-Icons, Abzeichen, Kerzenfarben – durch Fortschritt freischaltbar
+
+---
+
+## 💻 Windows-Software – Version 1 (ab 19.12.2026)
+
+![Windows-Software Version 1](docs/windows-v1.svg)
+
+- **Mini-Widget** – Tagesvers und nächstes Fest als kleines Glas-Fenster auf dem Desktop
+- **Vollansicht** – wie die App, mit Seitenleiste: Heute, Bibel, Beten, Kalender, Bibel-KI, Wachsen
+- **Bibel-KI als Seitenfenster** – Antwort erscheint sofort Wort für Wort
+- **Fenster frei gestalten** – rahmenlos, Größe ziehen, immer im Vordergrund, Glas-Optik, Deckkraft, mit Windows starten
+
+<sub>Vorschau-Skizzen – das fertige Programm kann leicht abweichen.</sub>
 
 ---
 
