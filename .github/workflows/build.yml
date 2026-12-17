@@ -24,6 +24,7 @@ jobs:
           echo "Verwende: $f"
           unzip -q -o "$f"
           cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
+          sed -i '' 's/ForEach(1\.\.\.bible\.chapterCount(source, book: b)/ForEach(1...bible.chapterCount(translation, book: b)/' tagesvers/App/Views/BibleView.swift
 
       - name: Xcode auswählen
         run: |
