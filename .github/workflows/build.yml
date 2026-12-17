@@ -19,11 +19,13 @@ jobs:
       - name: Projekt entpacken
         working-directory: .
         run: |
-          f=$(ls -1 "Tagesvers "*.zip 2>/dev/null | sort -V | tail -1)
+          f=$(ls -1 "Jesus - Bibel & Verse v"*.zip 2>/dev/null | sort -V | tail -1)
+          [ -z "$f" ] && f=$(ls -1 "Tagesvers "*.zip 2>/dev/null | sort -V | tail -1)
           [ -z "$f" ] && f=Tagesvers-App.zip
           echo "Verwende: $f"
           unzip -q -o "$f"
           cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
+          if [ -d fix/tagesvers ]; then cp -R fix/tagesvers/. tagesvers/; echo "Korrekturen aus fix/tagesvers übernommen"; fi
           sed -i '' 's/ForEach(1\.\.\.bible\.chapterCount(source, book: b)/ForEach(1...bible.chapterCount(translation, book: b)/' tagesvers/App/Views/BibleView.swift
 
       - name: Xcode auswählen
@@ -56,12 +58,12 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
           ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
-          zip -qry "Tagesvers $VER.ipa" Payload
+          zip -qry "Jesus - Bibel & Verse v$VER.ipa" Payload
           ls -lh *.ipa
 
       - name: IPA zum Herunterladen bereitstellen
         uses: actions/upload-artifact@v4
         with:
-          name: Tagesvers v${{ env.VER }}-ipa
-          path: tagesvers/Tagesvers ${{ env.VER }}.ipa
+          name: Jesus - Bibel & Verse v${{ env.VER }}
+          path: tagesvers/Jesus - Bibel & Verse v${{ env.VER }}.ipa
           retention-days: 30
