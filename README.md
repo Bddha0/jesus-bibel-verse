@@ -112,7 +112,15 @@
 1. Unter **[Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)** die Datei `Jesus-Bibel-Verse-vX.Y.ipa` herunterladen
 2. **Sideloadly** (Windows/Mac) öffnen, iPhone per Kabel anschließen, IPA hineinziehen, Apple-ID eingeben
 3. Auf dem iPhone: *Einstellungen → Allgemein → VPN & Geräteverwaltung* → Entwickler vertrauen
-4. Mit kostenloser Apple-ID alle **7 Tage** neu aufspielen
+4. Fertig – App öffnen 🙏
+
+> 🔁 **Alle 7 Tage neu signieren (nur iPhone)**
+> Mit einer kostenlosen Apple-ID läuft die Signatur einer selbst installierten App nach **7 Tagen** ab – dann startet die App nicht mehr. Das ist eine Regel von Apple, kein Fehler der App.
+>
+> **So geht's (1 Minute):** iPhone per Kabel an den PC → **Sideloadly** öffnen → dieselbe IPA hineinziehen → mit derselben Apple-ID auf **Start** klicken.
+> Die App wird neu signiert und läuft wieder 7 Tage – **deine Daten bleiben erhalten** (Fortschritt, Gebete, Einstellungen).
+>
+> 💡 Tipp: Stell dir eine wöchentliche Erinnerung. Android-Nutzer müssen das nicht machen.
 
 **Android (ab 18.12.2026):**
 1. Unter **Releases** die Datei `Jesus-Bibel-Verse-vX.Y.apk` herunterladen
