@@ -28,7 +28,6 @@ jobs:
           [ -z "$f" ] && f=$(ls -1 *.zip | tail -1)
           echo "Verwende: $f"
           unzip -q -o "$f"
-          echo "ZIP=$f" >> "$GITHUB_ENV"
 
       - name: KI-Schlüssel einbauen und KI-Chat korrigieren
         env:
