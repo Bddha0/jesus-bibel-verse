@@ -1,0 +1,133 @@
+name: iPhone-App bauen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tagesvers
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Projekt entpacken
+        working-directory: .
+        run: |
+          # Neueste Version nach Versionsnummer (GOD - Holy Books vX.Y.zip, ältere Namen als Rückfall)
+          f=$(ls -1 *v[0-9]*.zip 2>/dev/null | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
+          [ -z "$f" ] && f=$(ls -1 *.zip | tail -1)
+          echo "Verwende: $f"
+          unzip -q -o "$f"
+          cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
+          if [ -d fix/tagesvers ]; then cp -R fix/tagesvers/. tagesvers/; echo "Korrekturen aus fix/tagesvers übernommen"; fi
+
+      - name: Xcode auswählen
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+          xcodebuild -version
+
+      - name: XcodeGen installieren
+        run: brew install xcodegen
+
+      - name: Bibeltexte laden (Luther 1912 + King James, gemeinfrei)
+        run: python3 -u scripts/fetch_bible.py
+
+      - name: Xcode-Projekt erzeugen
+        run: xcodegen generate
+
+      - name: App bauen (ohne Signatur)
+        run: |
+          set -o pipefail
+          xcodebuild -project Tagesvers.xcodeproj -scheme Tagesvers -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | grep -E "error:|warning: unre|BUILD" | tail -n 60
+
+      - name: IPA-Datei packen
+        run: |
+          VER=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "Version: $VER ($BUILD)"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
+          ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
+          zip -qry "GOD - Holy Books v$VER.ipa" Payload
+          cp "GOD - Holy Books v$VER.ipa" "GOD-Holy-Books-v$VER.ipa"
+          ls -lh *.ipa
+
+      - name: IPA zum Herunterladen bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: GOD - Holy Books v${{ env.VER }}
+          path: tagesvers/GOD - Holy Books v${{ env.VER }}.ipa
+          retention-days: 30
+
+      - name: Release bei GitHub veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$VER"
+          [ -f RELEASE_NOTES.md ] || echo "Neue Version $VER" > RELEASE_NOTES.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "GOD-Holy-Books-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "GOD-Holy-Books-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
+              --title "GOD – Holy Books v$VER" --notes-file RELEASE_NOTES.md --latest
+          fi
+
+      - name: SideStore-Quelle aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp App/Assets.xcassets/AppIcon.appiconset/icon.png icon.png
+          SIZE=$(stat -f%z "GOD-Holy-Books-v$VER.ipa")
+          python3 - "$VER" "$BUILD" "$SIZE" <<'PY'
+          import json, os, sys, datetime
+          ver, build, size = sys.argv[1], sys.argv[2], int(sys.argv[3])
+          repo = os.environ["GITHUB_REPOSITORY"]
+          notes = open("RELEASE_NOTES.md", encoding="utf-8").read() if os.path.exists("RELEASE_NOTES.md") else ""
+          latest = f"https://github.com/{repo}/releases/latest/download"
+          app = {
+              "name": "GOD – Holy Books",
+              "bundleIdentifier": "de.yannickwallrath.tagesvers",
+              "developerName": "Yannick",
+              "subtitle": "Bibel & Koran, Gebete, Gebetszeiten und KI-Chat",
+              "localizedDescription": "Christlicher und islamischer Bereich: Bibel, Koran, Gebete, Gebetszeiten, Hadithe, Quiz, KI-Chat und die Wege „Näher zu Jesus“ und „Der Weg zu Muhammad“.",
+              "iconURL": f"{latest}/icon.png",
+              "tintColor": "D4AF37",
+              "category": "lifestyle",
+              "versions": [{
+                  "version": ver,
+                  "buildVersion": build,
+                  "date": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "localizedDescription": notes,
+                  "downloadURL": f"https://github.com/{repo}/releases/download/v{ver}/GOD-Holy-Books-v{ver}.ipa",
+                  "size": size,
+                  "minOSVersion": "17.0"
+              }]
+          }
+          out = {
+              "name": "GOD – Holy Books",
+              "identifier": "de.yannickwallrath.jesus.source",
+              "subtitle": "Updates für GOD – Holy Books",
+              "iconURL": f"{latest}/icon.png",
+              "website": f"https://github.com/{repo}",
+              "tintColor": "D4AF37",
+              "apps": [app],
+              "news": []
+          }
+          json.dump(out, open("source.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          print("source.json erstellt:", ver)
+          PY
+          gh release upload "v$VER" source.json icon.png --clobber --repo "$GITHUB_REPOSITORY"
