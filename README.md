@@ -35,12 +35,12 @@
 |---|---|---|
 | 🌅 | **Heute** | Vers des Tages, Streak, 3 Tagesaufgaben, Gebet für jetzt |
 | 📖 | **Bibel** | 5 Übersetzungen, 4 davon offline · Suche nach Wörtern und Stellen · Vorlesen |
-| ✨ | **Bibel-KI** | Eigener Reiter – Fragen stellen, väterliche Antworten mit Bibelstelle zum Nachlesen |
+| ✨ | **Bibel-KI** | Auf „Heute“ – Fragen stellen, väterliche Antworten mit Bibelstelle zum Nachlesen |
 | 🙏 | **Beten** | Über 80 echte Gebete mit Quelle, eigene Gebete schreiben |
-| 📅 | **Kalender** | Kirchenjahr und Feste – ausführlich erklärt, auf Wunsch von der KI vertieft |
+| 📅 | **Kalender** | Monatsansicht mit Festen und Gedenktagen – ausführlich erklärt, auf Wunsch von der KI vertieft |
 | 🌱 | **Wachsen** | 20 Ränge, Aufgaben, Quiz mit Auflösung, Spiele |
 | 🖼 | **Widgets** | Sperr- und Home-Bildschirm, 9 Farben, 6 Schriften, eigener Lieblingsvers |
-| 🎨 | **Aussehen** | 24 Schriften, 14 Farbthemen, Glas-Optik, 12 App-Icons, 70+ Wallpaper |
+| 🎨 | **Aussehen** | 36 Schriften, 24 Farbthemen, Glas-Optik, 12 App-Icons, echte Gemälde + 70+ Wallpaper |
 
 ![Beten, Kalender, Einstellungen, Widgets](docs/funktionen.svg)
 
@@ -61,7 +61,7 @@
 
 ## ✨ Bibel-KI
 
-- Eigener Reiter unten (2. von rechts)
+- Direkt auf der Startseite „Heute“
 - Antwortet freundlich, fürsorglich und väterlich – ohne Schlüssel-Eingabe
 - Jede Antwort endet mit **„Zum Nachlesen“** und Links zur Bibelstelle
 - Beispiel: *„Was hat es mit dem brennenden Dornbusch auf sich?“* → 2. Mose 3,1-6
@@ -85,12 +85,20 @@
 
 ## 🎨 Aussehen, Wallpaper & Icons
 
+### 🖼 Echte Gemälde als Wallpaper
+
+<table>
+<tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Carl_Heinrich_Bloch_-_Gethsemane.jpg/240px-Carl_Heinrich_Bloch_-_Gethsemane.jpg" height="240"><br><sub><b>Gethsemane</b><br>Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bloch-SermonOnTheMount.jpg/240px-Bloch-SermonOnTheMount.jpg" height="240"><br><sub><b>Bergpredigt</b><br>Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Transfigurationbloch.jpg/240px-Transfigurationbloch.jpg" height="240"><br><sub><b>Verklärung</b><br>Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Christ_at_the_Cross_-_Cristo_en_la_Cruz.jpg/240px-Christ_at_the_Cross_-_Cristo_en_la_Cruz.jpg" height="240"><br><sub><b>Am Kreuz</b><br>Carl Bloch</sub></td></tr>
+<tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/BurialofChrist_CarlBloch.jpg/240px-BurialofChrist_CarlBloch.jpg" height="240"><br><sub><b>Grablegung</b><br>Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/TheResurrectionOfChrist.jpg/240px-TheResurrectionOfChrist.jpg" height="240"><br><sub><b>Auferstehung</b><br>Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Lucas_Cranach_d.%C3%84._-_Christus_am_%C3%96lberg_%28Tokyo%29.jpg/240px-Lucas_Cranach_d.%C3%84._-_Christus_am_%C3%96lberg_%28Tokyo%29.jpg" height="240"><br><sub><b>Ölberg</b><br>Lucas Cranach</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Nikolaj_Nikolajewitsch_Ge_001.jpg/240px-Nikolaj_Nikolajewitsch_Ge_001.jpg" height="240"><br><sub><b>Garten Gethsemane</b><br>Nikolai Ge</sub></td></tr>
+</table>
+
+<sub>Gemeinfreie Gemälde (19. Jh. und älter) von Wikimedia Commons – dazu über 70 gezeichnete Motive, helle und dunkle Varianten und eigene Fotos.</sub>
+
 ![Wallpaper und App-Icons](docs/galerie.svg)
 
-- **24 Schriften** – von klassisch bis Schreibschrift (Zapfino, Savoye, Snell Roundhand)
-- **14 Farbthemen**, Schriftgröße, fett/kursiv, **Glas-Optik** an/aus
-- **70+ Wallpaper** – Bibelszenen, Motive, Feste, helle und dunkle Varianten, eigenes Foto
-- **12 App-Icons** – durch Fortschritt freischaltbar
+- **Darstellung – alles kostenlos:** 36 Schriften (auch Schreibschrift: Zapfino, Savoye, Snell, Party), 24 Farbthemen, Schrift der Bibel, Größe (übernimmt beim Loslassen), fett/kursiv, **Glas-Optik**
+- **Wallpaper:** echte Gemälde + 70+ Motive + eigenes Foto
+- **Belohnungen:** 12 App-Icons, Abzeichen, Kerzenfarben – durch Fortschritt freischaltbar
 
 ---
 
@@ -106,12 +114,12 @@
 
 ## 🆕 Neu in 1.7
 
-- Bibel-KI neu gestaltet + neuer Schlüssel
-- Beten neu geordnet, Grundgebete zum Antippen
-- 14 Farbthemen, 24 Schriften, 12 App-Icons, 70+ Wallpaper
-- Schlachter 2000 (online)
-- Quiz-Auflösung: kräftige Farben, Bibelstelle direkt öffnen
-- Widgets-Seite passt aufs Handy
+- Echte Gemälde als Wallpaper (Bloch, Hofmann, Cranach, Ge)
+- Kalender mit richtiger Monatsansicht
+- Darstellung kostenlos: 24 Farben, 36 Schriften, Bibel-Schrift, Regler bleibt offen
+- Bibel-KI auf „Heute“, findet selbst ein verfügbares Modell
+- Beten neu geordnet, 12 App-Icons, Kerzenfarben als Belohnung
+- Schlachter 2000 (online), Quiz-Auflösung mit Bibelstelle
 
 ---
 
