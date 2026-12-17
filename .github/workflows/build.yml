@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   build:
@@ -22,17 +23,12 @@ jobs:
       - name: Projekt entpacken
         working-directory: .
         run: |
-          # Neueste Version nach Versionsnummer (GOD - Holy Books vX.Y.zip, ältere Namen als Rückfall)
-          f=$(ls -1 *v[0-9]*.zip 2>/dev/null | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
+          # Neueste Version nach Versionsnummer (Jesus - Bibel & Verse vX.Y.zip)
+          f=$(ls -1 Jesus*v[0-9]*.zip 2>/dev/null | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
           [ -z "$f" ] && f=$(ls -1 *.zip | tail -1)
           echo "Verwende: $f"
           unzip -q -o "$f"
-          cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
-          if [ -d fix/tagesvers ]; then cp -R fix/tagesvers/. tagesvers/; echo "Korrekturen aus fix/tagesvers übernommen"; fi
-          # Korrektur v2.0: Anführungszeichen im Aufgabentext (Psalm 23)
-          perl -pi -e 's/detail_en: ""The Lord is my shepherd (.*?)""\)/detail_en: "The Lord is my shepherd $1")/' tagesvers/App/Views/GrowView.swift
-          # Ohne SideStore: Knöpfe in den Einstellungen umbenennen
-          perl -pi -e 's/Jetzt in SideStore aktualisieren/Neue Version herunterladen/; s/Update now in SideStore/Download new version/; s/Quelle zu SideStore hinzufügen/Alle Versionen auf GitHub/; s/Add source to SideStore/All versions on GitHub/' tagesvers/App/Views/SettingsView.swift
+          echo "ZIP=$f" >> "$GITHUB_ENV"
 
       - name: KI-Schlüssel einbauen und KI-Chat korrigieren
         env:
@@ -91,15 +87,15 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
           ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
-          zip -qry "GOD - Holy Books v$VER.ipa" Payload
-          cp "GOD - Holy Books v$VER.ipa" "GOD-Holy-Books-v$VER.ipa"
+          zip -qry "Jesus - Bibel & Verse v$VER.ipa" Payload
+          cp "Jesus - Bibel & Verse v$VER.ipa" "Jesus-Bibel-Verse-v$VER.ipa"
           ls -lh *.ipa
 
       - name: IPA zum Herunterladen bereitstellen
         uses: actions/upload-artifact@v4
         with:
-          name: GOD - Holy Books v${{ env.VER }}
-          path: tagesvers/GOD - Holy Books v${{ env.VER }}.ipa
+          name: Jesus - Bibel & Verse v${{ env.VER }}
+          path: tagesvers/Jesus - Bibel & Verse v${{ env.VER }}.ipa
           retention-days: 30
 
       - name: Release bei GitHub veröffentlichen
@@ -109,8 +105,24 @@ jobs:
           TAG="v$VER"
           [ -f RELEASE_NOTES.md ] || echo "Neue Version $VER" > RELEASE_NOTES.md
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" "GOD-Holy-Books-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" "GOD-Holy-Books-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
-              --title "GOD – Holy Books v$VER" --notes-file RELEASE_NOTES.md --latest
+            gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
+              --title "Jesus – Bibel & Verse v$VER" --notes-file RELEASE_NOTES.md --latest
           fi
+
+      - name: Alte Versionen und Läufe aufräumen
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          for t in $(gh release list --repo "$R" --limit 100 --json tagName -q '.[].tagName'); do
+            [ "$t" != "v$VER" ] && gh release delete "$t" --repo "$R" --yes --cleanup-tag || true
+          done
+          for t in $(git ls-remote --tags origin | sed 's#.*refs/tags/##' | grep -v '\^{}'); do
+            [ "$t" != "v$VER" ] && git push origin ":refs/tags/$t" || true
+          done
+          for id in $(gh run list --repo "$R" --limit 200 --json databaseId -q '.[].databaseId'); do
+            [ "$id" != "$GITHUB_RUN_ID" ] && gh run delete "$id" --repo "$R" >/dev/null 2>&1 || true
+          done
