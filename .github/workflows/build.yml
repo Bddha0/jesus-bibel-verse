@@ -34,6 +34,27 @@ jobs:
           # Ohne SideStore: Knöpfe in den Einstellungen umbenennen
           perl -pi -e 's/Jetzt in SideStore aktualisieren/Neue Version herunterladen/; s/Update now in SideStore/Download new version/; s/Quelle zu SideStore hinzufügen/Alle Versionen auf GitHub/; s/Add source to SideStore/All versions on GitHub/' tagesvers/App/Views/SettingsView.swift
 
+      - name: KI-Schlüssel einbauen und KI-Chat korrigieren
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
+          grep -c "BuiltInKey" App/AIChat.swift
+          python3 - <<'PY'
+          import os, random
+          k = os.environ.get("GEMINI_API_KEY", "").strip()
+          if k:
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              src = ("import Foundation\n\nenum BuiltInKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n}\n")
+              open("App/BuiltInKey.swift", "w").write(src)
+              print("KI-Schluessel eingebaut")
+          else:
+              print("Kein GEMINI_API_KEY gesetzt - Schluessel muss in der App eingetragen werden")
+          PY
+
       - name: Xcode auswählen
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
