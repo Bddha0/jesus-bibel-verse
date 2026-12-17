@@ -31,6 +31,8 @@ jobs:
           if [ -d fix/tagesvers ]; then cp -R fix/tagesvers/. tagesvers/; echo "Korrekturen aus fix/tagesvers übernommen"; fi
           # Korrektur v2.0: Anführungszeichen im Aufgabentext (Psalm 23)
           perl -pi -e 's/detail_en: ""The Lord is my shepherd (.*?)""\)/detail_en: "The Lord is my shepherd $1")/' tagesvers/App/Views/GrowView.swift
+          # Ohne SideStore: Knöpfe in den Einstellungen umbenennen
+          perl -pi -e 's/Jetzt in SideStore aktualisieren/Neue Version herunterladen/; s/Update now in SideStore/Download new version/; s/Quelle zu SideStore hinzufügen/Alle Versionen auf GitHub/; s/Add source to SideStore/All versions on GitHub/' tagesvers/App/Views/SettingsView.swift
 
       - name: Xcode auswählen
         run: |
@@ -91,49 +93,3 @@ jobs:
             gh release create "$TAG" "GOD-Holy-Books-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
               --title "GOD – Holy Books v$VER" --notes-file RELEASE_NOTES.md --latest
           fi
-
-      - name: SideStore-Quelle aktualisieren
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp App/Assets.xcassets/AppIcon.appiconset/icon.png icon.png
-          SIZE=$(stat -f%z "GOD-Holy-Books-v$VER.ipa")
-          python3 - "$VER" "$BUILD" "$SIZE" <<'PY'
-          import json, os, sys, datetime
-          ver, build, size = sys.argv[1], sys.argv[2], int(sys.argv[3])
-          repo = os.environ["GITHUB_REPOSITORY"]
-          notes = open("RELEASE_NOTES.md", encoding="utf-8").read() if os.path.exists("RELEASE_NOTES.md") else ""
-          latest = f"https://github.com/{repo}/releases/latest/download"
-          app = {
-              "name": "GOD – Holy Books",
-              "bundleIdentifier": "de.yannickwallrath.tagesvers",
-              "developerName": "Yannick",
-              "subtitle": "Bibel & Koran, Gebete, Gebetszeiten und KI-Chat",
-              "localizedDescription": "Christlicher und islamischer Bereich: Bibel, Koran, Gebete, Gebetszeiten, Hadithe, Quiz, KI-Chat und die Wege „Näher zu Jesus“ und „Der Weg zu Muhammad“.",
-              "iconURL": f"{latest}/icon.png",
-              "tintColor": "D4AF37",
-              "category": "lifestyle",
-              "versions": [{
-                  "version": ver,
-                  "buildVersion": build,
-                  "date": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-                  "localizedDescription": notes,
-                  "downloadURL": f"https://github.com/{repo}/releases/download/v{ver}/GOD-Holy-Books-v{ver}.ipa",
-                  "size": size,
-                  "minOSVersion": "17.0"
-              }]
-          }
-          out = {
-              "name": "GOD – Holy Books",
-              "identifier": "de.yannickwallrath.jesus.source",
-              "subtitle": "Updates für GOD – Holy Books",
-              "iconURL": f"{latest}/icon.png",
-              "website": f"https://github.com/{repo}",
-              "tintColor": "D4AF37",
-              "apps": [app],
-              "news": []
-          }
-          json.dump(out, open("source.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-          print("source.json erstellt:", ver)
-          PY
-          gh release upload "v$VER" source.json icon.png --clobber --repo "$GITHUB_REPOSITORY"
