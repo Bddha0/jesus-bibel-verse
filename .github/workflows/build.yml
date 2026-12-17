@@ -18,7 +18,9 @@ jobs:
 
       - name: Projekt entpacken
         working-directory: .
-        run: unzip -q -o Tagesvers-App.zip
+        run: |
+          unzip -q -o Tagesvers-App.zip
+          cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
 
       - name: Xcode auswählen
         run: |
@@ -29,7 +31,7 @@ jobs:
         run: brew install xcodegen
 
       - name: Bibeltexte laden (Luther 1912 + King James, gemeinfrei)
-        run: python3 scripts/fetch_bible.py
+        run: python3 -u scripts/fetch_bible.py
 
       - name: Xcode-Projekt erzeugen
         run: xcodegen generate
