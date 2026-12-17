@@ -19,7 +19,10 @@ jobs:
       - name: Projekt entpacken
         working-directory: .
         run: |
-          unzip -q -o Tagesvers-App.zip
+          f=$(ls -1 "Tagesvers "*.zip 2>/dev/null | sort -V | tail -1)
+          [ -z "$f" ] && f=Tagesvers-App.zip
+          echo "Verwende: $f"
+          unzip -q -o "$f"
           cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
 
       - name: Xcode auswählen
