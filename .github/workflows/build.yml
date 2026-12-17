@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -26,7 +29,6 @@ jobs:
           unzip -q -o "$f"
           cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
           if [ -d fix/tagesvers ]; then cp -R fix/tagesvers/. tagesvers/; echo "Korrekturen aus fix/tagesvers übernommen"; fi
-          sed -i '' 's/ForEach(1\.\.\.bible\.chapterCount(source, book: b)/ForEach(1...bible.chapterCount(translation, book: b)/' tagesvers/App/Views/BibleView.swift
 
       - name: Xcode auswählen
         run: |
@@ -53,12 +55,15 @@ jobs:
       - name: IPA-Datei packen
         run: |
           VER=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
-          echo "Version: $VER"
+          BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "Version: $VER ($BUILD)"
           echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
           ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
           zip -qry "Jesus - Bibel & Verse v$VER.ipa" Payload
+          cp "Jesus - Bibel & Verse v$VER.ipa" "Jesus-Bibel-Verse-v$VER.ipa"
           ls -lh *.ipa
 
       - name: IPA zum Herunterladen bereitstellen
@@ -67,3 +72,62 @@ jobs:
           name: Jesus - Bibel & Verse v${{ env.VER }}
           path: tagesvers/Jesus - Bibel & Verse v${{ env.VER }}.ipa
           retention-days: 30
+
+      - name: Release bei GitHub veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$VER"
+          [ -f RELEASE_NOTES.md ] || echo "Neue Version $VER" > RELEASE_NOTES.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
+              --title "Jesus – Bibel & Verse v$VER" --notes-file RELEASE_NOTES.md --latest
+          fi
+
+      - name: SideStore-Quelle aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp App/Assets.xcassets/AppIcon.appiconset/icon.png icon.png
+          SIZE=$(stat -f%z "Jesus-Bibel-Verse-v$VER.ipa")
+          python3 - "$VER" "$BUILD" "$SIZE" <<'PY'
+          import json, os, sys, datetime
+          ver, build, size = sys.argv[1], sys.argv[2], int(sys.argv[3])
+          repo = os.environ["GITHUB_REPOSITORY"]
+          notes = open("RELEASE_NOTES.md", encoding="utf-8").read() if os.path.exists("RELEASE_NOTES.md") else ""
+          latest = f"https://github.com/{repo}/releases/latest/download"
+          app = {
+              "name": "Jesus – Bibel & Verse",
+              "bundleIdentifier": "de.yannickwallrath.tagesvers",
+              "developerName": "Yannick",
+              "subtitle": "Tagesvers, Bibel, Gebete und Wachsen im Glauben",
+              "localizedDescription": "Deine private christliche App: Tagesvers, ganze Bibel, Gebete, Sprüche, Kalender, Wallpaper und der Weg „Näher zu Jesus“.",
+              "iconURL": f"{latest}/icon.png",
+              "tintColor": "E6BE85",
+              "category": "lifestyle",
+              "versions": [{
+                  "version": ver,
+                  "buildVersion": build,
+                  "date": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "localizedDescription": notes,
+                  "downloadURL": f"https://github.com/{repo}/releases/download/v{ver}/Jesus-Bibel-Verse-v{ver}.ipa",
+                  "size": size,
+                  "minOSVersion": "17.0"
+              }]
+          }
+          out = {
+              "name": "Jesus – Bibel & Verse",
+              "identifier": "de.yannickwallrath.jesus.source",
+              "subtitle": "Updates für die Jesus-App",
+              "iconURL": f"{latest}/icon.png",
+              "website": f"https://github.com/{repo}",
+              "tintColor": "E6BE85",
+              "apps": [app],
+              "news": []
+          }
+          json.dump(out, open("source.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          print("source.json erstellt:", ver)
+          PY
+          gh release upload "v$VER" source.json icon.png --clobber --repo "$GITHUB_REPOSITORY"
