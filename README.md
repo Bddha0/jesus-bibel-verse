@@ -9,14 +9,14 @@
 [![Download](https://img.shields.io/badge/Download-neueste%20IPA-E6BE85?style=for-the-badge&logo=apple&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![Version](https://img.shields.io/badge/Version-1.7-2A3554?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
-![Android](https://img.shields.io/badge/Android-APK%20ab%2018.12.-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-ab%2018.12.-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%20ab%2019.12.-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-ab%2019.12.-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 
 ![App-Vorschau](docs/vorschau.svg)
 
 </div>
 
-> 🚀 **Heute Abend (18.12.2026) kommen zwei neue Versionen:**
+> 🚀 **Ab 19.12.2026 kommen zwei neue Versionen:**
 > - 🤖 **Android (APK)** – unter *Releases* neben der IPA, direkt installierbar
 > - 💻 **PC-Version für Windows** – kleines, hübsches Programm: rahmenlos, frei groß/klein ziehbar, auf Wunsch immer im Vordergrund als Tagesvers-Widget auf dem Desktop
 >
@@ -127,11 +127,11 @@
 >
 > 💡 Tipp: Stell dir eine wöchentliche Erinnerung. Android-Nutzer müssen das nicht machen.
 
-**Windows-PC (ab 18.12.2026):**
+**Windows-PC (ab 19.12.2026):**
 1. Unter **Releases** `Jesus-Bibel-Verse-vX.Y-Setup.exe` herunterladen und starten
 2. Fenster frei verschieben, Größe ziehen, Rand ausblenden – oder als kleines Tagesvers-Widget nutzen
 
-**Android (ab 18.12.2026):**
+**Android (ab 19.12.2026):**
 1. Unter **Releases** die Datei `Jesus-Bibel-Verse-vX.Y.apk` herunterladen
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
 3. Fertig – kein Computer nötig
