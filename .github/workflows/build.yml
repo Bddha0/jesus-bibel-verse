@@ -50,15 +50,18 @@ jobs:
 
       - name: IPA-Datei packen
         run: |
+          VER=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "Version: $VER"
+          echo "VER=$VER" >> "$GITHUB_ENV"
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
           ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
-          zip -qry Tagesvers.ipa Payload
-          ls -lh Tagesvers.ipa
+          zip -qry "Tagesvers $VER.ipa" Payload
+          ls -lh *.ipa
 
       - name: IPA zum Herunterladen bereitstellen
         uses: actions/upload-artifact@v4
         with:
-          name: Tagesvers-ipa
-          path: tagesvers/Tagesvers.ipa
+          name: Tagesvers v${{ env.VER }}-ipa
+          path: tagesvers/Tagesvers ${{ env.VER }}.ipa
           retention-days: 30
