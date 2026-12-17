@@ -4,7 +4,7 @@
 
 **Eine private iPhone-App für den Glauben – christlich und islamisch, in Deutsch, Englisch und Arabisch.**
 
-![Vorschau der App](docs/vorschau.png)
+![Vorschau der App](docs/vorschau.svg)
 
 *Skizzen der App (Version 2.0)*
 
