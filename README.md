@@ -10,12 +10,17 @@
 ![Version](https://img.shields.io/badge/Version-1.7-2A3554?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 ![Android](https://img.shields.io/badge/Android-APK%20ab%2018.12.-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-ab%2018.12.-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 
 ![App-Vorschau](docs/vorschau.svg)
 
 </div>
 
-> 🤖 **Android-Nutzer aufgepasst:** Die **Android-Version (APK)** kommt am **18.12.2026** – dann gibt es unter *Releases* neben der IPA auch `Jesus-Bibel-Verse.apk` zum direkten Installieren.
+> 🚀 **Heute Abend (18.12.2026) kommen zwei neue Versionen:**
+> - 🤖 **Android (APK)** – unter *Releases* neben der IPA, direkt installierbar
+> - 💻 **PC-Version für Windows** – kleines, hübsches Programm: rahmenlos, frei groß/klein ziehbar, auf Wunsch immer im Vordergrund als Tagesvers-Widget auf dem Desktop
+>
+> Dazu eine **schnellere Bibel-KI**, die Antworten Wort für Wort sofort anzeigt.
 
 ---
 
@@ -121,6 +126,10 @@
 > Die App wird neu signiert und läuft wieder 7 Tage – **deine Daten bleiben erhalten** (Fortschritt, Gebete, Einstellungen).
 >
 > 💡 Tipp: Stell dir eine wöchentliche Erinnerung. Android-Nutzer müssen das nicht machen.
+
+**Windows-PC (ab 18.12.2026):**
+1. Unter **Releases** `Jesus-Bibel-Verse-vX.Y-Setup.exe` herunterladen und starten
+2. Fenster frei verschieben, Größe ziehen, Rand ausblenden – oder als kleines Tagesvers-Widget nutzen
 
 **Android (ab 18.12.2026):**
 1. Unter **Releases** die Datei `Jesus-Bibel-Verse-vX.Y.apk` herunterladen
