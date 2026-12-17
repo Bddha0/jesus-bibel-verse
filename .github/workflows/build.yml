@@ -29,6 +29,8 @@ jobs:
           unzip -q -o "$f"
           cp fix/fetch_bible.py tagesvers/scripts/fetch_bible.py
           if [ -d fix/tagesvers ]; then cp -R fix/tagesvers/. tagesvers/; echo "Korrekturen aus fix/tagesvers übernommen"; fi
+          # Korrektur v2.0: Anführungszeichen im Aufgabentext (Psalm 23)
+          perl -pi -e 's/detail_en: ""The Lord is my shepherd (.*?)""\)/detail_en: "The Lord is my shepherd $1")/' tagesvers/App/Views/GrowView.swift
 
       - name: Xcode auswählen
         run: |
@@ -36,7 +38,11 @@ jobs:
           xcodebuild -version
 
       - name: XcodeGen installieren
-        run: brew install xcodegen
+        run: |
+          curl -sL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen
+          echo "/tmp/xcodegen/xcodegen/bin" >> "$GITHUB_PATH"
+          /tmp/xcodegen/xcodegen/bin/xcodegen --version
 
       - name: Bibeltexte laden (Luther 1912 + King James, gemeinfrei)
         run: python3 -u scripts/fetch_bible.py
