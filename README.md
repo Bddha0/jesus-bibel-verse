@@ -9,10 +9,13 @@
 [![Download](https://img.shields.io/badge/Download-neueste%20IPA-E6BE85?style=for-the-badge&logo=apple&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![Version](https://img.shields.io/badge/Version-1.7-2A3554?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
+![Android](https://img.shields.io/badge/Android-APK%20ab%2018.12.-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
 ![App-Vorschau](docs/vorschau.svg)
 
 </div>
+
+> 🤖 **Android-Nutzer aufgepasst:** Die **Android-Version (APK)** kommt am **18.12.2026** – dann gibt es unter *Releases* neben der IPA auch `Jesus-Bibel-Verse.apk` zum direkten Installieren.
 
 ---
 
@@ -104,10 +107,17 @@
 
 ## 📲 Installieren
 
+**iPhone:**
+
 1. Unter **[Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)** die Datei `Jesus-Bibel-Verse-vX.Y.ipa` herunterladen
 2. **Sideloadly** (Windows/Mac) öffnen, iPhone per Kabel anschließen, IPA hineinziehen, Apple-ID eingeben
 3. Auf dem iPhone: *Einstellungen → Allgemein → VPN & Geräteverwaltung* → Entwickler vertrauen
 4. Mit kostenloser Apple-ID alle **7 Tage** neu aufspielen
+
+**Android (ab 18.12.2026):**
+1. Unter **Releases** die Datei `Jesus-Bibel-Verse-vX.Y.apk` herunterladen
+2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
+3. Fertig – kein Computer nötig
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
 > Nur Bibel-KI, Luther 2017 und Schlachter 2000 brauchen Internet.
