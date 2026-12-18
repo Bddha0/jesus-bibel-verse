@@ -2,21 +2,22 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Deine christliche Begleit-App – für iPhone, Android und Windows** · iPhone 1.8 · Android & Windows 1.1 · Deutsch & Englisch
+**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 1.8 · Android, Windows & Mac 1.2 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Releases-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%201.8-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%201.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%201.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%201.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%201.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%201.2-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 ![So sieht die App aus](docs/screens/handy-1.jpg)
 
 </div>
 
-> 🎉 **Jetzt da:** Android (APK) und Windows (Setup) – mit denselben Inhalten wie auf dem iPhone. Dazu eine **schnelle Bibel-KI**, die sofort Wort für Wort antwortet, ruhig und natürlich.
+> 🎉 **Jetzt da:** Android (APK), Windows (Setup) und Mac (DMG) – mit denselben Inhalten wie auf dem iPhone. Dazu eine **schnelle Bibel-KI**, die sofort Wort für Wort antwortet, ruhig und natürlich.
 
 ---
 
@@ -142,7 +143,7 @@
 
 ---
 
-## 💻 Windows-Programm
+## 💻 Windows- & Mac-Programm
 
 ![Windows-Programm](docs/windows-v1.svg)
 
@@ -169,14 +170,19 @@
 
 **Android:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v1.1.apk` herunterladen
+1. Unter **Releases** `Jesus-Bibel-Verse-v1.2.apk` herunterladen
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
 3. Fertig – kein Computer nötig, kein Neu-Signieren
 
 **Windows:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v1.1.exe` herunterladen und starten
+1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v1.2.exe` herunterladen und starten
 2. Falls Windows „Der Computer wurde durch Windows geschützt“ zeigt: auf **Weitere Informationen → Trotzdem ausführen** klicken. Das erscheint bei Programmen, die (noch) nicht mit einem kostenpflichtigen Zertifikat signiert sind – die App ist kein Virus, der ganze Quellcode liegt offen hier im Repository.
+
+**Mac (Intel und Apple Silicon):**
+
+1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v1.2.dmg` herunterladen, öffnen und die App in **Programme** ziehen
+2. Beim ersten Start meldet macOS, dass die App nicht geprüft ist: *Systemeinstellungen → Datenschutz & Sicherheit* → unten **„Dennoch öffnen“** klicken. Das ist nur einmal nötig.
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
 > Nur Bibel-KI und die Online-Übersetzungen brauchen Internet.
@@ -188,7 +194,9 @@
 - Bibelstellen aus der KI und dem Kalender öffnen direkt in der App, Vers markiert
 - Alle 9 Gemälde als Wallpaper
 
-**Android & Windows 1.1**
+**Android, Windows & Mac 1.2**
+- Neu: Mac-Version (Intel und Apple Silicon)
+- Windows-Programm startet jetzt richtig
 - Jetzt mit allem wie auf dem iPhone: Kalender, Wachsen, Quiz, Spiele, Belohnungen, Wallpaper, Schriften
 - Schnelle Bibel-KI, Bibelstellen öffnen in der App
 
