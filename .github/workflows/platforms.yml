@@ -20,6 +20,7 @@ jobs:
       - name: Projekt entpacken und KI-Schlüssel einbauen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           f=$(find . -name 'Android-Windows*v[0-9]*.zip' -not -path './plattform/*' | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
           echo "Verwende: $f"
@@ -37,7 +38,14 @@ jobs:
           else:
               key_js = "''"
               print("Kein GEMINI_API_KEY gesetzt")
-          open("plattform/web/config.js", "w").write(f"window.APP_VERSION='{ver}';window.BUILT_IN_KEY={key_js};\n")
+          def obf(k):
+              if not k: return "''"
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              return f"(function(a,b){{return String.fromCharCode.apply(null,a.map(function(x,i){{return x^b[i]}}))}})({enc},{mask})"
+          el = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          print("Stimmen-Schluessel eingebaut" if el else "Kein ELEVENLABS_API_KEY gesetzt")
+          open("plattform/web/config.js", "w").write(f"window.APP_VERSION='{ver}';window.BUILT_IN_KEY={key_js};window.ELEVEN_KEY={obf(el)};\n")
           PY
           echo "$VER" > plattform/VERSION
           python3 plattform/tools/fetch_images.py plattform/web/data/img || echo "Hinweis: Gemälde nicht geladen"
@@ -65,6 +73,8 @@ jobs:
           rm -rf www && cp -r ../web www
           npx cap add android
           npx @capacitor/assets generate --android --iconBackgroundColor '#141824' --splashBackgroundColor '#0E1220' || echo "Hinweis: Standard-Icon wird benutzt"
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />#' android/app/src/main/AndroidManifest.xml
+          grep -c RECORD_AUDIO android/app/src/main/AndroidManifest.xml || echo "Hinweis: Mikrofon-Recht nicht gesetzt"
           sed -i -E "s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
@@ -110,7 +120,7 @@ jobs:
           npm version "$VER.0" --no-git-tag-version --allow-same-version || npm version "$VER" --no-git-tag-version --allow-same-version
           npm install --no-audit --no-fund
           rm -rf web && cp -r ../web web
-          npx electron-builder --mac dmg --universal --publish never -c.mac.identity=- -c.mac.category=public.app-category.lifestyle -c.mac.icon=build/icon.png
+          npx electron-builder --mac dmg --universal --publish never -c.mac.identity=- -c.mac.category=public.app-category.lifestyle -c.mac.icon=build/icon.png -c.mac.hardenedRuntime=false -c.mac.extendInfo.NSMicrophoneUsageDescription="Damit du der Bibel-KI deine Frage sagen kannst."
           cp dist/*.dmg "$GITHUB_WORKSPACE/Jesus-Bibel-Verse-macOS-v$VER.dmg"
           ls -lh "$GITHUB_WORKSPACE"/*.dmg
       - name: DMG an die neueste Version hängen (unabhängig von Android/Windows)
