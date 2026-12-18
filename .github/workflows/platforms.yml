@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths: [ 'Android-Windows*.zip' ]
+    paths: [ 'Android-Windows*.zip', '**/Android-Windows*.zip' ]
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          f=$(ls -1 Android-Windows*v[0-9]*.zip | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
+          f=$(find . -name 'Android-Windows*v[0-9]*.zip' -not -path './plattform/*' | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
           echo "Verwende: $f"
           unzip -q -o "$f"
           VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
