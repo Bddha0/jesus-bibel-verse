@@ -2,15 +2,15 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 1.8 · Android, Windows & Mac 1.2 · Deutsch & Englisch
+**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 1.8 · Android, Windows & Mac 1.3 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Releases-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%201.8-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%201.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%201.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%201.2-999999?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%201.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%201.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%201.3-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 ![So sieht die App aus](docs/screens/handy-1.jpg)
@@ -46,7 +46,7 @@
 | ✨ | **Bibel-KI** | Fragen zur Bibel, zum Glauben oder zu deinen Sorgen – Antwort sofort, mit Stelle zum Nachlesen |
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen geordnet |
 | 📅 | **Kalender** | Monatsansicht mit Festen, Gedenktagen und Kirchenjahr – jeder Tag erklärt |
-| 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, Quiz mit Auflösung, 3 Spiele, Belohnungen |
+| 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, Quiz mit Auflösung, 7 Spiele, Belohnungen |
 | 💬 | **Sprüche** | 54 echte Zitate und Bibelverse mit Quelle |
 | 🖼 | **Wallpaper** | 9 echte Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, viele Schriften und Farben, Schriftgröße – alles kostenlos |
@@ -123,7 +123,14 @@
 - **20 Ränge** vom Suchenden bis zum Propheten – jeder mit biblischem Vorbild (z. B. Zachäus, Petrus, Jesaja) und Stelle zum Nachlesen
 - **3 Aufgaben pro Tag** (lesen, beten, still werden, im Alltag) – antippen, lesen, gedrückt halten zum Abhaken · je 15 Senfkörner
 - **Quiz des Tages** – 5 Fragen, danach Auflösung in Grün/Rot mit Bibelstelle zum Antippen
-- **Spiele:** Vers-Puzzle · Bibelbücher ordnen · „Licht der Welt“-Kerzen
+- **7 Spiele:**
+  - 🧩 **Vers-Puzzle** – Bibelvers Wort für Wort zusammensetzen
+  - 📚 **Bücher ordnen** – die Bücher der Bibel in die richtige Reihenfolge bringen
+  - 🧠 **Bibel-Memory** – Paare finden: Person und was zu ihr gehört (z. B. Noah – Arche)
+  - 🕵️ **Wer bin ich?** – biblische Person mit möglichst wenig Hinweisen erraten
+  - ✍️ **Lückentext** – welches Wort fehlt im Vers?
+  - ⚖️ **Stimmt’s?** – richtig oder falsch, mit Bibelstelle zum Nachlesen
+  - 🕯️ **Licht der Welt** – Kerzen anzünden, jede zehnte zeigt einen Vers
 - **Flamme** zeigt deine Tage am Stück
 
 ## 🎨 Aussehen, Wallpaper & Belohnungen
@@ -148,7 +155,8 @@
 ![Windows-Programm](docs/windows-v1.svg)
 
 - **Gleiche Inhalte wie die App:** Heute, Bibel, Kalender, Beten, Wachsen, Bibel-KI, Sprüche, Wallpaper
-- **Mini-Widget** – Tagesvers als kleines Glas-Fenster auf dem Desktop
+- **Mini-Widget** – Tagesvers als kleines Glas-Fenster auf dem Desktop · zurück zur großen App mit **„⤢ Groß“**, Doppelklick oder **Esc**
+- **Zurück-Taste:** Esc, Alt+← oder die Zurück-Taste der Maus
 - **Fenster frei gestalten** – rahmenlos, Größe ziehen, immer im Vordergrund, Deckkraft, mit Windows starten
 
 ---
@@ -170,18 +178,18 @@
 
 **Android:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v1.2.apk` herunterladen
+1. Unter **Releases** `Jesus-Bibel-Verse-v1.3.apk` herunterladen
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
 3. Fertig – kein Computer nötig, kein Neu-Signieren
 
 **Windows:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v1.2.exe` herunterladen und starten
+1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v1.3.exe` herunterladen und starten
 2. Falls Windows „Der Computer wurde durch Windows geschützt“ zeigt: auf **Weitere Informationen → Trotzdem ausführen** klicken. Das erscheint bei Programmen, die (noch) nicht mit einem kostenpflichtigen Zertifikat signiert sind – die App ist kein Virus, der ganze Quellcode liegt offen hier im Repository.
 
 **Mac (Intel und Apple Silicon):**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v1.2.dmg` herunterladen, öffnen und die App in **Programme** ziehen
+1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v1.3.dmg` herunterladen, öffnen und die App in **Programme** ziehen
 2. Beim ersten Start meldet macOS, dass die App nicht geprüft ist: *Systemeinstellungen → Datenschutz & Sicherheit* → unten **„Dennoch öffnen“** klicken. Das ist nur einmal nötig.
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
@@ -194,8 +202,12 @@
 - Bibelstellen aus der KI und dem Kalender öffnen direkt in der App, Vers markiert
 - Alle 9 Gemälde als Wallpaper
 
-**Android, Windows & Mac 1.2**
-- Neu: Mac-Version (Intel und Apple Silicon)
+**Android, Windows & Mac 1.3**
+- 4 neue Spiele: Bibel-Memory, Wer bin ich?, Lückentext, Stimmt’s?
+- Zurück mit Esc und Maustaste, deutlicher Zurück-Knopf in Spielen
+- Mini-Widget: Knöpfe immer sichtbar, App startet wieder groß
+- Alle 9 Gemälde als Wallpaper (werden notfalls aus dem Internet nachgeladen)
+- Mac-Version (Intel und Apple Silicon)
 - Windows-Programm startet jetzt richtig
 - Jetzt mit allem wie auf dem iPhone: Kalender, Wachsen, Quiz, Spiele, Belohnungen, Wallpaper, Schriften
 - Schnelle Bibel-KI, Bibelstellen öffnen in der App
