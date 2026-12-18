@@ -113,11 +113,19 @@ jobs:
           npx electron-builder --mac dmg --universal --publish never -c.mac.identity=- -c.mac.category=public.app-category.lifestyle -c.mac.icon=build/icon.png
           cp dist/*.dmg "$GITHUB_WORKSPACE/Jesus-Bibel-Verse-macOS-v$VER.dmg"
           ls -lh "$GITHUB_WORKSPACE"/*.dmg
-      - uses: actions/upload-artifact@v4
-        with: { name: dmg, path: '*.dmg', retention-days: 30 }
+      - name: DMG an die neueste Version hängen (unabhängig von Android/Windows)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(cat plattform/VERSION)
+          TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName')
+          gh release upload "$TAG" *.dmg --clobber --repo "$GITHUB_REPOSITORY"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
+            case "$a" in *.dmg) case "$a" in *"-v$VER."*) ;; *) gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;; esac
+          done
 
   release:
-    needs: [android, windows, mac]
+    needs: [android, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -131,10 +139,10 @@ jobs:
           echo "Release: $TAG"
           VER=$(ls out/*.apk | sed -E 's/.*-v([0-9.]+)\.apk$/\1/')
           echo "Neue Version: $VER"
-          gh release upload "$TAG" out/*.apk out/*.exe out/*.dmg --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" out/*.apk out/*.exe --clobber --repo "$GITHUB_REPOSITORY"
           # alte APK/EXE/DMG aus diesem Release entfernen (die IPA bleibt)
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
             case "$a" in
-              *.apk|*.exe|*.dmg) case "$a" in *"-v$VER."*) ;; *) echo "Entferne alte Datei: $a"; gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;;
+              *.apk|*.exe) case "$a" in *"-v$VER."*) ;; *) echo "Entferne alte Datei: $a"; gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;;
             esac
           done
