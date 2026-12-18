@@ -1,4 +1,4 @@
-name: Android & Windows bauen
+name: Android, Windows & Mac bauen
 
 on:
   workflow_dispatch:
@@ -92,8 +92,29 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: exe, path: '*.exe', retention-days: 30 }
 
+  mac:
+    needs: prepare
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: plattform, path: plattform }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Mac-Programm bauen
+        working-directory: plattform/desktop
+        run: |
+          VER=$(cat ../VERSION)
+          npm version "$VER.0" --no-git-tag-version --allow-same-version || npm version "$VER" --no-git-tag-version --allow-same-version
+          npm install --no-audit --no-fund
+          rm -rf web && cp -r ../web web
+          npx electron-builder --mac dmg --universal --publish never -c.mac.identity=- -c.mac.category=public.app-category.lifestyle -c.mac.icon=build/icon.png
+          cp dist/*.dmg "$GITHUB_WORKSPACE/Jesus-Bibel-Verse-macOS-v$VER.dmg"
+          ls -lh "$GITHUB_WORKSPACE"/*.dmg
+      - uses: actions/upload-artifact@v4
+        with: { name: dmg, path: '*.dmg', retention-days: 30 }
+
   release:
-    needs: [android, windows]
+    needs: [android, windows, mac]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -105,4 +126,4 @@ jobs:
           ls -lh out
           TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName')
           echo "Release: $TAG"
-          gh release upload "$TAG" out/*.apk out/*.exe --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" out/*.apk out/*.exe out/*.dmg --clobber --repo "$GITHUB_REPOSITORY"
