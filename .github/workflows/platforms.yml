@@ -37,6 +37,7 @@ jobs:
           open("plattform/web/config.js", "w").write(f"window.APP_VERSION='{ver}';window.BUILT_IN_KEY={key_js};\n")
           PY
           echo "$VER" > plattform/VERSION
+          python3 plattform/tools/fetch_images.py plattform/web/data/img || echo "Hinweis: Gemälde nicht geladen"
       - uses: actions/upload-artifact@v4
         with:
           name: plattform
