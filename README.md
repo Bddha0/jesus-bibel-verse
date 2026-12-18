@@ -204,6 +204,17 @@
 1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v1.6.exe` herunterladen und starten
 2. Falls Windows „Der Computer wurde durch Windows geschützt“ zeigt: auf **Weitere Informationen → Trotzdem ausführen** klicken. Das erscheint bei Programmen, die (noch) nicht mit einem kostenpflichtigen Zertifikat signiert sind – die App ist kein Virus, der ganze Quellcode liegt offen hier im Repository.
 
+> 📁 **Wo wird die App installiert?**
+> Beim Installieren kannst du den **Ordner selbst wählen** – merk ihn dir. Ohne Änderung landet die App normalerweise hier:
+> `C:\Users\DEIN-NAME\AppData\Local\Programs\Jesus - Bibel und Verse`
+> (Ordner `AppData` ist versteckt: im Explorer oben *Ansicht → Einblenden → Ausgeblendete Elemente*.)
+>
+> 🗑️ **Deinstallieren – zwei Wege:**
+> 1. *Einstellungen → Apps → Installierte Apps* → „Jesus - Bibel und Verse“ → **Deinstallieren**
+> 2. Oder direkt im Installationsordner die Datei **„Uninstall Jesus - Bibel und Verse.exe“** starten
+>
+> Deine Einstellungen und dein Fortschritt liegen zusätzlich in `AppData\Roaming` – diesen Ordner kannst du nach dem Deinstallieren löschen, wenn du wirklich alles entfernen willst.
+
 **Mac (Intel und Apple Silicon):**
 
 1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v1.6.dmg` herunterladen, öffnen und die App in **Programme** ziehen
