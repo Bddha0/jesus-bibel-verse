@@ -2,22 +2,22 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 1.9 · Android, Windows & Mac 1.7 · Deutsch & Englisch
+**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 2.0 · Android, Windows & Mac 2.0 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Releases-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%201.9-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%201.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%201.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%201.7-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%202.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%202.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%202.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%202.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 ![So sieht die App aus](docs/screens/handy-1.jpg)
 
 </div>
 
-> ✅ **Aktueller Stand – fertige Version:** iPhone 1.9 · Android, Windows & Mac 1.6. Weitere Updates folgen später.
+> ✅ **Aktueller Stand – Version 2.0:** iPhone, Android, Windows & Mac 2.0. Weitere Updates folgen später.
 >
 > 🌍 **Sprachen: Deutsch und Englisch** auf allen Geräten – iPhone, Android, Windows und Mac. Umschalten unter *Mehr → Darstellung → Sprache / Language*. Auf Englisch: King-James-Bibel, englische Gebete, Quiz, Ränge, Kalender und die Bibel-KI antwortet auf Englisch.
 
@@ -195,13 +195,13 @@
 
 **Android:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v1.7.apk` herunterladen
+1. Unter **Releases** `Jesus-Bibel-Verse-v2.0.apk` herunterladen
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
 3. Fertig – kein Computer nötig, kein Neu-Signieren
 
 **Windows:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v1.7.exe` herunterladen und starten
+1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v2.0.exe` herunterladen und starten
 2. Falls Windows „Der Computer wurde durch Windows geschützt“ zeigt: auf **Weitere Informationen → Trotzdem ausführen** klicken. Das erscheint bei Programmen, die (noch) nicht mit einem kostenpflichtigen Zertifikat signiert sind – die App ist kein Virus, der ganze Quellcode liegt offen hier im Repository.
 
 > 🔄 **Updates ab Version 1.7:** Du musst nicht mehr zu GitHub. In der App unter *Mehr → Nach Updates suchen* – die App lädt die neue Version selbst und startet die Installation (Windows: Setup startet, Mac: DMG öffnet sich, Android: APK antippen → Installieren). Einmal am Tag prüft die App das auch von allein.
@@ -219,13 +219,19 @@
 
 **Mac (Intel und Apple Silicon):**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v1.7.dmg` herunterladen, öffnen und die App in **Programme** ziehen
+1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v2.0.dmg` herunterladen, öffnen und die App in **Programme** ziehen
 2. Beim ersten Start meldet macOS, dass die App nicht geprüft ist: *Systemeinstellungen → Datenschutz & Sicherheit* → unten **„Dennoch öffnen“** klicken. Das ist nur einmal nötig.
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
 > Nur Bibel-KI und die Online-Übersetzungen brauchen Internet.
 
 ## 🆕 Neu in dieser Version
+
+**Version 2.0 – alle Geräte (iPhone, Android, Windows, Mac)**
+- 🎯 **Quiz mit Minuspunkten:** +5 Senfkörner je richtige, −3 je falsche Antwort – Fehler werden nicht mehr belohnt
+- Senfkörner fallen nie unter 0, dein erreichter Rang bleibt erhalten
+- Widget-Quizfrage: +1 richtig, −1 falsch
+- Release wartet nicht mehr auf den Mac: Android & Windows sind sofort da, der Mac folgt
 
 **iPhone 1.9**
 - 4 neue Spiele: Bibel-Memory, Wer bin ich?, Lückentext, Stimmt’s? – jetzt 7 Spiele auf allen Geräten
