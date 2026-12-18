@@ -17,6 +17,10 @@
 
 </div>
 
+> ✅ **Aktueller Stand – fertige Version:** iPhone 1.9 · Android, Windows & Mac 1.5. Weitere Updates folgen später.
+>
+> 🌍 **Sprachen:** iPhone-App auf **Deutsch und Englisch** (umschaltbar, inkl. King-James-Bibel) · Android, Windows & Mac aktuell auf **Deutsch** – Englisch ist geplant.
+
 > 🎉 **Jetzt da:** Android (APK), Windows (Setup) und Mac (DMG) – mit denselben Inhalten wie auf dem iPhone. Dazu eine **schnelle Bibel-KI**, die sofort Wort für Wort antwortet, ruhig und natürlich.
 
 ---
@@ -48,6 +52,7 @@
 | 📅 | **Kalender** | Monatsansicht mit Festen, Gedenktagen und Kirchenjahr – jeder Tag erklärt |
 | 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, Quiz mit Auflösung, 7 Spiele, Belohnungen |
 | 💬 | **Sprüche** | 54 echte Zitate und Bibelverse mit Quelle |
+| 🌍 | **Sprachen** | iPhone: Deutsch & Englisch · Android/Windows/Mac: Deutsch (Englisch geplant) |
 | 🖼 | **Wallpaper** | 9 echte Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, viele Schriften und Farben, Schriftgröße – alles kostenlos |
 | 📌 | **Widgets** | iPhone: Sperr- und Home-Bildschirm · Windows: Mini-Widget auf dem Desktop |
@@ -153,6 +158,18 @@
 ## 💻 Windows- & Mac-Programm
 
 ![Windows-Programm](docs/windows-v1.svg)
+
+**Mini-Widgets je nach Seite:** Heute · Bibel · Kalender · Beten · Wachsen
+
+![Mini-Widgets](docs/screens/pc-widgets.jpg)
+
+| Bibel lesen | Alle 20 Ränge (aufklappbar) |
+|---|---|
+| ![Bibel am PC](docs/screens/pc-bibel.jpg) | ![Ränge am PC](docs/screens/pc-raenge.jpg) |
+
+**7 Spiele:** Vers-Puzzle, Bücher ordnen, Bibel-Memory, Wer bin ich?, Lückentext, Stimmt’s?, Licht der Welt
+
+![Spiele am PC](docs/screens/pc-spiele.jpg)
 
 - **Gleiche Inhalte wie die App:** Heute, Bibel, Kalender, Beten, Wachsen, Bibel-KI, Sprüche, Wallpaper
 - **Mini-Widget passend zur Seite** – Heute (Vers, Fest, Gebet, KI-Frage), Bibel (Kapitel lesen), Kalender (Monat + heutiger Tag), Beten (Gebete) oder Wachsen (Rang, Aufgaben, Quizfrage) · zurück zur großen App mit **„⤢ Groß“**, Doppelklick oder **Esc**
