@@ -2,6 +2,9 @@ name: Android, Windows & Mac bauen
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [ 'iPhone-App bauen' ]
+    types: [ completed ]
   push:
     branches: [ main ]
     paths: [ 'Android-Windows*.zip', '**/Android-Windows*.zip' ]
