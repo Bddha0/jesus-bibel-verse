@@ -126,4 +126,12 @@ jobs:
           ls -lh out
           TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName')
           echo "Release: $TAG"
+          VER=$(ls out/*.apk | sed -E 's/.*-v([0-9.]+)\.apk$/\1/')
+          echo "Neue Version: $VER"
           gh release upload "$TAG" out/*.apk out/*.exe out/*.dmg --clobber --repo "$GITHUB_REPOSITORY"
+          # alte APK/EXE/DMG aus diesem Release entfernen (die IPA bleibt)
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
+            case "$a" in
+              *.apk|*.exe|*.dmg) case "$a" in *"-v$VER."*) ;; *) echo "Entferne alte Datei: $a"; gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;;
+            esac
+          done
