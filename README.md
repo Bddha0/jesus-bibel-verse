@@ -2,12 +2,12 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 1.8 · Android, Windows & Mac 1.3 · Deutsch & Englisch
+**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 1.9 · Android, Windows & Mac 1.3 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Releases-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%201.8-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%201.9-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%201.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%201.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%201.3-999999?style=for-the-badge&logo=apple&logoColor=white)
@@ -196,6 +196,9 @@
 > Nur Bibel-KI und die Online-Übersetzungen brauchen Internet.
 
 ## 🆕 Neu in dieser Version
+
+**iPhone 1.9**
+- 4 neue Spiele: Bibel-Memory, Wer bin ich?, Lückentext, Stimmt’s? – jetzt 7 Spiele auf allen Geräten
 
 **iPhone 1.8**
 - Bibel-KI viel schneller (Wort für Wort) und mit ruhigerem, natürlichem Ton
