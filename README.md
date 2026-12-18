@@ -2,24 +2,24 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · iPhone 2.0 · Android, Windows & Mac 2.0 · Deutsch & Englisch
+**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · Version 2.1 auf allen Geräten · Deutsch & Englisch (US)
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Releases-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%202.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%202.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%202.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%202.0-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%202.1-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%202.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%202.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%202.1-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 ![So sieht die App aus](docs/screens/handy-1.jpg)
 
 </div>
 
-> ✅ **Aktueller Stand – Version 2.0:** iPhone, Android, Windows & Mac 2.0. Weitere Updates folgen später.
+> ✅ **Aktueller Stand – Version 2.1:** iPhone, Android, Windows & Mac. Neu: **Bibel-KI-Knopf mit Jesus-Kopf**, **echte Vorlese-Stimmen**, **Sprechen statt Tippen** und das **Propheten-Quiz** mit 100 Fragen.
 >
-> 🌍 **Sprachen: Deutsch und Englisch** auf allen Geräten – iPhone, Android, Windows und Mac. Umschalten unter *Mehr → Darstellung → Sprache / Language*. Auf Englisch: King-James-Bibel, englische Gebete, Quiz, Ränge, Kalender und die Bibel-KI antwortet auf Englisch.
+> 🌍 **Sprachen: Deutsch und Englisch (US)** auf allen Geräten – iPhone, Android, Windows und Mac. Umschalten unter *Mehr → Darstellung → Sprache / Language*. Auf Englisch: King-James-Bibel, englische Gebete, Quiz, Ränge, Kalender und die Bibel-KI antwortet auf Englisch.
 
 > 🎉 **Jetzt da:** Android (APK), Windows (Setup) und Mac (DMG) – mit denselben Inhalten wie auf dem iPhone. Dazu eine **schnelle Bibel-KI**, die sofort Wort für Wort antwortet, ruhig und natürlich.
 
@@ -46,11 +46,13 @@
 | | Bereich | Was du damit machen kannst |
 |---|---|---|
 | 🌅 | **Heute** | Vers des Tages, nächstes Fest, Gebet für jetzt, Fortschritt, Spruch des Tages, Bibel-KI |
-| 📖 | **Bibel** | 5 Übersetzungen, 4 davon offline · Suche nach Wörtern und Stellen · Vorlesen (iPhone) |
-| ✨ | **Bibel-KI** | Fragen zur Bibel, zum Glauben oder zu deinen Sorgen – Antwort sofort, mit Stelle zum Nachlesen |
+| 📖 | **Bibel** | 5 Übersetzungen, 4 davon offline · Suche nach Wörtern und Stellen · Vorlesen mit echten Stimmen |
+| ✨ | **Bibel-KI** | Fragen zur Bibel, zum Glauben oder zu deinen Sorgen – tippen oder sprechen, Antwort sofort und auf Wunsch vorgelesen |
+| ✝ | **KI-Knopf** | Runder Knopf mit Jesus-Kopf, frei verschiebbar, wegziehen zum Ausblenden |
+| 🔊 | **Stimmen** | Deutsch: Saurom oder Helmut · Englisch: 4 Stimmen zur Auswahl |
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen geordnet |
 | 📅 | **Kalender** | Monatsansicht mit Festen, Gedenktagen und Kirchenjahr – jeder Tag erklärt |
-| 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, Quiz mit Auflösung, 7 Spiele, Belohnungen |
+| 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, Quiz mit Auflösung, Propheten-Quiz, 7 Spiele, Belohnungen |
 | 💬 | **Sprüche** | 54 echte Zitate und Bibelverse mit Quelle |
 | 🌍 | **Sprachen** | Deutsch & Englisch auf allen Geräten (Mehr → Darstellung) |
 | 🖼 | **Wallpaper** | 9 echte Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
@@ -107,6 +109,10 @@
 - **Kurz, wenn es passt:** „Gute Nacht“ oder „Liebt Jesus mich?“ bekommt 1–3 Sätze, echte Bibelfragen eine ausführlichere Antwort
 - Endet bei Bibelfragen mit **„Zum Nachlesen“** – Antippen öffnet die Stelle direkt in der App-Bibel
 - Ohne Schlüssel-Eingabe nutzbar
+- **Sprechen statt Tippen:** Mikrofon-Knopf im Chat · am PC/Mac wählst du das Mikrofon selbst
+- **Vorlesen:** Antworten, Bibelkapitel und Gebete mit echten Stimmen – Deutsch: **Saurom** (Standard) oder **Helmut** · Englisch: **Connery, Ryan, Mattstead, Final Boss**
+- **KI-Knopf mit Jesus-Kopf** (aus dem gemeinfreien Gemälde von Heinrich Hofmann): überall frei verschiebbar · auf „Hierher ziehen zum Ausblenden“ ziehen, um ihn zu verstecken · wieder an unter *Mehr → Bibel-KI & Stimme → KI-Icon* · ist er aus, hat die KI eine eigene Seite
+- Der Chat bleibt erhalten, bis du die App schließt
 
 ## 🙏 Beten – echte Gebete mit Quelle
 
@@ -128,6 +134,7 @@
 - **20 Ränge** vom Suchenden bis zum Propheten – jeder mit biblischem Vorbild (z. B. Zachäus, Petrus, Jesaja) und Stelle zum Nachlesen
 - **3 Aufgaben pro Tag** (lesen, beten, still werden, im Alltag) – antippen, lesen, gedrückt halten zum Abhaken · je 15 Senfkörner
 - **Quiz des Tages** – 5 Fragen, danach Auflösung in Grün/Rot mit Bibelstelle zum Antippen
+- 🏅 **Propheten-Quiz** – 100 Fragen über Jesus, jederzeit spielbar, Fragen und Antworten jedes Mal gemischt · Abzeichen: **Bronze** ab 50, **Silber** ab 75, **Gold** ab 90 richtigen
 - **7 Spiele:**
   - 🧩 **Vers-Puzzle** – Bibelvers Wort für Wort zusammensetzen
   - 📚 **Bücher ordnen** – die Bücher der Bibel in die richtige Reihenfolge bringen
@@ -195,13 +202,13 @@
 
 **Android:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v2.0.apk` herunterladen
+1. Unter **Releases** `Jesus-Bibel-Verse-v2.1.apk` herunterladen
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
 3. Fertig – kein Computer nötig, kein Neu-Signieren
 
 **Windows:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v2.0.exe` herunterladen und starten
+1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v2.1.exe` herunterladen und starten
 2. Falls Windows „Der Computer wurde durch Windows geschützt“ zeigt: auf **Weitere Informationen → Trotzdem ausführen** klicken. Das erscheint bei Programmen, die (noch) nicht mit einem kostenpflichtigen Zertifikat signiert sind – die App ist kein Virus, der ganze Quellcode liegt offen hier im Repository.
 
 > 🔄 **Updates ab Version 1.7:** Du musst nicht mehr zu GitHub. In der App unter *Mehr → Nach Updates suchen* – die App lädt die neue Version selbst und startet die Installation (Windows: Setup startet, Mac: DMG öffnet sich, Android: APK antippen → Installieren). Einmal am Tag prüft die App das auch von allein.
@@ -219,13 +226,24 @@
 
 **Mac (Intel und Apple Silicon):**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v2.0.dmg` herunterladen, öffnen und die App in **Programme** ziehen
+1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v2.1.dmg` herunterladen, öffnen und die App in **Programme** ziehen
 2. Beim ersten Start meldet macOS, dass die App nicht geprüft ist: *Systemeinstellungen → Datenschutz & Sicherheit* → unten **„Dennoch öffnen“** klicken. Das ist nur einmal nötig.
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
 > Nur Bibel-KI und die Online-Übersetzungen brauchen Internet.
 
 ## 🆕 Neu in dieser Version
+
+**Version 2.1 – alle Geräte (iPhone, Android, Windows, Mac)**
+- ✝ **KI-Knopf mit Jesus-Kopf:** rund, frei verschiebbar, wegziehen zum Ausblenden, wieder an unter *Mehr → Bibel-KI & Stimme*
+- 🎙 **Sprechen statt Tippen** – am PC/Mac mit Mikrofon-Auswahl
+- 🔊 **Echte Stimmen** für KI-Antworten, Bibel und Gebete (Deutsch: Saurom/Helmut · Englisch: 4 Stimmen)
+- 🏅 **Propheten-Quiz:** 100 Fragen über Jesus mit Abzeichen (Bronze, Silber, Gold)
+- 🎨 **Darstellung** als eigene Seite unter *Mehr*
+- 🇺🇸 Englisch jetzt überall US-Englisch – auch die 4 neuen iPhone-Spiele
+- 🐞 Englische Version am PC/Android: fehlende Bereiche unter *Mehr* wieder da
+
+> ℹ️ Wer schon eine frühere 2.1 installiert hat, bekommt kein automatisches Update – bitte einmal von Hand neu installieren.
 
 **Version 2.0 – alle Geräte (iPhone, Android, Windows, Mac)**
 - 🎯 **Quiz mit Minuspunkten:** +5 Senfkörner je richtige, −3 je falsche Antwort – Fehler werden nicht mehr belohnt
