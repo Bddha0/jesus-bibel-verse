@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths-ignore: [ 'Android-Windows*.zip', 'docs/**', 'README.md', '.github/workflows/platforms.yml' ]
 
 permissions:
   contents: write
