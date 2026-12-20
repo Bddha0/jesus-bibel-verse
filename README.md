@@ -202,6 +202,25 @@
 > **So geht's (1 Minute):** iPhone per Kabel an den PC → **Sideloadly** öffnen → dieselbe IPA hineinziehen → mit derselben Apple-ID auf **Start** klicken.
 > Die App läuft wieder 7 Tage – **deine Daten bleiben erhalten**.
 
+## 🎙️ Sprachausgabe verbessern (iPhone / iOS)
+
+Falls in der App die **iOS-Fallback-Stimme** genutzt wird (z. B. wenn kein API-Key hinterlegt ist oder das kostenlose Kontingent aufgebraucht ist), verwendet iOS standardmäßig eine einfache, roboterhafte Stimme.
+
+Mit wenigen Klicks kannst du direkt auf deinem iPhone eine **deutlich bessere, natürliche Stimme** kostenlos herunterladen:
+
+### Schritt-für-Schritt-Anleitung (iOS)
+1. Öffne die **Einstellungen**-App auf deinem iPhone.
+2. Tippe auf **Bedienungshilfen**.
+3. Wähle **Gesprochene Inhalte** aus.
+4. Tippe auf **Stimmen**.
+5. Wähle **Deutsch** (oder **Englisch**).
+6. Suche dir eine Stimme aus (z. B. **Markus** oder **Yannick** für eine ruhige männliche Stimme) und tippe auf das **Download-Symbol (Wolke)** neben der Version **„Erweitert“** oder **„Premium“**.
+7. Warte kurz, bis der Download abgeschlossen ist.
+
+Die App erkennt die heruntergeladene Stimme beim nächsten Start automatisch und nutzt sie statt der Standard-Roboterstimme.
+
+> **Hinweis:** Die App nutzt automatisch die beste verfügbare Stimme in dieser Reihenfolge: **Premium → Erweitert → Standard**.
+
 **Android:**
 
 1. Unter **Releases** `Jesus-Bibel-Verse-v2.4.apk` herunterladen
