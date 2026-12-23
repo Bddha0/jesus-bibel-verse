@@ -34,6 +34,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: |
           perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
           grep -c "BuiltInKey" App/AIChat.swift
@@ -61,6 +63,22 @@ jobs:
               print("Stimmen-Schluessel eingebaut")
           else:
               print("Kein ELEVENLABS_API_KEY gesetzt - iPhone-Stimme wird benutzt")
+          z = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+          zr = os.environ.get("AZURE_SPEECH_REGION", "").strip() or "germanywestcentral"
+          if z and os.path.exists("App/Azure.swift"):
+              mask = [random.randrange(1, 255) for _ in z]
+              enc = [ord(c) ^ m for c, m in zip(z, mask)]
+              old = "enum AzureKey {\n    static var value: String? { nil }\n    static var region: String? { nil }\n}"
+              new = ("enum AzureKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n"
+                     f"    static var region: String? {{ \"{zr}\" }}\n}}")
+              src = open("App/Azure.swift").read()
+              assert old in src, "AzureKey-Block nicht gefunden"
+              open("App/Azure.swift", "w").write(src.replace(old, new))
+              print("Azure-Schluessel eingebaut")
+          else:
+              print("Kein AZURE_SPEECH_KEY gesetzt")
           PY
 
       - name: Xcode auswählen
