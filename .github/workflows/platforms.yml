@@ -17,7 +17,12 @@ jobs:
     # Nach dem iPhone-Build nur starten, wenn der erfolgreich war (sonst doppelte Builds)
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    outputs:
+      mac: ${{ steps.m.outputs.mac }}
     steps:
+      # Abwechselnd zwei Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
+      - id: m
+        run: if [ $(( GITHUB_RUN_NUMBER % 2 )) -eq 0 ]; then echo "mac=macos-15" >> "$GITHUB_OUTPUT"; else echo "mac=macos-26" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
       - name: Projekt entpacken und KI-Schlüssel einbauen
         env:
@@ -72,6 +77,13 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      # Immer derselbe Schlüssel – so lässt sich eine neue APK über die alte installieren, ohne dass der Fortschritt verloren geht
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: android-debug-key-v1 }
+      - name: Android-Schlüssel anlegen, falls noch keiner da ist
+        run: |
+          mkdir -p ~/.android
+          [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: APK bauen
         working-directory: plattform/android
         run: |
@@ -115,7 +127,7 @@ jobs:
   mac:
     needs: prepare
     # Apple-Silicon-Runner: die alten Intel-Macs bekommen kaum noch freie Plätze (Job blieb in der Warteschlange)
-    runs-on: macos-15
+    runs-on: ${{ needs.prepare.outputs.mac }}
     timeout-minutes: 60
     steps:
       - uses: actions/download-artifact@v4
