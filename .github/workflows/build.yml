@@ -8,10 +8,6 @@ on:
   push:
     branches: [ main ]
     paths: [ '**/iPhone*.zip' ]
-  # Erst Android & Windows, danach das iPhone
-  workflow_run:
-    workflows: [ 'Android & Windows bauen' ]
-    types: [ completed ]
 
 permissions:
   contents: write
@@ -40,7 +36,6 @@ jobs:
           VER=$(echo "$f" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/')
           need=true
           A=$(gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
-          if ! echo "$A" | grep -qF "v$VER.exe"; then echo "Android/Windows $VER noch nicht fertig"; need=false; fi
           case "${{ github.event_name }}" in schedule|workflow_run) if echo "$A" | grep -qF "v$VER.ipa"; then need=false; fi ;; esac
           echo "Version $VER – bauen: $need"
           echo "need=$need" >> "$GITHUB_OUTPUT"
@@ -191,7 +186,13 @@ jobs:
               case "$a" in *"-v$VER"[.-]*) ;; *.ipa) gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac
             done
           else
-            gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
+            # Android-, Windows- und Mac-Dateien aus der bisherigen Version mitnehmen, damit nichts verloren geht
+            OLD=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true)
+            shopt -s nullglob; mkdir -p mit
+            if [ -n "$OLD" ] && gh release view "$OLD" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qE '[.](apk|exe|dmg)$'; then
+              gh release download "$OLD" --repo "$GITHUB_REPOSITORY" -D mit -p '*.apk' -p '*.exe' -p '*.dmg'
+            fi
+            gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" mit/* --repo "$GITHUB_REPOSITORY" \
               --title "Jesus – Bibel & Verse v$VER" --notes-file RELEASE_NOTES.md --latest
           fi
 
