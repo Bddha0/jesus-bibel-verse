@@ -1,0 +1,151 @@
+import Foundation
+
+/// Zusätzliche Gebete ab Version 1.3 – damit jede Kategorie mindestens 7 hat (eins pro Wochentag).
+extension Prayers {
+    static let extra: [Prayer] = [
+        // MORGEN
+        p("morgen5", "morgen", "Ich stehe auf in deinem Namen", "I rise in your name", "Freies Gebet", "Free prayer",
+          "Herr, ich stehe auf in deinem Namen.\nDu hast mich durch die Nacht getragen,\ntrag mich auch durch diesen Tag.\nAmen.",
+          "Lord, I rise in your name.\nYou carried me through the night,\ncarry me through this day as well.\nAmen."),
+        p("morgen6", "morgen", "Dies ist der Tag", "This is the day", "nach Psalm 118,24", "after Psalm 118:24",
+          "Dies ist der Tag, den der HERR macht;\nlasst uns freuen und fröhlich darin sein.\nHerr, schenk mir heute offene Augen für das Gute.\nAmen.",
+          "This is the day which the LORD hath made;\nwe will rejoice and be glad in it.\nLord, give me open eyes for the good today.\nAmen."),
+        p("morgen7", "morgen", "Vor der Arbeit", "Before work", "Freies Gebet", "Free prayer",
+          "Gott, bevor die Hektik beginnt, bin ich kurz bei dir.\nSchenk mir Geduld mit den Menschen,\nKraft für das Schwere\nund ein gutes Wort für den, der es braucht.\nAmen.",
+          "God, before the rush begins, I come to you for a moment.\nGive me patience with people,\nstrength for what is hard\nand a good word for whoever needs it.\nAmen."),
+
+        // MITTAG
+        p("mittag1", "mittag", "Kurze Pause mit Gott", "A short break with God", "Freies Gebet · 1 Min.", "Free prayer · 1 min",
+          "Herr, mitten im Tag halte ich kurz an.\nDanke für den Vormittag.\nSei auch am Nachmittag bei mir.\nAmen.",
+          "Lord, in the middle of the day I stop for a moment.\nThank you for this morning.\nBe with me this afternoon too.\nAmen."),
+        p("mittag2", "mittag", "Halbzeit", "Half-time", "Freies Gebet", "Free prayer",
+          "Gott, die Hälfte des Tages ist geschafft.\nWas gut lief, danke ich dir.\nWas schiefging, lege ich ab.\nGib mir neue Kraft für den Rest.\nAmen.",
+          "God, half the day is done.\nFor what went well, I thank you.\nWhat went wrong, I lay down.\nGive me new strength for the rest.\nAmen."),
+        p("mittag3", "mittag", "Wenn es stressig ist", "When it gets stressful", "Freies Gebet", "Free prayer",
+          "Herr, alles drängt und eilt.\nLass mich einmal tief durchatmen\nund wissen: Du hast Zeit für mich.\nAmen.",
+          "Lord, everything is rushing.\nLet me take one deep breath\nand know that you have time for me.\nAmen."),
+        p("mittag4", "mittag", "Mittagssegen", "Midday blessing", "nach 4. Mose 6,24", "after Numbers 6:24",
+          "Der HERR segne mich und behüte mich\nin dieser Stunde und in allem, was noch kommt.\nAmen.",
+          "The LORD bless me and keep me\nin this hour and in all that is still to come.\nAmen."),
+        p("mittag5", "mittag", "Für die Menschen um mich", "For the people around me", "Freies Gebet", "Free prayer",
+          "Gott, ich denke an die Menschen, mit denen ich heute arbeite.\nSegne sie, auch die Schwierigen.\nLass uns gut miteinander umgehen.\nAmen.",
+          "God, I think of the people I work with today.\nBless them, even the difficult ones.\nLet us treat each other well.\nAmen."),
+        p("mittag6", "mittag", "Stille", "Silence", "Freies Gebet", "Free prayer",
+          "Sei still, meine Seele.\nGott ist da.\nIch muss jetzt nichts leisten.\nAmen.",
+          "Be still, my soul.\nGod is here.\nI don't have to achieve anything now.\nAmen."),
+        p("mittag7", "mittag", "Meine Zeit steht in deinen Händen", "My times are in thy hand", "nach Psalm 31,16", "after Psalm 31:15",
+          "Meine Zeit steht in deinen Händen, Herr.\nDie Stunden, die schon vorbei sind,\nund die, die noch vor mir liegen.\nAmen.",
+          "My times are in thy hand, Lord.\nThe hours that have passed\nand the ones still ahead of me.\nAmen."),
+
+        // ABEND
+        p("abend6", "abend", "Bleib bei uns, Herr", "Abide with us, Lord", "nach Lukas 24,29", "after Luke 24:29",
+          "Bleib bei uns, Herr, denn es will Abend werden\nund der Tag hat sich geneigt.\nBleib bei uns und bei allen, die wir lieben.\nAmen.",
+          "Abide with us, Lord, for it is toward evening,\nand the day is far spent.\nAbide with us and with all whom we love.\nAmen."),
+        p("abend7", "abend", "In Frieden schlafen", "Sleeping in peace", "nach Psalm 4,9", "after Psalm 4:8",
+          "Ich liege und schlafe ganz mit Frieden;\ndenn allein du, HERR, hilfst mir, dass ich sicher wohne.\nAmen.",
+          "I will both lay me down in peace, and sleep:\nfor thou, LORD, only makest me dwell in safety.\nAmen."),
+
+        // DANK
+        p("dank5", "dank", "Für kleine Dinge", "For small things", "Freies Gebet", "Free prayer",
+          "Danke, Gott, für die kleinen Dinge:\nden ersten Kaffee, ein Lachen, ein gutes Lied,\neine Nachricht von einem Freund.\nDu steckst in so vielem.\nAmen.",
+          "Thank you, God, for the small things:\nthe first coffee, a laugh, a good song,\na message from a friend.\nYou are in so much.\nAmen."),
+        p("dank6", "dank", "Danket dem Herrn", "O give thanks", "Psalm 136,1", "Psalm 136:1",
+          "Danket dem HERRN; denn er ist freundlich,\ndenn seine Güte währet ewiglich.\nAmen.",
+          "O give thanks unto the LORD; for he is good:\nfor his mercy endureth for ever.\nAmen."),
+        p("dank7", "dank", "Danke für Jesus", "Thank you for Jesus", "Freies Gebet", "Free prayer",
+          "Herr Jesus, danke, dass du für mich gekommen bist,\nfür mich gelitten hast und auferstanden bist.\nDanke, dass ich zu dir gehören darf.\nAmen.",
+          "Lord Jesus, thank you that you came for me,\nsuffered for me and rose again.\nThank you that I may belong to you.\nAmen."),
+
+        // SORGEN
+        p("sorgen5", "sorgen", "Sorgt euch nicht", "Do not worry", "nach Matthäus 6,34", "after Matthew 6:34",
+          "Herr, du sagst: Sorgt nicht für den andern Morgen.\nHilf mir, nur das Heute zu tragen\nund das Morgen dir zu überlassen.\nAmen.",
+          "Lord, you say: take no thought for the morrow.\nHelp me carry only today\nand leave tomorrow to you.\nAmen."),
+        p("sorgen6", "sorgen", "Geldsorgen", "Money worries", "Freies Gebet", "Free prayer",
+          "Gott, das Geld ist knapp und ich weiß nicht, wie es reicht.\nDu kennst meine Rechnungen.\nZeig mir gute Wege, schenk mir kluge Entscheidungen\nund Menschen, die helfen.\nAmen.",
+          "God, money is tight and I don't know how it will stretch.\nYou know my bills.\nShow me good ways, give me wise decisions\nand people who help.\nAmen."),
+
+        // TRAURIGKEIT
+        p("trauer1", "trauer", "Wenn ich traurig bin", "When I am sad", "Freies Gebet", "Free prayer",
+          "Gott, ich bin traurig und weiß nicht genau, warum.\nIch muss dir nichts erklären.\nSei einfach bei mir.\nAmen.",
+          "God, I am sad and don't quite know why.\nI don't have to explain anything to you.\nJust be with me.\nAmen."),
+        p("trauer2", "trauer", "Du zählst meine Tränen", "You count my tears", "nach Psalm 56,9", "after Psalm 56:8",
+          "Herr, du zählst, wie oft ich fliehe;\nfasse meine Tränen in deinen Krug.\nNichts davon ist dir egal.\nAmen.",
+          "Lord, you count my wanderings;\nput my tears into your bottle.\nNone of it is lost on you.\nAmen."),
+        p("trauer3", "trauer", "Um einen lieben Menschen", "For someone I have lost", "Freies Gebet", "Free prayer",
+          "Gott, ich vermisse einen Menschen, der mir fehlt.\nDanke für alles, was wir hatten.\nNimm ihn in deinen Frieden\nund tröste mich in meiner Trauer.\nAmen.",
+          "God, I miss someone who is no longer here.\nThank you for everything we shared.\nTake them into your peace\nand comfort me in my grief.\nAmen."),
+        p("trauer4", "trauer", "Einsamkeit", "Loneliness", "Freies Gebet", "Free prayer",
+          "Herr, ich fühle mich allein.\nDu hast gesagt: Ich bin bei euch alle Tage.\nLass mich das heute spüren\nund schick mir einen Menschen.\nAmen.",
+          "Lord, I feel alone.\nYou said: I am with you always.\nLet me feel that today\nand send me someone.\nAmen."),
+        p("trauer5", "trauer", "Gott ist nahe", "God is near", "nach Psalm 34,19", "after Psalm 34:18",
+          "Der HERR ist nahe bei denen, die zerbrochenen Herzens sind.\nHerr, mein Herz ist zerbrochen.\nKomm du nahe.\nAmen.",
+          "The LORD is nigh unto them that are of a broken heart.\nLord, my heart is broken.\nCome close.\nAmen."),
+        p("trauer6", "trauer", "Wenn ich keine Worte finde", "When I have no words", "Freies Gebet", "Free prayer",
+          "Gott, ich habe keine Worte mehr.\nNimm mein Seufzen als Gebet.\nDu verstehst mich auch so.\nAmen.",
+          "God, I have no words left.\nTake my sighing as a prayer.\nYou understand me anyway.\nAmen."),
+        p("trauer7", "trauer", "Neue Freude", "New joy", "nach Psalm 30,6", "after Psalm 30:5",
+          "Den Abend lang währet das Weinen,\naber des Morgens die Freude.\nHerr, schenk mir wieder einen Morgen.\nAmen.",
+          "Weeping may endure for a night,\nbut joy cometh in the morning.\nLord, give me a morning again.\nAmen."),
+
+        // KRAFT
+        p("kraft4", "kraft", "Meine Hilfe kommt vom Herrn", "My help cometh from the Lord", "Psalm 121", "Psalm 121",
+          "Ich hebe meine Augen auf zu den Bergen, von welchen mir Hilfe kommt.\nMeine Hilfe kommt vom HERRN, der Himmel und Erde gemacht hat.\nDer HERR behüte deinen Ausgang und Eingang von nun an bis in Ewigkeit.\nAmen.",
+          "I will lift up mine eyes unto the hills, from whence cometh my help.\nMy help cometh from the LORD, which made heaven and earth.\nThe LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.\nAmen."),
+        p("kraft5", "kraft", "Zuversicht und Stärke", "Refuge and strength", "nach Psalm 46,2", "after Psalm 46:1",
+          "Gott ist unsre Zuversicht und Stärke,\neine Hilfe in den großen Nöten, die uns getroffen haben.\nAuf dich verlasse ich mich.\nAmen.",
+          "God is our refuge and strength,\na very present help in trouble.\nOn you I rely.\nAmen."),
+        p("kraft6", "kraft", "Durchhalten", "Holding on", "Freies Gebet", "Free prayer",
+          "Herr, ich bin müde und will aufgeben.\nGib mir Kraft für den nächsten Schritt,\nnur für den nächsten.\nAmen.",
+          "Lord, I am tired and want to give up.\nGive me strength for the next step,\njust the next one.\nAmen."),
+        p("kraft7", "kraft", "Vor einer Prüfung oder einem Termin", "Before an exam or appointment", "Freies Gebet", "Free prayer",
+          "Gott, gleich wird es ernst.\nNimm mir die Nervosität,\nschenk mir einen klaren Kopf\nund lass mich mein Bestes geben.\nAmen.",
+          "God, it's about to get serious.\nTake away my nerves,\ngive me a clear head\nand let me do my best.\nAmen."),
+
+        // VERGEBUNG
+        p("verg4", "vergebung", "Gott, sei mir Sünder gnädig", "God be merciful to me a sinner", "Lukas 18,13", "Luke 18:13",
+          "Gott, sei mir Sünder gnädig!\nAmen.",
+          "God be merciful to me a sinner.\nAmen."),
+        p("verg5", "vergebung", "Neu anfangen", "Starting again", "Freies Gebet", "Free prayer",
+          "Herr, ich will nicht mehr festhalten, was war.\nDeine Barmherzigkeit ist alle Morgen neu.\nLass mich heute neu anfangen.\nAmen.",
+          "Lord, I don't want to hold on to what was.\nYour mercies are new every morning.\nLet me start again today.\nAmen."),
+        p("verg6", "vergebung", "Mir selbst vergeben", "Forgiving myself", "Freies Gebet", "Free prayer",
+          "Gott, du hast mir längst vergeben,\nnur ich kann es nicht.\nHilf mir, mich so anzuschauen, wie du mich anschaust.\nAmen.",
+          "God, you forgave me long ago,\nonly I cannot.\nHelp me to see myself the way you see me.\nAmen."),
+        p("verg7", "vergebung", "Versöhnung", "Reconciliation", "Freies Gebet", "Free prayer",
+          "Herr, zwischen mir und einem anderen Menschen steht Streit.\nGib mir den Mut, den ersten Schritt zu machen,\nund die Demut, zuzuhören.\nAmen.",
+          "Lord, there is conflict between me and someone else.\nGive me the courage to take the first step\nand the humility to listen.\nAmen."),
+
+        // FÜR ANDERE
+        p("andere4", "andere", "Für meine Freunde", "For my friends", "Freies Gebet", "Free prayer",
+          "Gott, danke für meine Freunde.\nSegne sie in dem, was sie gerade tragen,\nund lass uns füreinander da sein.\nAmen.",
+          "God, thank you for my friends.\nBless them in what they are carrying right now,\nand let us be there for one another.\nAmen."),
+        p("andere5", "andere", "Für unser Land und die Welt", "For our country and the world", "Freies Gebet", "Free prayer",
+          "Herr, ich bitte dich für alle, die Verantwortung tragen,\nfür Menschen in Krieg und Not\nund für alle, die Frieden stiften.\nDein Reich komme.\nAmen.",
+          "Lord, I pray for all who carry responsibility,\nfor people in war and need,\nand for all who make peace.\nYour kingdom come.\nAmen."),
+        p("andere6", "andere", "Für jemanden, der dich nicht kennt", "For someone who doesn't know you", "Freies Gebet", "Free prayer",
+          "Jesus, ich denke an einen Menschen, der dich noch nicht kennt.\nZeig dich ihm auf deine Weise.\nUnd wenn es passt, gebrauche mich dafür.\nAmen.",
+          "Jesus, I think of someone who doesn't know you yet.\nShow yourself to them in your way.\nAnd if it's right, use me for it.\nAmen."),
+
+        // TISCH
+        p("tisch5", "tisch", "Aller Augen warten auf dich", "The eyes of all wait upon thee", "Psalm 145,15–16", "Psalm 145:15–16",
+          "Aller Augen warten auf dich, und du gibst ihnen ihre Speise zu seiner Zeit.\nDu tust deine Hand auf und erfüllest alles, was lebet, mit Wohlgefallen.\nAmen.",
+          "The eyes of all wait upon thee; and thou givest them their meat in due season.\nThou openest thine hand, and satisfiest the desire of every living thing.\nAmen."),
+        p("tisch6", "tisch", "Segne, Vater, diese Speise", "Bless, O Father, this our food", "Traditionelles Tischgebet", "Traditional grace",
+          "Segne, Vater, diese Speise,\nuns zur Kraft und dir zum Preise.\nAmen.",
+          "Bless, O Father, this our food,\nfor our strength and for your praise.\nAmen."),
+        p("tisch7", "tisch", "Für alle, die hungern", "For all who are hungry", "Freies Gebet", "Free prayer",
+          "Danke, Gott, für das Essen auf unserem Tisch.\nWir denken an alle, die heute hungern.\nMach uns bereit zu teilen.\nAmen.",
+          "Thank you, God, for the food on our table.\nWe think of all who are hungry today.\nMake us ready to share.\nAmen."),
+
+        // GRUNDGEBETE
+        p("gloria", "grund", "Ehre sei dem Vater", "Glory be to the Father", "Altes Lobgebet der Kirche", "Ancient doxology",
+          "Ehre sei dem Vater und dem Sohn und dem Heiligen Geist,\nwie es war im Anfang, jetzt und immerdar\nund von Ewigkeit zu Ewigkeit.\nAmen.",
+          "Glory be to the Father, and to the Son, and to the Holy Spirit;\nas it was in the beginning, is now, and ever shall be,\nworld without end.\nAmen."),
+        p("kyrie", "grund", "Kyrie eleison", "Kyrie eleison", "Altes Gebet der Kirche", "Ancient prayer of the church",
+          "Herr, erbarme dich.\nChristus, erbarme dich.\nHerr, erbarme dich.",
+          "Lord, have mercy.\nChrist, have mercy.\nLord, have mercy."),
+        p("sanctus", "grund", "Heilig, heilig, heilig", "Holy, holy, holy", "Jesaja 6,3", "Isaiah 6:3",
+          "Heilig, heilig, heilig ist der HERR Zebaoth;\nalle Lande sind seiner Ehre voll!\nAmen.",
+          "Holy, holy, holy, is the LORD of hosts:\nthe whole earth is full of his glory.\nAmen.")
+    ]
+}

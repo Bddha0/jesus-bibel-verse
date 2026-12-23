@@ -1,0 +1,58 @@
+name: iPhone-App bauen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Xcode auswählen
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+          xcodebuild -version
+
+      - name: XcodeGen installieren
+        run: brew install xcodegen
+
+      - name: Bibeltexte laden (Luther 1912 + King James, gemeinfrei)
+        run: python3 scripts/fetch_bible.py
+
+      - name: Xcode-Projekt erzeugen
+        run: xcodegen generate
+
+      - name: App bauen (ohne Signatur)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Tagesvers.xcodeproj \
+            -scheme Tagesvers \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build | tail -n 80
+
+      - name: IPA-Datei packen
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
+          ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
+          zip -qry Tagesvers.ipa Payload
+          ls -lh Tagesvers.ipa
+
+      - name: IPA zum Herunterladen bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tagesvers-ipa
+          path: Tagesvers.ipa
+          retention-days: 30

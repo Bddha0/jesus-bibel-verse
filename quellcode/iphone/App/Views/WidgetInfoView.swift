@@ -1,0 +1,136 @@
+import SwiftUI
+
+struct WidgetInfoView: View {
+    @AppStorage("lang") private var lang = "de"
+    @AppStorage("translation") private var translation = "de"
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var style: WidgetStyleColors = .nacht
+
+    private var t: Loc { Loc(lang) }
+    private var en: Bool { lang != "de" }
+
+    var body: some View {
+        let bEn = translation == "en"
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 10) {
+                    Button { dismiss() } label: { Image(systemName: "chevron.left") }
+                        .buttonStyle(RoundIconButtonStyle())
+                        .accessibilityLabel(t("Zurück", "Back"))
+                    Text("Widgets").font(.app(size: 26, weight: .bold)).foregroundStyle(Theme.text)
+                }
+                .padding(.top, 12)
+
+                TimelineView(.periodic(from: .now, by: reduce ? 3600 : 3)) { ctx in
+                    let n = Int(ctx.date.timeIntervalSinceReferenceDate / 3)
+                    let list = VerseStore.regular
+                    let v = list[(n % list.count + list.count) % list.count]
+                    preview(v, bEn)
+                        .animation(.easeInOut(duration: 0.6), value: v.id)
+                }
+                .riseIn(0)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Eyebrow(text: t("Farbstil (Vorschau)", "Color style (preview)"), color: Theme.muted)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 62), spacing: 10)], spacing: 12) {
+                        ForEach(WidgetStyleColors.allCases, id: \.self) { s in
+                            Button { withAnimation(.snappy) { style = s } } label: {
+                                VStack(spacing: 6) {
+                                    Circle().fill(LinearGradient(colors: [s.top, s.bottom], startPoint: .top, endPoint: .bottom))
+                                        .frame(width: 40, height: 40)
+                                        .overlay(Circle().stroke(style == s ? Theme.text : .clear, lineWidth: 3))
+                                    Text(s.name(en)).font(.app(size: 11)).foregroundStyle(style == s ? Theme.text : Theme.muted)
+                                        .lineLimit(1).minimumScaleFactor(0.7)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(style == s ? .isSelected : [])
+                        }
+                    }
+                }
+
+                step(1, t("Sperrbildschirm lange drücken → Anpassen → Sperrbildschirm.",
+                          "Long-press the lock screen → Customize → Lock Screen."))
+                step(2, t("Auf das Feld über oder unter der Uhr tippen und „Jesus“ wählen.",
+                          "Tap the area above or below the clock and choose \"Jesus\"."))
+                step(3, t("Widget antippen: Farbstil, Schrift, „Neuer Vers“ (15 Min. bis täglich) oder einen eigenen Lieblingsvers einstellen.",
+                          "Tap the widget to set color style, font, \"New verse\" (15 min to daily) or your own favorite verse."))
+                step(4, t("Für den Home-Bildschirm: lange auf eine freie Stelle drücken → „+“ → Jesus.",
+                          "For the home screen: long-press an empty spot → \"+\" → Jesus."))
+
+                Text(t("Hinweis: „Bei jedem Anschauen“ erlaubt Apple nicht. Die schnellste Stufe ist alle 15 Minuten – die Verse werden dafür im Voraus geplant.",
+                       "Note: Apple doesn't allow \"every time you look\". The fastest option is every 15 minutes – verses are planned in advance."))
+                    .font(.app(size: 12.5)).foregroundStyle(Theme.muted)
+                    .padding(14)
+                    .card(Theme.sageBg, stroke: Theme.sageLine, radius: 18)
+            }
+            .padding(.horizontal, 20)
+            .tabBarSpace()
+        }
+        .scrollIndicators(.hidden)
+        .background(AppBackground())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func preview(_ v: DailyVerse, _ bEn: Bool) -> some View {
+        ViewThatFits(in: .horizontal) {
+            previewContent(v, bEn)
+            previewContent(v, bEn).scaleEffect(0.85).frame(height: 210 * 0.85)
+            previewContent(v, bEn).scaleEffect(0.72).frame(height: 210 * 0.72)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14).padding(.horizontal, 8)
+        .card(radius: 28)
+    }
+
+    private func previewContent(_ v: DailyVerse, _ bEn: Bool) -> some View {
+        HStack(spacing: 12) {
+            VStack(spacing: 4) {
+                Text(v.kern(bEn)).font(.app(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    .id("k" + v.id).transition(.opacity)
+                Text("9:41").font(.system(size: 42, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(v.shortForm(bEn, max: 70)).font(.app(size: 10, weight: .semibold)).lineLimit(3)
+                    Text(v.reference(bEn, short: true)).font(.app(size: 9)).opacity(0.75)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(8)
+                .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
+                .id("s" + v.id).transition(.opacity)
+                Spacer()
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 10).padding(.top, 16)
+            .frame(width: 150, height: 210)
+            .background(LinearGradient(colors: [style.top, style.bottom], startPoint: .top, endPoint: .bottom))
+            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Theme.line, lineWidth: 4))
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(v.kern(bEn)).font(.app(size: 16, design: .serif)).foregroundStyle(.white)
+                    .lineLimit(5).minimumScaleFactor(0.6)
+                    .id("h" + v.id).transition(.opacity)
+                Spacer(minLength: 0)
+                Text(v.reference(bEn, short: true)).font(.app(size: 10)).foregroundStyle(.white.opacity(0.7))
+            }
+            .padding(14)
+            .frame(width: 130, height: 130, alignment: .topLeading)
+            .background(LinearGradient(colors: [style.top, style.bottom], startPoint: .topLeading, endPoint: .bottomTrailing),
+                        in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        }
+        .fixedSize()
+    }
+
+    private func step(_ n: Int, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text("\(n)")
+                .font(.app(size: 14, weight: .bold))
+                .foregroundStyle(Theme.onGold)
+                .frame(width: 28, height: 28)
+                .background(Theme.gold, in: Circle())
+            Text(text).font(.app(size: 14)).foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}

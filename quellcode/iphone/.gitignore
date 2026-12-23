@@ -1,0 +1,7 @@
+build/
+Payload/
+*.ipa
+Tagesvers.xcodeproj/
+App/Resources/
+Shared/Resources/daily_verses.json
+.DS_Store

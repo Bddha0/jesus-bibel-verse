@@ -1,0 +1,19 @@
+{
+  "name": "jesus-bibel-verse",
+  "productName": "Jesus - Bibel und Verse",
+  "version": "1.0.0",
+  "description": "Jesus – Bibel & Verse für Windows",
+  "author": "Bddha0",
+  "main": "main.js",
+  "scripts": { "dist": "electron-builder --win nsis --publish never" },
+  "devDependencies": { "electron": "^33.2.1", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "de.bddha0.jesusbibel",
+    "productName": "Jesus - Bibel und Verse",
+    "artifactName": "Jesus-Bibel-Verse-Setup-v${version}.${ext}",
+    "files": ["main.js", "preload.js", "web/**/*"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Jesus – Bibel & Verse" }
+  }
+}
