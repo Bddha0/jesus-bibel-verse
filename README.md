@@ -1,6 +1,6 @@
 <div align="center">
 
-![Deutsch](https://img.shields.io/badge/🇩🇪_Deutsch-ausgewählt-E6BE85?style=for-the-badge) [![English](https://img.shields.io/badge/🇬🇧_English-switch_language-2A3554?style=for-the-badge)](README.en.md)
+![Deutsch](https://img.shields.io/badge/🇩🇪_Deutsch-ausgewählt-E6BE85?style=for-the-badge) [![English](https://img.shields.io/badge/🇬🇧_English-switch_language-2A3554?style=for-the-badge)](Jesus-Bibel-Verse/README.en.md)
 
 </div>
 
@@ -28,7 +28,7 @@
 ![macOS](https://img.shields.io/badge/macOS-3.0_folgt-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="v30-de-widgets.jpg" width="49%" alt="Widgets auf dem Desktop"> <img src="v30-de-heute.jpg" width="49%" alt="Heute">
+<img src="Jesus-Bibel-Verse/bilder/v30-de-widgets.jpg" width="49%" alt="Widgets auf dem Desktop"> <img src="Jesus-Bibel-Verse/bilder/v30-de-heute.jpg" width="49%" alt="Heute">
 
 </div>
 
@@ -56,19 +56,19 @@
 
 Vers, Kalender, Aufgaben, Rang, Sprüche, Bibel und Bild – für iPhone, Android, Windows und Mac.
 
-<img src="docs/skizze-widgets-de.svg" width="100%" alt="Widgets auf jeder Plattform">
+<img src="Jesus-Bibel-Verse/bilder/skizze-widgets-de.svg" width="100%" alt="Widgets auf jeder Plattform">
 
 ### 🎨 Wallpaper-Studio und großes Quiz
 
 Eigene Bilder mit Vers, Farben, Schriften und Emojis – und 731 Fragen von leicht bis schwer.
 
-<img src="docs/skizze-studio-de.svg" width="100%" alt="Wallpaper-Studio und großes Quiz">
+<img src="Jesus-Bibel-Verse/bilder/skizze-studio-de.svg" width="100%" alt="Wallpaper-Studio und großes Quiz">
 
 ### 🏅 40 Ränge – vom Suchenden bis zum Propheten
 
 Jede Tagesaufgabe bringt 60 Senfkörner, alle drei zusammen 200.
 
-<img src="docs/weg-de.svg" width="100%" alt="Der Weg der 40 Ränge">
+<img src="Jesus-Bibel-Verse/bilder/weg-de.svg" width="100%" alt="Der Weg der 40 Ränge">
 
 | Bereich | Was ist neu |
 |---|---|
@@ -125,13 +125,13 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 | Heute | Kalender mit Kirchengeschichte |
 |---|---|
-| ![Heute](v30-de-heute.jpg) | ![Kalender](v30-de-kalender.jpg) |
+| ![Heute](Jesus-Bibel-Verse/bilder/v30-de-heute.jpg) | ![Kalender](Jesus-Bibel-Verse/bilder/v30-de-kalender.jpg) |
 | **Beten** | **Wachsen** |
-| ![Beten](v30-de-beten.jpg) | ![Wachsen](v30-de-wachsen.jpg) |
+| ![Beten](Jesus-Bibel-Verse/bilder/v30-de-beten.jpg) | ![Wachsen](Jesus-Bibel-Verse/bilder/v30-de-wachsen.jpg) |
 | **Wallpaper-Studio** | **Wallpaper** |
-| ![Wallpaper-Studio](v30-de-studio.jpg) | ![Wallpaper](v30-de-wallpaper.jpg) |
+| ![Wallpaper-Studio](Jesus-Bibel-Verse/bilder/v30-de-studio.jpg) | ![Wallpaper](Jesus-Bibel-Verse/bilder/v30-de-wallpaper.jpg) |
 | **Bibel-KI & Stimme** | **Widgets auf dem Desktop** |
-| ![Stimme](v30-de-stimme.jpg) | ![Widgets](v30-de-widgets.jpg) |
+| ![Stimme](Jesus-Bibel-Verse/bilder/v30-de-stimme.jpg) | ![Widgets](Jesus-Bibel-Verse/bilder/v30-de-widgets.jpg) |
 
 **Einige der 109 Gemälde**
 
@@ -182,14 +182,14 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 ## 🧩 Quellcode
 
-Der komplette, aktuelle Quellcode liegt im Ordner **[`quellcode/`](quellcode/)** und wird nach jedem Build automatisch erneuert.
+Der komplette, aktuelle Quellcode liegt im Ordner **[`quellcode/`](Jesus-Bibel-Verse/quellcode/)** und wird nach jedem Build automatisch erneuert.
 
 | Ordner | Inhalt | Technik |
 |---|---|---|
-| [`quellcode/iphone`](quellcode/iphone) | iPhone-App mit Widgets, Apple-Watch-App | SwiftUI · XcodeGen |
-| [`quellcode/android-windows-mac/web`](quellcode/android-windows-mac/web) | gemeinsame App für Android, Windows und Mac | HTML · CSS · JavaScript |
-| [`quellcode/android-windows-mac/android`](quellcode/android-windows-mac/android) | Android-Hülle | Capacitor |
-| [`quellcode/android-windows-mac/desktop`](quellcode/android-windows-mac/desktop) | Windows- und Mac-Programm | Electron |
+| [`quellcode/iphone`](Jesus-Bibel-Verse/quellcode/iphone) | iPhone-App mit Widgets, Apple-Watch-App | SwiftUI · XcodeGen |
+| [`quellcode/android-windows-mac/web`](Jesus-Bibel-Verse/quellcode/android-windows-mac/web) | gemeinsame App für Android, Windows und Mac | HTML · CSS · JavaScript |
+| [`quellcode/android-windows-mac/android`](Jesus-Bibel-Verse/quellcode/android-windows-mac/android) | Android-Hülle | Capacitor |
+| [`quellcode/android-windows-mac/desktop`](Jesus-Bibel-Verse/quellcode/android-windows-mac/desktop) | Windows- und Mac-Programm | Electron |
 
 Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android (APK), Windows (Setup) und Mac (DMG).
 

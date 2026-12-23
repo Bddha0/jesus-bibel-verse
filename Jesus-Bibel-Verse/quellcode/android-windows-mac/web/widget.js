@@ -1,0 +1,25 @@
+'use strict';
+const q = new URLSearchParams(location.search), kind = q.get('k') || 'verse', id = q.get('id') || kind;
+const get = (k, d) => { try { const v = localStorage.getItem('jbv.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } };
+const styles = () => get('wstyle', {});
+let lastDay = '';
+function draw() {
+  const p = get('wpay', null), w = document.getElementById('w');
+  if (!p) { w.innerHTML = ''; return; }
+  p.pic = get('wpic', null) || p.pic;
+  w.innerHTML = WDG.html(kind, p, styles()[kind] || get('wstyleAll', 'nacht')); lastDay = WDG.key(new Date());
+  document.title = WDG.kinds[kind][p.lang === 'en' ? 1 : 0];
+  const T = p.lang === 'en' ? ['Color', 'Always on top', 'Open the app', 'Remove widget'] : ['Farbe', 'Immer im Vordergrund', 'App öffnen', 'Widget entfernen'];
+  document.querySelectorAll('#b button').forEach((b, i) => { b.title = T[i]; b.setAttribute('aria-label', T[i]); });
+}
+document.getElementById('b').onclick = e => {
+  const a = e.target.dataset.a; if (!a) return;
+  if (a === 'style') { const ks = Object.keys(WDG.styles), s = styles(), cur = s[kind] || get('wstyleAll', 'nacht'); s[kind] = ks[(ks.indexOf(cur) + 1) % ks.length]; localStorage.setItem('jbv.wstyle', JSON.stringify(s)); draw(); }
+  else if (a === 'pin') window.desktop.wdg('pin', id).then(on => { e.target.style.background = on ? '#B8862F' : ''; });
+  else if (a === 'open') window.desktop.wdg('open', WDG.kinds[kind][3]);
+  else if (a === 'close') window.desktop.wdg('close', id);
+};
+document.getElementById('w').ondblclick = () => window.desktop.wdg('open', WDG.kinds[kind][3]);
+window.addEventListener('storage', draw);
+setInterval(() => { if (WDG.key(new Date()) !== lastDay) draw(); }, 60000);
+draw();

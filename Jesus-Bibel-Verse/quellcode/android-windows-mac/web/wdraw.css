@@ -1,0 +1,16 @@
+.wg { width: 100%; height: 100%; box-sizing: border-box; border-radius: 22px; padding: 6% 7%; display: flex; flex-direction: column; overflow: hidden; container-type: size; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; text-align: left; position: relative; line-height: 1.35; }
+.wg > * { max-width: 100%; }
+.wg-eye { font-size: clamp(9px, 5.2cqmin, 15px); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--a); margin-bottom: 2.5cqh; flex: none; }
+.wg-text { font-family: Lora, Georgia, serif; font-size: calc(clamp(12px, 9.8cqmin, 34px) * var(--k, 1)); line-height: 1.36; flex: 1; overflow: hidden; }
+.wg-clip { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.wg-ref { font-size: clamp(9px, 5cqmin, 15px); opacity: .78; flex: none; margin-top: 1.5cqh; }
+.wg-big { font-family: Lora, Georgia, serif; font-size: clamp(16px, 12cqmin, 40px); font-weight: 600; line-height: 1.15; flex: none; margin-bottom: 1.5cqh; }
+.wg-bar { height: 7px; border-radius: 7px; background: color-mix(in srgb, currentColor 18%, transparent); overflow: hidden; flex: none; } .wg-bar i { display: block; height: 100%; border-radius: 7px; background: var(--a); }
+.wg-row { display: flex; justify-content: space-between; font-size: clamp(10px, 5.6cqmin, 16px); margin-top: 6px; font-weight: 600; flex: none; }
+.wg-tasks { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4cqh; font-size: clamp(11px, 6.2cqmin, 19px); overflow: hidden; }
+.wg-tasks div { display: flex; gap: 9px; align-items: center; } .wg-tasks .ok { opacity: .6; text-decoration: line-through; }
+.wg-tasks span { width: 1.25em; height: 1.25em; border-radius: 50%; border: 1.5px solid var(--a); display: grid; place-items: center; flex: none; font-size: .85em; font-weight: 800; color: var(--a); }
+.wg-cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: clamp(8px, 5cqmin, 17px); flex: 1; align-items: center; }
+.wg-cal i { font-style: normal; opacity: .6; font-size: .85em; } .wg-cal b { font-weight: 500; position: relative; line-height: 1.65; }
+.wg-cal .t { background: var(--a); color: var(--oa); border-radius: 50%; font-weight: 800; width: 1.7em; justify-self: center; } .wg-cal .e:not(.t) { color: var(--a); font-weight: 800; }
+.wg-pic { margin-top: auto; text-shadow: 0 1px 8px rgba(0,0,0,.55); } .wg-pic .wg-text { flex: none; }
