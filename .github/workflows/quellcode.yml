@@ -1,7 +1,7 @@
 name: Quellcode & Aufräumen
 
 # Läuft nach jedem fertigen Build (oder per Hand):
-# - löscht ZIP-Dateien älter als 2.4 aus dem Hauptordner
+# - löscht ZIP-Dateien älter als 2.5 aus dem Hauptordner
 # - legt den aktuellen Quellcode lesbar unter quellcode/ ab
 # - ersetzt die private App-Kennung (Secret BUNDLE_PREFIX) durch eine neutrale
 on:
@@ -25,16 +25,30 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
 
-      - name: Alte Versionen (unter 2.4) entfernen
+      - name: Alte Versionen (unter 2.5) entfernen
         run: |
           shopt -s nullglob
           for f in *.zip; do
             v=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
-            if [ "$(printf '%s\n2.4\n' "$v" | sort -V | head -1)" != "2.4" ]; then
+            if [ "$(printf '%s\n2.5\n' "$v" | sort -V | head -1)" != "2.5" ]; then
               echo "Entferne $f"; git rm -q "$f"
             fi
           done
-          rm -f docs/vorschau.svg docs/galerie.svg docs/funktionen.svg
+          # Bilder entfernen, die in keiner README mehr vorkommen
+          find docs -type f | while read -r f; do
+            grep -qF "$f" README.md README.de.md || { echo "Entferne $f"; rm -f "$f"; }
+          done
+
+      - name: Hinweis in der README entfernen, sobald IPA und DMG da sind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(find . -maxdepth 1 -name 'Android-Windows-Mac v*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
+          A=$(gh release view --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' || true)
+          if echo "$A" | grep -qF "v$V.ipa" && echo "$A" | grep -qF "v$V.dmg"; then
+            sed -i '/<!-- BUILD-HINWEIS -->/,/<!-- \/BUILD-HINWEIS -->/d' README.md README.de.md
+            sed -i -E "s/iPhone-[0-9.]+_(folgt|coming)-/iPhone-IPA%20$V-/; s/macOS-[0-9.]+_(folgt|coming)-/macOS-DMG%20$V-/" README.md README.de.md
+          fi
 
       - name: Aktuellen Quellcode auspacken
         env:
@@ -55,7 +69,7 @@ jobs:
           if [ -n "$OLD_ID" ]; then
             grep -rlIF "$OLD_ID" quellcode | xargs -r sed -i "s/${OLD_ID//./\\.}/org.jesusbibelverse/g"
           fi
-          printf "window.APP_VERSION='%s';window.BUILT_IN_KEY='';\n" "$(cat quellcode/android-windows-mac/VERSION 2>/dev/null || echo dev)" > quellcode/android-windows-mac/web/config.js
+          printf "window.APP_VERSION='%s';window.BUILT_IN_KEY='';\n" "$(echo "$A" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')" > quellcode/android-windows-mac/web/config.js
           cat > quellcode/README.md <<'MD'
           # Quellcode – Jesus · Bibel & Verse
 
