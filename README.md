@@ -40,6 +40,7 @@
 - [Aussehen, Wallpaper & Belohnungen](#-aussehen-wallpaper--belohnungen)
 - [Windows-Programm](#-windows-programm)
 - [Installieren](#-installieren)
+- [Quellcode](#-quellcode)
 - [Neu in dieser Version](#-neu-in-dieser-version)
 
 ---
@@ -261,7 +262,7 @@ Mit wenigen Klicks kannst du direkt auf deinem iPhone eine **deutlich bessere, n
 3. Wähle **Gesprochene Inhalte** aus.
 4. Tippe auf **Stimmen**.
 5. Wähle **Deutsch** (oder **Englisch**).
-6. Suche dir eine Stimme aus (z. B. **Markus** oder **Yannick** für eine ruhige männliche Stimme) und tippe auf das **Download-Symbol (Wolke)** neben der Version **„Erweitert“** oder **„Premium“**.
+6. Suche dir eine Stimme aus (z. B. **Markus** für eine ruhige männliche Stimme) und tippe auf das **Download-Symbol (Wolke)** neben der Version **„Erweitert“** oder **„Premium“**.
 7. Warte kurz, bis der Download abgeschlossen ist.
 
 Die App erkennt die heruntergeladene Stimme beim nächsten Start automatisch und nutzt sie statt der Standard-Roboterstimme.
@@ -301,6 +302,23 @@ Die App erkennt die heruntergeladene Stimme beim nächsten Start automatisch und
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
 > Nur Bibel-KI und die Online-Übersetzungen brauchen Internet.
+
+## 🧩 Quellcode
+
+Der komplette, aktuelle Quellcode liegt lesbar im Ordner **[`quellcode/`](quellcode/)** und wird nach jedem Build automatisch erneuert.
+
+| Ordner | Inhalt | Technik |
+|---|---|---|
+| [`quellcode/iphone`](quellcode/iphone) | iPhone-App mit Widgets | SwiftUI · XcodeGen |
+| [`quellcode/android-windows-mac/web`](quellcode/android-windows-mac/web) | gemeinsame App für Android, Windows und Mac | HTML · CSS · JavaScript |
+| [`quellcode/android-windows-mac/android`](quellcode/android-windows-mac/android) | Android-Hülle | Capacitor |
+| [`quellcode/android-windows-mac/desktop`](quellcode/android-windows-mac/desktop) | Windows- und Mac-Programm | Electron |
+
+- **Gebaut wird alles automatisch** von GitHub Actions – iPhone (IPA), Android (APK), Windows (Setup) und Mac (DMG).
+- **Keine Schlüssel im Code:** KI- und Stimmen-Schlüssel liegen nur als geschützte GitHub-Secrets vor.
+- **Inhalte gemeinfrei:** Bibeltexte (Luther 1912, Elberfelder 1905, Schlachter 1951, KJV), Gebete und Gemälde.
+
+---
 
 ## 🆕 Neu in dieser Version
 
