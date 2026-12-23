@@ -426,3 +426,53 @@ enum ChurchCalendar {
                       info_de: "Zeit zum Wachsen im Glauben.", info_en: "A time to grow in faith.", color: .green)
     }
 }
+
+// MARK: - Für Widgets: woran wir heute denken und was als Nächstes kommt
+
+extension ChurchEvent {
+    private static let whys: [String: (String, String)] = [
+        "Heiligabend": ("Wir denken an die Geburt Jesu.", "We remember the birth of Jesus."),
+        "Christfest": ("Weihnachten: Gott wird Mensch – Jesus ist geboren.", "Christmas: God becomes man – Jesus is born."),
+        "Stephanus": ("Wir denken an Stephanus, den ersten Märtyrer.", "We remember Stephen, the first martyr."),
+        "Karfreitag": ("Wir denken daran, dass Jesus am Kreuz für uns starb.", "We remember that Jesus died for us on the cross."),
+        "Ostersonntag": ("Christus ist auferstanden – das Grab ist leer!", "Christ is risen – the tomb is empty!")
+    ]
+    /// Ein kurzer Satz: woran wir an diesem Tag denken
+    func why(_ en: Bool) -> String {
+        if let w = Self.whys[title_de] { return en ? w.1 : w.0 }
+        if kind == .antiphon { return en ? "Ancient Advent call: the church calls Christ by one of his names." : "Alter Adventsruf: Die Kirche ruft Christus bei einem seiner Namen." }
+        return info(en)
+    }
+}
+
+/// Der Tag im Kirchenjahr, fertig für Widgets
+struct ChurchDay {
+    let title: String
+    let why: String
+    let isEvent: Bool
+    /// Die nächsten Feste: „Morgen“, „Übermorgen“ oder Datum, Name, Bedeutung
+    let next: [(when: String, title: String, why: String)]
+
+    init(_ date: Date, en: Bool) {
+        let cal = Calendar.current, start = cal.startOfDay(for: date), y = cal.component(.year, from: date)
+        let all = (ChurchCalendar.events(year: y) + ChurchCalendar.events(year: y + 1)).filter { $0.kind != .history }
+        if let e = ChurchCalendar.events(on: date).first(where: { $0.kind != .history }) {
+            title = e.title(en); why = e.why(en); isEvent = true
+        } else {
+            let s = ChurchCalendar.season(for: date)
+            title = s.name(en); why = s.info(en); isEvent = false
+        }
+        var seen = Set<Date>()
+        let f = DateFormatter(); f.locale = Locale(identifier: en ? "en_US" : "de_DE"); f.dateFormat = en ? "MMM d" : "d.M."
+        next = all.map { ($0, cal.startOfDay(for: $0.date)) }.filter { $0.1 > start }.sorted { $0.1 < $1.1 }.filter { seen.insert($0.1).inserted }.prefix(6).map { e, d in
+            let n = cal.dateComponents([.day], from: start, to: d).day ?? 0
+            let w = n == 1 ? (en ? "Tomorrow" : "Morgen") : n == 2 ? (en ? "In 2 days" : "Übermorgen") : f.string(from: d)
+            return (w, e.title(en), e.why(en))
+        }
+    }
+}
+
+extension Date {
+    /// Kalenderwoche nach ISO 8601 (Montag bis Sonntag, wie in Deutschland üblich)
+    var isoWeek: Int { Calendar(identifier: .iso8601).component(.weekOfYear, from: self) }
+}

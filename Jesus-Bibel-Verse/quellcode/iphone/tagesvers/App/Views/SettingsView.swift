@@ -132,6 +132,11 @@ struct SettingsView: View {
                     .padding(.vertical, 8)
                     Divider().overlay(Theme.line)
                     VStack(alignment: .leading, spacing: 10) {
+                        if let pause = updater.pausedUntil, pause > Date() {
+                            Text(t("Zu viele Update-Abfragen – GitHub macht Pause bis \(pause.formatted(date: .omitted, time: .shortened)) Uhr. Die App läuft ganz normal weiter.",
+                                   "Too many update checks – GitHub needs a break until \(pause.formatted(date: .omitted, time: .shortened)). The app works as usual."))
+                                .font(.app(size: 13)).foregroundStyle(Theme.muted)
+                        }
                         if updater.hasUpdate, let v = updater.latest {
                             Label(t("Version \(v) ist verfügbar!", "Version \(v) is available!"), systemImage: "sparkles")
                                 .font(.app(size: 15, weight: .semibold)).foregroundStyle(Theme.gold)

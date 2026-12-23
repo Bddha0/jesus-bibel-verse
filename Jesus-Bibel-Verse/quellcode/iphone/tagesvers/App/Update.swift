@@ -12,11 +12,14 @@ final class UpdateChecker: ObservableObject {
     static let apiURL = URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!
     static let releasesURL = URL(string: "https://github.com/\(repo)/releases/latest")!
 
-    @Published var latest: String? = nil
+    /// Zuletzt gefundene Version – bleibt gespeichert, damit der Hinweis auch zwischen zwei Abfragen da ist
+    @Published var latest: String? = UserDefaults.standard.string(forKey: "upd.latest")
     @Published var notes: String = ""
     @Published var ipaURL: URL? = nil
     @Published var checking = false
     @Published var lastError = false
+    /// GitHub erlaubt je Internetanschluss nur 60 Abfragen in der Stunde – bis dahin Pause
+    @Published var pausedUntil: Date? = nil
 
     var current: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0" }
 
@@ -26,21 +29,33 @@ final class UpdateChecker: ObservableObject {
     }
 
     @MainActor
-    func check() async {
+    func check(auto: Bool = false) async {
+        // Von selbst höchstens alle 3 Stunden fragen
+        let last = UserDefaults.standard.double(forKey: "upd.askedAt"), now = Date().timeIntervalSince1970
+        if auto && now >= last && now - last < 3 * 3600 { return }
+        UserDefaults.standard.set(now, forKey: "upd.askedAt")
         checking = true
         lastError = false
+        pausedUntil = nil
         defer { checking = false }
         var req = URLRequest(url: UpdateChecker.apiURL)
         req.cachePolicy = .reloadIgnoringLocalCacheData
         req.timeoutInterval = 15
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        guard let result = try? await URLSession.shared.data(for: req),
+        let answer = try? await URLSession.shared.data(for: req)
+        if let http = answer?.1 as? HTTPURLResponse, http.statusCode == 403 || http.statusCode == 429 {
+            let reset = Double(http.value(forHTTPHeaderField: "x-ratelimit-reset") ?? "") ?? (now + 3600)
+            pausedUntil = Date(timeIntervalSince1970: reset + 60)
+            return
+        }
+        guard let result = answer,
               let json = try? JSONSerialization.jsonObject(with: result.0) as? [String: Any],
               let tag = json["tag_name"] as? String else {
             lastError = true
             return
         }
         latest = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag
+        UserDefaults.standard.set(latest, forKey: "upd.latest")
         notes = (json["body"] as? String ?? "")
             .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -80,7 +95,7 @@ final class UpdateChecker: ObservableObject {
     static func registerBackground() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: bgID, using: nil) { task in
             scheduleBackground()
-            let work = Task { await UpdateChecker.shared.check(); task.setTaskCompleted(success: true) }
+            let work = Task { await UpdateChecker.shared.check(auto: true); task.setTaskCompleted(success: true) }
             task.expirationHandler = { work.cancel() }
         }
     }

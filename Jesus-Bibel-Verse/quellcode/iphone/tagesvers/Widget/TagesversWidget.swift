@@ -192,7 +192,7 @@ struct VerseWidgetView: View {
             VStack(alignment: .leading, spacing: 10) {
                 eyebrow(en ? "VERSE OF THE DAY" : "VERS DES TAGES")
                 Text(entry.ownText ?? v.text(en))
-                    .font(entry.font.font(20))
+                    .font(entry.font.font(26))
                     .lineLimit(10)
                     .minimumScaleFactor(0.5)
                 Text(entry.ownText != nil ? (entry.ownRef ?? "") : v.reference(en)).font(.system(size: 12)).opacity(0.7)
@@ -229,9 +229,8 @@ struct VerseWidgetView: View {
     }
 
     private func churchLine(_ en: Bool) -> String {
-        if let e = ChurchCalendar.events(on: entry.date).first { return e.title(en) }
-        let s = ChurchCalendar.season(for: entry.date)
-        return "\(s.name(en)) – \(s.info(en))"
+        let d = ChurchDay(entry.date, en: en)
+        return "\(d.title) – \(d.why)"
     }
 
     private var gradient: some View {
@@ -257,120 +256,51 @@ struct VerseWidget: Widget {
 
 // MARK: - Kirchenjahr-Widget
 
-struct ChurchEntry: TimelineEntry {
-    let date: Date
-}
-
-struct ChurchProvider: TimelineProvider {
-    func placeholder(in context: Context) -> ChurchEntry { ChurchEntry(date: Date()) }
-    func getSnapshot(in context: Context, completion: @escaping (ChurchEntry) -> Void) { completion(ChurchEntry(date: Date())) }
-    func getTimeline(in context: Context, completion: @escaping (Timeline<ChurchEntry>) -> Void) {
-        let cal = Calendar.current
-        var entries = [ChurchEntry(date: Date())]
-        var day = cal.startOfDay(for: Date())
-        for _ in 0..<3 {
-            day = cal.date(byAdding: .day, value: 1, to: day) ?? day
-            entries.append(ChurchEntry(date: day))
-        }
-        completion(Timeline(entries: entries, policy: .atEnd))
-    }
-}
-
 struct ChurchWidgetView: View {
-    let entry: ChurchEntry
+    let entry: DayEntry
     @Environment(\.widgetFamily) private var family
-    private var en: Bool { Locale.current.language.languageCode?.identifier == "en" }
 
     var body: some View {
-        let e = ChurchCalendar.events(on: entry.date).first
-        let s = ChurchCalendar.season(for: entry.date)
-        let day = Calendar.current.component(.day, from: entry.date)
+        let en = entry.en, day = ChurchDay(entry.date, en: en)
         switch family {
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Text(s.name(en)).font(.system(size: 11, weight: .semibold)).opacity(0.75)
-                Text(e?.title(en) ?? s.info(en)).font(.system(size: 14, weight: .semibold)).lineLimit(2)
-                    .minimumScaleFactor(0.8)
+                Text(day.title).font(.system(size: 14, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(day.why).font(.system(size: 12)).opacity(0.8).lineLimit(2).minimumScaleFactor(0.85)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .containerBackground(for: .widget) { Color.clear }
         default:
-            VStack(alignment: .leading) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(en ? "TODAY" : "HEUTE").font(.system(size: 10.5, weight: .bold)).tracking(1)
-                    Spacer()
-                    Text("\(day)").font(.system(size: 28, weight: .bold))
+            let small = family == .systemSmall, large = family == .systemLarge
+            Frame(style: entry.style, title: en ? "Today" : "Heute") {
+                Text(day.title).font(.system(size: small ? 20 : large ? 32 : 24, weight: .semibold, design: .serif)).lineLimit(2).minimumScaleFactor(0.6)
+                Text(day.why).font(.system(size: small ? 13 : large ? 18 : 15)).opacity(0.9).lineLimit(large ? 5 : small ? 3 : 2).minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
+                ForEach(Array(day.next.prefix(large ? 5 : 1).enumerated()), id: \.offset) { _, n in
+                    (Text(n.when + ": ").foregroundColor(.white.opacity(0.7)) + Text(n.title).bold())
+                        .font(.system(size: large ? 16 : small ? 12 : 14)).lineLimit(1).minimumScaleFactor(0.75)
                 }
-                .foregroundStyle(Color(hex: 0xC9BBEE))
-                Spacer(minLength: 4)
-                Text(e?.title(en) ?? s.name(en))
-                    .font(.system(size: 19, design: .serif))
-                    .minimumScaleFactor(0.6)
-                    .lineLimit(3)
-                Text(e?.info(en) ?? s.info(en))
-                    .font(.system(size: 11)).opacity(0.75).lineLimit(2).padding(.top, 2)
             }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .containerBackground(for: .widget) {
-                LinearGradient(colors: [Color(hex: 0x2E2847), Color(hex: 0x1B1729)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            }
+            .widgetURL(URL(string: "jbv://kalender"))
         }
     }
 }
 
 struct ChurchWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "KirchenjahrWidget", provider: ChurchProvider()) { entry in
-            ChurchWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Kirchenjahr")
-        .description("Fest, Gedenktag oder Zeit im Kirchenjahr.")
-        .supportedFamilies([.systemSmall, .accessoryRectangular])
-    }
-}
-
-struct SayingWidgetView: View {
-    let entry: ChurchEntry
-    @Environment(\.widgetFamily) private var family
-    private var en: Bool { Locale.current.language.languageCode?.identifier == "en" }
-
-    var body: some View {
-        let s = Sayings.ofTheDay(entry.date)
-        switch family {
-        case .accessoryRectangular:
-            Text(s.text(en))
-                .font(.system(size: 13, weight: .semibold))
-                .minimumScaleFactor(0.6)
-                .lineLimit(4)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .containerBackground(for: .widget) { Color.clear }
-        default:
-            VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: "quote.opening").font(.system(size: 14)).foregroundStyle(Color(hex: 0xE6BE85))
-                Text(s.text(en))
-                    .font(.system(size: family == .systemSmall ? 15 : 19, design: .serif))
-                    .minimumScaleFactor(0.5)
-                Spacer(minLength: 0)
-                Text(s.by(en)).font(.system(size: 11, weight: .medium)).opacity(0.7).lineLimit(1)
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .containerBackground(for: .widget) {
-                LinearGradient(colors: [Color(hex: 0x2B2440), Color(hex: 0x1B2033)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            }
-        }
+        AppIntentConfiguration(kind: "KirchenjahrWidget", intent: StyleConfig.self, provider: StyleProvider()) { ChurchWidgetView(entry: $0) }
+            .configurationDisplayName("Kirchenjahr")
+            .description("Woran wir heute denken – und was morgen kommt.")
+            .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     }
 }
 
 struct SayingWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "SpruchWidget", provider: ChurchProvider()) { entry in
-            SayingWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Spruch des Tages")
-        .description("Jeden Tag ein neuer christlicher Spruch.")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
+        AppIntentConfiguration(kind: "SpruchWidget", intent: StyleConfig.self, provider: StyleProvider()) { QuoteWidgetView(entry: $0, title: ("Spruch des Tages", "Quote of the day")) }
+            .configurationDisplayName("Spruch des Tages")
+            .description("Jeden Tag ein neuer christlicher Spruch.")
+            .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     }
 }
 
@@ -386,5 +316,6 @@ struct TagesversWidgets: WidgetBundle {
         FavoriteWidget()
         HourWidget()
         PictureWidget()
+        NewWidgets().body
     }
 }

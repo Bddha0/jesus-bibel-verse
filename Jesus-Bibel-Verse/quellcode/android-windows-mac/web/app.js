@@ -571,6 +571,7 @@ PAGES.mehr = async () => {
       <div class="set-row"><span>Version</span><span class="muted">${window.APP_VERSION || '1.0'} · ${DESK ? (/Mac/.test(navigator.platform) ? 'Mac' : 'Windows') : 'Android'}</span></div>
       <button class="set-row" style="width:100%" id="about"><span>Über die App & Quellen</span><span class="chev">›</span></button>
     </div>
+    ${donateLink() ? `<button class="muted" id="donate" style="display:block;margin:-2px auto 10px;padding:8px 16px;font-size:.85em">☕ ${EN_MODE ? 'Donate here' : 'Hier spenden'}</button>` : ''}
     <p class="fine">Nutzungshinweise: Die Bibel-KI ist ein Hilfsmittel und ersetzt weder Bibel noch Seelsorge. Bibeltexte gemeinfrei. Erweiterte Einstellungen (eigener KI-Schlüssel) sind mit Passwort geschützt – das Passwort gibt es auf Anfrage über GitHub.
     <br><button class="muted" id="adv" style="font-size:1em;text-decoration:underline;margin-top:6px">Erweitert</button></p></div>`;
   const k = $('#kiLink'); if (k) k.onclick = () => go('ki');
@@ -595,6 +596,7 @@ PAGES.mehr = async () => {
     $('#op').oninput = e => { $('#opv').textContent = Math.round(e.target.value * 100) + ' %'; DESK.set('opacity', +e.target.value); };
     $('#toWidget').onclick = () => DESK.win('widget');
   }
+  if ($('#donate')) $('#donate').onclick = donateSheet;
   $('#about').onclick = () => sheet(`<h1 style="margin-top:0">Jesus – Bibel &amp; Verse</h1><p class="sub">Version ${window.APP_VERSION || '1.0'} ${EN_MODE ? 'for Android, Windows and Mac' : 'für Android, Windows und Mac'}</p>
     <div class="card"><b>${EN_MODE ? 'Bible texts (public domain, offline)' : 'Bibeltexte (gemeinfrei, offline)'}</b><p class="muted" style="font-size:.9em">Luther 1912 · Elberfelder 1905 · Schlachter 1951 · King James Version · World English Bible · American Standard 1901 · Darby 1889</p>
     <b>${EN_MODE ? 'Prayers' : 'Gebete'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Bible (KJV / Luther 1912), Martin Luther (Small Catechism 1529), Augustine, Teresa of Ávila, Nicholas of Flüe, Dietrich Bonhoeffer, Prayer for Peace (1912)' : 'Bibel (Luther 1912), Martin Luther (Kleiner Katechismus 1529), Augustinus, Teresa von Ávila, Niklaus von Flüe, Dietrich Bonhoeffer, Friedensgebet (1912)'}</p>
@@ -710,3 +712,16 @@ async function checkUpdate(manual) {
 // beim Start und danach regelmäßig nach Updates schauen (höchstens alle 3 Stunden, Hinweis nur, wenn wirklich neuer)
 setTimeout(() => checkUpdate(false), 4000);
 setInterval(() => checkUpdate(false), 30 * 60 * 1000);
+
+/* Spenden: nur ein Link nach außen. Bezahldaten werden nie in der App eingegeben. Ohne Link bleibt der Punkt unsichtbar. */
+var DONATE_URL = 'https://ko-fi.com/jesusbibel';
+function donateLink() { return /^https:\/\/(ko-fi\.com|(www\.)?buymeacoffee\.com|(www\.)?paypal\.(com|me))\/[\w\-/?=&.]+$/.test(window.DONATE_TEST || DONATE_URL) ? (window.DONATE_TEST || DONATE_URL) : ''; }
+function donateSheet() {
+  sheet(`<div style="text-align:center"><div style="font-size:46px;line-height:1.2">☕</div>
+    <h1 style="margin:6px 0 4px">${EN_MODE ? 'Buy me a coffee' : 'Kauf mir einen Kaffee'}</h1>
+    <p class="sub">${EN_MODE ? 'The app is free and stays free. If you like it and want to give something, thank you from the heart.' : 'Die App ist kostenlos und bleibt es. Wenn sie dir guttut und du etwas geben möchtest: danke von Herzen.'}</p></div>
+    <div class="card"><b>${EN_MODE ? 'How it works' : 'So geht’s'}</b><p class="muted" style="font-size:.9em;margin-bottom:0">${EN_MODE ? 'A secure payment page opens in your browser. There you choose the amount and how you want to pay. The app never sees your payment details.' : 'Es öffnet sich eine sichere Bezahlseite in deinem Browser. Dort wählst du den Betrag und wie du bezahlen möchtest. Die App sieht deine Bezahldaten nie.'}</p></div>
+    <button class="btn full" id="donateGo" style="margin-top:4px">${EN_MODE ? 'Continue to payment page' : 'Weiter zur Bezahlseite'}</button>
+    <p class="fine" style="text-align:center">${EN_MODE ? 'Voluntary support for a private project. Not a charity, so there is no donation receipt.' : 'Freiwillige Unterstützung für ein privates Projekt. Keine gemeinnützige Organisation, deshalb gibt es keine Spendenquittung.'}</p>`);
+  $('#donateGo').onclick = () => { const u = donateLink(); if (DESK) DESK.open(u); else window.open(u, '_blank'); };
+}

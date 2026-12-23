@@ -20,7 +20,7 @@ struct WView: View {
     let entry: WEntry
     let kind: WKind
     @Environment(\.widgetFamily) private var family
-    private var en: Bool { Locale.current.language.languageCode?.identifier != "de" }
+    private var en: Bool { !(Locale.preferredLanguages.first ?? "de").hasPrefix("de") }
     private var content: (title: String, text: String, icon: String) {
         switch kind {
         case .verse: let v = VerseStore.verse(for: entry.date); return (v.reference(en), v.shortForm(en, max: 80), "book")

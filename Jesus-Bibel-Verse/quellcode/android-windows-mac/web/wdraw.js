@@ -58,7 +58,7 @@ const WDG = {
     const e = this.esc, deg = t => (Math.round(t) || 0) + '°', k = this.key(now), days = x.d.filter(q => q.d >= k), t0 = days[0] || x.d[x.d.length - 1], old = now - x.at > 6 * 36e5, sk = old ? this.sky(t0.c, 1, en) : this.sky(x.c, x.day, en);
     const list = h >= 235 && days.length > 2, strip = !list && h >= 165 && w >= 210 && days.length > 2, side = !list && !strip && w >= 260 && days.length > 2, day = (q, o) => new Date(q.d + 'T12:00').toLocaleDateString(en ? 'en-US' : 'de-DE', { weekday: o }).replace('.', '');
     const head = `<div class="wt-h"><div class="wg-eye">${e(x.city)}</div><div class="wt-n"><b>${old ? deg(t0.hi) : deg(x.t)}</b><i>${sk[0]}</i></div>${h >= 105 ? `<div class="wt-s"><span>${e(sk[1])}</span> <span>${deg(t0.hi)} / ${deg(t0.lo)}</span>${t0.r >= 20 ? ` <span>☔ ${t0.r} %</span>` : ''}</div>` : ''}</div>`;
-    const n = list ? Math.max(1, Math.floor((h * .58) / 27)) : Math.max(2, Math.floor((side ? w * .5 : w - 40) / 46));
+    const n = list ? Math.max(1, Math.floor((h * .54) / 27)) : Math.max(2, Math.floor((side ? w * .5 : w - 40) / 46));
     const next = days.slice(1, 1 + Math.min(list ? 6 : 5, n)).map(q => list ? `<div><b>${e(day(q, 'long'))}</b><i>${this.sky(q.c, 1, en)[0]}</i><b>${deg(q.hi)}</b><span>${deg(q.lo)}</span></div>` : `<div><span>${e(day(q, 'short'))}</span><i>${this.sky(q.c, 1, en)[0]}</i><b>${deg(q.hi)}</b></div>`).join('');
     return [list ? 'list' : strip ? 'strip' : side ? 'side' : 'mini', head + (list || strip || side ? `<div class="wt-d">${next}</div>` : '')];
   },

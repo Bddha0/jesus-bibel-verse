@@ -18,6 +18,7 @@ struct PrayerView: View {
     @State private var query = ""
     @State private var coreIndex = 0
     @State private var editing: OwnPrayer? = nil
+    @ObservedObject private var game = GameStore.shared
 
     private var t: Loc { Loc(lang) }
     private var en: Bool { lang != "de" }
@@ -46,6 +47,11 @@ struct PrayerView: View {
             VStack(alignment: .leading, spacing: 14) {
                 header.padding(.top, 12)
                 searchField
+                // v3.1: wie viele Gebete heute schon zählen
+                Text(game.prayersFull
+                     ? t("Heute \(GameStore.prayerLimit) von \(GameStore.prayerLimit) Gebeten – Senfkörner gibt es morgen wieder", "Today \(GameStore.prayerLimit) of \(GameStore.prayerLimit) prayers – seeds are back tomorrow")
+                     : t("Heute \(game.prayersToday) von \(GameStore.prayerLimit) Gebeten", "Today \(game.prayersToday) of \(GameStore.prayerLimit) prayers"))
+                    .font(.app(size: 13)).foregroundStyle(Theme.muted)
 
                 if query.isEmpty {
                     prayerOfDay.riseIn(0)
@@ -407,6 +413,9 @@ struct PrayerDetail: View {
     @ObservedObject private var speaker = Speaker.shared
     @AppStorage("lang") private var lang = "de"
     @State private var amenDone = false
+    @ObservedObject private var game = GameStore.shared
+    /// 10 Gebete am Tag zählen – danach nur noch beten, ohne Senfkörner
+    private var full: Bool { !amenDone && game.prayersFull }
 
     var body: some View {
         let t = Loc(lang)
@@ -429,6 +438,10 @@ struct PrayerDetail: View {
                 if amenDone {
                     Label(t("Heute schon gebetet – Gott segne dich.", "Prayed today – God bless you."), systemImage: "checkmark.seal.fill")
                         .font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.sage)
+                } else if full {
+                    Text(t("Heute zählen \(GameStore.prayerLimit) Gebete – die hast du geschafft. Du kannst weiter beten, Senfkörner gibt es morgen wieder.",
+                           "\(GameStore.prayerLimit) prayers count each day – you have reached them all. Keep praying as much as you like, seeds are back tomorrow."))
+                        .font(.app(size: 13)).foregroundStyle(Theme.muted)
                 } else {
                     Text(t("Bete in Ruhe mit und schließe mit „Amen 🙏“ ab.", "Pray along in peace and finish with “Amen 🙏”."))
                         .font(.app(size: 13)).foregroundStyle(Theme.muted)
@@ -445,18 +458,20 @@ struct PrayerDetail: View {
                     let g = GameStore.shared
                     let got = g.award(5, once: amenKey, counter: "pray")
                     WeeklyChallenge.checkReward(g)
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { amenDone = true }
+                    if got { withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { amenDone = true } }
                     UINotificationFeedbackGenerator().notificationOccurred(got ? .success : .warning)
                 } label: {
                     HStack(spacing: 8) {
-                        Text(amenDone ? t("Amen 🙏  Gebet abgeschlossen", "Amen 🙏  Prayer completed") : t("Amen 🙏", "Amen 🙏"))
+                        Text(amenDone ? t("Amen 🙏  Gebet abgeschlossen", "Amen 🙏  Prayer completed")
+                             : full ? t("\(GameStore.prayerLimit) von \(GameStore.prayerLimit) Gebeten heute", "\(GameStore.prayerLimit) of \(GameStore.prayerLimit) prayers today")
+                             : t("Amen 🙏", "Amen 🙏"))
                             .font(.app(size: 18, weight: .bold))
-                        if !amenDone { Text("+5").font(.app(size: 14, weight: .bold)).opacity(0.8) }
+                        if !amenDone && !full { Text("+5").font(.app(size: 14, weight: .bold)).opacity(0.8) }
                     }
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .disabled(amenDone)
+                .disabled(amenDone || full)
             }
             .padding(.horizontal, 24)
             .tabBarSpace()

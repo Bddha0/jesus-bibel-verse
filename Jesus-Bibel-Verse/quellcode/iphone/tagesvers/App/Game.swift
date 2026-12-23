@@ -297,11 +297,25 @@ final class GameStore: ObservableObject {
     static let dayLimit = 250
     var todaySeeds: Int { d.integer(forKey: p + "day.\(DayKey.of(Date()))") }
 
+    /// v3.1: Höchstens so viele Gebete am Tag zählen – beten und lesen kann man weiter, nur ohne Senfkörner.
+    static let prayerLimit = 10
+    /// Heute gezählte Gebete (Amen, Gebets-Aufgabe und erhörte Anliegen im Tagebuch)
+    var prayersToday: Int {
+        let day = DayKey.of(Date())
+        let a = "pray.\(day).", b = "ansd.\(day)."
+        return awarded.filter { $0.hasPrefix(a) || $0.hasPrefix(b) }.count
+    }
+    var prayersFull: Bool { prayersToday >= Self.prayerLimit }
+
     /// Punkte vergeben. `once` verhindert doppelte Punkte für dieselbe Sache.
     @discardableResult
     func award(_ wanted: Int, once key: String? = nil, counter: String? = nil) -> Bool {
         if let key {
             if awarded.contains(key) { return false }
+            if key.hasPrefix("pray.") || key.hasPrefix("answered.") {
+                if prayersFull { return false }
+                if key.hasPrefix("answered.") { awarded.insert("ansd.\(DayKey.of(Date())).\(key.dropFirst(9))") }
+            }
             awarded.insert(key)
             // Aufräumen: nur alte Tages-Einträge löschen, einmalige (z. B. Lesepläne) bleiben
             if awarded.count > 4000 {

@@ -141,7 +141,7 @@ struct PictureProvider: AppIntentTimelineProvider {
         if let url = p?.small {
             var r = URLRequest(url: url, timeoutInterval: 20); r.setValue("JesusBibelVerse/3.0 (iOS Widget)", forHTTPHeaderField: "User-Agent")
             if let (d, _) = try? await URLSession.shared.data(for: r), let full = UIImage(data: d) {
-                let k = min(1, 800 / max(full.size.width, full.size.height))
+                let k = min(1, 1000 / max(full.size.width, full.size.height))
                 img = await full.byPreparingThumbnail(ofSize: CGSize(width: full.size.width * k, height: full.size.height * k)) ?? full
             }
         }
@@ -151,13 +151,17 @@ struct PictureProvider: AppIntentTimelineProvider {
 
 // MARK: - Ansichten
 
-private struct Frame<Content: View>: View {
+struct Frame<Content: View>: View {
     let style: WidgetStyleColors
     let title: String
+    var right: String? = nil
     @ViewBuilder let content: () -> Content
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(title.uppercased()).font(.system(size: 10, weight: .bold)).tracking(1).foregroundStyle(style.accent).lineLimit(1)
+            HStack(spacing: 6) {
+                Text(title.uppercased()).font(.system(size: 11, weight: .bold)).tracking(0.8).foregroundStyle(style.accent).lineLimit(1).minimumScaleFactor(0.8)
+                if let right { Spacer(minLength: 0); Text(right).font(.system(size: 11, weight: .bold)).opacity(0.85).lineLimit(1).fixedSize() }
+            }
             content()
         }
         .foregroundStyle(.white)
@@ -166,34 +170,102 @@ private struct Frame<Content: View>: View {
     }
 }
 
+/// Heute: Name und woran wir denken, danach die nächsten Feste
+struct AgendaView: View {
+    let day: ChurchDay
+    let accent: Color
+    var size: CGFloat = 13
+    var list = 1
+    var whyLines = 2
+    var nextWhy = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(day.title).font(.system(size: size, weight: .bold)).foregroundStyle(accent).lineLimit(2).minimumScaleFactor(0.85)
+            if whyLines > 0 { Text(day.why).font(.system(size: size)).opacity(0.92).lineLimit(whyLines).minimumScaleFactor(0.85) }
+            ForEach(Array(day.next.prefix(list).enumerated()), id: \.offset) { i, n in
+                (Text(n.when + ": ").foregroundColor(.white.opacity(0.7)) + Text(n.title).bold())
+                    .font(.system(size: size)).lineLimit(1).minimumScaleFactor(0.8).padding(.top, i == 0 ? 3 : 0)
+                if nextWhy && i == 0 { Text(n.why).font(.system(size: size)).opacity(0.75).lineLimit(2) }
+            }
+        }
+    }
+}
+
+struct MonthGrid: View {
+    let date: Date
+    let en: Bool
+    let accent: Color
+    var size: CGFloat = 16
+    var body: some View {
+        var cal = Calendar(identifier: .gregorian); cal.firstWeekday = 2
+        let first = cal.date(from: cal.dateComponents([.year, .month], from: date)) ?? date
+        let days = cal.range(of: .day, in: .month, for: date)?.count ?? 30
+        let pad = (cal.component(.weekday, from: first) + 5) % 7, today = cal.component(.day, from: date)
+        let events = ChurchCalendar.events(year: cal.component(.year, from: date)).filter { cal.isDate($0.date, equalTo: date, toGranularity: .month) && $0.kind != .history }
+        let marked = Set(events.map { cal.component(.day, from: $0.date) })
+        let rows = (pad + days + 6) / 7, names = Array(en ? "MTWTFSS" : "MDMDFSS").map(String.init)
+        // Zeilen teilen sich die Höhe – so passt der Monat in jede Widget-Größe
+        return VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                ForEach(0..<7, id: \.self) { i in Text(names[i]).font(.system(size: max(9, size * 0.75), weight: .semibold)).opacity(0.62).frame(maxWidth: .infinity) }
+            }
+            .frame(maxHeight: .infinity)
+            ForEach(0..<rows, id: \.self) { r in
+                HStack(spacing: 0) {
+                    ForEach(0..<7, id: \.self) { c in
+                        let d = r * 7 + c - pad + 1
+                        Text(d >= 1 && d <= days ? "\(d)" : " ")
+                            .font(.system(size: size, weight: d == today || marked.contains(d) ? .bold : .regular)).monospacedDigit()
+                            .minimumScaleFactor(0.7).lineLimit(1)
+                            .foregroundStyle(d == today ? Color.black : marked.contains(d) ? accent : .white)
+                            .frame(maxWidth: .infinity)
+                            .background { if d == today { Circle().fill(accent).frame(width: size * 1.6, height: size * 1.6) } }
+                    }
+                }
+                .frame(maxHeight: .infinity)
+            }
+        }
+    }
+}
+
 struct MonthWidgetView: View {
     let entry: DayEntry
     @Environment(\.widgetFamily) private var family
+    private func text(_ format: String) -> String {
+        let f = DateFormatter(); f.locale = Locale(identifier: entry.en ? "en_US" : "de_DE"); f.dateFormat = format
+        return f.string(from: entry.date)
+    }
     var body: some View {
-        var cal = Calendar(identifier: .gregorian); cal.firstWeekday = 2
-        let en = entry.en, now = entry.date
-        let first = cal.date(from: cal.dateComponents([.year, .month], from: now)) ?? now
-        let days = cal.range(of: .day, in: .month, for: now)?.count ?? 30
-        let pad = (cal.component(.weekday, from: first) + 5) % 7, today = cal.component(.day, from: now)
-        let year = ChurchCalendar.events(year: cal.component(.year, from: now)).filter { cal.isDate($0.date, equalTo: now, toGranularity: .month) && ($0.kind == .fest || $0.kind == .gedenk) }
-        let marked = Set(year.map { cal.component(.day, from: $0.date) })
-        let big = family == .systemLarge
-        let f = DateFormatter(); f.locale = Locale(identifier: en ? "en_US" : "de_DE"); f.dateFormat = "LLLL yyyy"
-        let line = ChurchCalendar.events(on: now).first?.title(en) ?? ChurchCalendar.season(for: now).name(en)
-        return Frame(style: entry.style, title: f.string(from: now)) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: big ? 7 : 1) {
-                ForEach(Array((en ? "MTWTFSS" : "MDMDFSS").enumerated()), id: \.offset) { _, c in Text(String(c)).font(.system(size: big ? 12 : 8.5, weight: .medium)).opacity(0.6) }
-                ForEach(0..<(pad + days), id: \.self) { i in
-                    let d = i - pad + 1
-                    if d < 1 { Color.clear.frame(height: 1) } else {
-                        Text("\(d)").font(.system(size: big ? 16 : 10, weight: d == today || marked.contains(d) ? .bold : .regular))
-                            .foregroundStyle(d == today ? Color.black : marked.contains(d) ? entry.style.accent : .white)
-                            .frame(width: big ? 30 : 16, height: big ? 30 : 15)
-                            .background { if d == today { Circle().fill(entry.style.accent) } }
+        let en = entry.en, day = ChurchDay(entry.date, en: en), accent = entry.style.accent, number = text("d")
+        Group {
+            switch family {
+            case .systemSmall: // klein: heute groß, dazu das Fest
+                Frame(style: entry.style, title: text("EEEE")) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(number).font(.system(size: 44, weight: .bold, design: .serif)).lineLimit(1)
+                        Text(text("LLLL")).font(.system(size: 13, weight: .medium)).opacity(0.85).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    Spacer(minLength: 0)
+                    AgendaView(day: day, accent: accent, size: 12, list: 1, whyLines: 2)
+                }
+            case .systemLarge:
+                Frame(style: entry.style, title: text("LLLL yyyy")) {
+                    MonthGrid(date: entry.date, en: en, accent: accent, size: 16)
+                    AgendaView(day: day, accent: accent, size: 14, list: 2, whyLines: 2).padding(.top, 4)
+                }
+            default: // mittel: links heute, rechts der Monat
+                Frame(style: entry.style, title: text("EEEE") + ", " + text(en ? "LLLL yyyy" : "LLLL yyyy")) {
+                    HStack(alignment: .top, spacing: 14) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(number).font(.system(size: 38, weight: .bold, design: .serif)).lineLimit(1)
+                            Spacer(minLength: 0)
+                            AgendaView(day: day, accent: accent, size: 12, list: 1, whyLines: 2)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        MonthGrid(date: entry.date, en: en, accent: accent, size: 11.5).frame(width: 158).padding(.top, -14)
                     }
                 }
             }
-            if family != .systemSmall { Spacer(minLength: 0); Text(line).font(.system(size: big ? 13 : 11)).opacity(0.8).lineLimit(1) }
         }
         .widgetURL(URL(string: "jbv://kalender"))
     }
@@ -214,7 +286,7 @@ struct TasksWidgetView: View {
                     ForEach(tasks) { t in
                         HStack(spacing: 8) {
                             Image(systemName: t.icon).font(.system(size: 12, weight: .semibold)).foregroundStyle(entry.style.accent).frame(width: 18)
-                            Text(t.title(en)).font(.system(size: family == .systemSmall ? 12 : 15, weight: .medium)).lineLimit(2).minimumScaleFactor(0.8)
+                            Text(t.title(en)).font(.system(size: family == .systemSmall ? 13 : family == .systemLarge ? 20 : 15, weight: .medium)).lineLimit(family == .systemLarge ? 3 : 2).minimumScaleFactor(0.8)
                         }
                     }
                     Spacer(minLength: 0)
@@ -251,8 +323,8 @@ struct RankWidgetView: View {
                     .containerBackground(for: .widget) { Color.clear }
             default:
                 Frame(style: entry.style, title: en ? "Rank \(entry.rank) of 40" : "Rang \(entry.rank) von 40") {
-                    Text(r.0).font(.system(size: family == .systemSmall ? 20 : 27, weight: .semibold, design: .serif)).lineLimit(2).minimumScaleFactor(0.6)
-                    Text(r.1).font(.system(size: 12)).opacity(0.75).lineLimit(2)
+                    Text(r.0).font(.system(size: family == .systemSmall ? 21 : family == .systemLarge ? 40 : 27, weight: .semibold, design: .serif)).lineLimit(2).minimumScaleFactor(0.6)
+                    Text(r.1).font(.system(size: family == .systemLarge ? 18 : 13)).opacity(0.8).lineLimit(family == .systemLarge ? 4 : 2)
                     Spacer(minLength: 0)
                     ProgressView(value: Double(entry.rank), total: 40).tint(entry.style.accent)
                     if entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
@@ -289,12 +361,13 @@ struct QuoteWidgetView: View {
 
 struct PictureWidgetView: View {
     let entry: DayEntry
+    @Environment(\.widgetFamily) private var family
     var body: some View {
         let v = VerseStore.verse(for: entry.date)
         VStack(alignment: .leading, spacing: 3) {
             Spacer(minLength: 0)
             if entry.showVerse {
-                Text(v.shortForm(entry.en, max: 90)).font(.system(size: 16, weight: .medium, design: .serif)).minimumScaleFactor(0.6).lineLimit(4)
+                Text(v.shortForm(entry.en, max: 90)).font(.system(size: family == .systemLarge ? 24 : 16, weight: .medium, design: .serif)).minimumScaleFactor(0.6).lineLimit(4)
                 Text(v.reference(entry.en)).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color(hex: 0xF6D49C)).lineLimit(1)
             }
         }
@@ -310,24 +383,313 @@ struct PictureWidgetView: View {
     }
 }
 
+// MARK: - Uhr mit Vers und Tagesblatt
+
+/// Ein Eintrag je Minute, damit die Uhr stimmt – alle drei Stunden plant iOS neu
+struct ClockProvider: AppIntentTimelineProvider {
+    private func entry(_ c: StyleConfig, _ d: Date) -> DayEntry { DayEntry(date: d, style: c.style.colors, en: c.language == .en) }
+    func placeholder(in context: Context) -> DayEntry { DayEntry(date: Date()) }
+    func snapshot(for c: StyleConfig, in context: Context) async -> DayEntry { entry(c, Date()) }
+    func timeline(for c: StyleConfig, in context: Context) async -> Timeline<DayEntry> {
+        let now = Date(), minute = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.down) * 60)
+        return Timeline(entries: [entry(c, now)] + (1..<180).map { entry(c, minute.addingTimeInterval(Double($0) * 60)) }, policy: .atEnd)
+    }
+}
+
+struct ClockWidgetView: View {
+    let entry: DayEntry
+    @Environment(\.widgetFamily) private var family
+    private func text(_ format: String) -> String {
+        let f = DateFormatter(); f.locale = Locale(identifier: entry.en ? "en_US" : "de_DE"); f.dateFormat = format
+        return f.string(from: entry.date)
+    }
+    var body: some View {
+        let en = entry.en, small = family == .systemSmall, large = family == .systemLarge
+        let v = VerseStore.verse(for: entry.date)
+        let day = small ? text(en ? "EEE, MMM d" : "EEE, d. MMM") : text(en ? "EEEE, MMMM d" : "EEEE, d. MMMM")
+        VStack(spacing: large ? 6 : 1) {
+            Text(text(en ? "h:mm" : "HH:mm")).font(.system(size: small ? 46 : large ? 104 : 58, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+            Text(day).font(.system(size: small ? 12.5 : large ? 18 : 14, weight: .bold)).foregroundStyle(entry.style.accent).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 2)
+            Text(large ? v.text(en) : v.shortForm(en, max: small ? 60 : 95)).font(.system(size: small ? 13 : large ? 22 : 15, design: .serif)).multilineTextAlignment(.center).lineLimit(large ? 7 : small ? 3 : 2).minimumScaleFactor(0.75)
+            if !small { Text(v.reference(en)).font(.system(size: large ? 14 : 11)).opacity(0.8).lineLimit(1) }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .containerBackground(for: .widget) { LinearGradient(colors: [entry.style.top, entry.style.bottom], startPoint: .topLeading, endPoint: .bottomTrailing) }
+        .widgetURL(URL(string: "jbv://heute"))
+    }
+}
+
+struct DaySheetView: View {
+    let entry: DayEntry
+    @Environment(\.widgetFamily) private var family
+    private func text(_ format: String) -> String {
+        let f = DateFormatter(); f.locale = Locale(identifier: entry.en ? "en_US" : "de_DE"); f.dateFormat = format
+        return f.string(from: entry.date)
+    }
+    var body: some View {
+        let en = entry.en, number = text("d"), accent = entry.style.accent
+        Group {
+            switch family {
+            case .accessoryInline: Text(text(en ? "EEE, MMM d" : "EEE, d. MMM")).containerBackground(for: .widget) { Color.clear }
+            case .accessoryCircular:
+                ZStack { AccessoryWidgetBackground(); VStack(spacing: -2) { Text(text("EEE").replacingOccurrences(of: ".", with: "").uppercased()).font(.system(size: 11, weight: .bold)); Text(number).font(.system(size: 26, weight: .bold)) } }
+                    .containerBackground(for: .widget) { Color.clear }
+            case .accessoryRectangular:
+                HStack(spacing: 8) {
+                    Text(number).font(.system(size: 40, weight: .bold)).lineLimit(1)
+                    VStack(alignment: .leading, spacing: 0) { Text(text("EEEE")).font(.system(size: 15, weight: .bold)); Text(text("LLLL")).font(.system(size: 12)) }
+                    Spacer(minLength: 0)
+                }
+                .containerBackground(for: .widget) { Color.clear }
+            default:
+                let small = family == .systemSmall, large = family == .systemLarge
+                VStack(spacing: 0) {
+                    HStack { Text(text("EEEE")); if !small { Spacer() } }
+                        .font(.system(size: small ? 17 : large ? 26 : 19, weight: .bold)).foregroundStyle(.black.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
+                        .padding(.horizontal, 16).padding(.vertical, small ? 8 : 9).frame(maxWidth: .infinity).background(accent)
+                    if small {
+                        Spacer(minLength: 0)
+                        Text(number).font(.system(size: 74, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.6)
+                        Spacer(minLength: 0)
+                        Text(text("LLLL")).font(.system(size: 12, weight: .semibold)).opacity(0.88).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 8).padding(.bottom, 11)
+                    } else {
+                        let day = ChurchDay(entry.date, en: en)
+                        let sheet = VStack(spacing: 0) { Text(number).font(.system(size: large ? 130 : 68, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.6); Text(text("LLLL")).font(.system(size: large ? 20 : 13, weight: .semibold)).opacity(0.88) }
+                        if large { VStack(alignment: .leading, spacing: 8) { sheet.frame(maxWidth: .infinity); AgendaView(day: day, accent: accent, size: 16, list: 2, whyLines: 3) }.padding(16).frame(maxHeight: .infinity) }
+                        else { HStack(spacing: 16) { sheet; AgendaView(day: day, accent: accent, size: 13.5, list: 1, whyLines: 2); Spacer(minLength: 0) }.padding(.horizontal, 16).frame(maxHeight: .infinity) }
+                    }
+                }
+                .foregroundStyle(.white)
+                .containerBackground(for: .widget) { LinearGradient(colors: [entry.style.top, entry.style.bottom], startPoint: .topLeading, endPoint: .bottomTrailing) }
+            }
+        }
+        .widgetURL(URL(string: "jbv://kalender"))
+    }
+}
+
+struct ClockWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "UhrWidget", intent: StyleConfig.self, provider: ClockProvider()) { ClockWidgetView(entry: $0) }
+            .configurationDisplayName("Uhr mit Vers").description("Große Uhr, Datum und der Vers des Tages.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    }
+}
+struct DaySheetWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "TagesblattWidget", intent: StyleConfig.self, provider: StyleProvider()) { DaySheetView(entry: $0) }
+            .configurationDisplayName("Tagesblatt").description("Zahl und Wochentag.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryInline, .accessoryCircular, .accessoryRectangular])
+            .contentMarginsDisabled()
+    }
+}
+// MARK: - Wetter (Open-Meteo: frei, ohne Konto und Schlüssel)
+
+struct WeatherConfig: WidgetConfigurationIntent {
+    static var title: LocalizedStringResource = "Wetter"
+    static var description = IntentDescription("Gib deinen Ort ein. Dein genauer Standort wird nicht abgefragt.")
+    @Parameter(title: "Ort oder Postleitzahl") var city: String?
+    @Parameter(title: "Farbstil", default: .ozean) var style: WidgetStyle
+    @Parameter(title: "Sprache", default: .de) var language: VerseLanguage
+}
+
+struct WeatherData: Codable {
+    struct Day: Codable { let date: String; let code: Int; let high: Double; let low: Double; let rain: Int }
+    let query: String
+    let city: String
+    let at: Date
+    let temp: Double
+    let code: Int
+    let isDay: Bool
+    let days: [Day]
+
+    private struct Places: Decodable { struct P: Decodable { let name: String; let latitude: Double; let longitude: Double }; let results: [P]? }
+    private struct Answer: Decodable {
+        struct Now: Decodable { let temperature_2m: Double; let weather_code: Int; let is_day: Int? }
+        struct Daily: Decodable { let time: [String]; let weather_code: [Int?]; let temperature_2m_max: [Double?]; let temperature_2m_min: [Double?]; let precipitation_probability_max: [Int?]? }
+        let current: Now
+        let daily: Daily
+    }
+    private static func get<T: Decodable>(_ base: String, _ q: [String: String]) async throws -> T {
+        var c = URLComponents(string: base)!
+        c.queryItems = q.map { URLQueryItem(name: $0.key, value: $0.value) }
+        let (d, _) = try await URLSession.shared.data(for: URLRequest(url: c.url!, timeoutInterval: 12))
+        return try JSONDecoder().decode(T.self, from: d)
+    }
+    static func load(_ query: String, en: Bool) async throws -> WeatherData? {
+        let found: Places = try await get("https://geocoding-api.open-meteo.com/v1/search", ["name": query, "count": "1", "language": en ? "en" : "de", "format": "json"])
+        guard let p = found.results?.first else { return nil }
+        let lat = String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), p.latitude), lon = String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), p.longitude)
+        let a: Answer = try await get("https://api.open-meteo.com/v1/forecast", ["latitude": lat, "longitude": lon, "current": "temperature_2m,weather_code,is_day",
+            "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max", "timezone": "auto", "forecast_days": "7"])
+        func at<V>(_ l: [V?]?, _ i: Int) -> V? { guard let l, i < l.count else { return nil }; return l[i] }
+        let days = a.daily.time.enumerated().map { i, t in
+            Day(date: t, code: at(a.daily.weather_code, i) ?? 3, high: at(a.daily.temperature_2m_max, i) ?? 0, low: at(a.daily.temperature_2m_min, i) ?? 0, rain: at(a.daily.precipitation_probability_max, i) ?? 0)
+        }
+        return WeatherData(query: query, city: p.name, at: Date(), temp: a.current.temperature_2m, code: a.current.weather_code, isDay: a.current.is_day != 0, days: days)
+    }
+    // Letzter Stand, falls gerade kein Internet da ist
+    static func saved(_ query: String) -> WeatherData? { UserDefaults.standard.data(forKey: "weather." + query).flatMap { try? JSONDecoder().decode(WeatherData.self, from: $0) } }
+    func save() { if let d = try? JSONEncoder().encode(self) { UserDefaults.standard.set(d, forKey: "weather." + query) } }
+
+    /// Symbol und Name zum WMO-Code
+    static func sky(_ c: Int, day: Bool = true, en: Bool) -> (icon: String, name: String) {
+        switch c {
+        case 0: return (day ? "sun.max.fill" : "moon.stars.fill", en ? "Clear" : "Klar")
+        case 1: return (day ? "sun.max.fill" : "moon.fill", en ? "Mostly clear" : "Meist klar")
+        case 2: return (day ? "cloud.sun.fill" : "cloud.moon.fill", en ? "Partly cloudy" : "Teils bewölkt")
+        case 45, 48: return ("cloud.fog.fill", en ? "Fog" : "Nebel")
+        case 51...57: return ("cloud.drizzle.fill", en ? "Drizzle" : "Nieselregen")
+        case 61...67: return ("cloud.rain.fill", en ? "Rain" : "Regen")
+        case 71...77: return ("cloud.snow.fill", en ? "Snow" : "Schnee")
+        case 80...82: return ("cloud.heavyrain.fill", en ? "Showers" : "Schauer")
+        case 85, 86: return ("cloud.snow.fill", en ? "Snow showers" : "Schneeschauer")
+        case 95...: return ("cloud.bolt.rain.fill", en ? "Thunderstorm" : "Gewitter")
+        default: return ("cloud.fill", en ? "Overcast" : "Bedeckt")
+        }
+    }
+    static func deg(_ t: Double) -> String { let r = Int(t.rounded()); return "\(r)°" }
+}
+
+struct WeatherEntry: TimelineEntry {
+    let date: Date
+    var style: WidgetStyleColors = .ozean
+    var en = false
+    var city: String? = nil
+    var data: WeatherData? = nil
+}
+
+struct WeatherProvider: AppIntentTimelineProvider {
+    private func query(_ c: WeatherConfig) -> String? { let q = c.city?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""; return q.count >= 2 ? q : nil }
+    private func entry(_ c: WeatherConfig) async -> WeatherEntry {
+        let en = c.language == .en
+        guard let q = query(c) else { return WeatherEntry(date: Date(), style: c.style.colors, en: en) }
+        let old = WeatherData.saved(q)
+        if let old, Date().timeIntervalSince(old.at) < 1800 { return WeatherEntry(date: Date(), style: c.style.colors, en: en, city: q, data: old) }
+        let new = (try? await WeatherData.load(q, en: en)) ?? nil
+        new?.save()
+        return WeatherEntry(date: Date(), style: c.style.colors, en: en, city: q, data: new ?? old)
+    }
+    func placeholder(in context: Context) -> WeatherEntry { WeatherEntry(date: Date()) }
+    func snapshot(for c: WeatherConfig, in context: Context) async -> WeatherEntry { await entry(c) }
+    func timeline(for c: WeatherConfig, in context: Context) async -> Timeline<WeatherEntry> {
+        let e = await entry(c), fresh = e.data.map { Date().timeIntervalSince($0.at) < 3600 } ?? false
+        // sonst jede Stunde, ohne Internet nach 15 Minuten noch einmal
+        return Timeline(entries: [e], policy: .after(Date().addingTimeInterval(fresh || e.city == nil ? 3600 : 900)))
+    }
+}
+
+struct WeatherWidgetView: View {
+    let entry: WeatherEntry
+    @Environment(\.widgetFamily) private var family
+    private func weekday(_ s: String, long: Bool) -> String {
+        let i = DateFormatter(); i.locale = Locale(identifier: "en_US_POSIX"); i.dateFormat = "yyyy-MM-dd"
+        guard let d = i.date(from: s) else { return "" }
+        let f = DateFormatter(); f.locale = Locale(identifier: entry.en ? "en_US" : "de_DE"); f.dateFormat = long ? "EEEE" : "EEE"
+        return f.string(from: d).replacingOccurrences(of: ".", with: "")
+    }
+    private func icon(_ name: String, _ size: CGFloat) -> some View { Image(systemName: name).symbolRenderingMode(.multicolor).font(.system(size: size)) }
+
+    var body: some View {
+        let en = entry.en
+        Group {
+            if let w = entry.data, let today = w.days.first {
+                let sky = WeatherData.sky(w.code, day: w.isDay, en: en), temp = WeatherData.deg(w.temp), range = WeatherData.deg(today.high) + " / " + WeatherData.deg(today.low)
+                switch family {
+                case .accessoryInline: Label(temp + " " + sky.name, systemImage: sky.icon).containerBackground(for: .widget) { Color.clear }
+                case .accessoryCircular:
+                    ZStack { AccessoryWidgetBackground(); VStack(spacing: 0) { Image(systemName: sky.icon).font(.system(size: 16)); Text(temp).font(.system(size: 18, weight: .bold)) } }.containerBackground(for: .widget) { Color.clear }
+                case .accessoryRectangular:
+                    HStack(spacing: 8) {
+                        Image(systemName: sky.icon).font(.system(size: 26))
+                        VStack(alignment: .leading, spacing: 0) { Text(temp + " · " + w.city).font(.system(size: 15, weight: .bold)).lineLimit(1); Text(sky.name + " · " + range).font(.system(size: 12)).lineLimit(1).minimumScaleFactor(0.8) }
+                        Spacer(minLength: 0)
+                    }
+                    .containerBackground(for: .widget) { Color.clear }
+                default:
+                    let small = family == .systemSmall, large = family == .systemLarge
+                    Frame(style: entry.style, title: w.city) {
+                        HStack(alignment: .center) {
+                            Text(temp).font(.system(size: small ? 42 : large ? 72 : 44, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+                            Spacer(minLength: 4)
+                            icon(sky.icon, small ? 32 : large ? 58 : 36)
+                        }
+                        if small { Spacer(minLength: 0) }
+                        Text(small ? sky.name : sky.name + " · " + range + (today.rain >= 20 ? " · ☔ \(today.rain) %" : "")).font(.system(size: large ? 17 : 13, weight: .medium)).opacity(0.92).lineLimit(1).minimumScaleFactor(0.75)
+                        if small { Text(range + (today.rain >= 20 ? " · ☔ \(today.rain) %" : "")).font(.system(size: 13)).opacity(0.85).lineLimit(1).minimumScaleFactor(0.75) }
+                        if !small { Spacer(minLength: 0) }
+                        if large {
+                            ForEach(Array(w.days.dropFirst().prefix(6).enumerated()), id: \.offset) { _, d in
+                                HStack(spacing: 10) {
+                                    Text(weekday(d.date, long: true)).font(.system(size: 16, weight: .semibold))
+                                    Spacer()
+                                    icon(WeatherData.sky(d.code, en: en).icon, 17).frame(width: 30)
+                                    Text(WeatherData.deg(d.high)).font(.system(size: 16, weight: .bold)).frame(width: 38, alignment: .trailing)
+                                    Text(WeatherData.deg(d.low)).font(.system(size: 16)).opacity(0.65).frame(width: 38, alignment: .trailing)
+                                }
+                            }
+                            Text("Open-Meteo.com").font(.system(size: 9)).opacity(0.5).frame(maxWidth: .infinity, alignment: .trailing)
+                        } else if !small {
+                            HStack(spacing: 0) {
+                                ForEach(Array(w.days.dropFirst().prefix(5).enumerated()), id: \.offset) { _, d in
+                                    VStack(spacing: 3) {
+                                        Text(weekday(d.date, long: false)).font(.system(size: 12, weight: .semibold)).opacity(0.75)
+                                        icon(WeatherData.sky(d.code, en: en).icon, 16).frame(height: 18)
+                                        Text(WeatherData.deg(d.high)).font(.system(size: 13, weight: .bold))
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                Frame(style: entry.style, title: en ? "Weather" : "Wetter") {
+                    Spacer(minLength: 0)
+                    Text(entry.city == nil ? (en ? "Long-press → “Edit Widget” → enter your city." : "Lange drücken → „Widget bearbeiten“ → deinen Ort eingeben.")
+                         : (en ? "No weather for “\(entry.city ?? "")” yet. Check the city or your connection." : "Noch kein Wetter für „\(entry.city ?? "")“. Prüfe den Ort oder das Internet."))
+                        .font(.system(size: 14)).minimumScaleFactor(0.7)
+                    Spacer(minLength: 0)
+                }
+            }
+        }
+    }
+}
+
+struct WeatherWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "WetterWidget", intent: WeatherConfig.self, provider: WeatherProvider()) { WeatherWidgetView(entry: $0) }
+            .configurationDisplayName("Wetter").description("Wetter jetzt und die nächsten Tage für deinen Ort.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryInline, .accessoryCircular, .accessoryRectangular])
+    }
+}
+
+/// Eigene Gruppe, weil Apple höchstens zehn Widgets je Gruppe erlaubt
+struct NewWidgets: WidgetBundle {
+    var body: some Widget {
+        ClockWidget()
+        DaySheetWidget()
+        WeatherWidget()
+    }
+}
+
 // MARK: - Widgets
 
 struct MonthWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "KalenderWidget", intent: StyleConfig.self, provider: StyleProvider()) { MonthWidgetView(entry: $0) }
-            .configurationDisplayName("Kalender").description("Monat mit allen christlichen Festen.").supportedFamilies([.systemSmall, .systemLarge])
+            .configurationDisplayName("Kalender").description("Der Tag, woran wir denken, und der ganze Monat.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
 struct TasksWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "AufgabenWidget", intent: StyleConfig.self, provider: StyleProvider()) { TasksWidgetView(entry: $0) }
-            .configurationDisplayName("Aufgaben für heute").description("Deine drei Aufgaben aus „Wachsen“.").supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
+            .configurationDisplayName("Aufgaben für heute").description("Deine drei Aufgaben aus „Wachsen“.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     }
 }
 struct RankWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "RangWidget", intent: RankConfig.self, provider: RankProvider()) { RankWidgetView(entry: $0) }
-            .configurationDisplayName("Mein Rang").description("Lange drücken und deinen Rang einstellen.").supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
+            .configurationDisplayName("Mein Rang").description("Lange drücken und deinen Rang einstellen.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular])
     }
 }
 struct FavoriteWidget: Widget {

@@ -5,12 +5,15 @@ struct WidgetInfoView: View {
         ("text.quote", "Tagesvers", "Daily verse", "Alle 15 Minuten bis täglich", "Every 15 minutes to daily"),
         ("cross", "Kirchenjahr", "Church year", "Kirchenzeit und nächstes Fest", "Season and next feast"),
         ("quote.bubble", "Spruch des Tages", "Quote of the day", "Jeden Tag ein neuer", "A new one every day"),
-        ("calendar", "Kalender", "Calendar", "Monat mit allen Festen", "Month with all feasts"),
+        ("calendar", "Kalender", "Calendar", "Heute und woran wir denken", "Today and what we remember"),
         ("checklist", "Aufgaben für heute", "Today’s tasks", "Deine drei Aufgaben", "Your three tasks"),
         ("medal", "Mein Rang", "My rank", "Von 1 bis 40", "From 1 to 40"),
         ("heart", "Lieblingsspruch", "Favorite quote", "Aus über 500 Sprüchen", "From over 500 quotes"),
         ("book", "Aus der Bibel", "From the Bible", "Jede Stunde ein anderer Vers", "A new verse every hour"),
-        ("photo", "Bild mit Vers", "Picture with verse", "Echte Gemälde", "Real paintings")]
+        ("photo", "Bild mit Vers", "Picture with verse", "Echte Gemälde", "Real paintings"),
+        ("clock", "Uhr mit Vers", "Clock with verse", "Große Uhr, Datum und Vers", "Big clock, date and verse"),
+        ("calendar.day.timeline.left", "Tagesblatt", "Day", "Nur Zahl und Wochentag", "Just number and weekday"),
+        ("cloud.sun", "Wetter", "Weather", "Heute und die nächsten Tage", "Today and the next days")]
     @AppStorage("lang") private var lang = "de"
     @AppStorage("translation") private var translation = "de"
     @Environment(\.dismiss) private var dismiss
@@ -61,7 +64,7 @@ struct WidgetInfoView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Eyebrow(text: t("9 Widgets", "9 widgets"), color: Theme.muted)
+                    Eyebrow(text: t("12 Widgets", "12 widgets"), color: Theme.muted)
                     ForEach(Self.list, id: \.1) { w in
                         HStack(spacing: 12) {
                             Image(systemName: w.0).foregroundStyle(.white).frame(width: 42, height: 42)
@@ -74,6 +77,9 @@ struct WidgetInfoView: View {
                     }
                     Text(t("Rang-Widget: lange drücken → „Widget bearbeiten“ und deinen Rang einstellen. Apple erlaubt selbst installierten Apps nicht, das automatisch abzugleichen.",
                            "Rank widget: long-press → “Edit Widget” and set your rank. Apple does not let self-installed apps sync this automatically."))
+                        .font(.app(size: 12)).foregroundStyle(Theme.muted)
+                    Text(t("Wetter-Widget: lange drücken → „Widget bearbeiten“ → Ort eingeben. Daten: Open-Meteo.com (CC BY 4.0). An den Dienst gehen nur der Ort und deine IP-Adresse.",
+                           "Weather widget: long-press → “Edit Widget” → enter your city. Data: Open-Meteo.com (CC BY 4.0). Only the city and your IP address are sent to the service."))
                         .font(.app(size: 12)).foregroundStyle(Theme.muted)
                 }
 

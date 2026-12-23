@@ -172,15 +172,26 @@ struct CalendarView: View {
         let weekday = cal.component(.weekday, from: monthStart) // 1 = So
         let lead = (weekday + 5) % 7 // Montag zuerst
         let labels = en ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
-        let cols = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
+        let cols = [GridItem(.fixed(20), spacing: 2)] + Array(repeating: GridItem(.flexible(), spacing: 2), count: 7)
+        let rows = (lead + days + 6) / 7, thisWeek = Date().isoWeek
         return LazyVGrid(columns: cols, spacing: 4) {
+            Text(en ? "Wk" : "KW").font(.system(size: 10, weight: .semibold)).foregroundStyle(Theme.muted)
             ForEach(Array(labels.enumerated()), id: \.offset) { i, l in
                 Text(l).font(.system(size: 12, weight: .bold)).foregroundStyle(i == 6 ? Theme.rose : Theme.muted)
                     .frame(maxWidth: .infinity)
             }
-            ForEach(0..<lead, id: \.self) { _ in Color.clear.frame(height: 40) }
-            ForEach(1...days, id: \.self) { d in
-                dayCell(cal.date(byAdding: .day, value: d - 1, to: monthStart) ?? monthStart, d)
+            // Jede Zeile: Kalenderwoche, dann Montag bis Sonntag
+            ForEach(0..<(rows * 8), id: \.self) { i in
+                let r = i / 8, c = i % 8, d = r * 7 + c - lead
+                if c == 0 {
+                    let monday = cal.date(byAdding: .day, value: r * 7 - lead, to: monthStart) ?? monthStart, now = cal.isDate(monday, equalTo: Date(), toGranularity: .weekOfYear) && monday.isoWeek == thisWeek
+                    Text("\(monday.isoWeek)").font(.system(size: 11, weight: now ? .heavy : .medium)).monospacedDigit()
+                        .foregroundStyle(now ? Theme.gold : Theme.muted).accessibilityLabel(en ? "Week \(monday.isoWeek)" : "Kalenderwoche \(monday.isoWeek)")
+                } else if d < 1 || d > days {
+                    Color.clear.frame(height: 40)
+                } else {
+                    dayCell(cal.date(byAdding: .day, value: d - 1, to: monthStart) ?? monthStart, d)
+                }
             }
         }
     }
@@ -208,7 +219,7 @@ struct CalendarView: View {
                     Circle().fill(sel ? Theme.lavBg : (histColor ?? Theme.sage)).frame(width: 5, height: 5).offset(y: 13)
                 }
             }
-            .frame(width: 40, height: 40)
+            .frame(width: 38, height: 38)
             .overlay(Circle().stroke(today && !sel ? Theme.lav : .clear, lineWidth: 2))
             .frame(maxWidth: .infinity)
         }

@@ -7,7 +7,7 @@ struct JesusWatchApp: App {
 
 /// Seiten zum Drehen mit der Krone: Vers · Spruch · Aufgaben · Kalender · Gebet · Sprache
 struct WatchRoot: View {
-    @AppStorage("watchLang") private var lang = Locale.current.language.languageCode?.identifier == "de" ? "de" : "en"
+    @AppStorage("watchLang") private var lang = (Locale.preferredLanguages.first ?? "de").hasPrefix("de") ? "de" : "en"
     var body: some View {
         let en = lang != "de"
         TabView {

@@ -150,12 +150,12 @@ struct RootView: View {
         .task {
             // Beim Start und danach alle 30 Minuten nach einer neuen Version sehen
             while !Task.isCancelled {
-                await UpdateChecker.shared.check()
+                await UpdateChecker.shared.check(auto: true)
                 try? await Task.sleep(for: .seconds(1800))
             }
         }
         .onChange(of: phase) { _, p in
-            if p == .active { dailyOpen(); Task { await UpdateChecker.shared.check() } }
+            if p == .active { dailyOpen(); Task { await UpdateChecker.shared.check(auto: true) } }
             if p == .background { UpdateChecker.scheduleBackground() }
         }
     }
