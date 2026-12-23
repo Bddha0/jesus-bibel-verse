@@ -28,7 +28,7 @@
 ![macOS](https://img.shields.io/badge/macOS-3.0_coming-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="docs/skizze-widgets-en.svg" width="100%" alt="Widgets">
+<img src="v30-en-widgets.jpg" width="49%" alt="Desktop widgets"> <img src="v30-en-heute.jpg" width="49%" alt="Today">
 
 </div>
 
@@ -125,9 +125,13 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 | Today | Calendar with church history |
 |---|---|
-| ![Today](docs/screens/v26-heute.jpg) | ![Calendar](docs/screens/v26-kalender.jpg) |
-| **Bible AI & voice** | **Pray** |
-| ![Voice settings](docs/screens/v26-voice.jpg) | ![Pray](docs/screens/v26-beten.jpg) |
+| ![Today](v30-en-heute.jpg) | ![Calendar](v30-en-kalender.jpg) |
+| **Pray** | **Grow** |
+| ![Pray](v30-en-beten.jpg) | ![Grow](v30-en-wachsen.jpg) |
+| **Wallpaper studio** | **Wallpapers** |
+| ![Wallpaper studio](v30-en-studio.jpg) | ![Wallpapers](v30-en-wallpaper.jpg) |
+| **Bible AI & voice** | **Desktop widgets** |
+| ![Voice](v30-en-stimme.jpg) | ![Widgets](v30-en-widgets.jpg) |
 
 **A few of the 109 paintings**
 
