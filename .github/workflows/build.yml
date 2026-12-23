@@ -7,7 +7,11 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [ main ]
-    paths: [ '**/Jesus*.zip' ]
+    paths: [ '**/Apple*.zip' ]
+  # Erst Android & Windows, danach das iPhone
+  workflow_run:
+    workflows: [ 'Android & Windows bauen' ]
+    types: [ completed ]
 
 permissions:
   contents: write
@@ -30,9 +34,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VER=$(find . -name 'Jesus - Bibel*v[0-9]*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'Apple*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Jesus - Bibel*v[0-9]*.zip')
+          VER=$(echo "$f" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/')
           need=true
-          if [ "${{ github.event_name }}" = "schedule" ] && gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null | grep -q '[.]ipa$'; then need=false; fi
+          A=$(gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
+          if ! echo "$A" | grep -qF "v$VER.exe"; then echo "Android/Windows $VER noch nicht fertig"; need=false; fi
+          case "${{ github.event_name }}" in schedule|workflow_run) if echo "$A" | grep -qF "v$VER.ipa"; then need=false; fi ;; esac
           echo "Version $VER – bauen: $need"
           echo "need=$need" >> "$GITHUB_OUTPUT"
           # Reihum drei verschiedene Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
@@ -60,7 +69,9 @@ jobs:
         working-directory: .
         run: |
           # Neueste Version nach Versionsnummer (Jesus - Bibel & Verse vX.Y.zip)
-          f=$(find . -name 'Jesus*v[0-9]*.zip' | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2)
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'Apple*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Jesus - Bibel*v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
 
@@ -175,6 +186,10 @@ jobs:
           [ -f RELEASE_NOTES.md ] || echo "Neue Version $VER" > RELEASE_NOTES.md
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+            # alte IPA aus dieser Version entfernen
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
+              case "$a" in *"-v$VER"[.-]*) ;; *.ipa) gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac
+            done
           else
             gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
               --title "Jesus – Bibel & Verse v$VER" --notes-file RELEASE_NOTES.md --latest
@@ -205,10 +220,10 @@ jobs:
         run: |
           R="$GITHUB_REPOSITORY"
           for t in $(gh release list --repo "$R" --limit 100 --json tagName -q '.[].tagName'); do
-            [ "$t" != "v$VER" ] && gh release delete "$t" --repo "$R" --yes --cleanup-tag || true
+            [ "$t" != "v$VER" ] && [ "$(printf '%s\n' "$t" "v$VER" | sort -V | tail -1)" = "v$VER" ] && gh release delete "$t" --repo "$R" --yes --cleanup-tag || true
           done
           for t in $(git ls-remote --tags origin | sed 's#.*refs/tags/##' | grep -v '\^{}'); do
-            [ "$t" != "v$VER" ] && git push origin ":refs/tags/$t" || true
+            [ "$t" != "v$VER" ] && [ "$(printf '%s\n' "$t" "v$VER" | sort -V | tail -1)" = "v$VER" ] && git push origin ":refs/tags/$t" || true
           done
           for id in $(gh run list --repo "$R" --limit 200 --json databaseId -q '.[].databaseId'); do
             [ "$id" != "$GITHUB_RUN_ID" ] && gh run delete "$id" --repo "$R" >/dev/null 2>&1 || true
