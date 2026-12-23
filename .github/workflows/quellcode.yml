@@ -6,6 +6,9 @@ name: Quellcode & Aufräumen
 # - ersetzt die private App-Kennung (Secret BUNDLE_PREFIX) durch eine neutrale
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '**/Startseite*.zip' ]
   workflow_run:
     workflows: [ 'iPhone-App bauen', 'Android & Windows bauen', 'Mac-App bauen' ]
     types: [ completed ]
@@ -19,11 +22,19 @@ concurrency:
 
 jobs:
   aufraeumen:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+
+      - name: Startseite aus dem ZIP auspacken (README und Bilder)
+        run: |
+          find . -name 'Startseite*.zip' -not -path './.git/*' | sort -V | while read -r z; do
+            echo "Packe aus: $z"
+            unzip -q -o "$z" README.md 'Jesus-Bibel-Verse/README.en.md' 'Jesus-Bibel-Verse/bilder/*' -d .
+            rm -f "$z"
+          done
 
       - name: Alles in den Ordner Jesus-Bibel-Verse einsortieren
         run: |
