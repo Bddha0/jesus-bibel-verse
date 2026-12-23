@@ -4,17 +4,11 @@
 
 </div>
 
-> [!TIP]
-> ### 🎉 OUT NOW – version 3.2 is here!
-> **Available now for iPhone, Android, Windows and Mac.** With a weather widget, a big clock with verse and completely redrawn widgets.
->
-> | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
-> |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.apk) | [⬇️ 3.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-Windows-Setup-v3.2.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
->
-> **Still on an older version?** Android, Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
-
 <div align="center">
+
+<img src="bilder/weihnachten-en.svg" width="100%" alt="Merry Christmas and a blessed holiday season">
+
+🎄 **Merry Christmas and happy holidays!** Thank you for being here. God bless you and your family. ⭐
 
 # ✝ Jesus – Bible & Verses
 
@@ -36,6 +30,36 @@
 </div>
 
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
+
+> [!TIP]
+> ### 🎉 OUT NOW – version 3.2 is here!
+> **Available now for iPhone, Android, Windows and Mac.** With a weather widget, a big clock with verse and completely redrawn widgets.
+>
+> | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
+> |:---:|:---:|:---:|:---:|
+> | [⬇️ 3.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.apk) | [⬇️ 3.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-Windows-Setup-v3.2.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
+>
+> **Still on an older version?** Android, Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
+
+---
+
+## 📸 Screenshots
+
+**A few of the 109 paintings**
+
+<table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/250px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" height="210" alt="Christ in the Storm · Rembrandt"><br><sub>Christ in the Storm · Rembrandt</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/250px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg" height="210" alt="The Transfiguration · Raphael"><br><sub>The Transfiguration · Raphael</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg/250px-Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg" height="210" alt="The Resurrection · Murillo"><br><sub>The Resurrection · Murillo</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg/250px-William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg" height="210" alt="Song of the Angels · Bouguereau"><br><sub>Song of the Angels · Bouguereau</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hoffman-ChristAndTheRichYoungRuler.jpg/250px-Hoffman-ChristAndTheRichYoungRuler.jpg" height="210" alt="Christ and the Rich Young Ruler · Heinrich Hofmann"><br><sub>Christ and the Rich Young Ruler · Heinrich Hofmann</sub></td></tr></table>
+
+| Today | Calendar with church history |
+|---|---|
+| ![Today](bilder/v30-en-heute.jpg) | ![Calendar](bilder/v31-en-kalender.jpg) |
+| **Pray** | **Grow** |
+| ![Pray](bilder/v31-en-beten.jpg) | ![Grow](bilder/v30-en-wachsen.jpg) |
+| **Wallpaper studio** | **Wallpapers** |
+| ![Wallpaper studio](bilder/v30-en-studio.jpg) | ![Wallpapers](bilder/v30-en-wallpaper.jpg) |
+| **Bible AI & voice** | **Widgets** |
+| ![Voice](bilder/v30-en-stimme.jpg) | ![Widgets](bilder/v31-en-widgets.jpg) |
+
+<sub>Screenshots from the Windows version, weather values and cities are examples – Android, Mac and iPhone look very similar.</sub>
 
 ---
 
@@ -149,26 +173,6 @@ iPhone and Mac jump straight from 2.4 to 3.2. This is what has been added since:
 ### 🎮 9 games
 
 Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
-
----
-
-## 📸 Screenshots
-
-| Today | Calendar with church history |
-|---|---|
-| ![Today](bilder/v30-en-heute.jpg) | ![Calendar](bilder/v31-en-kalender.jpg) |
-| **Pray** | **Grow** |
-| ![Pray](bilder/v31-en-beten.jpg) | ![Grow](bilder/v30-en-wachsen.jpg) |
-| **Wallpaper studio** | **Wallpapers** |
-| ![Wallpaper studio](bilder/v30-en-studio.jpg) | ![Wallpapers](bilder/v30-en-wallpaper.jpg) |
-| **Bible AI & voice** | **Widgets** |
-| ![Voice](bilder/v30-en-stimme.jpg) | ![Widgets](bilder/v31-en-widgets.jpg) |
-
-**A few of the 109 paintings**
-
-<table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/250px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" height="210" alt="Christ in the Storm · Rembrandt"><br><sub>Christ in the Storm · Rembrandt</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/250px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg" height="210" alt="The Transfiguration · Raphael"><br><sub>The Transfiguration · Raphael</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg/250px-Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg" height="210" alt="The Resurrection · Murillo"><br><sub>The Resurrection · Murillo</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg/250px-William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg" height="210" alt="Song of the Angels · Bouguereau"><br><sub>Song of the Angels · Bouguereau</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hoffman-ChristAndTheRichYoungRuler.jpg/250px-Hoffman-ChristAndTheRichYoungRuler.jpg" height="210" alt="Christ and the Rich Young Ruler · Heinrich Hofmann"><br><sub>Christ and the Rich Young Ruler · Heinrich Hofmann</sub></td></tr></table>
-
-<sub>Screenshots from the Windows version, weather values and cities are examples – Android, Mac and iPhone look very similar.</sub>
 
 ---
 
