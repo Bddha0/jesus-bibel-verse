@@ -28,7 +28,7 @@
 ![macOS](https://img.shields.io/badge/macOS-3.0_folgt-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="docs/skizze-widgets-de.svg" width="100%" alt="Widgets">
+<img src="v30-de-widgets.jpg" width="49%" alt="Widgets auf dem Desktop"> <img src="v30-de-heute.jpg" width="49%" alt="Heute">
 
 </div>
 
@@ -123,11 +123,15 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 ## 📸 Bilder
 
-| Gespräch mit der Bibel-KI | Kalender mit Kirchengeschichte |
+| Heute | Kalender mit Kirchengeschichte |
 |---|---|
-| ![Gespräch](docs/screens/v26-call.jpg) | ![Kalender](docs/screens/v25-kalender.jpg) |
-| **Bibel-KI & Stimme** | **Darstellung** |
-| ![Stimme](docs/screens/v25-stimme.jpg) | ![Darstellung](docs/screens/v25-darstellung.jpg) |
+| ![Heute](v30-de-heute.jpg) | ![Kalender](v30-de-kalender.jpg) |
+| **Beten** | **Wachsen** |
+| ![Beten](v30-de-beten.jpg) | ![Wachsen](v30-de-wachsen.jpg) |
+| **Wallpaper-Studio** | **Wallpaper** |
+| ![Wallpaper-Studio](v30-de-studio.jpg) | ![Wallpaper](v30-de-wallpaper.jpg) |
+| **Bibel-KI & Stimme** | **Widgets auf dem Desktop** |
+| ![Stimme](v30-de-stimme.jpg) | ![Widgets](v30-de-widgets.jpg) |
 
 **Einige der 109 Gemälde**
 
