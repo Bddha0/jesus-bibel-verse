@@ -106,6 +106,27 @@ workflows:
           ls Payload/Tagesvers.app/PlugIns
           zip -qry "$CM_BUILD_DIR/Jesus-Bibel-Verse-v$VER.ipa" Payload
           ls -lh "$CM_BUILD_DIR"/*.ipa
+      - name: Probe im iPhone-Simulator (Bilder im Protokoll)
+        ignore_failure: true
+        script: |
+          #!/usr/bin/env bash
+          cd tagesvers
+          xcodebuild -project Tagesvers.xcodeproj -scheme Tagesvers -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath buildsim \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD" | tail -n 20
+          APP=$(ls -d buildsim/Build/Products/Release-iphonesimulator/Tagesvers.app) || exit 1
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone .*Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}")
+          [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b >/dev/null
+          xcrun simctl install "$DEV" "$APP"
+          for t in heute bibel kalender beten wachsen ki mehr; do
+            xcrun simctl terminate "$DEV" org.jesusbibelverse.tagesvers 2>/dev/null
+            xcrun simctl launch "$DEV" org.jesusbibelverse.tagesvers -onboarded YES -lang de -probe.tab $t >/dev/null
+            sleep 6
+            xcrun simctl io "$DEV" screenshot /tmp/p.png >/dev/null 2>&1
+            sips -Z 640 -s format jpeg -s formatOptions 45 /tmp/p.png --out /tmp/p.jpg >/dev/null
+            echo "BILD-$t:"; base64 -i /tmp/p.jpg | tr -d '\n' | fold -w 2000; echo; echo "ENDE-$t"
+          done
     artifacts:
       - '*.ipa'
   mac:
