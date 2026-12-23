@@ -1,0 +1,129 @@
+name: Mac-App bauen
+
+# Eigenständig: startet nach Android & Windows und versucht es dann jede Stunde neu, bis die DMG da ist
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '**/Apple*.zip' ]
+  workflow_run:
+    workflows: [ 'Android & Windows bauen' ]
+    types: [ completed ]
+  schedule:
+    - cron: '47 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-build
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      need: ${{ steps.c.outputs.need }}
+      mac: ${{ steps.c.outputs.mac }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'Apple*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
+          VER=$(echo "$f" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/')
+          A=$(gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
+          need=true
+          # Erst Android und Windows, dann Apple
+          if ! echo "$A" | grep -qF "v$VER.exe"; then echo "Android/Windows $VER noch nicht fertig"; need=false; fi
+          case "${{ github.event_name }}" in schedule|workflow_run) if echo "$A" | grep -qF "v$VER.dmg"; then need=false; fi ;; esac
+          echo "Version $VER – bauen: $need"
+          echo "need=$need" >> "$GITHUB_OUTPUT"
+          # Reihum drei Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
+          case $(( GITHUB_RUN_NUMBER % 3 )) in 0) m=macos-26 ;; 1) m=macos-15-intel ;; *) m=macos-15 ;; esac
+          echo "mac=$m" >> "$GITHUB_OUTPUT"
+
+  prepare:
+    needs: check
+    if: ${{ needs.check.outputs.need == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projekt entpacken und KI-Schlüssel einbauen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'Apple*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
+          echo "Verwende: $f"
+          unzip -q -o "$f"
+          VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
+          python3 - "$VER" <<'PY'
+          import os, random, sys
+          ver = sys.argv[1]
+          k = os.environ.get("GEMINI_API_KEY", "").strip()
+          if k:
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              key_js = f"(function(a,b){{return String.fromCharCode.apply(null,a.map(function(x,i){{return x^b[i]}}))}})({enc},{mask})"
+              print("KI-Schluessel eingebaut")
+          else:
+              key_js = "''"
+              print("Kein GEMINI_API_KEY gesetzt")
+          def obf(k):
+              if not k: return "''"
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              return f"(function(a,b){{return String.fromCharCode.apply(null,a.map(function(x,i){{return x^b[i]}}))}})({enc},{mask})"
+          el = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          print("Stimmen-Schluessel eingebaut" if el else "Kein ELEVENLABS_API_KEY gesetzt")
+          az = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+          azr = os.environ.get("AZURE_SPEECH_REGION", "").strip() or "germanywestcentral"
+          print("Azure-Schluessel eingebaut" if az else "Kein AZURE_SPEECH_KEY gesetzt")
+          open("plattform/web/config.js", "w").write(f"window.APP_VERSION='{ver}';window.BUILT_IN_KEY={key_js};window.ELEVEN_KEY={obf(el)};window.AZ_KEY={obf(az)};window.AZ_REGION='{azr}';\n")
+          PY
+          echo "$VER" > plattform/VERSION
+          python3 plattform/tools/fetch_images.py plattform/web/data/img || echo "Hinweis: Gemälde nicht geladen"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-projekt
+          path: plattform
+          retention-days: 2
+
+  mac:
+    needs: [check, prepare]
+    # Apple-Silicon-Runner: die alten Intel-Macs bekommen kaum noch freie Plätze (Job blieb in der Warteschlange)
+    runs-on: ${{ needs.check.outputs.mac }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: mac-projekt, path: plattform }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Mac-Programm bauen
+        working-directory: plattform/desktop
+        run: |
+          VER=$(cat ../VERSION)
+          npm version "$VER.0" --no-git-tag-version --allow-same-version || npm version "$VER" --no-git-tag-version --allow-same-version
+          npm install --no-audit --no-fund
+          rm -rf web && cp -r ../web web
+          npx electron-builder --mac dmg --universal --publish never -c.mac.identity=- -c.mac.category=public.app-category.lifestyle -c.mac.icon=build/icon.png -c.mac.hardenedRuntime=false -c.mac.extendInfo.NSMicrophoneUsageDescription="Damit du der Bibel-KI deine Frage sagen kannst."
+          cp dist/*.dmg "$GITHUB_WORKSPACE/Jesus-Bibel-Verse-macOS-v$VER.dmg"
+          ls -lh "$GITHUB_WORKSPACE"/*.dmg
+      - name: DMG an die Version hängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(cat plattform/VERSION)
+          TAG="v$VER"
+          gh release upload "$TAG" *.dmg --clobber --repo "$GITHUB_REPOSITORY"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
+            case "$a" in *.dmg) case "$a" in *"-v$VER."*) ;; *) gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;; esac
+          done
