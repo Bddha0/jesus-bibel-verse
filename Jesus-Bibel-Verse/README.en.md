@@ -43,6 +43,32 @@
 
 ---
 
+## ⚡ What's new in 3.3
+
+<img src="bilder/v33-en-handy.jpg" width="100%" alt="Calendar with a cross for days of death, Bible AI, press-and-hold prayer and quiet time on a phone">
+
+### 🚀 Performance
+
+| What | Improved |
+|---|---|
+| 📱 **Scrolling** | Cards and background are drawn far more efficiently, without heavy blurring on every frame |
+| ⚡ **90 and 120 Hz** | The app now uses the full refresh rate if your phone supports it |
+| 📅 **Calendar** | On iPhone, feasts and memorial days are calculated once instead of on every page turn |
+| ✨ **Background lights** | On iPhone the graphics chip draws them, which takes load off the processor |
+
+### ✨ Improvements
+
+| Area | What's new |
+|---|---|
+| 📅 **Calendar** | Every special day has a fixed color: feast, memorial day, birthday or church history. Days of death show a **cross** instead of a dot, with a legend right below |
+| 🙏 **Prayer** | **Press and hold** “Amen 🙏” to finish, so nothing happens by accident |
+| 💬 **Bible AI** | The text field is always visible on phones, and the keyboard no longer covers a button |
+| 🍃 **Quiet time** | Fits neatly inside the margins, with a breathing circle |
+| 🪟 **Tidier** | The floating AI button no longer sits on top of open windows |
+| ✝ **iPhone** | A nicer, slender cross in the app and widgets |
+
+---
+
 ## 📸 Screenshots
 
 **A few of the 109 paintings**
@@ -74,20 +100,6 @@
 - [Privacy & sources](#-privacy--sources)
 - [Source code](#-source-code)
 - [Version history](#-version-history)
-
----
-
-## ⚡ What's new in 3.3
-
-<img src="bilder/v33-en-handy.jpg" width="100%" alt="Calendar with a cross for days of death, Bible AI, press-and-hold prayer and quiet time on a phone">
-
-| Area | What's new |
-|---|---|
-| ⚡ **Phone** | Smoother scrolling, 90 and 120 Hz are used |
-| 📅 **Calendar** | Fixed colors for feasts, memorial days, birthdays and church history · a cross for days of death |
-| 🙏 **Prayer** | Press and hold “Amen 🙏” to finish |
-| ✨ **Bible AI** | The text field is always visible on phones |
-| 🍃 **Quiet time** | Fits neatly inside the margins, with a breathing circle |
 
 ---
 
