@@ -35,8 +35,9 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null | grep -q '[.]ipa$'; then need=false; fi
           echo "Version $VER – bauen: $need"
           echo "need=$need" >> "$GITHUB_OUTPUT"
-          # Abwechselnd zwei verschiedene Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
-          if [ $(( GITHUB_RUN_NUMBER % 2 )) -eq 0 ]; then echo "mac=macos-15" >> "$GITHUB_OUTPUT"; else echo "mac=macos-26" >> "$GITHUB_OUTPUT"; fi
+          # Reihum drei verschiedene Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
+          case $(( GITHUB_RUN_NUMBER % 3 )) in 0) m=macos-15 ;; 1) m=macos-26 ;; *) m=macos-15-intel ;; esac
+          echo "mac=$m" >> "$GITHUB_OUTPUT"
       # Hält den gespeicherten Android-Schlüssel frisch (GitHub löscht ihn sonst nach 7 Tagen)
       - uses: actions/cache/restore@v4
         continue-on-error: true
