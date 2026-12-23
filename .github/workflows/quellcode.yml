@@ -36,7 +36,8 @@ jobs:
           done
           # Bilder entfernen, die in keiner README mehr vorkommen
           find docs -type f | while read -r f; do
-            grep -qF "$f" README.md README.de.md || { echo "Entferne $f"; rm -f "$f"; }
+            case "$f" in *v30-*) continue ;; esac  # neue Bilder nie löschen
+            grep -qF "$f" README.md README.en.md || { echo "Entferne $f"; rm -f "$f"; }
           done
 
       - name: Hinweis in der README entfernen, sobald IPA und DMG da sind
@@ -46,8 +47,8 @@ jobs:
           V=$(find . -maxdepth 1 -name 'Android-Windows-Mac v*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
           A=$(gh release view --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' || true)
           if echo "$A" | grep -qF "v$V.ipa" && echo "$A" | grep -qF "v$V.dmg"; then
-            sed -i '/<!-- BUILD-HINWEIS -->/,/<!-- \/BUILD-HINWEIS -->/d' README.md README.de.md
-            sed -i -E "s/iPhone-[0-9.]+_(folgt|coming)-/iPhone-IPA%20$V-/; s/macOS-[0-9.]+_(folgt|coming)-/macOS-DMG%20$V-/" README.md README.de.md
+            sed -i '/<!-- BUILD-HINWEIS -->/,/<!-- \/BUILD-HINWEIS -->/d' README.md README.en.md
+            sed -i -E "s/iPhone-[0-9.]+_(folgt|coming)-/iPhone-IPA%20$V-/; s/macOS-[0-9.]+_(folgt|coming)-/macOS-DMG%20$V-/" README.md README.en.md
           fi
 
       - name: Aktuellen Quellcode auspacken
