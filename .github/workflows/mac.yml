@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths: [ '**/Apple*.zip' ]
+    paths: [ '**/Mac*.zip' ]
   workflow_run:
     workflows: [ 'Android & Windows bauen' ]
     types: [ completed ]
@@ -33,7 +33,7 @@ jobs:
         run: |
           # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
           neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
-          f=$(neu 'Apple*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
+          f=$(neu 'Mac*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
           VER=$(echo "$f" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/')
           A=$(gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
           need=true
@@ -61,7 +61,7 @@ jobs:
         run: |
           # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
           neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
-          f=$(neu 'Apple*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
+          f=$(neu 'Mac*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
           VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
