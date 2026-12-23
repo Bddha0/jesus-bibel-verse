@@ -2,22 +2,24 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · Version 2.4 auf allen Geräten · Deutsch & Englisch (US)
+**Deine christliche Begleit-App – für iPhone, Android, Windows und Mac** · Version 2.5 auf allen Geräten · Deutsch & Englisch (US)
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Releases-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%202.4-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%202.4-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%202.4-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%202.4-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%202.5-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%202.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%202.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%202.5-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-![So sieht die App aus](docs/screens/handy-1.jpg)
+![Version 2.5 – Gespräch mit Jesus, Kalender, Bibel-KI & Stimme](docs/screens/v25-hero.jpg)
 
 </div>
 
-> ✅ **Aktueller Stand – Version 2.4:** Android, Windows & Mac melden neue Versionen jetzt schneller. Seit 2.3: Stimme startet schneller und verbraucht nur halb so viel Guthaben. Seit 2.2: iPhone, Android, Windows & Mac. Neu: **〰 Gespräch mit dem Jesus-Kopf** (sprechen und Antwort hören) und **6 kostenlose Stimmen**. Seit 2.1: **Bibel-KI-Knopf mit Jesus-Kopf**, **echte Vorlese-Stimmen**, **Sprechen statt Tippen** und das **Propheten-Quiz** mit 100 Fragen.
+> ✅ **Aktueller Stand – Version 2.5:** **Natürliche Stimmen mit Microsoft Azure**, neu gestaltetes **Gespräch mit Jesus**, aufgeräumte Einstellungen (*Darstellung* und *Bibel-KI & Stimme*), **Kalender mit Kirchengeschichte**, **Propheten-Quiz mit 253 Fragen**, **jeden Tag ein neues Tagesquiz**, **2 neue Spiele** und **komplett auf Englisch**.
+>
+> Seit 2.4: Android, Windows & Mac melden neue Versionen schneller. Seit 2.3: Stimme startet schneller und verbraucht nur halb so viel Guthaben. Seit 2.2: iPhone, Android, Windows & Mac. Neu: **〰 Gespräch mit dem Jesus-Kopf** (sprechen und Antwort hören) und **6 kostenlose Stimmen**. Seit 2.1: **Bibel-KI-Knopf mit Jesus-Kopf**, **echte Vorlese-Stimmen**, **Sprechen statt Tippen** und das **Propheten-Quiz** mit 100 Fragen.
 >
 > 🌍 **Sprachen: Deutsch und Englisch (US)** auf allen Geräten – iPhone, Android, Windows und Mac. Umschalten unter *Mehr → Darstellung → Sprache / Language*. Auf Englisch: King-James-Bibel, englische Gebete, Quiz, Ränge, Kalender und die Bibel-KI antwortet auf Englisch.
 
@@ -27,6 +29,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in Version 2.5](#-neu-in-version-25)
 - [Was die App kann](#-was-die-app-kann)
 - [Bilder aus der App](#-bilder-aus-der-app)
 - [Bibel](#-bibel--5-übersetzungen)
@@ -41,6 +44,39 @@
 
 ---
 
+## 🆕 Neu in Version 2.5
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screens/v25-gespraech.jpg" alt="Gespräch mit Jesus"><br><b>〰 Gespräch mit Jesus – neu gestaltet</b><br><sub>Freihändig sprechen, Antwort hören. Gemeinsamer Verlauf mit dem Chat, Pause, Stopp, Stumm – und auch Tippen geht.</sub></td>
+<td width="50%"><img src="docs/screens/v25-stimme.jpg" alt="Bibel-KI und Stimme"><br><b>🔊 Bibel-KI & Stimme – eigene Seite</b><br><sub>Natürliche Microsoft-Azure-Stimmen, Sprache der Stimme, Lautstärke, Tempo und Mikrofon an einem Ort.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screens/v25-kalender.jpg" alt="Kalender mit Kirchengeschichte"><br><b>📅 Kalender mit Kirchengeschichte</b><br><sub>55 Tage: 🎂 Geburtstage, ✝ Todestage und 📜 Ereignisse – jeweils mit eigener Farbe und Erklärung.</sub></td>
+<td><img src="docs/screens/v25-darstellung.jpg" alt="Darstellung"><br><b>🎨 Darstellung – eigene Seite</b><br><sub>Sprache, Hell/Dunkel, Schriften, Bibel-Schrift, Bildgröße und Größe des Jesus-Knopfs.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screens/v25-wortsuche.jpg" alt="Bibel-Wortsuche"><br><b>🔎 Neues Spiel: Bibel-Wortsuche</b><br><sub>6 biblische Wörter im Buchstabengitter finden.</sub></td>
+<td><img src="docs/screens/v25-wersagte.jpg" alt="Wer sagte das?"><br><b>💬 Neues Spiel: Wer sagte das?</b><br><sub>Ordne das Bibelwort der richtigen Person zu.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screens/v25-propheten.jpg" alt="Propheten-Quiz"><br><b>📜 Propheten-Quiz mit 253 Fragen</b><br><sub>Mose, Elia, Jesaja, Daniel, Jona, die kleinen Propheten und die Prophezeiungen über Jesus – je Runde 100 gemischte Fragen.</sub></td>
+<td><img src="docs/screens/v25-english.jpg" alt="Englische Version"><br><b>🇺🇸 Komplett auf Englisch</b><br><sub>King James Bible automatisch, englische Bibelstellen, englische Stimme – keine deutschen Reste mehr.</sub></td>
+</tr>
+</table>
+
+| Bereich | Was ist neu |
+|---|---|
+| 🔊 **Stimme** | Microsoft Azure Speech: natürlichere Stimmen, besseres Zuhören · ElevenLabs bleibt als Ersatz |
+| 〰 **Gespräch** | Neues Design · gemeinsamer Verlauf mit dem Chat · Begrüßung nur einmal pro Sitzung |
+| ⚙️ **Einstellungen** | Aufgeteilt in *Darstellung* und *Bibel-KI & Stimme* · Bildgröße und Knopf-Größe per Regler |
+| 📅 **Kalender** | Geburtstage, Todestage und Ereignisse der Kirchengeschichte mit eigenen Farben |
+| 🧠 **Quiz** | Tagesquiz: jeden Tag 5 neue Fragen aus 367 · Propheten-Quiz: 253 Fragen |
+| 🎮 **Spiele** | 2 neue Spiele (jetzt 9) · jedes gewonnene Spiel bringt 2 Senfkörner, bis zu 10 am Tag |
+| 🌍 **Englisch** | KJV automatisch, englische Stellenangaben, englische Gebets- und Kalendertexte |
+
+---
+
 ## ✨ Was die App kann
 
 | | Bereich | Was du damit machen kannst |
@@ -49,14 +85,15 @@
 | 📖 | **Bibel** | 5 Übersetzungen, 4 davon offline · Suche nach Wörtern und Stellen · Vorlesen mit echten Stimmen |
 | ✨ | **Bibel-KI** | Fragen zur Bibel, zum Glauben oder zu deinen Sorgen – tippen oder sprechen, Antwort sofort und auf Wunsch vorgelesen |
 | ✝ | **KI-Knopf** | Runder Knopf mit Jesus-Kopf, frei verschiebbar, wegziehen zum Ausblenden |
-| 🔊 | **Stimmen** | Deutsch: Saurom oder Helmut · Englisch: 4 Stimmen zur Auswahl |
+| 🔊 | **Stimmen** | Natürliche Microsoft-Azure-Stimmen – Deutsch (z. B. Conrad, Florian) und Englisch (z. B. Andrew, Brian) · Lautstärke und Tempo einstellbar |
+| 〰 | **Gespräch** | Mit Jesus sprechen und die Antwort hören – freihändig, mit Pause, Stopp, Stumm und Tippen |
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen geordnet |
-| 📅 | **Kalender** | Monatsansicht mit Festen, Gedenktagen und Kirchenjahr – jeder Tag erklärt |
-| 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, Quiz mit Auflösung, Propheten-Quiz, 7 Spiele, Belohnungen |
+| 📅 | **Kalender** | Feste, Gedenktage, Kirchenjahr **und 55 Tage der Kirchengeschichte** (Geburtstage, Todestage, Ereignisse) – jeder mit eigener Farbe |
+| 🌱 | **Wachsen** | 20 Ränge, 3 Aufgaben am Tag, täglich neues Quiz, Propheten-Quiz (253 Fragen), 9 Spiele, Belohnungen |
 | 💬 | **Sprüche** | 54 echte Zitate und Bibelverse mit Quelle |
-| 🌍 | **Sprachen** | Deutsch & Englisch auf allen Geräten (Mehr → Darstellung) |
+| 🌍 | **Sprachen** | Deutsch & Englisch auf allen Geräten – auf Englisch automatisch King James Bible und englische Bibelstellen |
 | 🖼 | **Wallpaper** | 9 echte Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
-| 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, viele Schriften und Farben, Schriftgröße – alles kostenlos |
+| 🎨 | **Darstellung** | Eigene Einstellungsseite: Hell/Dunkel, Glas-Optik, Schriften, Bibel-Schrift, Schriftgröße, Bildgröße, Größe des Jesus-Knopfs |
 | 📌 | **Widgets** | iPhone: Sperr- und Home-Bildschirm · Windows: Mini-Widget auf dem Desktop |
 
 > 📖 **Alle Bibelstellen öffnen direkt in der App** – aus der KI, dem Kalender, dem Quiz und den Rängen. Der Vers wird markiert, die Seite bleibt offen.
@@ -68,6 +105,12 @@
 **Heute · Kalender · Wachsen · Aufgabe**
 
 ![Heute, Kalender, Wachsen, Aufgabe](docs/screens/handy-1.jpg)
+
+**Am PC – Version 2.5:**
+
+| Mehr – neu sortiert | 9 Spiele |
+|---|---|
+| ![Mehr am PC](docs/screens/v25-mehr.jpg) | ![Spiele am PC](docs/screens/v25-spiele.jpg) |
 
 **Rang erklärt · Bibelstelle in der App · Beten · Bibel**
 
@@ -110,11 +153,12 @@
 - Endet bei Bibelfragen mit **„Zum Nachlesen“** – Antippen öffnet die Stelle direkt in der App-Bibel
 - Ohne Schlüssel-Eingabe nutzbar
 - **Sprechen statt Tippen:** Mikrofon-Knopf im Chat · am PC/Mac wählst du das Mikrofon selbst
-- **Vorlesen:** Antworten, Bibelkapitel und Gebete mit echten Stimmen – Deutsch: **Saurom** (Standard) oder **Helmut** · Englisch: **Connery, Ryan, Mattstead, Final Boss**
+- **Vorlesen:** Antworten, Bibelkapitel und Gebete mit natürlichen **Microsoft-Azure-Stimmen** – Deutsch: **Conrad** (Standard), Killian, Florian, Katja, Amala · Englisch: **Andrew** (Standard), Brian, Guy, Christopher, Davis, Jenny
+- **Einstellungen:** *Mehr → Bibel-KI & Stimme* – Sprache der Stimme, Lautstärke, Tempo, Stimme testen, Mikrofon wählen
 - **KI-Knopf mit Jesus-Kopf** (aus dem gemeinfreien Gemälde von Heinrich Hofmann): überall frei verschiebbar · auf „Hierher ziehen zum Ausblenden“ ziehen, um ihn zu verstecken · wieder an unter *Mehr → Bibel-KI & Stimme → KI-Icon* · ist er aus, hat die KI eine eigene Seite
 - Der Chat bleibt erhalten, bis du die App schließt
-- **〰 Gespräch:** Knopf „Gespräch“ im Chat → großer Jesus-Kopf antippen, sprechen, nochmal tippen – die Bibel-KI antwortet mit Stimme
-- **Kostenlose Stimmen:** Brian, George, Bill, Daniel, Eric, Adam (gehen auch im Gratis-Tarif von ElevenLabs) · **Aktive Stimme:** automatisch, immer Deutsch oder immer Englisch
+- **〰 Gespräch:** einfach sprechen – die App merkt, wann du fertig bist, und Jesus antwortet mit Stimme · Pause, Stopp, Mikrofon stumm · Tippen geht auch · gleicher Verlauf wie im Chat
+- **Ersatz-Stimmen:** fällt Azure aus, liest ElevenLabs (Brian, George, Bill, Daniel, Eric, Adam) oder die Gerätestimme · **Sprache der Stimme:** automatisch, Deutsch oder Englisch
 
 ## 🙏 Beten – echte Gebete mit Quelle
 
@@ -127,6 +171,7 @@
 ## 📅 Kalender
 
 - Monatsansicht mit Sonntagen, Festen (gold) und Gedenktagen (grün)
+- **Kirchengeschichte:** 🎂 Geburtstage (blau), ✝ Todestage (lila) und 📜 Ereignisse (orange) – z. B. Luthers Thesenanschlag, Bonhoeffers Todestag
 - Zeigt die Zeit im Kirchenjahr (Advent, Weihnachtszeit, Passionszeit …)
 - Jeder Tag erklärt: **Ort, Geschichte, Bibelstelle** – und auf Wunsch „Von der Bibel-KI erklären lassen“
 - Liste der nächsten Feste
@@ -135,9 +180,9 @@
 
 - **20 Ränge** vom Suchenden bis zum Propheten – jeder mit biblischem Vorbild (z. B. Zachäus, Petrus, Jesaja) und Stelle zum Nachlesen
 - **3 Aufgaben pro Tag** (lesen, beten, still werden, im Alltag) – antippen, lesen, gedrückt halten zum Abhaken · je 15 Senfkörner
-- **Quiz des Tages** – 5 Fragen, danach Auflösung in Grün/Rot mit Bibelstelle zum Antippen
-- 🏅 **Propheten-Quiz** – 100 Fragen über Jesus, jederzeit spielbar, Fragen und Antworten jedes Mal gemischt · Abzeichen: **Bronze** ab 50, **Silber** ab 75, **Gold** ab 90 richtigen
-- **7 Spiele:**
+- **Quiz des Tages** – jeden Tag **5 neue Fragen** (367 im Pool), danach Auflösung in Grün/Rot mit Bibelstelle zum Antippen
+- 🏅 **Propheten-Quiz** – **253 Fragen** über Jesus und die Propheten, je Runde 100, jederzeit spielbar, Fragen und Antworten jedes Mal gemischt · Abzeichen: **Bronze** ab 50, **Silber** ab 75, **Gold** ab 90 richtigen
+- **9 Spiele** – jedes gewonnene Spiel bringt **2 Senfkörner** (bis 10 am Tag):
   - 🧩 **Vers-Puzzle** – Bibelvers Wort für Wort zusammensetzen
   - 📚 **Bücher ordnen** – die Bücher der Bibel in die richtige Reihenfolge bringen
   - 🧠 **Bibel-Memory** – Paare finden: Person und was zu ihr gehört (z. B. Noah – Arche)
@@ -145,6 +190,8 @@
   - ✍️ **Lückentext** – welches Wort fehlt im Vers?
   - ⚖️ **Stimmt’s?** – richtig oder falsch, mit Bibelstelle zum Nachlesen
   - 🕯️ **Licht der Welt** – Kerzen anzünden, jede zehnte zeigt einen Vers
+  - 🔎 **Bibel-Wortsuche** – *neu in 2.5* – Wörter im Buchstabengitter finden
+  - 💬 **Wer sagte das?** – *neu in 2.5* – Bibelwort der richtigen Person zuordnen
 - **Flamme** zeigt deine Tage am Stück
 
 ## 🎨 Aussehen, Wallpaper & Belohnungen
@@ -176,7 +223,7 @@
 |---|---|
 | ![Bibel am PC](docs/screens/pc-bibel.jpg) | ![Ränge am PC](docs/screens/pc-raenge.jpg) |
 
-**7 Spiele:** Vers-Puzzle, Bücher ordnen, Bibel-Memory, Wer bin ich?, Lückentext, Stimmt’s?, Licht der Welt
+**9 Spiele:** Vers-Puzzle, Bücher ordnen, Bibel-Memory, Wer bin ich?, Lückentext, Stimmt’s?, Licht der Welt, Bibel-Wortsuche, Wer sagte das?
 
 ![Spiele am PC](docs/screens/pc-spiele.jpg)
 
@@ -223,13 +270,13 @@ Die App erkennt die heruntergeladene Stimme beim nächsten Start automatisch und
 
 **Android:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v2.4.apk` herunterladen
+1. Unter **Releases** `Jesus-Bibel-Verse-v2.5.apk` herunterladen
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben
 3. Fertig – kein Computer nötig, kein Neu-Signieren
 
 **Windows:**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v2.4.exe` herunterladen und starten
+1. Unter **Releases** `Jesus-Bibel-Verse-Windows-Setup-v2.5.exe` herunterladen und starten
 2. Falls Windows „Der Computer wurde durch Windows geschützt“ zeigt: auf **Weitere Informationen → Trotzdem ausführen** klicken. Das erscheint bei Programmen, die (noch) nicht mit einem kostenpflichtigen Zertifikat signiert sind – die App ist kein Virus, der ganze Quellcode liegt offen hier im Repository.
 
 > 🔄 **Updates ab Version 1.7:** Du musst nicht mehr zu GitHub. In der App unter *Mehr → Nach Updates suchen* – die App lädt die neue Version selbst und startet die Installation (Windows: Setup startet, Mac: DMG öffnet sich, Android: APK antippen → Installieren). Beim Start und danach alle 30 Minuten prüft die App das auch von allein.
@@ -247,13 +294,24 @@ Die App erkennt die heruntergeladene Stimme beim nächsten Start automatisch und
 
 **Mac (Intel und Apple Silicon):**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v2.4.dmg` herunterladen, öffnen und die App in **Programme** ziehen
+1. Unter **Releases** `Jesus-Bibel-Verse-macOS-v2.5.dmg` herunterladen, öffnen und die App in **Programme** ziehen
 2. Beim ersten Start meldet macOS, dass die App nicht geprüft ist: *Systemeinstellungen → Datenschutz & Sicherheit* → unten **„Dennoch öffnen“** klicken. Das ist nur einmal nötig.
+
+> 🔐 **Datenschutz:** Schlüssel für KI und Stimme liegen nicht im Quellcode, sondern werden beim Bauen von GitHub eingefügt. Gespräche werden nicht gespeichert – der Verlauf verschwindet, wenn du die App schließt.
 
 > 📴 Die Bibeltexte sind gemeinfrei und komplett in der App gespeichert – kein Internet nötig.
 > Nur Bibel-KI und die Online-Übersetzungen brauchen Internet.
 
 ## 🆕 Neu in dieser Version
+
+**Version 2.5 – alle Geräte**
+- 🔊 Microsoft Azure Speech: natürliche Stimmen und besseres Zuhören (ElevenLabs als Ersatz)
+- 〰 Gespräch mit Jesus neu gestaltet – freihändig, Pause/Stopp/Stumm, Tippen, gemeinsamer Verlauf
+- ⚙️ Einstellungen neu: *Darstellung* und *Bibel-KI & Stimme* als eigene Seiten, Regler für Bild- und Knopfgröße, Lautstärke und Tempo
+- 📅 Kalender: 55 Tage der Kirchengeschichte mit eigenen Farben
+- 🧠 Tagesquiz jeden Tag neu (367 Fragen) · Propheten-Quiz mit 253 Fragen
+- 🎮 2 neue Spiele: Bibel-Wortsuche und Wer sagte das? · 2 Senfkörner pro Sieg
+- 🇺🇸 Englisch komplett: KJV automatisch, englische Bibelstellen
 
 **Version 2.4 – alle Geräte**
 - 🔄 Android, Windows & Mac suchen beim Start und alle 30 Minuten nach Updates – der Hinweis kommt nur, wenn es wirklich eine neuere Version gibt
