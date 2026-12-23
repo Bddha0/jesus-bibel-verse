@@ -6,29 +6,31 @@
 
 <!-- BUILD-HINWEIS -->
 > [!WARNING]
-> ⏳ **iPhone und Mac brauchen noch etwas Wartezeit.** Version 3.0 ist fertig programmiert, aber GitHub hat zurzeit zu wenige freie Mac-Rechner zum Bauen. Es wird immer wieder neu versucht, danach erscheinen die Dateien unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
+> ⏳ **iPhone und Mac brauchen noch etwas Wartezeit.** Version 3.2 ist fertig programmiert, aber GitHub hat zurzeit zu wenige freie Mac-Rechner zum Bauen. Es wird immer wieder neu versucht, danach erscheinen die Dateien unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
 >
 > | Android | Windows | iPhone | Mac |
 > |:---:|:---:|:---:|:---:|
-> | ✅ **3.0 fertig** | ✅ **3.0 fertig** | ⏳ Wartezeit · bis dahin 2.4 | ⏳ Wartezeit · bis dahin 2.4 |
+> | ✅ **3.2 fertig** | ✅ **3.2 fertig** | ⏳ Wartezeit · bis dahin 2.4 | ⏳ Wartezeit · bis dahin 2.4 |
 <!-- /BUILD-HINWEIS -->
 
 <div align="center">
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.0 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.2 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-3.0_folgt-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-3.0_folgt-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-3.2_folgt-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%203.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%203.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-3.2_folgt-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v30-de-widgets.jpg" width="49%" alt="Widgets auf dem Desktop"> <img src="Jesus-Bibel-Verse/bilder/v30-de-heute.jpg" width="49%" alt="Heute">
+<img src="Jesus-Bibel-Verse/bilder/v31-de-titel.jpg" width="100%" alt="Uhr mit Vers, Wetter, Tagesblatt, Spruch und Rang als Widgets">
+
+**🕰 Uhr mit Vers  ·  ⛅ Wetter  ·  📆 Tagesblatt  ·  📖 Bibel  ·  🙏 Gebete  ·  🌱 40 Ränge**
 
 </div>
 
@@ -38,7 +40,7 @@
 
 ## 📋 Inhalt
 
-- [Neu in 3.0](#-neu-in-30)
+- [Neu in 3.1 und 3.2](#-neu-in-31-und-32)
 - [Was die App kann](#-was-die-app-kann)
 - [Bilder](#-bilder)
 - [Installieren](#-installieren)
@@ -48,40 +50,62 @@
 
 ---
 
-## 🆕 Neu in 3.0
+## 🆕 Neu in 3.1 und 3.2
 
-> Alles aus 2.7, 2.8 und 2.9 steckt mit drin.
+### ⛅ Das Wetter – für deinen Ort
 
-### 📌 Widgets auf jeder Plattform
+Wie warm es ist, ob es regnet und was die nächsten Tage kommt. Klein, breit oder hoch: Das Widget ordnet sich der Größe an, die du ihm gibst.
 
-Vers, Kalender, Aufgaben, Rang, Sprüche, Bibel und Bild – für iPhone, Android, Windows und Mac.
+<img src="Jesus-Bibel-Verse/bilder/v31-de-wetter.jpg" width="100%" alt="Wetter-Widget in sechs Größen und Farben">
 
-<img src="Jesus-Bibel-Verse/bilder/skizze-widgets-de.svg" width="100%" alt="Widgets auf jeder Plattform">
+> 📍 **Ort einstellen:** Android, Windows und Mac: *Mehr → Widgets → Wetter → Ort wählen*. iPhone: lange aufs Widget drücken → *Widget bearbeiten*. Die App fragt deinen Standort nicht ab.
 
-### 🎨 Wallpaper-Studio und großes Quiz
+### 🕰 Große Uhr mit Vers und Tagesblatt
 
-Eigene Bilder mit Vers, Farben, Schriften und Emojis – und 731 Fragen von leicht bis schwer.
+Bei jedem Blick auf die Uhr ein Wort aus der Bibel. Das Tagesblatt zeigt nur, was zählt: die Zahl und den Wochentag.
 
-<img src="Jesus-Bibel-Verse/bilder/skizze-studio-de.svg" width="100%" alt="Wallpaper-Studio und großes Quiz">
+<img src="Jesus-Bibel-Verse/bilder/v31-de-uhr.jpg" width="100%" alt="Uhr mit Vers und Tagesblatt">
 
-### 🏅 40 Ränge – vom Suchenden bis zum Propheten
+### 📌 Alle Widgets neu gezeichnet
 
-Jede Tagesaufgabe bringt 60 Senfkörner, alle drei zusammen 200.
+Scharf und lesbar in jeder Größe, in 12 Farben. Der Kalender sagt dazu, woran wir denken – und was morgen kommt.
 
-<img src="Jesus-Bibel-Verse/bilder/weg-de.svg" width="100%" alt="Der Weg der 40 Ränge">
+<img src="Jesus-Bibel-Verse/bilder/v31-de-widgets.jpg" width="100%" alt="Vers, Kalender, Bibel, Aufgaben, Wetter, Rang, Uhr und Spruch als Widgets">
+
+### 📅 Kalenderwochen und 🙏 zehn Gebete am Tag
+
+| Kalenderwoche links neben dem Montag | Die ersten 10 Gebete am Tag zählen |
+|---|---|
+| ![Kalender mit Kalenderwochen](Jesus-Bibel-Verse/bilder/v31-de-kalender.jpg) | ![Beten mit Tageszähler](Jesus-Bibel-Verse/bilder/v31-de-beten.jpg) |
 
 | Bereich | Was ist neu |
 |---|---|
-| 📌 **Widgets** | iPhone 9, Android 8, Windows und Mac 8 eigene Fenster auf dem Desktop |
-| ⌚ **Apple Watch** | Eigene App und 4 Anzeigen fürs Zifferblatt – als eigene Datei, noch nicht auf einer echten Uhr getestet |
-| 🎨 **Wallpaper-Studio** | Farben, Schriften, Emojis, 31 gezeichnete Motive, eigenes Foto · für Handy, Story, Post und PC |
-| ❓ **Großes Quiz** | 731 Fragen, davon 111 schwere |
-| 🏅 **Ränge** | 40 statt 20 · Prophet ab 40.000 Senfkörnern |
-| 💬 **Sprüche** | 504 statt 54, alle mit Quelle |
-| 📖 **Bibel** | Drei neue englische Übersetzungen · Verszählung in deutschen und englischen Bibeln stimmt überall |
-| ✨ **Bibel-KI** | Antwortet schneller, die Stimme beginnt schon beim ersten Satz, unterbrechen jederzeit |
-| 💻 **PC** | Weniger Arbeitsspeicher: alle Widgets teilen sich einen Prozess |
-| 🖼 **Gemälde** | 31 ausgetauscht, neuer Filter *Alte Meister* |
+| ⛅ **Wetter** | Neues Widget für iPhone, Android, Windows und Mac |
+| 🕰 **Uhr mit Vers** | Große Uhr, Datum und der Vers des Tages |
+| 📆 **Tagesblatt** | Zahl und Wochentag, größer auch mit Gedenktag |
+| 📌 **Widgets** | iPhone 12, Android 11, Windows und Mac 11 · jede Größe hat ihren eigenen Aufbau |
+| 🍎 **iPhone** | Widgets auf Deutsch, auf dem Home-Bildschirm klein, mittel und groß |
+| 📅 **Kalender** | Kalenderwochen in der App · Widgets zeigen Gedenktag und morgen |
+| 🙏 **Beten** | Senfkörner gibt es für 10 Gebete am Tag – beten kannst du natürlich so oft du möchtest |
+| 🔄 **Updates** | Update-Suche repariert, mit klarer Meldung statt „Keine Verbindung zu GitHub“ |
+
+<details>
+<summary><b>Das kam mit 3.0</b> – 40 Ränge, Wallpaper-Studio, großes Quiz (zum Aufklappen antippen)</summary>
+
+<br>
+
+<img src="Jesus-Bibel-Verse/bilder/skizze-studio-de.svg" width="100%" alt="Wallpaper-Studio und großes Quiz">
+
+<img src="Jesus-Bibel-Verse/bilder/weg-de.svg" width="100%" alt="Der Weg der 40 Ränge">
+
+- ⌚ **Apple Watch:** eigene App und 4 Anzeigen fürs Zifferblatt – als eigene Datei, noch nicht auf einer echten Uhr getestet
+- 🎨 **Wallpaper-Studio:** Farben, Schriften, Emojis, 31 gezeichnete Motive, eigenes Foto
+- ❓ **Großes Quiz:** 731 Fragen, davon 111 schwere
+- 🏅 **40 Ränge:** Prophet ab 40.000 Senfkörnern
+- 💬 **504 Sprüche** mit Quelle · 📖 **drei neue englische Bibeln**
+- ✨ **Bibel-KI:** schneller, die Stimme beginnt schon beim ersten Satz
+
+</details>
 
 ---
 
@@ -93,14 +117,14 @@ Jede Tagesaufgabe bringt 60 Senfkörner, alle drei zusammen 200.
 | 📖 | **Bibel** | Übersetzungen: 7 offline, 2 online · Suche nach Wörtern und Stellen · Vorlesen |
 | ✨ | **Bibel-KI** | Fragen zur Bibel, zum Glauben oder zu deinen Sorgen – tippen oder sprechen, mit Bibelstellen |
 | 〰 | **Gespräch** | Freihändiges Gespräch mit der Bibel-KI, wie ein Anruf |
-| 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen |
-| 📅 | **Kalender** | Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
+| 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
+| 📅 | **Kalender** | Kalenderwochen, Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
 | 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz, großes Quiz mit 731 Fragen, 9 Spiele, Belohnungen |
 | 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
 | 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
 | 🎨 | **Studio** | Eigene Wallpaper mit Vers, Schriften, Farben, Emojis und eigenem Foto |
-| 📌 | **Widgets** | iPhone: Sperr- und Home-Bildschirm · Android: Startbildschirm · Windows/Mac: eigene Fenster · Apple Watch: Zifferblatt |
+| 📌 | **Widgets** | Uhr mit Vers, Wetter, Tagesblatt, Kalender, Vers, Aufgaben, Rang, Sprüche, Bibel, Bild · iPhone: Sperr- und Home-Bildschirm · Android: Startbildschirm · Windows/Mac: eigene Fenster · Apple Watch: Zifferblatt |
 
 ### 📖 Bibel – 9 Übersetzungen
 
@@ -125,19 +149,19 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 | Heute | Kalender mit Kirchengeschichte |
 |---|---|
-| ![Heute](Jesus-Bibel-Verse/bilder/v30-de-heute.jpg) | ![Kalender](Jesus-Bibel-Verse/bilder/v30-de-kalender.jpg) |
+| ![Heute](Jesus-Bibel-Verse/bilder/v30-de-heute.jpg) | ![Kalender](Jesus-Bibel-Verse/bilder/v31-de-kalender.jpg) |
 | **Beten** | **Wachsen** |
-| ![Beten](Jesus-Bibel-Verse/bilder/v30-de-beten.jpg) | ![Wachsen](Jesus-Bibel-Verse/bilder/v30-de-wachsen.jpg) |
+| ![Beten](Jesus-Bibel-Verse/bilder/v31-de-beten.jpg) | ![Wachsen](Jesus-Bibel-Verse/bilder/v30-de-wachsen.jpg) |
 | **Wallpaper-Studio** | **Wallpaper** |
 | ![Wallpaper-Studio](Jesus-Bibel-Verse/bilder/v30-de-studio.jpg) | ![Wallpaper](Jesus-Bibel-Verse/bilder/v30-de-wallpaper.jpg) |
-| **Bibel-KI & Stimme** | **Widgets auf dem Desktop** |
-| ![Stimme](Jesus-Bibel-Verse/bilder/v30-de-stimme.jpg) | ![Widgets](Jesus-Bibel-Verse/bilder/v30-de-widgets.jpg) |
+| **Bibel-KI & Stimme** | **Widgets** |
+| ![Stimme](Jesus-Bibel-Verse/bilder/v30-de-stimme.jpg) | ![Widgets](Jesus-Bibel-Verse/bilder/v31-de-widgets.jpg) |
 
 **Einige der 109 Gemälde**
 
 <table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/250px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" height="210" alt="Christus im Sturm · Rembrandt"><br><sub>Christus im Sturm · Rembrandt</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/250px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg" height="210" alt="Die Verklärung · Raffael"><br><sub>Die Verklärung · Raffael</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg/250px-Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg" height="210" alt="Die Auferstehung · Murillo"><br><sub>Die Auferstehung · Murillo</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg/250px-William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg" height="210" alt="Lied der Engel · Bouguereau"><br><sub>Lied der Engel · Bouguereau</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hoffman-ChristAndTheRichYoungRuler.jpg/250px-Hoffman-ChristAndTheRichYoungRuler.jpg" height="210" alt="Jesus und der reiche Jüngling · Heinrich Hofmann"><br><sub>Jesus und der reiche Jüngling · Heinrich Hofmann</sub></td></tr></table>
 
-<sub>Bilder aus der Windows-Version – Android, Mac und iPhone sehen sehr ähnlich aus.</sub>
+<sub>Bilder aus der Windows-Version, Wetterwerte und Orte sind Beispiele – Android, Mac und iPhone sehen sehr ähnlich aus.</sub>
 
 ---
 
@@ -153,12 +177,12 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v3.0.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v3.2.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v3.0.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v3.2.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -166,7 +190,7 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 1. Die `.dmg`-Datei herunterladen, öffnen und die App in **Programme** ziehen.
 2. Beim ersten Start: *Systemeinstellungen → Datenschutz & Sicherheit* → **Dennoch öffnen** (nur einmal).
 
-> 🔄 **Updates:** Android, Windows und Mac prüfen beim Start und alle 30 Minuten und installieren neue Versionen selbst (*Mehr → Nach Updates suchen*). Die iPhone-App schickt ab Version 2.6 eine Mitteilung.
+> 🔄 **Updates:** Android, Windows und Mac suchen von selbst nach neuen Versionen und installieren sie (*Mehr → Nach Updates suchen*). Die iPhone-App schickt ab Version 2.6 eine Mitteilung.
 
 ---
 
@@ -174,6 +198,7 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 - **Kein Konto, kein Tracking.** Dein Fortschritt bleibt auf deinem Gerät.
 - **Bibel-KI** (Google Gemini) und **Stimme** (Microsoft Azure Speech) bekommen nur, was du fragst. Gespräche werden nicht gespeichert – der Verlauf verschwindet beim Schließen der App.
+- **Wetter:** Daten von [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Übertragen werden nur der gewählte Ort und wie bei jeder Internetseite deine IP-Adresse – nie dein Standort.
 - **Keine Schlüssel im Code.** API-Schlüssel liegen als geschützte GitHub-Secrets vor und werden nur beim Bauen eingefügt.
 - **Gemeinfreie Inhalte:** Bibeltexte (Luther 1912, Elberfelder 1905, Schlachter 1951, KJV, World English Bible, American Standard 1901, Darby 1889), Gebete (Bibel, Martin Luther, Augustinus, Teresa von Ávila, Dietrich Bonhoeffer …) und Gemälde (Wikimedia Commons).
 - Die Bibel-KI kann Fehler machen – bitte die Bibelstellen nachlesen.
@@ -196,6 +221,10 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**3.2** – Kleine Korrekturen am Wetter-Widget und an einem Verstext
+
+**3.1** – Wetter-Widget · Uhr mit Vers · Tagesblatt · alle Widgets neu gezeichnet · iPhone-Widgets auf Deutsch · Kalenderwochen · 10 Gebete am Tag zählen · Update-Suche repariert
 
 **3.0** – Widgets auf jeder Plattform · Apple-Watch-App · Wallpaper-Studio · 731 Quizfragen · 40 Ränge · 504 Sprüche · drei neue englische Bibeln · schnellere Bibel-KI · weniger Arbeitsspeicher am PC (enthält 2.7 bis 2.9)
 
