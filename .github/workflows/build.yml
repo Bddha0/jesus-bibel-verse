@@ -2,9 +2,9 @@ name: iPhone-App bauen
 
 on:
   workflow_dispatch:
-  # Neuer Versuch in der Nacht, falls GitHub tagsüber keinen freien Mac hatte (03:17 und 06:17 deutsche Zeit)
+  # Jede Stunde neu versuchen, solange die IPA der neuesten Version noch fehlt (GitHub hat oft keinen freien Mac)
   schedule:
-    - cron: '17 2,5 * * *'
+    - cron: '17 * * * *'
   push:
     branches: [ main ]
     paths-ignore: [ 'Android-Windows*.zip', 'docs/**', 'README.md', '.github/workflows/platforms.yml' ]
@@ -12,6 +12,11 @@ on:
 permissions:
   contents: write
   actions: write
+
+# Immer nur ein iPhone-Build gleichzeitig – neue Versuche warten statt sich zu stapeln
+concurrency:
+  group: iphone-build
+  cancel-in-progress: false
 
 jobs:
   check:
