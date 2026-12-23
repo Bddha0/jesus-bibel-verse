@@ -42,6 +42,7 @@
 ## 📋 Contents
 
 - [What's new in 3.1 and 3.2](#-whats-new-in-31-and-32)
+- [Everything new since 2.4](#-everything-new-since-24)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Install](#-install)
@@ -90,23 +91,28 @@ Sharp and readable at any size, in 12 colors. The calendar also tells you what w
 | 🙏 **Pray** | Mustard seeds for 10 prayers a day – pray as often as you like, of course |
 | 🔄 **Updates** | Update check repaired, with a clear message instead of “No connection to GitHub” |
 
-<details>
-<summary><b>What came with 3.0</b> – 40 ranks, wallpaper studio, big quiz (tap to open)</summary>
+---
 
-<br>
+## 🚀 Everything new since 2.4
+
+iPhone and Mac jump straight from 2.4 to 3.2. This is what has been added since:
+
+| Area | New since 2.4 |
+|---|---|
+| 📌 **Widgets** | Clock with verse, weather, day sheet, calendar, tasks, rank, quotes, Bible and picture – on every platform |
+| ✨ **Bible AI** | Talk like on a phone call, natural voices, much faster answers, interrupt at any time |
+| 📖 **Bible** | 3 new English Bibles, tap a reference and keep reading |
+| 🙏 **Pray** | Finish prayers with *Amen 🙏*, 10 a day earn mustard seeds |
+| 🌱 **Grow** | 40 ranks from seeker to prophet, new games and rewards |
+| ❓ **Quiz** | Big quiz with 731 questions, prophet quiz with 253 questions, a new daily quiz every day |
+| 📅 **Calendar** | 55 days of church history, week numbers |
+| 🎨 **Wallpapers** | Studio for your own pictures with verses, 109 paintings – including Rembrandt, Raphael and Caravaggio |
+| 💬 **Quotes** | 504 quotes with sources, to copy and share |
+| ⚙️ **Also** | Fully in English and German, more colors and app icons, less memory on PC, a notice when a new version is out |
 
 <img src="bilder/skizze-studio-en.svg" width="100%" alt="Wallpaper studio and big quiz">
 
 <img src="bilder/weg-en.svg" width="100%" alt="The path of the 40 ranks">
-
-- ⌚ **Apple Watch:** its own app and 4 watch face complications – as a separate file, not yet tested on a real watch
-- 🎨 **Wallpaper studio:** colors, fonts, emojis, 31 drawn designs, your own photo
-- ❓ **Big quiz:** 731 questions, 111 of them hard
-- 🏅 **40 ranks:** prophet at 40,000 mustard seeds
-- 💬 **504 quotes** with sources · 📖 **three new English Bibles**
-- ✨ **Bible AI:** faster, the voice starts with the first sentence
-
-</details>
 
 ---
 
