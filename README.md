@@ -1,3 +1,12 @@
+<!-- BUILD-HINWEIS -->
+> [!WARNING]
+> **iPhone (IPA) and Mac (DMG): version 2.6 is delayed.** GitHub currently has too few free Mac machines, so these two builds keep getting cancelled. They are retried automatically and will appear under [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
+>
+> | Android | Windows | iPhone | Mac |
+> |:---:|:---:|:---:|:---:|
+> | ✅ **2.6** | ✅ **2.6** | ⏳ 2.6 coming · 2.4 until then | ⏳ 2.6 coming · 2.4 until then |
+<!-- /BUILD-HINWEIS -->
+
 <div align="center">
 
 **🇬🇧 English** · [🇩🇪 Deutsch](README.de.md)
@@ -9,13 +18,13 @@
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%202.6-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-2.6_coming-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%202.6-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%202.6-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%202.6-999999?style=for-the-badge&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-2.6_coming-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-![Talk with the Bible AI, 100 paintings as wallpapers, Bible AI & voice settings](docs/screens/v26-hero.jpg)
+<img src="docs/screens/v26-call.jpg" width="49%" alt="Talk with the Bible AI"> <img src="docs/screens/v26-heute.jpg" width="49%" alt="Today page">
 
 </div>
 
@@ -40,7 +49,7 @@
 <table>
 <tr>
 <td width="50%"><img src="docs/screens/v26-call.jpg" alt="Talk with the Bible AI"><br><b>〰 Talk with the Bible AI – like a phone call</b><br><sub>Full screen, hands-free: just speak, the AI answers with a natural voice. Pause, stop, mute or type at any time.</sub></td>
-<td width="50%"><img src="docs/screens/v26-wallpaper.jpg" alt="100 paintings"><br><b>🖼 100 new wallpapers</b><br><sub>Public-domain paintings by James Tissot, Carl Bloch and Gustave Doré – filter by artist and save them with the verse of the day.</sub></td>
+<td width="50%"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bloch-SermonOnTheMount.jpg/250px-Bloch-SermonOnTheMount.jpg" width="49%" alt="Sermon on the Mount"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/The_Shepherds_and_the_Angel.jpg/250px-The_Shepherds_and_the_Angel.jpg" width="49%" alt="The Shepherds and the Angel"><br><b>🖼 100 new wallpapers</b><br><sub>Public-domain paintings by James Tissot, Carl Bloch and Gustave Doré – filter by artist and save them with the verse of the day.</sub></td>
 </tr>
 <tr>
 <td><img src="docs/screens/v26-beten.jpg" alt="Prayer"><br><b>🙏 Finish every prayer with “Amen 🙏”</b><br><sub>+5 mustard seeds per prayer. Core prayers now have arrows, and every Bible source opens directly in the app.</sub></td>
@@ -101,8 +110,12 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 | Today | Calendar with church history |
 |---|---|
 | ![Today](docs/screens/v26-heute.jpg) | ![Calendar](docs/screens/v26-kalender.jpg) |
-| **Bible AI & voice** | **Conversation (German)** |
-| ![Voice settings](docs/screens/v26-voice.jpg) | ![Conversation](docs/screens/v25-gespraech.jpg) |
+| **Bible AI & voice** | **Pray** |
+| ![Voice settings](docs/screens/v26-voice.jpg) | ![Pray](docs/screens/v26-beten.jpg) |
+
+**A few of the 109 paintings**
+
+<table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/TheResurrectionOfChrist.jpg/250px-TheResurrectionOfChrist.jpg" height="230" alt="Resurrection · Carl Bloch"><br><sub>Resurrection · Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/RaisingofLazarusBloch.jpg/250px-RaisingofLazarusBloch.jpg" height="230" alt="The Raising of Lazarus · Carl Bloch"><br><sub>The Raising of Lazarus · Carl Bloch</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Brooklyn_Museum_-_The_Baptism_of_Jesus_%28Bapt%C3%AAme_de_J%C3%A9sus%29_-_James_Tissot_-_overall.jpg/250px-Brooklyn_Museum_-_The_Baptism_of_Jesus_%28Bapt%C3%AAme_de_J%C3%A9sus%29_-_James_Tissot_-_overall.jpg" height="230" alt="The Baptism of Jesus · James Tissot"><br><sub>The Baptism of Jesus · James Tissot</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/DoreJesusSeaGalilee.jpg/250px-DoreJesusSeaGalilee.jpg" height="230" alt="Jesus at the Sea of Galilee · Gustave Doré"><br><sub>Jesus at the Sea of Galilee · Gustave Doré</sub></td></tr></table>
 
 <sub>Screenshots from the Windows version – Android, Mac and iPhone look very similar.</sub>
 
@@ -130,10 +143,10 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 **Mac (Intel and Apple silicon)**
 
-1. Download `Jesus-Bibel-Verse-macOS-v2.6.dmg`, open it and drag the app into **Applications**.
+1. Download the `.dmg` file, open it and drag the app into **Applications**.
 2. On first launch: *System Settings → Privacy & Security* → **Open Anyway** (only once).
 
-> 🔄 **Updates:** Android, Windows and Mac check for updates at start and every 30 minutes and install them for you (*More → Check for updates*). The iPhone app shows a notification.
+> 🔄 **Updates:** Android, Windows and Mac check for updates at start and every 30 minutes and install them for you (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
 
 ---
 
@@ -167,16 +180,6 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 **2.6** – Talk like a call · 100 paintings · 20 new colors, 12 icons, 12 candles · *Amen 🙏* to finish prayers · tappable sources · copy quotes · new rewards for games and the prophet quiz · slower ranks · system language · iPhone update notification · voice via Azure Speech only
 
 **2.5** – Natural Azure voices · new conversation design · *Appearance* and *Bible AI & voice* as separate pages · calendar with church history · prophet quiz with 253 questions · new daily quiz every day · 2 new games · fully English
-
-**2.4** – Faster update checks on Android, Windows & Mac
-
-**2.3** – Faster voice, half the voice credits · correct version number on iPhone
-
-**2.2** – Conversation mode · free voices
-
-**2.1** – Floating Bible AI button · real voices · speak instead of type · prophet quiz
-
-**2.0** – Quiz with minus points · faster releases
 
 <div align="center">
 
