@@ -4,14 +4,15 @@
 
 </div>
 
-<!-- BUILD-HINWEIS -->
-> [!NOTE]
-> 🎉 **Version 3.2 ist für alle Geräte fertig gebaut.** Die Dateien für iPhone und Mac werden noch hochgeladen. Bis sie unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest) stehen, findest du dort für beide Version 2.4.
+> [!TIP]
+> ### 🎉 OUT NOW – Version 3.2 ist da!
+> **Ab sofort für iPhone, Android, Windows und Mac.** Mit Wetter-Widget, großer Uhr mit Vers und komplett neuen Widgets.
 >
-> | Android | Windows | iPhone | Mac |
+> | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | ✅ **3.2 fertig** | ✅ **3.2 fertig** | ⬆️ **3.2 kommt gleich** | ⬆️ **3.2 kommt gleich** |
-<!-- /BUILD-HINWEIS -->
+> | [⬇️ 3.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.apk) | [⬇️ 3.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-Windows-Setup-v3.2.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
+>
+> **Du hast noch eine ältere Version?** Android, Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
 <div align="center">
 
@@ -22,10 +23,10 @@
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-3.2_folgt-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%203.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%203.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%203.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-3.2_folgt-999999?style=for-the-badge&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%203.2-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 <img src="Jesus-Bibel-Verse/bilder/v31-de-titel.jpg" width="100%" alt="Uhr mit Vers, Wetter, Tagesblatt, Spruch und Rang als Widgets">
