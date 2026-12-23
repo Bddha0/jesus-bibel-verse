@@ -280,7 +280,7 @@ html[data-glass="0"] #nav, html[data-glass="0"] .sheet-card { background: var(--
 #widget .w-item small { display: block; color: var(--muted); font-size: .8em; }
 #widget .w-verses { font-family: var(--bible-font, var(--serif)); font-size: .92em; line-height: 1.55; }
 #widget .w-verses sup { color: var(--gold); font-size: .65em; margin-right: 3px; }
-#widget .w-cal { display: grid; grid-template-columns: .8fr repeat(7, 1fr); gap: 2px; text-align: center; font-size: .74em; }
+#widget .w-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: .74em; }
 #widget .w-cal span { padding: 4px 0; border-radius: 7px; position: relative; }
 #widget .w-cal .h { color: var(--muted); font-size: .9em; }
 #widget .w-cal .t { background: var(--gold); color: var(--on-gold); font-weight: 700; }

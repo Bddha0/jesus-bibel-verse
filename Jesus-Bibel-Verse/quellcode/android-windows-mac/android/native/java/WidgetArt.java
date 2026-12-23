@@ -91,6 +91,7 @@ final class WidgetArt {
             case "tasks": tasks(day.optJSONArray("t"), d.optJSONObject("done"), today, en); break;
             case "calendar": calendar(d.optJSONObject("cal"), d.optJSONObject("ci"), now, day.optString("z"), en); break;
             case "day": sheet(d.optJSONObject("cal"), d.optJSONObject("ci"), now, day.optString("z"), en); break;
+            case "weather": weather(d.optJSONObject("w"), now, en); break;
             case "clock": { String[] s = pair(day.optJSONArray("v")); clock(s[0], s[1], now, en); break; }
             case "picture": { String[] s = pair(day.optJSONArray("v")); picture(s[0], s[1]); break; }
             default: { String[] s = pair(day.optJSONArray("v")); body(en ? "Verse of the day" : "Vers des Tages", s[0], s[1]); }
@@ -253,11 +254,11 @@ final class WidgetArt {
             float gw = clamp(Math.min(w * 0.56f, in * 1.35f), 190, 460), lw = max - gw - 16, b = clamp(Math.min(lw * 0.5f, in * 0.38f), 40, 96);
             float y = title(fmt("EEEE", lo, now), pad, lw);
             font(b, text, true, true); c.drawText(num, pad - b * 0.04f, y + b * 0.92f, p); y += b * 1.08f;
-            float s = clamp(in * 0.085f, 13, 18); font(s, alpha(text, 0.85f), false, false); c.drawText(fit(fmt("LLLL", lo, now) + " · " + kw(now, en), lw), pad, y + s, p); y += s * 1.7f;
+            float s = clamp(in * 0.085f, 13, 18); font(s, alpha(text, 0.85f), false, false); c.drawText(fit(fmt("LLLL yyyy", lo, now), lw), pad, y + s, p); y += s * 1.7f;
             agenda(ev, info, now, line, why, en, pad, y, lw, h - pad, s);
             month(ev, now, en, w - pad - gw, pad, gw, in);
         } else if (max >= 145 && in >= 140) { // Monat
-            float y = titleWeek(fmt(max < 190 ? "LLLL" : "LLLL yyyy", lo, now), now, en, max) + 3, fs = clamp(ts, 12.5f, 16), rest = h - pad - y;
+            float y = title(fmt("LLLL yyyy", lo, now), pad, max) + 3, fs = clamp(ts, 12.5f, 16), rest = h - pad - y;
             int rows = rows(now) + 1; float grid = rows * max / 7 * 1.02f, want = rest - rows * 17 >= fs * 5.6f ? fs * 5.6f : rest - rows * 17 >= fs * 3f ? fs * 3f : rest - rows * 17 >= fs * 1.6f ? fs * 1.6f : 0, gh = Math.min(rest - want, grid);
             month(ev, now, en, pad, y, max, gh); y += gh;
             if (h - pad - y >= fs * 2.8f) agenda(ev, info, now, line, why, en, pad, y + fs * 0.5f, max, h - pad, fs);
@@ -265,7 +266,7 @@ final class WidgetArt {
         } else if (w >= 215 && in >= 34) { // flach: heute + diese Woche
             float fs = clamp(in * 0.16f, 12.5f, 15); boolean foot = in >= 62, foot2 = in >= 84 && !why.isEmpty(); float up = in - (foot2 ? fs * 2.85f : foot ? fs * 1.6f : 0);
             float b = clamp(up * 0.72f, 26, 58), s = clamp(up * 0.2f, 11.5f, 15);
-            font(b, accent, true, true); float nw = p.measureText(num); String mo = in >= 62 ? kw(now, en) : fmt("LLL", lo, now); font(s, alpha(text, 0.85f), false, false); float lw = Math.max(nw, p.measureText(mo));
+            font(b, accent, true, true); float nw = p.measureText(num); String mo = fmt("LLL", lo, now).replace(".", ""); font(s, alpha(text, 0.85f), false, false); float lw = Math.max(nw, p.measureText(mo));
             boolean two = up >= b * 0.74f + s * 1.3f; float bh = b * 0.74f + (two ? s * 1.3f : 0), y = pad + (up - bh) / 2;
             font(b, accent, true, true); c.drawText(num, pad + (lw - nw) / 2, y + b * 0.74f, p);
             if (two) { font(s, alpha(text, 0.85f), false, false); c.drawText(mo, pad + (lw - p.measureText(mo)) / 2, y + b * 0.74f + s * 1.2f, p); }
@@ -288,7 +289,7 @@ final class WidgetArt {
             if (in >= 125) { font(s, accent, false, true); l = wrap(one, max); n = Math.min(in >= 150 ? 3 : 2, l.size()); bot -= n * s * 1.25f + 2; }
             float b = clamp(Math.min((bot - y) / 0.84f, max * 0.75f), 24, 110); font(b, text, true, true); c.drawText(num, (w - p.measureText(num)) / 2, (y + bot) / 2 + b * 0.36f, p);
             y = bot;
-            if (mo) { font(s, alpha(text, 0.85f), false, false); String m = fmt("LLLL", lo, now) + " · " + kw(now, en); if (p.measureText(m) > max) m = fmt("LLL", lo, now).replace(".", "") + " · " + kw(now, en); m = fit(m, max); c.drawText(m, (w - p.measureText(m)) / 2, y + s, p); y += s * 1.4f; }
+            if (mo) { font(s, alpha(text, 0.85f), false, false); String m = fit(fmt(max >= 105 ? "LLLL yyyy" : "LLLL", lo, now), max); c.drawText(m, (w - p.measureText(m)) / 2, y + s, p); y += s * 1.4f; }
             for (int i = 0; i < n; i++) { font(s, accent, false, true); String z = i == n - 1 && l.size() > n ? fit(l.get(i) + " …", max) : fit(l.get(i), max); c.drawText(z, (w - p.measureText(z)) / 2, y + s * 0.86f, p); y += s * 1.25f; }
         }
     }
@@ -320,14 +321,6 @@ final class WidgetArt {
             next = !n.isEmpty();
         }
     }
-    /** Kalenderwoche nach ISO (Montag bis Sonntag, wie in Deutschland üblich). */
-    static int week(Calendar d) { Calendar k = Calendar.getInstance(); k.clear(); k.setFirstDayOfWeek(Calendar.MONDAY); k.setMinimalDaysInFirstWeek(4); k.set(d.get(Calendar.YEAR), d.get(Calendar.MONTH), d.get(Calendar.DAY_OF_MONTH)); return k.get(Calendar.WEEK_OF_YEAR); }
-    private static String kw(Calendar d, boolean en) { return (en ? "Week " : "KW ") + week(d); }
-    private float titleWeek(String t, Calendar now, boolean en, float max) {
-        String k = kw(now, en); font(ts, alpha(text, 0.8f), false, true); float kwW = p.measureText(k);
-        c.drawText(k, w - pad - kwW, pad + ts * 0.85f, p);
-        return title(t, pad, max - kwW - 8);
-    }
     private static int offset(Calendar now) { Calendar f = (Calendar) now.clone(); f.set(Calendar.DAY_OF_MONTH, 1); return (f.get(Calendar.DAY_OF_WEEK) + 5) % 7; }
     private static int rows(Calendar now) { return (offset(now) + now.getActualMaximum(Calendar.DAY_OF_MONTH) + 6) / 7; }
 
@@ -341,12 +334,7 @@ final class WidgetArt {
     private void month(JSONObject ev, Calendar now, boolean en, float x, float y, float gw, float gh) {
         Calendar f = (Calendar) now.clone(); f.set(Calendar.DAY_OF_MONTH, 1);
         int off = offset(now), n = now.getActualMaximum(Calendar.DAY_OF_MONTH), today = now.get(Calendar.DAY_OF_MONTH);
-        boolean weeks = gw >= 200; float kwW = weeks ? gw * 0.1f : 0, cw = (gw - kwW) / 7, rh = gh / (rows(now) + 1), s = clamp(Math.min(rh * 0.66f, cw * 0.56f), 9, 22), r = Math.min(Math.min(rh, cw) * 0.5f, s * 0.95f), ks = clamp(s * 0.7f, 9.5f, 13); x += kwW;
-        if (weeks) { // Kalenderwochen links, die aktuelle hervorgehoben
-            font(ks, alpha(text, 0.5f), false, false); c.drawText(en ? "Wk" : "KW", x - kwW, y + rh * 0.5f + ks * 0.36f, p);
-            Calendar k = (Calendar) f.clone(); int cur = week(now);
-            for (int i = 0; i < rows(now); i++) { int z = week(k); font(ks, z == cur ? accent : alpha(text, 0.5f), false, z == cur); c.drawText(String.valueOf(z), x - kwW, y + rh * (i + 1.5f) + ks * 0.36f, p); k.add(Calendar.DAY_OF_MONTH, 7); }
-        }
+        float cw = gw / 7, rh = gh / (rows(now) + 1), s = clamp(Math.min(rh * 0.66f, cw * 0.56f), 9, 22), r = Math.min(Math.min(rh, cw) * 0.5f, s * 0.95f);
         for (int i = 0; i < 7; i++) { font(Math.max(10, s * 0.8f), alpha(text, 0.62f), false, true); center(DAYS[en ? 1 : 0][i], x + cw * (i + 0.5f), y + rh * 0.5f, s * 0.8f); }
         for (int d = 1; d <= n; d++) { int k = off + d - 1; f.set(Calendar.DAY_OF_MONTH, d); dayCell(String.valueOf(d), x + cw * (k % 7 + 0.5f), y + rh * (k / 7 + 1.5f), s, r, d == today, ev != null && ev.has(key(f))); }
     }
@@ -361,7 +349,7 @@ final class WidgetArt {
         }
     }
 
-    // ---------- Tagesblatt: Zahl, Wochentag, KW ----------
+    // ---------- Tagesblatt: Zahl und Wochentag ----------
 
     private void sheet(JSONObject ev, JSONObject info, Calendar now, String season, boolean en) {
         Locale lo = en ? Locale.US : Locale.GERMANY; String num = String.valueOf(now.get(Calendar.DAY_OF_MONTH)), e = nextName(ev, now), why = e.isEmpty() || info == null ? "" : info.optString(key(now), "");
@@ -369,10 +357,10 @@ final class WidgetArt {
         // farbiger Streifen wie bei einem Abreißkalender
         p.setStyle(Paint.Style.FILL); p.setColor(accent); p.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_ATOP)); c.drawRect(new RectF(0, 0, w, band), p); p.setXfermode(null);
         float s = clamp(band * 0.56f, 11.5f, 24); font(s, onAccent(), false, true); String wd = fmt("EEEE", lo, now); if (p.measureText(wd) > pw - 12 && !side) wd = fmt("EEE", lo, now).replace(".", "");
-        if (side) { c.drawText(wd, pad, band / 2 + s * 0.36f, p); String k = kw(now, en); c.drawText(k, w - pad - p.measureText(k), band / 2 + s * 0.36f, p); } else center(wd, w / 2, band / 2, s);
+        if (side) { c.drawText(wd, pad, band / 2 + s * 0.36f, p); } else center(wd, w / 2, band / 2, s);
         float f = clamp((h - band) * 0.15f, 11.5f, 20); boolean foot = h - band >= 58; float bot = h - (foot ? f * 1.9f : 4), b = clamp(Math.min((bot - band) * 1.02f, pw * 0.72f), 24, 220);
         font(b, text, true, true); center(num, pw / 2, (band + bot) / 2, b);
-        font(f, alpha(text, 0.85f), false, true); String m = side ? fmt("LLLL", lo, now) : fmt("LLLL", lo, now) + " · " + kw(now, en); if (p.measureText(m) > pw - 12) m = side ? fmt("LLL", lo, now) : fmt("LLL", lo, now).replace(".", "") + " · " + kw(now, en);
+        font(f, alpha(text, 0.85f), false, true); String m = fmt("LLLL", lo, now); if (p.measureText(m) > pw - 12) m = fmt("LLL", lo, now).replace(".", "");
         if (foot) center(fit(m, pw - 8), pw / 2, h - f * 1.15f, f);
         if (side) { float q = clamp(Math.min(h * 0.12f, w * 0.05f), 12.5f, 18), top = band + q * 0.7f; agenda(ev, info, now, e.isEmpty() ? season : e, why, en, pw + 4, top, w - pw - 4 - pad, h - pad * 0.7f, q); }
     }
@@ -391,7 +379,7 @@ final class WidgetArt {
         Locale lo = en ? Locale.US : Locale.GERMANY; float[] b = clockBox(w, h); boolean side = b[4] > 0; float cx = (b[0] + b[1]) / 2, bw = b[1] - b[0] - (side ? 0 : 2 * pad), ds = b[5], y = b[2];
         if (h >= 62) {
             String[] f = en ? new String[] {"EEEE, MMMM d", "EEE, MMM d"} : new String[] {"EEEE, d. MMMM", "EEE, d. MMM"}; font(ds, accent, false, true);
-            String t = fmt(f[0], lo, now) + "  ·  " + kw(now, en); while (p.measureText(t) > bw && ds > 12) { ds -= 0.5f; font(ds, accent, false, true); } if (p.measureText(t) > bw) t = fmt(f[0], lo, now); if (p.measureText(t) > bw) t = fmt(f[1], lo, now); while (p.measureText(t) > bw && ds > 10.5f) { ds -= 0.5f; font(ds, accent, false, true); }
+            String t = fmt(f[0], lo, now); while (p.measureText(t) > bw && ds > 12) { ds -= 0.5f; font(ds, accent, false, true); } if (p.measureText(t) > bw) t = fmt(f[1], lo, now); while (p.measureText(t) > bw && ds > 10.5f) { ds -= 0.5f; font(ds, accent, false, true); }
             c.drawText(fit(t, bw), cx - Math.min(bw, p.measureText(t)) / 2, y + b[5] * 1.45f, p); y += b[5] * 1.55f;
         }
         float x = side ? b[1] + pad : pad, max = w - pad - x, y0 = side ? pad : y + b[5] * 0.75f, y1 = h - pad, rs = clamp(ts, 12, 15), lead = 1.3f, size = clamp(Math.min(w * 0.075f, h * 0.1f), 14, 28);
@@ -401,6 +389,61 @@ final class WidgetArt {
         int n = Math.max(1, (int) ((end - y0 - size) / (size * lead)) + 1), z = Math.min(n, l.size()); float need = (z - 1) * size * lead + size, yy = y0 + Math.max(0, (end - y0 - need) / 2);
         for (int i = 0; i < z; i++) { String q = i == n - 1 && l.size() > n ? fit(l.get(i) + " …", max) : l.get(i); c.drawText(q, side ? x : (w - p.measureText(q)) / 2, yy + size * 0.86f + i * size * lead, p); }
         if (src) { font(rs, alpha(text, 0.82f), false, false); String q = fit(ref, max); c.drawText(q, side ? x : (w - p.measureText(q)) / 2, h - pad - rs * 0.12f, p); }
+    }
+
+    // ---------- Wetter ----------
+
+    /** Wetterzeichen und Name zum WMO-Code. */
+    static String[] sky(int k, boolean day, boolean en) {
+        if (k == 0) return new String[] {day ? "☀️" : "🌙", en ? "Clear" : "Klar"};
+        if (k == 1) return new String[] {day ? "🌤️" : "🌙", en ? "Mostly clear" : "Meist klar"};
+        if (k == 2) return new String[] {day ? "⛅" : "☁️", en ? "Partly cloudy" : "Teils bewölkt"};
+        if (k == 3) return new String[] {"☁️", en ? "Overcast" : "Bedeckt"};
+        if (k == 45 || k == 48) return new String[] {"🌫️", en ? "Fog" : "Nebel"};
+        if (k >= 51 && k <= 57) return new String[] {"🌦️", en ? "Drizzle" : "Nieselregen"};
+        if (k >= 61 && k <= 67) return new String[] {"🌧️", en ? "Rain" : "Regen"};
+        if (k >= 71 && k <= 77) return new String[] {"🌨️", en ? "Snow" : "Schnee"};
+        if (k >= 80 && k <= 82) return new String[] {"🌧️", en ? "Showers" : "Schauer"};
+        if (k == 85 || k == 86) return new String[] {"🌨️", en ? "Snow showers" : "Schneeschauer"};
+        if (k >= 95) return new String[] {"⛈️", en ? "Thunderstorm" : "Gewitter"};
+        return new String[] {"☁️", ""};
+    }
+    private static String deg(double t) { long r = Math.round(t); return (r == 0 ? 0 : r) + "°"; }
+    private void weather(JSONObject x, Calendar now, boolean en) {
+        JSONArray days = x == null ? null : x.optJSONArray("d"); float max = w - 2 * pad, in = h - 2 * pad;
+        if (days == null || !x.has("t")) { body(en ? "Weather" : "Wetter", x != null && x.has("city") ? (en ? "Loading the weather for " : "Wetter wird geladen für ") + x.optString("city") + " …" : en ? "Tap and choose your city in the app." : "Antippen und in der App deinen Ort wählen.", ""); return; }
+        int from = 0; String today = key(now); while (from < days.length() - 1 && days.optJSONObject(from).optString("d").compareTo(today) < 0) from++;
+        JSONObject t0 = days.optJSONObject(from); boolean old = now.getTimeInMillis() - x.optLong("at") > 6 * 3600000L; int rain = t0.optInt("r", -1);
+        String[] sk = old ? sky(t0.optInt("c"), true, en) : sky(x.optInt("c"), x.optInt("day", 1) == 1, en); String temp = old ? deg(t0.optDouble("hi")) : deg(x.optDouble("t")), hl = deg(t0.optDouble("hi")) + " / " + deg(t0.optDouble("lo"));
+        int left = days.length() - from; float fs = clamp(ts, 12, 16);
+        boolean list = in >= 200 && left > 2, strip = !list && in >= 128 && w >= 200 && left > 2, side = !list && !strip && w >= 235 && left > 2;
+        float headH = list ? clamp(in * 0.36f, 84, 130) : strip ? in * 0.5f : in, headW = side ? max * 0.46f : max;
+        // Kopf: Ort, Temperatur, Zeichen
+        float y = pad; boolean name = headH >= 58; if (name) y = title(x.optString("city"), pad, headW) + 2;
+        float room = pad + headH - y, foot = room >= 62 ? fs * 1.35f * (list || strip || room < 88 ? 1 : 2) : 0, b = clamp(Math.min((room - foot) * 0.98f, headW * 0.42f), 22, 92), cy = y + (room - foot) / 2;
+        font(b, text, false, true); c.drawText(temp, pad, cy + b * 0.36f, p); float tw = p.measureText(temp), e = Math.min(b * 0.86f, headW - tw - 8);
+        if (e >= 16) { font(e, text, false, false); c.drawText(sk[0], pad + headW - p.measureText(sk[0]), cy + e * 0.36f, p); }
+        if (foot > 0) {
+            font(fs, alpha(text, 0.92f), false, false); String rn = rain >= 20 ? "  ·  ☔ " + rain + " %" : "", ln = sk[1] + "  ·  " + hl;
+            if (foot < fs * 2) { if (p.measureText(ln + rn) <= headW) ln += rn; else if (p.measureText(ln) > headW) ln = hl; c.drawText(fit(ln, headW), pad, pad + headH - fs * 0.25f, p); }
+            else { c.drawText(fit(sk[1], headW), pad, pad + headH - fs * 1.55f, p); c.drawText(fit(p.measureText(hl + rn) <= headW ? hl + rn : hl, headW), pad, pad + headH - fs * 0.2f, p); }
+        }
+        if (!list && !strip && !side) return;
+        // die nächsten Tage
+        Locale lo = en ? Locale.US : Locale.GERMANY; Calendar k = (Calendar) now.clone(); float y0 = side ? pad : pad + headH + fs * 0.4f, x0 = side ? pad + headW + 14 : pad, gw = w - pad - x0, gh = h - pad - y0;
+        if (!side) { p.setStyle(Paint.Style.FILL); p.setColor(alpha(text, 0.18f)); c.drawRect(new RectF(pad, y0 - 1, w - pad, y0), p); y0 += fs * 0.3f; gh -= fs * 0.3f; }
+        int n = list ? Math.min(left - 1, Math.max(1, (int) (gh / 25))) : Math.min(left - 1, Math.min(5, Math.max(1, (int) (gw / 42))));
+        for (int i = 1; i <= n; i++) {
+            JSONObject q = days.optJSONObject(from + i); k.add(Calendar.DAY_OF_MONTH, 1); String wd = fmt("EEE", lo, k).replace(".", ""), ic = sky(q.optInt("c"), true, en)[0], hi = deg(q.optDouble("hi")), lw = deg(q.optDouble("lo"));
+            if (list) {
+                float rh = gh / n, s = clamp(rh * 0.5f, 13, 18), my = y0 + rh * (i - 0.5f); font(s, text, false, true); c.drawText(max >= 210 ? fmt("EEEE", lo, k) : wd, pad, my + s * 0.36f, p);
+                font(s, alpha(text, 0.62f), false, false); float a = w - pad - Math.max(p.measureText("-88°"), p.measureText(lw)); c.drawText(lw, w - pad - p.measureText(lw), my + s * 0.36f, p);
+                font(s, text, false, true); c.drawText(hi, a - 6 - p.measureText(hi), my + s * 0.36f, p); float hx = a - 6 - Math.max(p.measureText("-88°"), p.measureText(hi)); font(s * 1.15f, text, false, false); c.drawText(ic, hx - 8 - p.measureText(ic), my + s * 0.42f, p);
+            } else {
+                float cw = gw / n, cx = x0 + cw * (i - 0.5f), s = clamp(Math.min(gh * 0.19f, cw * 0.32f), 11.5f, 17), g = clamp(Math.min(gh * 0.34f, cw * 0.62f), 15, 34); boolean two = gh >= s * 2.5f + g + 6; float all = s * (two ? 2.5f : 1.25f) + g, t = y0 + Math.max(0, (gh - all) / 2);
+                font(s, alpha(text, 0.75f), false, true); center(wd, cx, t + s * 0.5f, s); font(g, text, false, false); center(ic, cx, t + s * 1.2f + g * 0.5f, g); if (two) { font(s, text, false, true); center(hi, cx, t + s * 1.95f + g, s); }
+            }
+        }
     }
 
     // ---------- Bild mit Vers ----------

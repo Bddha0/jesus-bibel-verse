@@ -9,7 +9,8 @@ KINDS = [  # Klasse, Kürzel, deutsch, englisch, Breite, Höhe (Zellen)
     ('Verse', 'verse', 'Vers des Tages', 'Verse of the day', 4, 2), ('Cal', 'calendar', 'Kalender', 'Calendar', 4, 4), ('Tasks', 'tasks', 'Aufgaben für heute', 'Today’s tasks', 4, 2),
     ('Rank', 'rank', 'Mein Rang', 'My rank', 4, 2), ('Saying', 'saying', 'Spruch des Tages', 'Quote of the day', 4, 2), ('Fav', 'fav', 'Lieblingsspruch', 'Favorite quote', 4, 2),
     ('Bible', 'bible', 'Weiterlesen', 'Keep reading', 4, 3), ('Picture', 'picture', 'Bild mit Vers', 'Picture with verse', 3, 4),
-    ('Clock', 'clock', 'Uhr mit Vers', 'Clock with verse', 4, 3), ('Day', 'day', 'Tagesblatt', 'Day', 2, 2)]
+    ('Clock', 'clock', 'Uhr mit Vers', 'Clock with verse', 4, 3), ('Day', 'day', 'Tagesblatt', 'Day', 2, 2),
+    ('Weather', 'weather', 'Wetter', 'Weather', 4, 2)]
 icons = ['standard'] + sorted(f[3:-4] for f in os.listdir(os.path.join(HERE, 'res', 'drawable-nodpi')) if f.startswith('ji_'))
 
 def write(path, text):

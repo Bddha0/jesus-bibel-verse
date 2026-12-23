@@ -21,7 +21,7 @@ const HIDDEN = process.argv.includes('--widgets');
 const iconFile = n => path.join(__dirname, 'web', 'data', 'icons', (/^[a-z]+$/.test(n || '') ? n : 'standard') + '.png');
 
 // ---------- Desktop-Widgets: jedes in einem eigenen kleinen Fenster ----------
-const WK = { verse: [340, 210], calendar: [310, 370], tasks: [320, 210], rank: [300, 210], saying: [340, 210], fav: [340, 210], bible: [320, 300], picture: [300, 380], clock: [380, 270], day: [190, 200] };
+const WK = { verse: [340, 210], calendar: [310, 370], tasks: [320, 210], rank: [300, 210], saying: [340, 210], fav: [340, 210], bible: [320, 300], picture: [300, 380], clock: [380, 270], day: [190, 200], weather: [320, 190] };
 const wins = {};
 function openWidget(k) {
   if (!WK[k] || wins[k]) return;

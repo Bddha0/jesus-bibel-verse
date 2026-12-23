@@ -772,10 +772,10 @@ renderWidget = async function (offset = 0) {
     await content();
     const st = renderWidget.cal || (renderWidget.cal = { sel: new Date() }), today = new Date(), y = today.getFullYear(), m = today.getMonth();
     const first = new Date(y, m, 1), pad = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-    let cells = `<span class="h">${EN_MODE ? 'Wk' : 'KW'}</span>` + (EN_MODE ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] : ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']).map(d => `<span class="h">${d}</span>`).join('') + `<span class="h">${WDG.week(first)}</span>` + '<span></span>'.repeat(pad);
-    for (let d = 1; d <= days; d++) { const dt = new Date(y, m, d); if (d > 1 && dt.getDay() === 1) cells += `<span class="h">${WDG.week(dt)}</span>`; cells += `<span data-d="${d}" style="cursor:pointer" class="${sameDay(dt, today) ? 't' : ''} ${eventsOn(dt).length ? 'e' : ''} ${sameDay(dt, st.sel) && !sameDay(dt, today) ? 'gold' : ''}">${d}</span>`; }
+    let cells = (EN_MODE ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] : ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']).map(d => `<span class="h">${d}</span>`).join('') + '<span></span>'.repeat(pad);
+    for (let d = 1; d <= days; d++) { const dt = new Date(y, m, d); cells += `<span data-d="${d}" style="cursor:pointer" class="${sameDay(dt, today) ? 't' : ''} ${eventsOn(dt).length ? 'e' : ''} ${sameDay(dt, st.sel) && !sameDay(dt, today) ? 'gold' : ''}">${d}</span>`; }
     const evs = eventsOn(st.sel), [sn] = season(st.sel);
-    body = `<div class="w-nav"><b>${first.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' })}</b><span class="muted" style="font-size:.75em">${WDG.kw(today, EN_MODE)} · ${sn}</span></div>
+    body = `<div class="w-nav"><b>${first.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' })}</b><span class="muted" style="font-size:.75em">${sn}</span></div>
       <div class="w-cal">${cells}</div>
       <div class="w-date" style="margin-top:4px">${st.sel.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       ${evs.length ? evs.map(ev => { const dt = eventDetail(ev); return `<div class="w-box"><small>${ev.kind === 'antiphon' ? 'Adventsruf' : ev.kind === 'gedenk' ? 'Gedenktag' : ev.kind === 'history' ? 'Kirchengeschichte' : 'Fest'}</small><b>${esc(ev.t)}</b><br>${esc((dt && dt.story ? dt.story : ev.info).slice(0, 160))}${(dt && dt.story || ev.info).length > 160 ? '…' : ''}</div>`; }).join('') : '<div class="w-box">Kein besonderer Tag – ein ganz normaler Tag mit Gott.</div>'}`;

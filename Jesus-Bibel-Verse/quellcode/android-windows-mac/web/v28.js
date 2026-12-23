@@ -295,10 +295,27 @@ async function widgetPayload() {
   const lvl = Game.level(), ranks = CONTENT.ranks, r = ranks[lvl - 1], nx = ranks[lvl], f = favs.list()[0], fs = f && says.find(x => x.id === f), done = {}, tk = tasksToday();
   done[Game.today()] = (Game.d.done[Game.today()] || []).map(id => tk.findIndex(t => t.id === id)).filter(i => i >= 0);
   const bk = await bible(S.tr), ch = ((bk[S.pos.b - 1] || [])[S.pos.c - 1] || []);
-  return { v: 1, lang: EN_MODE ? 'en' : 'de', days, cal, ci, done, fav: fs ? [nice(fs.de), fs.src] : null, bible: [`${BOOKS[S.pos.b - 1]} ${S.pos.c}`, nice(cleanPsalm(ch.slice(0, 8).map(cleanBibleText).join(' '))).slice(0, 420)],
+  return { v: 1, lang: EN_MODE ? 'en' : 'de', days, cal, ci, done, fav: fs ? [nice(fs.de), fs.src] : null, w: weatherNow(), bible: [`${BOOKS[S.pos.b - 1]} ${S.pos.c}`, nice(cleanPsalm(ch.slice(0, 8).map(cleanBibleText).join(' '))).slice(0, 420)],
     rank: { l: lvl, of: ranks.length, n: r.n, d: r.d, xp: Game.d.xp, p: nx ? Math.max(3, Math.min(100, Math.round((Game.d.xp - r.xp) / (nx.xp - r.xp) * 100))) : 100, s: Game.streakNow() } };
 }
 let _wsT = null;
+// ---------- Wetter ----------
+const weatherNow = () => { const c = store.get('wcity', null), d = store.get('wdata', null); return c && d && d.lat === c.lat && d.lon === c.lon ? d : c; };
+async function syncWeather() { const c = store.get('wcity', null); if (!c) return; try { const o = store.get('wdata', null), n = await WDG.loadWeather(c, o); if (n && (!o || n.at !== o.at)) { store.set('wdata', n); syncWidgets(); } } catch { } }
+setTimeout(syncWeather, 3000); setInterval(syncWeather, 20 * 60000);
+function chooseCity(done) {
+  const c = store.get('wcity', null);
+  sheet(`<h1 style="margin-top:0">${L('Ort für das Wetter', 'City for the weather')}</h1><p class="muted" style="line-height:1.5">${L('Gib deinen Ort ein. Die App fragt nicht nach deinem genauen Standort.', 'Enter your city. The app never asks for your exact location.')}</p>
+    <div class="row" style="gap:8px"><input id="wcQ" class="field" style="flex:1;margin:0" placeholder="${L('Ort oder Postleitzahl', 'City or postcode')}" value=""><button class="btn" id="wcGo">${L('Suchen', 'Search')}</button></div><div id="wcR" style="margin-top:10px"></div>
+    ${c ? `<button class="btn ghost full" id="wcX" style="margin-top:10px">${L('Wetter ausschalten', 'Turn weather off')} (${esc(c.city)})</button>` : ''}
+    <p class="fine">${L('Wetterdaten: Open-Meteo.com (CC BY 4.0). An den Dienst gehen nur der gewählte Ort und, wie bei jedem Abruf im Internet, deine IP-Adresse.', 'Weather data by Open-Meteo.com (CC BY 4.0). Only the chosen city and, as with any request, your IP address are sent to the service.')}</p>`);
+  const find = async () => { const q = $('#wcQ').value.trim(), R = $('#wcR'); if (q.length < 2) return; R.innerHTML = `<span class="muted">${L('Suche …', 'Searching …')}</span>`;
+    try { const l = await WDG.searchCity(q, EN_MODE); if (!R.isConnected) return; R.innerHTML = l.length ? l.map((x, i) => `<button class="list-item" data-ci="${i}"><div class="grow"><b>${esc(x.city)}</b><small>${esc(x.sub)}</small></div><span class="chev">›</span></button>`).join('') : `<span class="muted">${L('Nichts gefunden', 'Nothing found')}</span>`;
+      R.querySelectorAll('[data-ci]').forEach(b => b.onclick = async () => { const x = l[+b.dataset.ci]; store.set('wcity', { city: x.city, lat: x.lat, lon: x.lon }); closeSheet(); await syncWeather(); syncWidgets(); toast(L('Wetter für ', 'Weather for ') + x.city + ' ✓'); if (done) done(); }); }
+    catch { R.innerHTML = `<span class="muted">${L('Keine Verbindung zum Wetterdienst.', 'Could not reach the weather service.')}</span>`; } };
+  $('#wcGo').onclick = find; $('#wcQ').onkeydown = e => { if (e.key === 'Enter') find(); };
+  const x = $('#wcX'); if (x) x.onclick = () => { store.set('wcity', null); store.set('wdata', null); syncWidgets(); closeSheet(); if (done) done(); };
+}
 function syncWidgets() { clearTimeout(_wsT); _wsT = setTimeout(async () => { try { const p = await widgetPayload(); store.set('wpay', p); const N = NATIVE(); if (N) await N.update({ json: JSON.stringify({ ...p, style: store.get('wstyle', {}), styleAll: store.get('wstyleAll', 'nacht'), styles: WDG.styles }) }); } catch (e) { console.warn('widgets', e); } }, 700); }
 async function setWidgetPicture(cv) {
   const k = Math.min(1, 1400 / Math.max(cv.width, cv.height)), c = document.createElement('canvas'); c.width = cv.width * k; c.height = cv.height * k; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
@@ -311,18 +328,18 @@ PAGES.widgets = async () => {
     <p class="sub">${DESK ? L('Lege Widgets auf deinen Desktop. Du kannst sie frei verschieben, größer ziehen und umfärben.', 'Put widgets on your desktop. Move, resize and recolor them freely.') : L('Lege Widgets auf deinen Startbildschirm. Lange drücken zum Vergrößern.', 'Put widgets on your home screen. Long-press to resize.')}</p>
     <h2>${L('Farbe für alle', 'Color for all')}</h2><div class="stu-cols big">${Object.entries(WDG.styles).map(([k, s]) => `<button class="stu-c ${k === all ? 'on' : ''}" style="background:linear-gradient(150deg,${s[0]},${s[1]})" data-ws="${k}" title="${s[EN_MODE ? 5 : 4]}" aria-label="${s[EN_MODE ? 5 : 4]}"></button>`).join('')}</div>
     <div class="wg-grid">${Object.entries(WDG.kinds).map(([k, n]) => `<div class="card wg-card"><div class="wg-prev" data-wp="${k}"></div><div class="row" style="justify-content:space-between;margin-top:10px"><b>${n[2]} ${n[EN_MODE ? 1 : 0]}</b><span class="row" style="gap:6px"><button class="ico-btn" data-wc="${k}" title="${L('Farbe wechseln', 'Change color')}" aria-label="${L('Farbe wechseln', 'Change color')}">◐</button>
-      <button class="btn small ${open.includes(k) ? 'ghost' : ''}" data-wa="${k}">${open.includes(k) ? L('Entfernen', 'Remove') : L('Hinzufügen', 'Add')}</button></span></div>${k === 'picture' ? `<button class="src-link" id="wPic" style="margin-top:8px">🎨 ${L('Eigenes Bild gestalten', 'Design your own picture')} ›</button>` : k === 'fav' ? `<button class="src-link" id="wFav" style="margin-top:8px">♥ ${L('Lieblingsspruch wählen', 'Choose a favorite quote')} ›</button>` : ''}</div>`).join('')}</div>
+      <button class="btn small ${open.includes(k) ? 'ghost' : ''}" data-wa="${k}">${open.includes(k) ? L('Entfernen', 'Remove') : L('Hinzufügen', 'Add')}</button></span></div>${k === 'picture' ? `<button class="src-link" id="wPic" style="margin-top:8px">🎨 ${L('Eigenes Bild gestalten', 'Design your own picture')} ›</button>` : k === 'weather' ? `<button class="src-link" id="wCity" style="margin-top:8px">📍 ${store.get('wcity', null) ? L('Ort ändern', 'Change city') : L('Ort wählen', 'Choose city')} ›</button>` : k === 'fav' ? `<button class="src-link" id="wFav" style="margin-top:8px">♥ ${L('Lieblingsspruch wählen', 'Choose a favorite quote')} ›</button>` : ''}</div>`).join('')}</div>
     ${DESK ? `<div class="card set-card" style="margin-top:14px"><div class="set-row"><span>${L('Widgets beim Hochfahren anzeigen', 'Show widgets at system start')}<small>${L('Die App startet dann unsichtbar im Hintergrund', 'The app then starts hidden in the background')}</small></span>${sw('wAuto', (await DESK.state()).autostart)}</div></div>` : ''}</div>`;
   const paint = () => document.querySelectorAll('[data-wp]').forEach(x => WDG.mount(x, x.dataset.wp, p, (store.get('wstyle', {}))[x.dataset.wp] || all)); paint(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
   $('#back').onclick = () => go('mehr');
   document.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { store.set('wstyleAll', b.dataset.ws); store.set('wstyle', {}); syncWidgets(); PAGES.widgets(); });
   document.querySelectorAll('[data-wc]').forEach(b => b.onclick = () => { const s = store.get('wstyle', {}), ks = Object.keys(WDG.styles), k = b.dataset.wc; s[k] = ks[(ks.indexOf(s[k] || all) + 1) % ks.length]; store.set('wstyle', s); syncWidgets(); WDG.mount(b.closest('.wg-card').querySelector('.wg-prev'), k, p, s[k]); });
   document.querySelectorAll('[data-wa]').forEach(b => b.onclick = async () => {
-    const k = b.dataset.wa, N = NATIVE();
+    const k = b.dataset.wa, N = NATIVE(); if (k === 'weather' && !store.get('wcity', null) && !open.includes(k)) { chooseCity(async () => { await PAGES.widgets(); const n = document.querySelector('[data-wa="weather"]'); if (n && store.get('wcity', null)) n.click(); }); return; }
     if (DESK && DESK.wdg) { await DESK.wdg(open.includes(k) ? 'close' : 'add', k); PAGES.widgets(); return; }
     try { syncWidgets(); const r = await N.pin({ kind: k }); if (!r.ok) throw 0; } catch { sheet(`<h1 style="margin-top:0">${L('Widget hinzufügen', 'Add widget')}</h1><p style="line-height:1.6">${L('Drücke lange auf eine freie Stelle deines Startbildschirms, wähle „Widgets“ und dann „Jesus“.', 'Long-press an empty spot on your home screen, choose “Widgets” and then “Jesus”.')}</p>`); }
   });
-  const wp = $('#wPic'); if (wp) wp.onclick = () => go('studio'); const wf = $('#wFav'); if (wf) wf.onclick = () => go('sprueche');
+  const wc = $('#wCity'); if (wc) wc.onclick = () => chooseCity(() => PAGES.widgets()); const wp = $('#wPic'); if (wp) wp.onclick = () => go('studio'); const wf = $('#wFav'); if (wf) wf.onclick = () => go('sprueche');
   const wa = $('#wAuto'); if (wa) wa.onclick = async () => { await DESK.set('autostart', !(await DESK.state()).autostart); PAGES.widgets(); };
 };
 
@@ -342,7 +359,7 @@ const _mehr28 = PAGES.mehr;
 PAGES.mehr = async opts => {
   await _mehr28(opts); const c = [...document.querySelectorAll('#main .page .card')].find(x => x.querySelector('[data-tab="sprueche"]')); if (!c || $('#toWid')) return;
   c.insertAdjacentHTML('beforeend', `<button class="list-item" id="toStu"><span class="gold">🎨</span><div class="grow"><b>${L('Wallpaper-Studio', 'Wallpaper studio')}</b><small>${L('Eigene Bilder mit Versen, Schriften und Emojis', 'Your own pictures with verses, fonts and emojis')}</small></div><span class="chev">›</span></button>
-    <button class="list-item" id="toWid"><span class="gold">◱</span><div class="grow"><b>Widgets</b><small>${L('Uhr, Vers, Kalender mit KW, Aufgaben, Rang, Bild', 'Clock, verse, calendar, tasks, rank, picture')}</small></div><span class="chev">›</span></button>
+    <button class="list-item" id="toWid"><span class="gold">◱</span><div class="grow"><b>Widgets</b><small>${L('Uhr, Wetter, Vers, Kalender, Aufgaben, Rang, Bild', 'Clock, weather, verse, calendar, tasks, rank, picture')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toQz"><span class="gold">🔥</span><div class="grow"><b>${L('Großes Quiz', 'Big quiz')}</b><small>${L('Über 700 Fragen – leicht bis schwer', 'More than 700 questions – easy to hard')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toIc"><span class="gold">✝</span><div class="grow"><b>${L('App-Symbol', 'App icon')}</b><small>${L('24 Symbole zur Auswahl', '24 icons to choose from')}</small></div><span class="chev">›</span></button>`);
   $('#toStu').onclick = () => go('studio'); $('#toWid').onclick = () => go('widgets'); $('#toQz').onclick = () => go('quizwahl'); $('#toIc').onclick = () => go('symbole');
@@ -351,11 +368,11 @@ PAGES.mehr = async opts => {
 // ---------- Start ----------
 // Jesus-Knopf verdeckt im Studio nichts
 const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole'].includes(t)); return _go28(t, ...a); };
-const W_PAGES = ['heute', 'kalender', 'wachsen', 'sprueche', 'bibel', 'wallpaper'];
+const W_PAGES = ['heute', 'kalender', 'wachsen', 'sprueche', 'bibel', 'wallpaper', 'widgets'];
 const openFrom = p => { if (W_PAGES.includes(p)) go(p); };
 if (DESK && DESK.onOpen) DESK.onOpen(openFrom);
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(syncWidgets, 1500);
   if (DESK && DESK.icon && store.get('appIcon', 'standard') !== 'standard') DESK.icon(store.get('appIcon'));
-  const N = NATIVE(); if (N) { N.getOpen().then(r => openFrom(r.page)).catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) { N.getOpen().then(r => openFrom(r.page)).catch(() => {}); syncWidgets(); } }); }
+  const N = NATIVE(); if (N) { N.getOpen().then(r => openFrom(r.page)).catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncWeather(); N.getOpen().then(r => openFrom(r.page)).catch(() => {}); syncWidgets(); } }); }
 });

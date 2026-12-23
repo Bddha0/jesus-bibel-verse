@@ -8,6 +8,7 @@ import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -19,13 +20,19 @@ import android.util.DisplayMetrics;
 import android.util.SizeF;
 import android.util.TypedValue;
 import android.widget.RemoteViews;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /** Startbildschirm-Widgets. Die Inhalte legt die App als JSON ab (siehe WidgetPlugin.update). */
@@ -44,11 +51,13 @@ public abstract class JesusWidget extends AppWidgetProvider {
     public static class Clock extends JesusWidget { @Override String kind() { return "clock"; } }
     public static class Day extends JesusWidget { @Override String kind() { return "day"; } }
 
+    public static class Weather extends JesusWidget { @Override String kind() { return "weather"; } }
+
     static final Map<String, Class<? extends JesusWidget>> ALL = new LinkedHashMap<>();
     static {
         ALL.put("verse", Verse.class); ALL.put("calendar", Cal.class); ALL.put("tasks", Tasks.class); ALL.put("rank", Rank.class);
         ALL.put("saying", Saying.class); ALL.put("fav", Fav.class); ALL.put("bible", Bible.class); ALL.put("picture", Picture.class);
-        ALL.put("clock", Clock.class); ALL.put("day", Day.class);
+        ALL.put("clock", Clock.class); ALL.put("day", Day.class); ALL.put("weather", Weather.class);
     }
 
     abstract String kind();
@@ -60,12 +69,53 @@ public abstract class JesusWidget extends AppWidgetProvider {
             case "saying": case "fav": return "sprueche";
             case "bible": return "bibel";
             case "picture": return "wallpaper";
+            case "weather": return "widgets";
             default: return "heute";
         }
     }
     static File pictureFile(Context c) { return new File(c.getFilesDir(), "widget-bild.jpg"); }
 
-    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) render(c, m, id, kind()); }
+    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        for (int id : ids) render(c, m, id, kind());
+        if (kind().equals("weather")) loadWeather(c);
+    }
+
+    // ---------- Wetter (Open-Meteo, ohne Konto und Schlüssel) ----------
+
+    /** Daten der App; beim Wetter gewinnt der neuere Stand (App oder Widget selbst). */
+    private static JSONObject data(Context c) {
+        try {
+            SharedPreferences s = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); String j = s.getString("data", null); if (j == null) return null;
+            JSONObject d = new JSONObject(j), a = d.optJSONObject("w"); String k = s.getString("weather", null);
+            if (a != null && k != null) { JSONObject b = new JSONObject(k); if (a.optDouble("lat") == b.optDouble("lat") && a.optDouble("lon") == b.optDouble("lon") && b.optLong("at") > a.optLong("at")) d.put("w", b); }
+            return d;
+        } catch (Exception e) { return null; }
+    }
+    /** Holt höchstens alle 45 Minuten neues Wetter – im Hintergrund, auch wenn die App zu ist. */
+    private void loadWeather(final Context c) {
+        JSONObject d = data(c); final JSONObject w = d == null ? null : d.optJSONObject("w");
+        if (w == null || !w.has("lat") || System.currentTimeMillis() - w.optLong("at") < 45 * 60000L) return;
+        final PendingResult done = goAsync();
+        new Thread(() -> {
+            HttpURLConnection h = null;
+            try {
+                h = (HttpURLConnection) new URL("https://api.open-meteo.com/v1/forecast?latitude=" + w.optDouble("lat") + "&longitude=" + w.optDouble("lon") + "&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7").openConnection();
+                h.setConnectTimeout(4000); h.setReadTimeout(4000);
+                if (h.getResponseCode() == 200) {
+                    ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[4096]; int n; try (InputStream i = h.getInputStream()) { while ((n = i.read(b)) > 0) o.write(b, 0, n); }
+                    c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("weather", parseWeather(new JSONObject(o.toString("UTF-8")), w).toString()).commit();
+                    AppWidgetManager m = AppWidgetManager.getInstance(c); for (int id : m.getAppWidgetIds(new ComponentName(c, Weather.class))) render(c, m, id, "weather");
+                }
+            } catch (Exception ignored) { } // kein Internet: das letzte Wetter bleibt stehen
+            finally { if (h != null) h.disconnect(); if (done != null) done.finish(); }
+        }).start();
+    }
+    static JSONObject parseWeather(JSONObject r, JSONObject place) throws JSONException {
+        JSONObject k = r.getJSONObject("current"), d = r.getJSONObject("daily"), w = new JSONObject().put("city", place.optString("city")).put("lat", place.optDouble("lat")).put("lon", place.optDouble("lon")).put("at", System.currentTimeMillis());
+        w.put("t", k.getDouble("temperature_2m")).put("c", k.getInt("weather_code")).put("day", k.optInt("is_day", 1)); JSONArray l = new JSONArray(), t = d.getJSONArray("time");
+        for (int i = 0; i < t.length(); i++) l.put(new JSONObject().put("d", t.getString(i)).put("c", d.getJSONArray("weather_code").optInt(i)).put("hi", d.getJSONArray("temperature_2m_max").optDouble(i, 0)).put("lo", d.getJSONArray("temperature_2m_min").optDouble(i, 0)).put("r", d.getJSONArray("precipitation_probability_max").optInt(i, 0)));
+        return w.put("d", l);
+    }
     /** Kurz nach Mitternacht alle Widgets erneuern – neuer Tag, neuer Vers. */
     static final String MIDNIGHT = "de.bddha0.jesusbibel.NEUER_TAG";
     @Override public void onReceive(Context c, Intent i) { if (MIDNIGHT.equals(i.getAction())) refreshAll(c); else super.onReceive(c, i); }
@@ -93,8 +143,7 @@ public abstract class JesusWidget extends AppWidgetProvider {
         planMidnight(c);
         Bundle o = m.getAppWidgetOptions(id);
         DisplayMetrics dm = c.getResources().getDisplayMetrics();
-        JSONObject data = null;
-        try { String j = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("data", null); if (j != null) data = new JSONObject(j); } catch (Exception ignored) { }
+        JSONObject data = data(c);
         Bitmap pic = null;
         if (kind.equals("picture") && pictureFile(c).exists()) { try { pic = BitmapFactory.decodeFile(pictureFile(c).getPath()); } catch (Throwable ignored) { } }
 
