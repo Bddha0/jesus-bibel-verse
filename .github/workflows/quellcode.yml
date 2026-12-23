@@ -1,0 +1,82 @@
+name: Quellcode & Aufräumen
+
+# Läuft nach jedem fertigen Build (oder per Hand):
+# - löscht ZIP-Dateien älter als 2.4 aus dem Hauptordner
+# - legt den aktuellen Quellcode lesbar unter quellcode/ ab
+# - ersetzt die private App-Kennung (Secret BUNDLE_PREFIX) durch eine neutrale
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [ 'iPhone-App bauen', 'Android, Windows & Mac bauen' ]
+    types: [ completed ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quellcode
+  cancel-in-progress: false
+
+jobs:
+  aufraeumen:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+
+      - name: Alte Versionen (unter 2.4) entfernen
+        run: |
+          shopt -s nullglob
+          for f in *.zip; do
+            v=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
+            if [ "$(printf '%s\n2.4\n' "$v" | sort -V | head -1)" != "2.4" ]; then
+              echo "Entferne $f"; git rm -q "$f"
+            fi
+          done
+          rm -f docs/vorschau.svg docs/galerie.svg docs/funktionen.svg
+
+      - name: Aktuellen Quellcode auspacken
+        env:
+          OLD_ID: ${{ secrets.BUNDLE_PREFIX }}
+        run: |
+          newest() { find . -maxdepth 1 -name "$1" -printf '%f\n' | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2; }
+          I=$(newest 'Jesus - Bibel & Verse v*.zip'); A=$(newest 'Android-Windows-Mac v*.zip')
+          echo "iPhone: $I · Android/Windows/Mac: $A"
+          rm -rf quellcode; mkdir -p quellcode/iphone quellcode/android-windows-mac
+          [ -n "$I" ] && unzip -q -o "$I" -d quellcode/iphone
+          if [ -n "$A" ]; then
+            unzip -q -o "$A" -d /tmp/plat
+            cp -r /tmp/plat/plattform/. quellcode/android-windows-mac/
+          fi
+          find quellcode -name '__pycache__' -prune -exec rm -rf {} + || true
+          find quellcode -name 'node_modules' -prune -exec rm -rf {} + || true
+          rm -rf quellcode/android-windows-mac/web/data/img
+          if [ -n "$OLD_ID" ]; then
+            grep -rlIF "$OLD_ID" quellcode | xargs -r sed -i "s/${OLD_ID//./\\.}/org.jesusbibelverse/g"
+          fi
+          printf "window.APP_VERSION='%s';window.BUILT_IN_KEY='';\n" "$(cat quellcode/android-windows-mac/VERSION 2>/dev/null || echo dev)" > quellcode/android-windows-mac/web/config.js
+          cat > quellcode/README.md <<'MD'
+          # Quellcode – Jesus · Bibel & Verse
+
+          | Ordner | Inhalt |
+          |---|---|
+          | `iphone/` | iPhone-App (SwiftUI, XcodeGen: `project.yml`) |
+          | `android-windows-mac/web/` | gemeinsame Web-App für Android, Windows und Mac |
+          | `android-windows-mac/android/` | Android-Hülle (Capacitor) |
+          | `android-windows-mac/desktop/` | Windows- und Mac-Programm (Electron) |
+
+          - Bibeltexte, Gebete und Gemälde sind gemeinfrei.
+          - **Keine Schlüssel im Code:** KI- und Stimmen-Schlüssel werden nur beim Bauen von GitHub eingefügt.
+          - Dieser Ordner wird nach jedem Build automatisch erneuert.
+          MD
+          sed -i 's/^          //' quellcode/README.md
+
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nichts zu tun"; exit 0; fi
+          git commit -q -m "Quellcode aktualisiert & aufgeräumt [skip ci]"
+          git push
