@@ -34,11 +34,11 @@ jobs:
           rm -rf docs
           if [ -d quellcode ]; then rm -rf "$H/quellcode"; mv quellcode "$H/quellcode"; fi
           for f in *.zip; do mv -f "$f" "$H/zip/"; done
-          # Frühere Pakete ins Archiv, sobald die neuen (Apple / Android-Windows) da sind
-          for n in "$H/zip/Apple"*.zip; do for o in "$H/zip/Jesus - Bibel"*.zip; do mv -f "$o" "$H/zip/alt/"; done; done
+          # Frühere Pakete ins Archiv, sobald die neuen (iPhone / Mac / Android-Windows) da sind
+          for n in "$H/zip/iPhone"*.zip; do for o in "$H/zip/Jesus - Bibel"*.zip "$H/zip/Apple"*.zip; do mv -f "$o" "$H/zip/alt/"; done; done
           for n in "$H/zip/Android-Windows v"*.zip; do for o in "$H/zip/Android-Windows-Mac"*.zip; do mv -f "$o" "$H/zip/alt/"; done; done
           # Nur die neueste Version bleibt vorne, ältere kommen nach zip/alt
-          for p in 'Apple' 'Jesus - Bibel' 'Android-Windows'; do
+          for p in 'iPhone' 'Mac' 'Apple' 'Jesus - Bibel' 'Android-Windows'; do
             new=$(find "$H/zip" -maxdepth 1 -name "$p*.zip" -printf '%f\n' | sort -V | tail -1)
             for f in "$H/zip/$p"*.zip; do [ "$(basename "$f")" = "$new" ] || mv -f "$f" "$H/zip/alt/"; done
           done
@@ -69,7 +69,7 @@ jobs:
           OLD_ID: ${{ secrets.BUNDLE_PREFIX }}
         run: |
           newest() { find "$GITHUB_WORKSPACE/Jesus-Bibel-Verse/zip" -maxdepth 1 -name "$1" | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2; }
-          I=$(newest 'Apple*v[0-9]*.zip'); [ -n "$I" ] || I=$(newest 'Jesus - Bibel & Verse v*.zip'); A=$(newest 'Android-Windows*v[0-9]*.zip')
+          I=$(newest 'iPhone*v[0-9]*.zip'); [ -n "$I" ] || I=$(newest 'Apple*v[0-9]*.zip'); A=$(newest 'Android-Windows*v[0-9]*.zip')
           echo "iPhone: $I · Android/Windows/Mac: $A"
           cd Jesus-Bibel-Verse
           rm -rf quellcode; mkdir -p quellcode/iphone quellcode/android-windows-mac
