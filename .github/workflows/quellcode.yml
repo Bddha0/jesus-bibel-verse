@@ -7,7 +7,7 @@ name: Quellcode & Aufräumen
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: [ 'iPhone-App bauen', 'Android, Windows & Mac bauen' ]
+    workflows: [ 'iPhone-App bauen', 'Android & Windows bauen', 'Mac-App bauen' ]
     types: [ completed ]
 
 permissions:
@@ -34,9 +34,12 @@ jobs:
           rm -rf docs
           if [ -d quellcode ]; then rm -rf "$H/quellcode"; mv quellcode "$H/quellcode"; fi
           for f in *.zip; do mv -f "$f" "$H/zip/"; done
+          # Frühere Pakete ins Archiv, sobald die neuen (Apple / Android-Windows) da sind
+          for n in "$H/zip/Apple"*.zip; do for o in "$H/zip/Jesus - Bibel"*.zip; do mv -f "$o" "$H/zip/alt/"; done; done
+          for n in "$H/zip/Android-Windows v"*.zip; do for o in "$H/zip/Android-Windows-Mac"*.zip; do mv -f "$o" "$H/zip/alt/"; done; done
           # Nur die neueste Version bleibt vorne, ältere kommen nach zip/alt
-          for p in 'Jesus - Bibel' 'Android-Windows-Mac'; do
-            new=$(find "$H/zip" -name "$p*.zip" -printf '%f\n' | sort -V | tail -1)
+          for p in 'Apple' 'Jesus - Bibel' 'Android-Windows'; do
+            new=$(find "$H/zip" -maxdepth 1 -name "$p*.zip" -printf '%f\n' | sort -V | tail -1)
             for f in "$H/zip/$p"*.zip; do [ "$(basename "$f")" = "$new" ] || mv -f "$f" "$H/zip/alt/"; done
           done
           # Verweise in den beiden READMEs anpassen
@@ -54,8 +57,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V=$(find . -name 'Android-Windows-Mac v*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
-          A=$(gh release view --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' || true)
+          V=$(find . -name 'Android-Windows*v[0-9]*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
+          A=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' || true)
           if echo "$A" | grep -qF "v$V.ipa" && echo "$A" | grep -qF "v$V.dmg"; then
             sed -i '/<!-- BUILD-HINWEIS -->/,/<!-- \/BUILD-HINWEIS -->/d' README.md Jesus-Bibel-Verse/README.en.md
             sed -i -E "s/iPhone-[0-9.]+_(folgt|coming)-/iPhone-IPA%20$V-/; s/macOS-[0-9.]+_(folgt|coming)-/macOS-DMG%20$V-/" README.md Jesus-Bibel-Verse/README.en.md
@@ -65,12 +68,13 @@ jobs:
         env:
           OLD_ID: ${{ secrets.BUNDLE_PREFIX }}
         run: |
-          newest() { find "$GITHUB_WORKSPACE/Jesus-Bibel-Verse/zip" -name "$1" | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2; }
-          I=$(newest 'Jesus - Bibel & Verse v*.zip'); A=$(newest 'Android-Windows-Mac v*.zip')
+          newest() { find "$GITHUB_WORKSPACE/Jesus-Bibel-Verse/zip" -maxdepth 1 -name "$1" | sed -E 's/^(.*v)([0-9.]+)\.zip$/\2\t\1\2.zip/' | sort -V | tail -1 | cut -f2; }
+          I=$(newest 'Apple*v[0-9]*.zip'); [ -n "$I" ] || I=$(newest 'Jesus - Bibel & Verse v*.zip'); A=$(newest 'Android-Windows*v[0-9]*.zip')
           echo "iPhone: $I · Android/Windows/Mac: $A"
           cd Jesus-Bibel-Verse
           rm -rf quellcode; mkdir -p quellcode/iphone quellcode/android-windows-mac
           [ -n "$I" ] && unzip -q -o "$I" -d quellcode/iphone
+          rm -rf quellcode/iphone/plattform  # gleicher Code wie in android-windows-mac
           if [ -n "$A" ]; then
             unzip -q -o "$A" -d /tmp/plat
             cp -r /tmp/plat/plattform/. quellcode/android-windows-mac/
