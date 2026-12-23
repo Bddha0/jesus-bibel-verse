@@ -78,14 +78,14 @@ struct RootView: View {
                 case .beten: NavigationStack { PrayerView().keyboardDone() }
                 case .wachsen: NavigationStack { GrowView().keyboardDone() }
                 case .ki: NavigationStack {
-                    ChatView(model: ChatModel.shared).keyboardDone()
+                    ChatView(model: ChatModel.shared, inTab: true)
                 }
                 case .koran, .gebet, .weg: NavigationStack { HomeView().keyboardDone() }
                 case .mehr: NavigationStack { SettingsView().keyboardDone() }
                 }
             }
             // Platz für die schwebende Leiste unten – damit Knöpfe (z. B. Quiz-Auflösung) nie verdeckt sind
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 76) }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: state.tab == .ki ? 0 : 76) }
             .id(accent + faith + lang + styleKey)
             FloatingTabBar(tab: $state.tab)
                 .padding(.horizontal, 14)
@@ -122,7 +122,7 @@ struct RootView: View {
         .onChange(of: state.tab) { _, _ in hideKeyboard() }
         .sheet(isPresented: $kiOpen) {
             NavigationStack {
-                ChatView(model: ChatModel.shared).keyboardDone()
+                ChatView(model: ChatModel.shared)
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(lang == "de" ? "Fertig" : "Done") { kiOpen = false }

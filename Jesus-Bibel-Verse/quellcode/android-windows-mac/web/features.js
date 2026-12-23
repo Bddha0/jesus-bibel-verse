@@ -102,8 +102,9 @@ document.addEventListener('click', e => { const b = e.target.closest('.read-btn[
 function holdButton(id, label, onDone) {
   setTimeout(() => {
     const b = $('#' + id); if (!b) return; let t = null;
-    const start = e => { e.preventDefault(); b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); onDone(); }, 900); };
+    const start = e => { e.preventDefault(); clearTimeout(t); if (b.disabled) return; b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); if (navigator.vibrate) try { navigator.vibrate(30); } catch {} onDone(); }, 900); };
     const stop = () => { clearTimeout(t); b.classList.remove('holding'); };
+    b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) start(e); }); b.addEventListener('keyup', stop); b.addEventListener('contextmenu', e => e.preventDefault());
     b.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => b.addEventListener(x, stop));
   }, 0);
   return `<button class="btn full hold" id="${id}"><span class="fill"></span><span>${label}</span></button>`;
@@ -113,6 +114,11 @@ function holdButton(id, label, onDone) {
 const LCOL = { white: '#E8E2D0', violet: '#9F86D9', red: '#E07070', green: '#7FC79A', birth: '#8CC8F0', death: '#B8A8F0', event: '#F0A868' };
 const HIST_LABEL = { birth: ['Geburtstag', 'Birthday', '🎂'], death: ['Todestag', 'Anniversary of death', '✝'], event: ['Kirchengeschichte', 'Church history', '📜'] };
 const SEASON_COL = { 'Advent': '#9F86D9', 'Weihnachtszeit': '#E6BE85', 'Passionszeit': '#9F86D9', 'Osterzeit': '#E6BE85', 'Pfingstzeit': '#E07070', 'Epiphaniaszeit': '#7FC79A', 'Trinitatiszeit': '#7FC79A' };
+// Was an einem Tag ist: feste Farbe, festes Zeichen – Todestage mit Kreuz
+const MARKS = { fest: 'var(--gold)', gedenk: 'var(--sage)', birth: LCOL.birth, death: LCOL.death, event: LCOL.event };
+const markOf = ev => ev.kind === 'history' ? ev.col : ev.kind === 'fest' ? 'fest' : 'gedenk';
+const marksOf = evs => Object.keys(MARKS).filter(k => evs.some(e => markOf(e) === k)).slice(0, 3);
+const markHtml = (k, cls = '') => `<i class="${cls} ${k === 'death' ? (cls ? 'mk-x' : 'x') : ''}" style="background:${MARKS[k]}"></i>`;
 const dayD = (y, m, d) => new Date(y, m - 1, d);
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 function adv4(y) { const d = dayD(y, 12, 24); return addDays(d, -d.getDay()); }
@@ -188,10 +194,9 @@ PAGES.kalender = async () => {
   cells = `<div class="cal-kw">${EN_MODE ? 'Wk' : 'KW'}</div>` + cells + kwCell(first) + '<div></div>'.repeat(lead);
   for (let d = 1; d <= days; d++) {
     const date = new Date(y, m, d), ev = eventsOn(date), isT = sameDay(date, today), isS = sameDay(date, sel);
-    const main = ev.find(x => x.kind === 'fest') || ev[0];
     if (d > 1 && date.getDay() === 1) cells += kwCell(date);
     cells += `<button class="cal-day ${isT ? 'today' : ''} ${isS ? 'sel' : ''} ${date.getDay() === 0 ? 'sun' : ''}" data-d="${d}">
-      <span>${d}</span>${main ? `<i style="background:${main.kind === 'fest' ? LCOL[main.col] === LCOL.white ? 'var(--gold)' : LCOL[main.col] : main.kind === 'history' ? LCOL[main.col] : 'var(--sage)'}"></i>` : ''}</button>`;
+      <span>${d}</span>${ev.length ? `<div class="mk">${marksOf(ev).map(k => markHtml(k)).join('')}</div>` : ''}</button>`;
   }
   const selEv = eventsOn(sel);
   const upcoming = [...churchEvents(today.getFullYear()), ...churchEvents(today.getFullYear() + 1)].filter(x => x.d > today && x.kind !== 'antiphon').slice(0, 5);
@@ -204,7 +209,7 @@ PAGES.kalender = async () => {
       <div class="cal-grid">${cells}</div>
       <div class="row" style="justify-content:center;gap:16px;margin-top:12px;font-size:.75em" class="muted">
         <span class="row" style="gap:5px"><i class="lg" style="border:2px solid var(--lav)"></i>Heute</span><span class="row" style="gap:5px"><i class="lg" style="background:var(--gold)"></i>Fest</span><span class="row" style="gap:5px"><i class="lg" style="background:var(--sage)"></i>Gedenktag</span></div>
-      <div class="row" style="justify-content:center;gap:16px;margin-top:6px;font-size:.75em;flex-wrap:wrap">${Object.entries(HIST_LABEL).map(([k, l]) => `<span class="row" style="gap:5px"><i class="lg" style="background:${LCOL[k]}"></i>${EN_MODE ? l[1] : l[0]}</span>`).join('')}</div>
+      <div class="row" style="justify-content:center;gap:16px;margin-top:6px;font-size:.75em;flex-wrap:wrap">${Object.entries(HIST_LABEL).map(([k, l]) => `<span class="row" style="gap:5px">${markHtml(k, 'lg')}${EN_MODE ? l[1] : l[0]}</span>`).join('')}</div>
     </div>
     <h2>${sel.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })} <span class="muted" style="font-size:.72em;font-weight:600">· ${WDG.kw(sel, EN_MODE)}</span></h2>
     ${selEv.length ? selEv.map((ev, i) => { const dt = eventDetail(ev); return `<div class="card">
@@ -214,9 +219,9 @@ PAGES.kalender = async () => {
         <p style="line-height:1.6">${esc(dt ? dt.story : ev.info)}</p>
         ${dt && dt.b ? readButton(`${BOOKS[dt.b - 1]} ${dt.c}`) : ''}
         <button class="btn full" style="margin-top:10px" data-ask="${i}">✨ Von der Bibel-KI genauer erklären lassen</button></div>`; }).join('')
-      : '<div class="card muted">Kein besonderes Fest an diesem Tag. Wähle einen Tag mit Punkt.</div>'}
+      : '<div class="card muted">Kein besonderes Fest an diesem Tag. Wähle einen Tag mit Punkt oder Kreuz.</div>'}
     <h2>Als Nächstes</h2>
-    <div class="card">${upcoming.map(x => `<button class="list-item" data-go="${+x.d}"><span style="width:10px;height:10px;border-radius:50%;background:${LCOL[x.col] === LCOL.white ? 'var(--gold)' : LCOL[x.col]}"></span><div class="grow"><b>${esc(x.t)}</b><small>${x.d.toLocaleDateString(LOCALE(), { weekday: 'short', day: 'numeric', month: 'long' })}</small></div><span class="chev">›</span></button>`).join('')}</div>
+    <div class="card">${upcoming.map(x => `<button class="list-item" data-go="${+x.d}">${markHtml(markOf(x), 'lg')}<div class="grow"><b>${esc(x.t)}</b><small>${x.d.toLocaleDateString(LOCALE(), { weekday: 'short', day: 'numeric', month: 'long' })}</small></div><span class="chev">›</span></button>`).join('')}</div>
   </div>`;
   $('#prevM').onclick = () => { calState.m--; if (calState.m < 0) { calState.m = 11; calState.y--; } PAGES.kalender(); };
   $('#nextM').onclick = () => { calState.m++; if (calState.m > 11) { calState.m = 0; calState.y++; } PAGES.kalender(); };
@@ -305,11 +310,11 @@ async function openTask(t) {
     body = p ? `<div class="eyebrow">${esc(p.t_de)}</div><div class="prayer-text" style="margin-top:10px">${esc(p.de)}</div>${readButton(p.s_de)}` : '';
   } else if (type === 'still') {
     const min = +a || 3;
-    body = `<p style="line-height:1.6">${esc(t.d || 'Werde ruhig. Atme tief. Sei einfach da – vor Gott.')}</p><div class="card" style="text-align:center"><div id="still" style="font-size:2.4em;font-weight:700" class="gold">${min}:00</div><button class="btn ghost small" id="stillGo">Stille starten</button></div>`;
+    body = `<p style="line-height:1.6">${esc(t.d || 'Werde ruhig. Atme tief. Sei einfach da – vor Gott.')}</p><div class="card still-box"><div class="still-ring"><div><div id="still" style="font-size:2.4em;font-weight:700" class="gold">${min}:00</div></div></div><button class="btn ghost full" id="stillGo">Stille starten</button></div>`;
   } else body = `<p style="line-height:1.7;font-size:1.05em">${esc(t.d || t.s)}</p>${t.s && findPassage(t.s) ? readButton(t.s) : ''}`;
   sheet(`<div class="eyebrow">Aufgabe für heute</div><h1 style="margin:6px 0 14px">${esc(t.t)}</h1>${body}
     <div style="position:sticky;bottom:0;padding-top:14px">${done ? '<div class="btn ghost full">✓ Schon erledigt</div>' : holdButton('holdDone', 'Gedrückt halten: Erledigt', finish)}</div>`);
-  const sg = $('#stillGo'); if (sg) sg.onclick = () => { let s = (+a || 3) * 60; sg.remove(); const iv = setInterval(() => { s--; const el = $('#still'); if (!el || s < 0) return clearInterval(iv); el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000); };
+  const sg = $('#stillGo'); if (sg) sg.onclick = () => { let s = (+a || 3) * 60; sg.closest('.still-box').classList.add('run'); sg.remove(); const iv = setInterval(() => { s--; const el = $('#still'); if (!el || s < 0) { if (el) el.closest('.still-box').classList.remove('run'); return clearInterval(iv); } el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000); };
 }
 
 // ---------- QUIZ ----------
@@ -786,12 +791,11 @@ renderWidget = async function (offset = 0) {
     if (st.p) {
       const p = st.p;
       body = `<div class="w-nav"><button id="wBack">‹</button><b>${esc(p.t_de)}</b></div><div class="w-verses" style="white-space:pre-wrap">${esc(p.de)}</div>${findPassage(p.s_de) ? `<button class="w-opt" id="wSrc" style="text-align:left">📖 ${esc(p.s_de)} ›</button>` : `<div class="w-date">📖 ${esc(p.s_de)}</div>`}
-        <button class="w-opt" id="wAmen" style="text-align:center">Amen 🙏</button>`;
+        ${holdButton('wAmen', EN_MODE ? 'Press and hold: Amen 🙏' : 'Gedrückt halten: Amen 🙏', () => { Game.award(5, 'pray.' + p.id + '.' + Game.today(), 'pray'); st.p = null; renderWidget(); })}`;
       W.innerHTML = head + `<div class="w-body">${body}</div>`;
       $('#wBack').onclick = () => { st.p = null; renderWidget(); };
       const ws = $('#wSrc'); if (ws) ws.onclick = () => { DESK.win('full'); setTimeout(() => showPassage(findPassage(p.s_de)), 300); };
       if (Game.prayersFull() && !Game.d.once['pray.' + p.id + '.' + Game.today()]) { $('#wAmen').disabled = true; $('#wAmen').textContent = `${Game.PRAYER_LIMIT} / ${Game.PRAYER_LIMIT} ${EN_MODE ? 'prayers today' : 'Gebete heute'}`; }
-      $('#wAmen').onclick = () => { Game.award(5, 'pray.' + p.id + '.' + Game.today(), 'pray'); st.p = null; renderWidget(); };
     } else {
       const order = ['vaterunser', 'credo', 'luther_morgen', 'luther_abend', 'franziskus', 'gloria'];
       const h = new Date().getHours(), cat = h < 11 ? 'morgen' : h < 15 ? 'mittag' : 'abend';

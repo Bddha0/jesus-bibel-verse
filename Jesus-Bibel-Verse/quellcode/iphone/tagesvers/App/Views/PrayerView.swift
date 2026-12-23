@@ -142,7 +142,7 @@ struct PrayerView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
-                Image(systemName: "cross.fill").font(.app(size: 18)).foregroundStyle(Theme.gold)
+                CrossIcon(size: 24).foregroundStyle(Theme.gold)
                 Text(t("Beten", "Pray")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
             }
             Text(t("„Betet ohne Unterlaß.“ – 1. Thessalonicher 5,17", "\"Pray without ceasing.\" – 1 Thessalonians 5:17"))
@@ -443,7 +443,7 @@ struct PrayerDetail: View {
                            "\(GameStore.prayerLimit) prayers count each day – you have reached them all. Keep praying as much as you like, seeds are back tomorrow."))
                         .font(.app(size: 13)).foregroundStyle(Theme.muted)
                 } else {
-                    Text(t("Bete in Ruhe mit und schließe mit „Amen 🙏“ ab.", "Pray along in peace and finish with “Amen 🙏”."))
+                    Text(t("Bete in Ruhe mit und halte am Ende „Amen 🙏“ gedrückt.", "Pray along in peace, then press and hold “Amen 🙏”."))
                         .font(.app(size: 13)).foregroundStyle(Theme.muted)
                 }
                 Button {
@@ -453,25 +453,19 @@ struct PrayerDetail: View {
                           systemImage: speaker.speaking ? "stop.fill" : "play.fill")
                 }
                 .buttonStyle(SecondaryAmenStyle())
-                // „Amen 🙏“ schließt das Gebet ab – +5 Senfkörner (einmal am Tag je Gebet)
-                Button {
+                // „Amen 🙏“ gedrückt halten schließt das Gebet ab – +5 Senfkörner (einmal am Tag je Gebet)
+                HoldAmenButton(
+                    label: amenDone ? t("Amen 🙏  Gebet abgeschlossen", "Amen 🙏  Prayer completed")
+                        : full ? t("\(GameStore.prayerLimit) von \(GameStore.prayerLimit) Gebeten heute", "\(GameStore.prayerLimit) of \(GameStore.prayerLimit) prayers today")
+                        : t("Gedrückt halten: Amen 🙏", "Press and hold: Amen 🙏"),
+                    bonus: !amenDone && !full, enabled: !amenDone && !full
+                ) {
                     let g = GameStore.shared
                     let got = g.award(5, once: amenKey, counter: "pray")
                     WeeklyChallenge.checkReward(g)
                     if got { withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { amenDone = true } }
                     UINotificationFeedbackGenerator().notificationOccurred(got ? .success : .warning)
-                } label: {
-                    HStack(spacing: 8) {
-                        Text(amenDone ? t("Amen 🙏  Gebet abgeschlossen", "Amen 🙏  Prayer completed")
-                             : full ? t("\(GameStore.prayerLimit) von \(GameStore.prayerLimit) Gebeten heute", "\(GameStore.prayerLimit) of \(GameStore.prayerLimit) prayers today")
-                             : t("Amen 🙏", "Amen 🙏"))
-                            .font(.app(size: 18, weight: .bold))
-                        if !amenDone && !full { Text("+5").font(.app(size: 14, weight: .bold)).opacity(0.8) }
-                    }
-                    .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(PrimaryButtonStyle())
-                .disabled(amenDone || full)
             }
             .padding(.horizontal, 24)
             .tabBarSpace()
@@ -482,6 +476,49 @@ struct PrayerDetail: View {
         .onAppear { amenDone = GameStore.shared.hasAwarded(amenKey) }
     }
     private var amenKey: String { "pray.\(DayKey.of(Date())).\(title)" }
+}
+
+/// Goldener Knopf, der sich beim Gedrückthalten füllt. Loslassen bricht ab.
+struct HoldAmenButton: View {
+    let label: String
+    var bonus = false
+    var enabled = true
+    let onDone: () -> Void
+    @State private var pressing = false
+    private let seconds = 1.2
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(label).font(.app(size: 17, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            if bonus { Text("+5").font(.app(size: 14, weight: .bold)).opacity(0.8) }
+        }
+        .foregroundStyle(Theme.onGold)
+        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity, minHeight: 54)
+        .background {
+            ZStack {
+                Theme.gold.opacity(pressing ? 0.55 : 1)
+                Rectangle().fill(Theme.gold)
+                    .scaleEffect(x: pressing ? 1 : 0, anchor: .leading)
+                    .animation(pressing ? .linear(duration: seconds) : .easeOut(duration: 0.2), value: pressing)
+            }
+        }
+        .clipShape(Capsule())
+        .contentShape(Capsule())
+        .scaleEffect(pressing ? 0.98 : 1)
+        .animation(.easeOut(duration: 0.15), value: pressing)
+        .opacity(enabled ? 1 : 0.55)
+        .onLongPressGesture(minimumDuration: seconds, maximumDistance: 60) {
+            guard enabled else { return }
+            pressing = false
+            onDone()
+        } onPressingChanged: { p in pressing = p && enabled }
+        .sensoryFeedback(.impact(weight: .light), trigger: pressing)
+        .accessibilityElement()
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { if enabled { onDone() } }
+    }
 }
 
 /// Zurückhaltender Knopf (Vorlesen), damit „Amen“ der Hauptknopf ist

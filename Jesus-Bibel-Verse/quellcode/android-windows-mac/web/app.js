@@ -350,14 +350,14 @@ async function showPrayer(p) {
   sheet(`<div class="eyebrow">${esc((CATS[p.cat] || ['Gebet'])[0])}</div><h1 style="margin:8px 0 18px">${esc(p.t_de)}</h1>
     <div class="prayer-text">${esc(p.de)}</div>
     ${findPassage(p.s_de) ? readButton(p.s_de) : `<div class="source">📖 ${EN_MODE ? 'Source' : 'Quelle'}: ${esc(p.s_de)}</div>`}
-    <button class="btn full" style="margin-top:18px" id="amen">Amen 🙏 <span style="opacity:.75;font-size:.85em">+5</span></button>`);
+    <div style="margin-top:18px">${holdButton('amen', `${EN_MODE ? 'Press and hold: Amen 🙏' : 'Gedrückt halten: Amen 🙏'} <span style="opacity:.75;font-size:.85em">+5</span>`, () => amenDone())}</div>`);
   const prayedKey = 'pray.' + p.id + '.' + (window.Game ? Game.today() : '');
-  if (window.Game && Game.d.once[prayedKey]) { $('#amen').textContent = EN_MODE ? 'Amen 🙏 – prayer completed' : 'Amen 🙏 – Gebet abgeschlossen'; $('#amen').classList.add('ghost'); }
+  if (window.Game && Game.d.once[prayedKey]) { $('#amen').textContent = EN_MODE ? 'Amen 🙏 – prayer completed' : 'Amen 🙏 – Gebet abgeschlossen'; $('#amen').classList.add('ghost'); $('#amen').disabled = true; }
   else if (window.Game && Game.prayersFull()) { // 10 Gebete am Tag zählen
     const b = $('#amen'); b.disabled = true; b.textContent = EN_MODE ? `${Game.PRAYER_LIMIT} of ${Game.PRAYER_LIMIT} prayers today` : `${Game.PRAYER_LIMIT} von ${Game.PRAYER_LIMIT} Gebeten heute`; b.classList.add('ghost');
     b.insertAdjacentHTML('afterend', `<p class="muted" style="font-size:.88em;text-align:center;margin:10px 0 0">${EN_MODE ? 'Keep praying as much as you like – seeds are back tomorrow.' : 'Du kannst weiter beten – Senfkörner gibt es morgen wieder.'}</p>`);
   }
-  $('#amen').onclick = () => { const ok = window.Game && Game.award(5, prayedKey, 'pray'); const n = $('#prayCount'); if (n) n.textContent = Game.prayerNote(); closeSheet(); if (!ok) toast(EN_MODE ? 'Amen 🙏 – God bless you.' : 'Amen 🙏 – Gott segne dich.'); };
+  function amenDone() { const ok = window.Game && Game.award(5, prayedKey, 'pray'); const n = $('#prayCount'); if (n) n.textContent = Game.prayerNote(); closeSheet(); if (!ok) toast(EN_MODE ? 'Amen 🙏 – God bless you.' : 'Amen 🙏 – Gott segne dich.'); }
 }
 PAGES.beten = async (opts = {}) => {
   const prayers = await load('prayers');
@@ -652,7 +652,17 @@ window.setMode = mode => {
 // ---------- Start ----------
 document.addEventListener('DOMContentLoaded', function start() {
   applyLook();
-  if (window.Capacitor) document.documentElement.classList.add('android');
+  if (window.Capacitor) {
+    document.documentElement.classList.add('android');
+    // Tastatur offen? Dann die Leiste ausblenden, damit das Schreibfeld Platz hat
+    let full = innerHeight, wide = innerWidth;
+    window.addEventListener('resize', () => {
+      if (innerWidth !== wide) { wide = innerWidth; full = innerHeight; }
+      full = Math.max(full, innerHeight);
+      const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName);
+      document.documentElement.classList.toggle('kb', !!typing && innerHeight < full - 140);
+    });
+  }
   if (DESK) {
     document.documentElement.classList.add('desktop', 'transparent');
     $('#titlebar').hidden = false;

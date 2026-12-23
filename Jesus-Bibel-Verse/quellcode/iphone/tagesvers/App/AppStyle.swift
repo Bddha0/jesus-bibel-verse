@@ -141,12 +141,18 @@ struct AppBackground: View {
         ZStack {
             Theme.bg
             if glass {
-                Circle().fill(Theme.gold.opacity(0.22)).frame(width: 340).blur(radius: 90).offset(x: -140, y: -300)
-                Circle().fill(Theme.lav.opacity(0.20)).frame(width: 300).blur(radius: 90).offset(x: 150, y: 80)
-                Circle().fill(Theme.sage.opacity(0.16)).frame(width: 280).blur(radius: 90).offset(x: -100, y: 380)
+                glow(Theme.gold.opacity(0.22), 530).offset(x: -140, y: -300)
+                glow(Theme.lav.opacity(0.20), 490).offset(x: 150, y: 80)
+                glow(Theme.sage.opacity(0.16), 470).offset(x: -100, y: 380)
             }
         }
         .ignoresSafeArea()
+    }
+
+    /// Weicher Farbfleck als Verlauf – ohne Weichzeichner, der bei jedem Bild Rechenzeit kostet
+    private func glow(_ c: Color, _ size: CGFloat) -> some View {
+        Circle().fill(RadialGradient(colors: [c, c.opacity(0.6), c.opacity(0.18), c.opacity(0)], center: .center, startRadius: 0, endRadius: size / 2))
+            .frame(width: size, height: size)
     }
 }
 

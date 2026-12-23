@@ -316,7 +316,7 @@ struct RankWidgetView: View {
         Group {
             switch family {
             case .accessoryCircular:
-                Gauge(value: Double(entry.rank), in: 0...40) { Image(systemName: "cross.fill") } currentValueLabel: { Text("\(entry.rank)") }
+                Gauge(value: Double(entry.rank), in: 0...40) { CrossIcon(size: 12) } currentValueLabel: { Text("\(entry.rank)") }
                     .gaugeStyle(.accessoryCircular).containerBackground(for: .widget) { Color.clear }
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 1) { Text(en ? "Rank \(entry.rank) of 40" : "Rang \(entry.rank) von 40").font(.system(size: 11)).opacity(0.75); Text(r.0).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7); ProgressView(value: Double(entry.rank), total: 40) }

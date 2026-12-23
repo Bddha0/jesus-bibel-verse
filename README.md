@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.2 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.3 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%203.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%203.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%203.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%203.2-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 3.2 ist da!
-> **Ab sofort für iPhone, Android, Windows und Mac.** Mit Wetter-Widget, großer Uhr mit Vers und komplett neuen Widgets.
+> ### 🎉 OUT NOW – Version 3.3 ist da!
+> **Flüssiger am Handy, klarer im Kalender.** iPhone und Mac bekommen 3.3 in Kürze, bis dahin gibt es dort 3.2.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.apk) | [⬇️ 3.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-Windows-Setup-v3.2.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
+> | [⬇️ 3.3 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.3/Jesus-Bibel-Verse-v3.3.apk) | [⬇️ 3.3 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.3/Jesus-Bibel-Verse-Windows-Setup-v3.3.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android, Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -65,6 +65,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in 3.3](#-neu-in-33)
 - [Neu in 3.1 und 3.2](#-neu-in-31-und-32)
 - [Alles Neue seit 2.4](#-alles-neue-seit-24)
 - [Was die App kann](#-was-die-app-kann)
@@ -73,6 +74,20 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## ⚡ Neu in 3.3
+
+<img src="Jesus-Bibel-Verse/bilder/v33-de-handy.jpg" width="100%" alt="Kalender mit Kreuz für Todestage, Bibel-KI, Gebet zum Gedrückthalten und Stille Zeit am Handy">
+
+| Bereich | Was ist neu |
+|---|---|
+| ⚡ **Handy** | Flüssigeres Scrollen, 90 und 120 Hz werden genutzt |
+| 📅 **Kalender** | Feste Farben für Fest, Gedenktag, Geburtstag und Kirchengeschichte · Todestage mit Kreuz |
+| 🙏 **Beten** | Zum Abschließen „Amen 🙏“ gedrückt halten |
+| ✨ **Bibel-KI** | Das Schreibfeld ist am Handy immer zu sehen |
+| 🍃 **Stille Zeit** | Passt sauber in die Seitenränder, mit Atem-Kreis |
 
 ---
 
@@ -119,7 +134,7 @@ Scharf und lesbar in jeder Größe, in 12 Farben. Der Kalender sagt dazu, woran 
 
 ## 🚀 Alles Neue seit 2.4
 
-iPhone und Mac springen direkt von 2.4 auf 3.2. Das ist seitdem dazugekommen:
+Das ist seit Version 2.4 dazugekommen:
 
 | Bereich | Neu seit 2.4 |
 |---|---|
@@ -190,12 +205,12 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v3.2.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v3.3.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v3.2.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v3.3.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -234,6 +249,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**3.3** – Flüssiges Scrollen am Handy · Kalender mit festen Farben und Kreuz für Todestage · Amen gedrückt halten · Bibel-KI und Stille Zeit am Handy aufgeräumt
 
 **3.2** – Kleine Korrekturen am Wetter-Widget und an einem Verstext
 

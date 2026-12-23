@@ -22,12 +22,12 @@ struct HoldToConfirm: View {
                     .rotationEffect(.degrees(-90))
                     .frame(width: 92, height: 92)
                     .animation(pressing ? .linear(duration: 1.6) : .easeOut(duration: 0.25), value: pressing)
-                Image(systemName: done ? "checkmark" : (Theme.islam ? "moon.stars.fill" : "cross.fill"))
-                    .font(.app(size: 30, weight: .semibold))
+                Group {
+                    if done { Image(systemName: "checkmark").font(.app(size: 30, weight: .semibold)) } else { CrossIcon(size: 42) }
+                }
                     .foregroundStyle(enabled ? Theme.gold : Theme.muted)
                     .scaleEffect(pressing && !reduce ? 1.15 : 1)
                     .animation(.easeInOut(duration: 0.4), value: pressing)
-                    .contentTransition(.symbolEffect(.replace))
             }
             .frame(width: 130, height: 130)
             .contentShape(Circle())

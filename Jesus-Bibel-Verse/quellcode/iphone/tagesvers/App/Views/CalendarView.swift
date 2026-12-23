@@ -1,5 +1,54 @@
 import SwiftUI
 
+/// Was an einem Tag ist – mit fester Farbe und festem Zeichen. Todestage bekommen ein Kreuz statt eines Punktes.
+enum DayMark: Int, CaseIterable {
+    case fest, gedenk, birth, death, history
+
+    static func of(_ e: ChurchEvent) -> DayMark {
+        switch e.kind {
+        case .fest: return .fest
+        case .gedenk, .antiphon: return .gedenk
+        case .history:
+            switch e.color { case .birth: return .birth; case .death: return .death; default: return .history }
+        }
+    }
+    /// Höchstens drei verschiedene Zeichen je Tag, Feste zuerst
+    static func list(_ events: [ChurchEvent]) -> [DayMark] {
+        Array(Set(events.map(of))).sorted { $0.rawValue < $1.rawValue }.prefix(3).map { $0 }
+    }
+    var color: Color {
+        switch self {
+        case .fest: return Theme.gold
+        case .gedenk: return Theme.sage
+        case .birth: return LiturgicalColor.birth.color
+        case .death: return LiturgicalColor.death.color
+        case .history: return LiturgicalColor.event.color
+        }
+    }
+    func name(_ en: Bool) -> String {
+        switch self {
+        case .fest: return en ? "Feast" : "Fest"
+        case .gedenk: return en ? "Memorial" : "Gedenktag"
+        case .birth: return en ? "Birthday" : "Geburtstag"
+        case .death: return en ? "Day of death" : "Todestag"
+        case .history: return en ? "History" : "Geschichte"
+        }
+    }
+}
+
+struct DayMarkView: View {
+    let mark: DayMark
+    var size: CGFloat = 5
+    var tint: Color? = nil
+    var body: some View {
+        if mark == .death {
+            CrossIcon(size: size * 1.9).foregroundStyle(tint ?? mark.color)
+        } else {
+            Circle().fill(tint ?? mark.color).frame(width: size, height: size)
+        }
+    }
+}
+
 struct CalendarView: View {
     var asTab = false
     @AppStorage("lang") private var lang = "de"
@@ -25,11 +74,6 @@ struct CalendarView: View {
         f.locale = Locale(identifier: en ? "en_US" : "de_DE")
         f.dateFormat = "LLLL yyyy"
         return f.string(from: monthStart)
-    }
-
-    private var monthEvents: [ChurchEvent] {
-        let y = cal.component(.year, from: monthStart)
-        return ChurchCalendar.events(year: y).filter { cal.isDate($0.date, equalTo: monthStart, toGranularity: .month) }
     }
 
     var body: some View {
@@ -70,15 +114,18 @@ struct CalendarView: View {
                     }
                     monthGrid
                     HStack(spacing: 14) {
-                        legend(Theme.lav, t("Heute", "Today"))
-                        legend(Theme.gold, t("Fest", "Feast"))
-                        legend(Theme.sage, t("Gedenktag", "Memorial"))
+                        HStack(spacing: 5) {
+                            Circle().stroke(Theme.lav, lineWidth: 2).frame(width: 9, height: 9)
+                            Text(t("Heute", "Today")).font(.system(size: 11)).foregroundStyle(Theme.muted)
+                        }
+                        legend(.fest)
+                        legend(.gedenk)
                     }
                     .frame(maxWidth: .infinity)
                     HStack(spacing: 14) {
-                        legend(LiturgicalColor.birth.color, t("Geburtstag", "Birthday"))
-                        legend(LiturgicalColor.death.color, t("Todestag", "Death"))
-                        legend(LiturgicalColor.event.color, t("Geschichte", "History"))
+                        legend(.birth)
+                        legend(.death)
+                        legend(.history)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -111,7 +158,7 @@ struct CalendarView: View {
         .sheet(item: $opened) { e in EventDetailView(event: e).presentationDetents([.medium, .large]) }
         .onAppear {
             guard !reduce else { return }
-            withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { pulse = true }
+            withAnimation(.easeOut(duration: 1.6).repeatCount(3, autoreverses: false)) { pulse = true }
         }
     }
 
@@ -120,7 +167,7 @@ struct CalendarView: View {
         f.locale = Locale(identifier: en ? "en_US" : "de_DE")
         f.dateFormat = en ? "EEEE, d MMMM" : "EEEE, d. MMMM"
         let isToday = cal.isDateInToday(selected)
-        let color = (e?.color ?? season.color).color
+        let color = e.map { DayMark.of($0).color } ?? season.color.color
         return Button { if let e { opened = e } } label: {
             ZStack(alignment: .topTrailing) {
                 GlowOrb(color: color, size: 200).offset(x: 60, y: -70)
@@ -128,7 +175,10 @@ struct CalendarView: View {
                     HStack {
                         Eyebrow(text: (isToday ? t("Heute · ", "Today · ") : "") + f.string(from: selected), color: color)
                         Spacer()
-                        Text(season.name(en))
+                        HStack(spacing: 5) {
+                            if let e { DayMarkView(mark: DayMark.of(e), size: 7) }
+                            Text(e.map { DayMark.of($0).name(en) } ?? season.name(en))
+                        }
                             .font(.app(size: 11.5, weight: .semibold))
                             .foregroundStyle(color)
                             .padding(.horizontal, 9).padding(.vertical, 4)
@@ -197,12 +247,10 @@ struct CalendarView: View {
     }
 
     private func dayCell(_ date: Date, _ n: Int) -> some View {
-        let ev = monthEvents.filter { cal.isDate($0.date, inSameDayAs: date) && $0.kind != .history }
-        let histColor = monthEvents.first { cal.isDate($0.date, inSameDayAs: date) && $0.kind == .history }?.color.color
-        let hasHistory = histColor != nil
+        let ev = ChurchCalendar.events(on: date), marks = DayMark.list(ev)
         let today = cal.isDateInToday(date)
         let sel = cal.isDate(date, inSameDayAs: selected)
-        let color = ev.first?.color.color
+        let color: Color? = marks.first.flatMap { $0 == .fest || $0 == .gedenk ? $0.color : nil }
         return Button { withAnimation(.snappy) { selected = date } } label: {
             ZStack {
                 if today {
@@ -211,12 +259,17 @@ struct CalendarView: View {
                 }
                 Circle().fill(sel ? Theme.lav : (color?.opacity(0.2) ?? .clear))
                 Text("\(n)")
-                    .font(.system(size: 16, weight: ev.isEmpty && !today ? .regular : .bold, design: .rounded))
+                    .font(.system(size: 15, weight: color == nil && !today ? .regular : .bold, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1)
+                    .offset(y: marks.isEmpty ? 0 : -3)
                     .foregroundStyle(sel ? Theme.lavBg : (color ?? (isSunday(date) ? Theme.rose : Theme.text)))
-                if ev.count > 1 || (hasHistory && !ev.isEmpty) || (hasHistory && ev.isEmpty) {
-                    Circle().fill(sel ? Theme.lavBg : (histColor ?? Theme.sage)).frame(width: 5, height: 5).offset(y: 13)
+                // Jeder besondere Tag bekommt sein Zeichen: Punkt oder (Todestag) Kreuz
+                if !marks.isEmpty {
+                    HStack(spacing: 2) {
+                        ForEach(marks, id: \.self) { m in DayMarkView(mark: m, size: 4.5, tint: sel ? Theme.lavBg : nil) }
+                    }
+                    .frame(height: 8).offset(y: 13)
                 }
             }
             .frame(width: 38, height: 38)
@@ -224,15 +277,15 @@ struct CalendarView: View {
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(n). \(ev.map { $0.title(en) }.joined(separator: ", "))")
+        .accessibilityLabel("\(n). \(ev.map { DayMark.of($0).name(en) + ": " + $0.title(en) }.joined(separator: ", "))")
     }
 
     private func isSunday(_ d: Date) -> Bool { cal.component(.weekday, from: d) == 1 }
 
-    private func legend(_ c: Color, _ text: String) -> some View {
+    private func legend(_ m: DayMark) -> some View {
         HStack(spacing: 5) {
-            Circle().fill(c).frame(width: 8, height: 8)
-            Text(text).font(.system(size: 11)).foregroundStyle(Theme.muted)
+            DayMarkView(mark: m, size: 8)
+            Text(m.name(en)).font(.system(size: 11)).foregroundStyle(Theme.muted)
         }
     }
 
@@ -242,7 +295,7 @@ struct CalendarView: View {
         f.dateFormat = en ? "EEE, d MMM" : "EE, dd.MM."
         return Button { opened = e } label: {
             HStack(spacing: 12) {
-                Circle().fill(e.color.color).frame(width: 8, height: 8)
+                DayMarkView(mark: DayMark.of(e), size: 8).frame(width: 14)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(e.title(en)).font(.app(size: 14.5, weight: .semibold)).foregroundStyle(Theme.text)
                         .multilineTextAlignment(.leading)

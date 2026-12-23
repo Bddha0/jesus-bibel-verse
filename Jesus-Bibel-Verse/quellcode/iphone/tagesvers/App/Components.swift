@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - Tab-Leiste (schwebend, wie im Design)
 
@@ -61,12 +62,11 @@ struct CardBackground: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         if AppStyle.glass {
+            // Glas ohne Live-Unschärfe: sieht auf dem weichen Hintergrund gleich aus, muss beim Scrollen aber nicht neu berechnet werden
             content
-                .background(fill.opacity(0.45), in: shape)
-                .background(.ultraThinMaterial, in: shape)
-                .overlay(shape.stroke(LinearGradient(colors: [Color.white.opacity(0.35), stroke.opacity(0.6), Color.white.opacity(0.08)],
+                .background(fill.opacity(0.74), in: shape)
+                .overlay(shape.stroke(LinearGradient(colors: [Color.white.opacity(0.30), stroke.opacity(0.6), Color.white.opacity(0.08)],
                                                      startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
-                .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
         } else {
             content
                 .background(fill, in: shape)
@@ -139,23 +139,17 @@ struct Chip: View {
 
 // MARK: - Bewegte Elemente (respektieren „Bewegung reduzieren“)
 
-/// Weicher Lichtschein, der langsam wandert.
+/// Weicher Lichtschein (steht still, damit das Scrollen flüssig bleibt).
 struct GlowOrb: View {
     var color: Color = Theme.gold
     var size: CGFloat = 240
-    @Environment(\.accessibilityReduceMotion) private var reduce
-    @State private var moved = false
 
     var body: some View {
         Circle()
             .fill(RadialGradient(colors: [color.opacity(0.32), color.opacity(0)], center: .center,
                                  startRadius: 0, endRadius: size / 2))
             .frame(width: size, height: size)
-            .offset(x: moved ? -60 : 0, y: moved ? 40 : 0)
-            .onAppear {
-                guard !reduce else { return }
-                withAnimation(.easeInOut(duration: 7).repeatForever(autoreverses: true)) { moved = true }
-            }
+            .offset(x: -30, y: 20)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
@@ -294,7 +288,7 @@ enum DayKey {
     }
 }
 
-/// Kleine Lichtpunkte, die langsam aufsteigen.
+/// Kleine Lichtpunkte, die langsam aufsteigen. Der Grafikchip zeichnet sie selbst – das Scrollen bleibt davon unberührt.
 struct RisingLights: View {
     var color: Color = Theme.gold
     @Environment(\.accessibilityReduceMotion) private var reduce
@@ -303,24 +297,50 @@ struct RisingLights: View {
         if reduce {
             Color.clear
         } else {
-            TimelineView(.animation(minimumInterval: 1.0 / 30)) { ctx in
-                Canvas { g, size in
-                    let time = ctx.date.timeIntervalSinceReferenceDate
-                    for i in 0..<14 {
-                        let seed = Double(i) * 12.9898
-                        let x: CGFloat = CGFloat(sin(seed) * 0.5 + 0.5) * size.width
-                        let speed: Double = 18 + (cos(seed * 1.7) * 0.5 + 0.5) * 22
-                        let cycle: Double = Double(size.height) + 40
-                        let y: CGFloat = size.height - CGFloat((time * speed + Double(i) * 47).truncatingRemainder(dividingBy: cycle))
-                        let r: CGFloat = CGFloat(1.2 + (sin(seed * 3.1) * 0.5 + 0.5) * 1.8)
-                        let fade: Double = min(1, max(0, Double(y / max(1, size.height)))) * 0.8
-                        let dx: CGFloat = CGFloat(sin(time * 0.6 + seed) * 6)
-                        let rect = CGRect(x: x + dx, y: y, width: r * 2, height: r * 2)
-                        g.fill(Path(ellipseIn: rect), with: .color(color.opacity(fade)))
-                    }
-                }
-            }
-            .accessibilityHidden(true)
+            LightEmitter(color: UIColor(color)).accessibilityHidden(true)
         }
+    }
+}
+
+private struct LightEmitter: UIViewRepresentable {
+    let color: UIColor
+    func makeUIView(context: Context) -> LightEmitterView { LightEmitterView(color: color) }
+    func updateUIView(_ view: LightEmitterView, context: Context) {}
+}
+
+private final class LightEmitterView: UIView {
+    private let emitter = CAEmitterLayer()
+
+    init(color: UIColor) {
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+        let dot = UIGraphicsImageRenderer(size: CGSize(width: 12, height: 12)).image { c in
+            color.setFill()
+            c.cgContext.fillEllipse(in: CGRect(x: 0, y: 0, width: 12, height: 12))
+        }
+        let cell = CAEmitterCell()
+        cell.contents = dot.cgImage
+        cell.birthRate = 1.6
+        cell.lifetime = 9
+        cell.velocity = 26
+        cell.velocityRange = 10
+        cell.emissionLongitude = -CGFloat.pi / 2
+        cell.emissionRange = 0.25
+        cell.scale = 0.12
+        cell.scaleRange = 0.06
+        cell.alphaSpeed = -0.1
+        emitter.emitterShape = .line
+        emitter.emitterCells = [cell]
+        layer.addSublayer(emitter)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        emitter.frame = bounds
+        emitter.emitterPosition = CGPoint(x: bounds.midX, y: bounds.maxY)
+        emitter.emitterSize = CGSize(width: bounds.width, height: 1)
     }
 }

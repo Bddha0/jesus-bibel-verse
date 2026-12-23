@@ -203,7 +203,24 @@ enum ChurchCalendar {
         return add(dec24, -(weekday - 1))
     }
 
+    // Jedes Jahr nur einmal berechnen – der Kalender fragt sehr oft danach
+    private static let lock = NSLock()
+    private static var years: [Int: [ChurchEvent]] = [:]
+    private static var days: [Int: [Int: [ChurchEvent]]] = [:]
+
     static func events(year y: Int) -> [ChurchEvent] {
+        lock.lock(); defer { lock.unlock() }
+        return cached(y)
+    }
+
+    private static func cached(_ y: Int) -> [ChurchEvent] {
+        if let l = years[y] { return l }
+        let l = build(year: y)
+        years[y] = l
+        return l
+    }
+
+    private static func build(year y: Int) -> [ChurchEvent] {
         var list: [ChurchEvent] = []
         func ev(_ d: Date, _ tde: String, _ ten: String, _ ide: String, _ ien: String,
                 _ kind: EventKind = .fest, _ color: LiturgicalColor = .white) {
@@ -373,13 +390,21 @@ enum ChurchCalendar {
     }
 
     static func events(on date: Date) -> [ChurchEvent] {
-        let y = cal.component(.year, from: date)
+        let p = cal.dateComponents([.year, .month, .day], from: date)
+        let y = p.year ?? 2000, key = (p.month ?? 1) * 100 + (p.day ?? 1)
+        lock.lock(); defer { lock.unlock() }
+        if let d = days[y] { return d[key] ?? [] }
         // Feste zuerst, dann Gedenktage, dann Kirchengeschichte
         func rank(_ k: EventKind) -> Int {
             switch k { case .fest: return 0; case .antiphon: return 1; case .gedenk: return 2; case .history: return 3 }
         }
-        return events(year: y).filter { cal.isDate($0.date, inSameDayAs: date) }
-            .sorted { rank($0.kind) < rank($1.kind) }
+        let c = cal
+        let table = Dictionary(grouping: cached(y)) { e -> Int in
+            let q = c.dateComponents([.month, .day], from: e.date)
+            return (q.month ?? 1) * 100 + (q.day ?? 1)
+        }.mapValues { l in l.sorted { rank($0.kind) < rank($1.kind) } }
+        days[y] = table
+        return table[key] ?? []
     }
 
     static func upcoming(after date: Date, count: Int = 4) -> [ChurchEvent] {

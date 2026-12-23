@@ -213,7 +213,7 @@ struct MemoryGameView: View {
                                     Text(c.text).font(.app(size: 14, weight: .semibold)).multilineTextAlignment(.center)
                                         .foregroundStyle(c.person ? Theme.gold : Theme.text).padding(6)
                                 } else {
-                                    Image(systemName: "cross.fill").foregroundStyle(Theme.gold)
+                                    CrossIcon(size: 24).foregroundStyle(Theme.gold)
                                 }
                             }
                             .frame(height: 84)

@@ -234,7 +234,7 @@ struct JesusHead: View {
             if let img = JesusHead.head {
                 Image(uiImage: img).resizable().scaledToFill()
             } else {
-                Image(systemName: "cross.fill").font(.system(size: size * 0.4)).foregroundStyle(Theme.gold)
+                CrossIcon(size: size * 0.5).foregroundStyle(Theme.gold)
             }
         }
         .frame(width: size, height: size)
@@ -691,7 +691,7 @@ struct TalkView: View {
                         .frame(width: 150, height: 150)
                         .shadow(color: Theme.gold.opacity(0.5), radius: active ? 40 : 18)
                     Image(systemName: "book.closed.fill").font(.system(size: 54, weight: .regular)).foregroundStyle(Theme.onGold)
-                    Image(systemName: "cross.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Theme.gold).offset(y: -2)
+                    CrossIcon(size: 26).foregroundStyle(Theme.gold).offset(y: -2)
                 }
                 .onTapGesture { tap() }
                 .accessibilityLabel(de ? "Sprechen oder unterbrechen" : "Speak or interrupt")

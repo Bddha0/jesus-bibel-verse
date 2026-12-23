@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Security
 
 // MARK: - API-Schlüssel sicher im iPhone-Schlüsselbund
@@ -405,6 +406,9 @@ final class ChatModel: ObservableObject {
 
 struct ChatView: View {
     var initialQuestion: String? = nil
+    /// Als Seite in der App (nicht als Fenster): dann muss das Schreibfeld über der schwebenden Leiste bzw. der Tastatur liegen
+    var inTab = false
+    @State private var keyboard: CGFloat = 0
     @AppStorage("lang") private var lang = "de"
     @AppStorage("faith") private var faithRaw = "christ"
     @StateObject private var model: ChatModel
@@ -418,8 +422,9 @@ struct ChatView: View {
     private var faith: FaithMode { FaithMode(rawValue: faithRaw) ?? .christ }
     private var hasText: Bool { !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    init(initialQuestion: String? = nil, model: ChatModel? = nil) {
+    init(initialQuestion: String? = nil, model: ChatModel? = nil, inTab: Bool = false) {
         self.initialQuestion = initialQuestion
+        self.inTab = inTab
         _model = StateObject(wrappedValue: model ?? ChatModel())
     }
 
@@ -441,6 +446,7 @@ struct ChatView: View {
                         }
                     }
                     .padding(16)
+                    .padding(.bottom, 14)
                 }
                 .scrollDismissesKeyboard(.interactively)
                 .onChange(of: model.messages.last?.text) { _, _ in
@@ -493,6 +499,16 @@ struct ChatView: View {
                     .opacity(model.loading ? 0.5 : 1)
                     .accessibilityLabel(t("Senden", "Send", ""))
                     .transition(.scale.combined(with: .opacity))
+                } else if focused {
+                    // Beim Tippen: Tastatur schließen statt „Sprechen“ – so verdeckt nichts das Feld
+                    Button { focused = false } label: {
+                        Image(systemName: "keyboard.chevron.compact.down").font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(Theme.gold)
+                            .frame(width: 48, height: 48)
+                            .background(Theme.gold.opacity(0.16), in: Circle())
+                    }
+                    .accessibilityLabel(t("Tastatur schließen", "Hide keyboard", ""))
+                    .transition(.scale.combined(with: .opacity))
                 } else if mic.available {
                     Button { talk = true } label: {
                         HStack(spacing: 6) {
@@ -508,9 +524,18 @@ struct ChatView: View {
                 }
             }
             .animation(.snappy, value: hasText)
+            .animation(.snappy, value: focused)
             .fullScreenCover(isPresented: $talk) { TalkView(model: model) }
             .padding(.horizontal, 14).padding(.vertical, 10)
-            .background(AppBackground())
+        }
+        .padding(.bottom, inTab ? max(74, keyboard) : 0)
+        .ignoresSafeArea(inTab ? .keyboard : [], edges: .bottom)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { n in
+            guard inTab, let f = n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            let screen = UIScreen.main.bounds.height
+            let up = max(0, screen - f.minY)
+            // Die Ansicht endet über dem unteren Rand des Geräts (Home-Balken) – den nicht doppelt zählen
+            withAnimation(.easeOut(duration: 0.25)) { keyboard = up > 0 ? max(0, up - ChatView.bottomInset) : 0 }
         }
         .background(AppBackground())
         .navigationTitle(t("Bibel-KI", "Bible AI", "Bibel-KI"))
@@ -518,6 +543,10 @@ struct ChatView: View {
             if let q = initialQuestion, model.messages.isEmpty { model.send(q, faith: .christ, lang: lang) }
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private static var bottomInset: CGFloat {
+        (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first?.safeAreaInsets.bottom ?? 0
     }
 
     private var suggestions: [String] {
@@ -533,7 +562,7 @@ struct ChatView: View {
             ZStack {
                 Circle().fill(RadialGradient(colors: [Theme.gold.opacity(0.45), .clear], center: .center, startRadius: 4, endRadius: 60))
                     .frame(width: 110, height: 110)
-                Image(systemName: "cross.fill").font(.app(size: 38, weight: .light)).foregroundStyle(Theme.gold)
+                CrossIcon(size: 52).foregroundStyle(Theme.gold)
             }
             Text(t("Bibel-KI", "Bible AI", "Bibel-KI")).font(.app(size: 26, weight: .bold, design: .serif)).foregroundStyle(Theme.text)
             VStack(spacing: 4) {
@@ -592,7 +621,7 @@ struct ChatView: View {
             }
         case .model:
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "cross.fill").font(.app(size: 12)).foregroundStyle(Theme.onGold)
+                CrossIcon(size: 16).foregroundStyle(Theme.onGold)
                     .frame(width: 28, height: 28).background(Theme.gold, in: Circle())
                 Text(LocalizedStringKey(m.text)).font(.app(size: 15.5, design: .serif)).foregroundStyle(Theme.text)
                     .lineSpacing(3)
@@ -747,7 +776,6 @@ struct AskAIButton: View {
             NavigationStack {
                 ChatView(initialQuestion: question)
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button(t("Schließen", "Close")) { open = false } } }
-                    .keyboardDone()
             }
         }
     }
@@ -780,7 +808,6 @@ struct BibleAICard: View {
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) { Button(t("Schließen", "Close")) { open = false } }
                     }
-                    .keyboardDone()
             }
         }
     }

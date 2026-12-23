@@ -103,7 +103,7 @@ struct RewardsView: View {
                                     RoundedRectangle(cornerRadius: 14)
                                         .fill(LinearGradient(colors: [c.0, c.1], startPoint: .topLeading, endPoint: .bottomTrailing))
                                         .frame(width: 56, height: 56)
-                                        .overlay(Image(systemName: "cross.fill").font(.app(size: 24)).foregroundStyle(c.2))
+                                        .overlay(CrossIcon(size: 30).foregroundStyle(c.2))
                                 } else {
                                     Image("iconprev_" + String(r.id.dropFirst(5)))
                                         .resizable().scaledToFill()

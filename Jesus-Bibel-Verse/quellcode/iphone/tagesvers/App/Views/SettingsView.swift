@@ -28,7 +28,7 @@ struct SettingsView: View {
 
     private func section(_ title: String) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "cross.fill").font(.app(size: 10)).foregroundStyle(Theme.gold)
+            CrossIcon(size: 14).foregroundStyle(Theme.gold)
             Text(title.uppercased()).font(.app(size: 12, weight: .bold)).tracking(1.2).foregroundStyle(Theme.gold)
             Rectangle().fill(Theme.gold.opacity(0.25)).frame(height: 1)
         }
@@ -123,7 +123,7 @@ struct SettingsView: View {
                     .padding(.horizontal, 4)
                 group(t("App & Updates", "App & updates")) {
                     HStack {
-                        Image(systemName: islam ? "moon.stars.fill" : "cross.fill").foregroundStyle(Theme.gold)
+                        CrossIcon(size: 22).foregroundStyle(Theme.gold)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Jesus – Bibel & Verse").font(.app(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
                             Text(t("Version \(appVersion)", "Version \(appVersion)")).font(.app(size: 12)).foregroundStyle(Theme.muted)

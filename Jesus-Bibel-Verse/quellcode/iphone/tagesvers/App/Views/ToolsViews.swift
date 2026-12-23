@@ -81,6 +81,7 @@ struct SilenceView: View {
                     Text(t("Stille Zeit", "Quiet time")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
                     Text(t("Sei still und erkenne, dass ich Gott bin. – Psalm 46,11", "Be still, and know that I am God. – Psalm 46:10"))
                         .font(.app(size: 14, design: .serif)).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.top, 8)
 
@@ -101,25 +102,31 @@ struct SilenceView: View {
                 .frame(height: 270)
 
                 if !running {
-                    HStack(spacing: 8) {
-                        ForEach([3, 5, 10, 15], id: \.self) { m in
-                            Chip(title: "\(m) Min.", selected: m == minutes) { minutes = m }
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(t("Dauer", "Length")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
+                        HStack(spacing: 8) {
+                            ForEach([3, 5, 10, 15], id: \.self) { m in
+                                option("\(m) Min.", m == minutes) { minutes = m }
+                            }
+                        }
+                        Text(t("Klang", "Sound")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
+                        HStack(spacing: 8) {
+                            ForEach(0..<4, id: \.self) { i in
+                                option(sounds[i], sound == i) { sound = i }
+                            }
                         }
                     }
-                    HStack(spacing: 8) {
-                        ForEach(0..<4, id: \.self) { i in
-                            Chip(title: sounds[i], selected: sound == i) { sound = i }
-                        }
-                    }
+                    .padding(16)
+                    .card(radius: 22)
                 }
 
                 Button {
                     running ? stop(done: false) : start()
                 } label: {
                     Label(running ? t("Beenden", "Stop") : t("Starten", "Start"), systemImage: running ? "stop.fill" : "play.fill")
+                        .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .frame(maxWidth: 240)
 
                 if finished {
                     Label(t("Schön, dass du dir Zeit genommen hast. +15", "Lovely that you took the time. +15"), systemImage: "checkmark.seal.fill")
@@ -141,6 +148,20 @@ struct SilenceView: View {
             }
         }
         .onDisappear { AmbientSound.shared.stop(); UIApplication.shared.isIdleTimerDisabled = false }
+    }
+
+    /// Vier gleich breite Knöpfe – die Reihe bleibt immer innerhalb der Seitenränder
+    private func option(_ title: String, _ on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.app(size: 13.5, weight: on ? .semibold : .medium))
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, minHeight: 42)
+                .foregroundStyle(on ? Theme.onGold : Theme.text)
+                .background(on ? Theme.gold : Theme.card2, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private func timeString(_ s: Int) -> String { String(format: "%d:%02d", s / 60, s % 60) }

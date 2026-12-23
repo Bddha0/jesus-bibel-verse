@@ -41,7 +41,7 @@
     'Gerade sind zu viele Anfragen unterwegs – warte kurz und frag noch einmal.': 'Too many requests right now – wait a moment and ask again.', 'Der KI-Schlüssel scheint ungültig zu sein.': 'The AI key seems to be invalid.',
     // Kalender
     'Kalender': 'Calendar', 'Fest': 'Feast', 'Gedenktag': 'Memorial day', 'Als Nächstes': 'Coming up', 'Adventsruf': 'Advent call', 'ADVENTSRUF': 'ADVENT CALL', 'Ort': 'Place',
-    '✨ Von der Bibel-KI genauer erklären lassen': '✨ Let the Bible AI explain it in more detail', 'Kein besonderes Fest an diesem Tag. Wähle einen Tag mit Punkt.': 'No special feast on this day. Choose a day with a dot.',
+    '✨ Von der Bibel-KI genauer erklären lassen': '✨ Let the Bible AI explain it in more detail', 'Kein besonderes Fest an diesem Tag. Wähle einen Tag mit Punkt oder Kreuz.': 'No special feast on this day. Choose a day with a dot or cross.',
     'Kein besonderer Tag – ein ganz normaler Tag mit Gott.': 'No special day – an ordinary day with God.', 'Kirchengeschichte': 'Church history',
     'Advent': 'Advent', 'Weihnachtszeit': 'Christmas season', 'Passionszeit': 'Lent', 'Osterzeit': 'Easter season', 'Pfingstzeit': 'Pentecost season', 'Epiphaniaszeit': 'Epiphany season', 'Trinitatiszeit': 'Trinity season',
     'Zeit der Erwartung.': 'A time of waiting.', 'Gott ist Mensch geworden.': 'God became man.', 'Auf dem Weg zum Kreuz.': 'On the way to the cross.', 'Christus lebt.': 'Christ lives.',

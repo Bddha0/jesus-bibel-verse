@@ -156,7 +156,7 @@ struct VerseWidgetView: View {
             ZStack {
                 AccessoryWidgetBackground()
                 VStack(spacing: 0) {
-                    Image(systemName: "cross.fill").font(.system(size: 14))
+                    CrossIcon(size: 18)
                     Text(v.reference(en, short: true)).font(.system(size: 9, weight: .semibold))
                         .minimumScaleFactor(0.6).lineLimit(1)
                 }

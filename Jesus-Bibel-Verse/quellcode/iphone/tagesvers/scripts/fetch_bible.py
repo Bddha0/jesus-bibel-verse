@@ -135,7 +135,22 @@ def from_midvash(path):
     return to_books(store)
 
 
+def local(code):
+    """Liegt der Text schon vollständig im Paket, muss nichts geladen werden (spart beim Bauen etwa 6 Minuten)."""
+    try:
+        with open(os.path.join(ROOT, "App", "Resources", f"bible_{code}.json"), encoding="utf-8") as f:
+            books = json.load(f)["books"]
+        if complete(books):
+            print(f"[{code}] liegt schon im Paket", flush=True)
+            return books
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
 def fetch(lang):
+    if (books := local(lang)):
+        return books
     print(f"[{lang}] GitHub midvash/bible-data …", flush=True)
     try:
         books = from_midvash(MIDVASH[lang])
@@ -171,6 +186,8 @@ EXTRA_EBIBLE = {"elb": ["deuelo", "deu1905"], "sch": ["deusch51", "deuschl"]}
 
 def fetch_extra(code):
     """Zusätzliche gemeinfreie Übersetzungen (Elberfelder 1905, Schlachter 1951). Fehler brechen den Bau nicht ab."""
+    if (books := local(code)):
+        return books
     for key in EXTRA_EBIBLE[code]:
         print(f"[{code}] eBible.org: {key} …", flush=True)
         try:

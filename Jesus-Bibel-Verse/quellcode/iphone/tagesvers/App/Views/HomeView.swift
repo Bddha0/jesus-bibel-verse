@@ -256,7 +256,7 @@ struct AITeaser: View {
     @AppStorage("lang") private var lang = "de"
     var body: some View {
         let t = L3(lang)
-        NavigationLink { ChatView(model: ChatModel.shared) } label: {
+        NavigationLink { ChatView(model: ChatModel.shared, inTab: true) } label: {
             HStack(spacing: 14) {
                 Image(systemName: "sparkles").font(.app(size: 20)).foregroundStyle(Theme.onGold)
                     .frame(width: 44, height: 44).background(Theme.gold, in: RoundedRectangle(cornerRadius: 14))
