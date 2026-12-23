@@ -112,7 +112,9 @@ jobs:
 
   mac:
     needs: prepare
-    runs-on: macos-15-intel
+    # Apple-Silicon-Runner: die alten Intel-Macs bekommen kaum noch freie Plätze (Job blieb in der Warteschlange)
+    runs-on: macos-15
+    timeout-minutes: 60
     steps:
       - uses: actions/download-artifact@v4
         with: { name: plattform, path: plattform }
