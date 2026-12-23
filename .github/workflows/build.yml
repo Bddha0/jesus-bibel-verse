@@ -2,6 +2,9 @@ name: iPhone-App bauen
 
 on:
   workflow_dispatch:
+  # Neuer Versuch in der Nacht, falls GitHub tagsüber keinen freien Mac hatte (03:17 und 06:17 deutsche Zeit)
+  schedule:
+    - cron: '17 2,5 * * *'
   push:
     branches: [ main ]
     paths-ignore: [ 'Android-Windows*.zip', 'docs/**', 'README.md', '.github/workflows/platforms.yml' ]
@@ -11,7 +14,25 @@ permissions:
   actions: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      need: ${{ steps.c.outputs.need }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(find . -maxdepth 1 -name 'Jesus - Bibel*v[0-9]*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
+          need=true
+          if [ "${{ github.event_name }}" = "schedule" ] && gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null | grep -q '[.]ipa$'; then need=false; fi
+          echo "Version $VER – bauen: $need"
+          echo "need=$need" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: ${{ needs.check.outputs.need == 'true' }}
     # Apple-Silicon-Runner: die alten Intel-Macs bekommen kaum noch freie Plätze (Job blieb in der Warteschlange)
     runs-on: macos-15
     timeout-minutes: 45
