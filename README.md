@@ -43,6 +43,32 @@
 
 ---
 
+## ⚡ Neu in 3.3
+
+<img src="Jesus-Bibel-Verse/bilder/v33-de-handy.jpg" width="100%" alt="Kalender mit Kreuz für Todestage, Bibel-KI, Gebet zum Gedrückthalten und Stille Zeit am Handy">
+
+### 🚀 Performance
+
+| Was | Verbessert |
+|---|---|
+| 📱 **Scrollen** | Karten und Hintergrund werden viel sparsamer gezeichnet, ohne aufwendige Unschärfe bei jedem Bild |
+| ⚡ **90 und 120 Hz** | Die App nutzt jetzt die volle Bildrate, wenn dein Handy sie kann |
+| 📅 **Kalender** | Auf dem iPhone werden Fest- und Gedenktage nur noch einmal berechnet statt bei jedem Blättern |
+| ✨ **Lichter im Hintergrund** | Auf dem iPhone übernimmt sie der Grafikchip, das entlastet den Prozessor |
+
+### ✨ Verbesserungen
+
+| Bereich | Was ist neu |
+|---|---|
+| 📅 **Kalender** | Jeder besondere Tag hat eine feste Farbe: Fest, Gedenktag, Geburtstag oder Kirchengeschichte. Todestage tragen ein **Kreuz** statt eines Punktes, die Erklärung steht direkt darunter |
+| 🙏 **Beten** | Zum Abschließen „Amen 🙏“ **gedrückt halten**, so geht nichts aus Versehen |
+| 💬 **Bibel-KI** | Das Schreibfeld ist am Handy immer zu sehen, die Tastatur verdeckt keinen Knopf mehr |
+| 🍃 **Stille Zeit** | Passt sauber in die Seitenränder, mit Atem-Kreis |
+| 🪟 **Aufgeräumt** | Der schwebende KI-Knopf liegt nicht mehr über geöffneten Fenstern |
+| ✝ **iPhone** | Schöneres, schmales Kreuz in App und Widgets |
+
+---
+
 ## 📸 Bilder
 
 **Einige der 109 Gemälde**
@@ -74,20 +100,6 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
-
----
-
-## ⚡ Neu in 3.3
-
-<img src="Jesus-Bibel-Verse/bilder/v33-de-handy.jpg" width="100%" alt="Kalender mit Kreuz für Todestage, Bibel-KI, Gebet zum Gedrückthalten und Stille Zeit am Handy">
-
-| Bereich | Was ist neu |
-|---|---|
-| ⚡ **Handy** | Flüssigeres Scrollen, 90 und 120 Hz werden genutzt |
-| 📅 **Kalender** | Feste Farben für Fest, Gedenktag, Geburtstag und Kirchengeschichte · Todestage mit Kreuz |
-| 🙏 **Beten** | Zum Abschließen „Amen 🙏“ gedrückt halten |
-| ✨ **Bibel-KI** | Das Schreibfeld ist am Handy immer zu sehen |
-| 🍃 **Stille Zeit** | Passt sauber in die Seitenränder, mit Atem-Kreis |
 
 ---
 
