@@ -36,7 +36,10 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          BUNDLE_PREFIX: ${{ secrets.BUNDLE_PREFIX }}
         run: |
+          # Eigene App-Kennung aus dem Secret einsetzen (Fortschritt auf dem iPhone bleibt erhalten)
+          if [ -n "$BUNDLE_PREFIX" ]; then grep -rlF 'org.jesusbibelverse' project.yml App Widget Shared 2>/dev/null | xargs -r sed -i "s/org\.jesusbibelverse/$BUNDLE_PREFIX/g"; fi
           perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
           grep -c "BuiltInKey" App/AIChat.swift
           python3 - <<'PY'
