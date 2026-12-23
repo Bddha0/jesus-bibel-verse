@@ -42,6 +42,7 @@
 ## 📋 Inhalt
 
 - [Neu in 3.1 und 3.2](#-neu-in-31-und-32)
+- [Alles Neue seit 2.4](#-alles-neue-seit-24)
 - [Was die App kann](#-was-die-app-kann)
 - [Bilder](#-bilder)
 - [Installieren](#-installieren)
@@ -90,23 +91,28 @@ Scharf und lesbar in jeder Größe, in 12 Farben. Der Kalender sagt dazu, woran 
 | 🙏 **Beten** | Senfkörner gibt es für 10 Gebete am Tag – beten kannst du natürlich so oft du möchtest |
 | 🔄 **Updates** | Update-Suche repariert, mit klarer Meldung statt „Keine Verbindung zu GitHub“ |
 
-<details>
-<summary><b>Das kam mit 3.0</b> – 40 Ränge, Wallpaper-Studio, großes Quiz (zum Aufklappen antippen)</summary>
+---
 
-<br>
+## 🚀 Alles Neue seit 2.4
+
+iPhone und Mac springen direkt von 2.4 auf 3.2. Das ist seitdem dazugekommen:
+
+| Bereich | Neu seit 2.4 |
+|---|---|
+| 📌 **Widgets** | Uhr mit Vers, Wetter, Tagesblatt, Kalender, Aufgaben, Rang, Sprüche, Bibel und Bild – auf jeder Plattform |
+| ✨ **Bibel-KI** | Gespräch wie bei einem Anruf, natürliche Stimmen, viel schnellere Antworten, jederzeit unterbrechen |
+| 📖 **Bibel** | 3 neue englische Bibeln, Bibelstellen antippen und direkt weiterlesen |
+| 🙏 **Beten** | Gebete mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
+| 🌱 **Wachsen** | 40 Ränge vom Suchenden bis zum Propheten, neue Spiele und Belohnungen |
+| ❓ **Quiz** | Großes Quiz mit 731 Fragen, Propheten-Quiz mit 253 Fragen, jeden Tag ein neues Tagesquiz |
+| 📅 **Kalender** | 55 Tage Kirchengeschichte, Kalenderwochen |
+| 🎨 **Wallpaper** | Studio für eigene Bilder mit Vers, 109 Gemälde – auch von Rembrandt, Raffael und Caravaggio |
+| 💬 **Sprüche** | 504 Sprüche mit Quelle, zum Kopieren und Teilen |
+| ⚙️ **Außerdem** | Komplett auf Deutsch und Englisch, mehr Farben und App-Symbole, weniger Arbeitsspeicher am PC, Hinweis bei neuen Versionen |
 
 <img src="Jesus-Bibel-Verse/bilder/skizze-studio-de.svg" width="100%" alt="Wallpaper-Studio und großes Quiz">
 
 <img src="Jesus-Bibel-Verse/bilder/weg-de.svg" width="100%" alt="Der Weg der 40 Ränge">
-
-- ⌚ **Apple Watch:** eigene App und 4 Anzeigen fürs Zifferblatt – als eigene Datei, noch nicht auf einer echten Uhr getestet
-- 🎨 **Wallpaper-Studio:** Farben, Schriften, Emojis, 31 gezeichnete Motive, eigenes Foto
-- ❓ **Großes Quiz:** 731 Fragen, davon 111 schwere
-- 🏅 **40 Ränge:** Prophet ab 40.000 Senfkörnern
-- 💬 **504 Sprüche** mit Quelle · 📖 **drei neue englische Bibeln**
-- ✨ **Bibel-KI:** schneller, die Stimme beginnt schon beim ersten Satz
-
-</details>
 
 ---
 
