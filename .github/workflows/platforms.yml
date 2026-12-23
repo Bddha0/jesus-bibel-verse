@@ -20,9 +20,10 @@ jobs:
     outputs:
       mac: ${{ steps.m.outputs.mac }}
     steps:
-      # Abwechselnd zwei Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
+      # Reihum drei Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
       - id: m
-        run: if [ $(( GITHUB_RUN_NUMBER % 2 )) -eq 0 ]; then echo "mac=macos-15" >> "$GITHUB_OUTPUT"; else echo "mac=macos-26" >> "$GITHUB_OUTPUT"; fi
+        run: |
+          case $(( GITHUB_RUN_NUMBER % 3 )) in 0) m=macos-15 ;; 1) m=macos-26 ;; *) m=macos-15-intel ;; esac; echo "mac=$m" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - name: Projekt entpacken und KI-Schlüssel einbauen
         env:
