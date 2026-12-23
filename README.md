@@ -1,202 +1,206 @@
+<div align="center">
+
+![Deutsch](https://img.shields.io/badge/🇩🇪_Deutsch-ausgewählt-E6BE85?style=for-the-badge) [![English](https://img.shields.io/badge/🇬🇧_English-switch_language-2A3554?style=for-the-badge)](README.en.md)
+
+</div>
+
 <!-- BUILD-HINWEIS -->
 > [!WARNING]
-> **iPhone (IPA) and Mac (DMG): version 3.0 is delayed.** GitHub currently has too few free Mac machines. The builds keep being retried and will appear under [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
+> ⏳ **iPhone und Mac brauchen noch etwas Wartezeit.** Version 3.0 ist fertig programmiert, aber GitHub hat zurzeit zu wenige freie Mac-Rechner zum Bauen. Es wird immer wieder neu versucht, danach erscheinen die Dateien unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
 >
 > | Android | Windows | iPhone | Mac |
 > |:---:|:---:|:---:|:---:|
-> | ✅ **3.0** | ✅ **3.0** | ⏳ 3.0 coming · 2.4 until then | ⏳ 3.0 coming · 2.4 until then |
+> | ✅ **3.0 fertig** | ✅ **3.0 fertig** | ⏳ Wartezeit · bis dahin 2.4 | ⏳ Wartezeit · bis dahin 2.4 |
 <!-- /BUILD-HINWEIS -->
 
 <div align="center">
 
-**🇬🇧 English** · [🇩🇪 Deutsch](README.de.md)
+# ✝ Jesus – Bibel & Verse
 
-# ✝ Jesus – Bible & Verses
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.0 · Deutsch & Englisch
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 3.0 · English & German
+*„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
-*“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
-
-[![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-3.0_coming-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+[![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
+![iPhone](https://img.shields.io/badge/iPhone-3.0_folgt-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%203.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%203.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-3.0_coming-999999?style=for-the-badge&logo=apple&logoColor=white)
-![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
+![macOS](https://img.shields.io/badge/macOS-3.0_folgt-999999?style=for-the-badge&logo=apple&logoColor=white)
+![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="docs/screens/v26-call.jpg" width="49%" alt="Talk with the Bible AI"> <img src="docs/screens/v26-heute.jpg" width="49%" alt="Today page">
+<img src="docs/skizze-widgets-de.svg" width="100%" alt="Widgets">
 
 </div>
 
-> **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
+> **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 ---
 
-## 📋 Contents
+## 📋 Inhalt
 
-- [What's new in 3.0](#-whats-new-in-30)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Install](#-install)
-- [Privacy & sources](#-privacy--sources)
-- [Source code](#-source-code)
-- [Version history](#-version-history)
+- [Neu in 3.0](#-neu-in-30)
+- [Was die App kann](#-was-die-app-kann)
+- [Bilder](#-bilder)
+- [Installieren](#-installieren)
+- [Datenschutz & Quellen](#-datenschutz--quellen)
+- [Quellcode](#-quellcode)
+- [Versionen](#-versionen)
 
 ---
 
-## 🆕 What's new in 3.0
+## 🆕 Neu in 3.0
 
-> Includes everything from 2.7, 2.8 and 2.9.
+> Alles aus 2.7, 2.8 und 2.9 steckt mit drin.
 
-### 📌 Widgets on every platform
+### 📌 Widgets auf jeder Plattform
 
-Verse, calendar, tasks, rank, quotes, Bible and picture – for iPhone, Android, Windows and Mac.
+Vers, Kalender, Aufgaben, Rang, Sprüche, Bibel und Bild – für iPhone, Android, Windows und Mac.
 
-<img src="docs/skizze-widgets-en.svg" width="100%" alt="Widgets on every platform">
+<img src="docs/skizze-widgets-de.svg" width="100%" alt="Widgets auf jeder Plattform">
 
-### 🎨 Wallpaper studio and big quiz
+### 🎨 Wallpaper-Studio und großes Quiz
 
-Your own pictures with verses, colors, fonts and emojis – and 731 questions from easy to hard.
+Eigene Bilder mit Vers, Farben, Schriften und Emojis – und 731 Fragen von leicht bis schwer.
 
-<img src="docs/skizze-studio-en.svg" width="100%" alt="Wallpaper studio and big quiz">
+<img src="docs/skizze-studio-de.svg" width="100%" alt="Wallpaper-Studio und großes Quiz">
 
-### 🏅 40 ranks – from seeker to prophet
+### 🏅 40 Ränge – vom Suchenden bis zum Propheten
 
-Every daily task earns 60 mustard seeds, all three together 200.
+Jede Tagesaufgabe bringt 60 Senfkörner, alle drei zusammen 200.
 
-<img src="docs/weg-en.svg" width="100%" alt="The path of the 40 ranks">
+<img src="docs/weg-de.svg" width="100%" alt="Der Weg der 40 Ränge">
 
-| Area | What changed |
+| Bereich | Was ist neu |
 |---|---|
-| 📌 **Widgets** | iPhone 9, Android 8, Windows and Mac 8 separate windows on the desktop |
-| ⌚ **Apple Watch** | Its own app and 4 watch face complications – as a separate file, not yet tested on a real watch |
-| 🎨 **Wallpaper studio** | Colors, fonts, emojis, 31 drawn designs, your own photo · for phone, story, post and PC |
-| ❓ **Big quiz** | 731 questions, 111 of them hard |
-| 🏅 **Ranks** | 40 instead of 20 · prophet at 40,000 mustard seeds |
-| 💬 **Quotes** | 504 instead of 54, always with a source |
-| 📖 **Bible** | Three new English translations · verse numbers now match in German and English Bibles |
-| ✨ **Bible AI** | Answers faster, the voice starts with the first sentence, interrupt at any time |
-| 💻 **PC** | Less memory: all widgets share one process |
-| 🖼 **Paintings** | 31 replaced, new *Old masters* filter |
+| 📌 **Widgets** | iPhone 9, Android 8, Windows und Mac 8 eigene Fenster auf dem Desktop |
+| ⌚ **Apple Watch** | Eigene App und 4 Anzeigen fürs Zifferblatt – als eigene Datei, noch nicht auf einer echten Uhr getestet |
+| 🎨 **Wallpaper-Studio** | Farben, Schriften, Emojis, 31 gezeichnete Motive, eigenes Foto · für Handy, Story, Post und PC |
+| ❓ **Großes Quiz** | 731 Fragen, davon 111 schwere |
+| 🏅 **Ränge** | 40 statt 20 · Prophet ab 40.000 Senfkörnern |
+| 💬 **Sprüche** | 504 statt 54, alle mit Quelle |
+| 📖 **Bibel** | Drei neue englische Übersetzungen · Verszählung in deutschen und englischen Bibeln stimmt überall |
+| ✨ **Bibel-KI** | Antwortet schneller, die Stimme beginnt schon beim ersten Satz, unterbrechen jederzeit |
+| 💻 **PC** | Weniger Arbeitsspeicher: alle Widgets teilen sich einen Prozess |
+| 🖼 **Gemälde** | 31 ausgetauscht, neuer Filter *Alte Meister* |
 
 ---
 
-## ✨ Features
+## ✨ Was die App kann
 
-| | Area | What you can do |
+| | Bereich | Was du damit machen kannst |
 |---|---|---|
-| 🌅 | **Today** | Verse of the day, next feast, prayer for now, progress, quote of the day |
-| 📖 | **Bible** | Translations: 7 offline, 2 online · search words and references · read aloud |
-| ✨ | **Bible AI** | Ask about the Bible, faith or your worries – type or speak, answers with Bible references |
-| 〰 | **Talk** | Hands-free conversation with the Bible AI, like a phone call |
-| 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏* |
-| 📅 | **Calendar** | Feasts, memorial days, church year and 55 days of church history – each with its own color |
-| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz, big quiz with 731 questions, 9 games, rewards |
-| 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
-| 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
-| 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
-| 🎨 | **Studio** | Your own wallpapers with verses, fonts, colors, emojis and photos |
-| 📌 | **Widgets** | iPhone: lock and home screen · Android: home screen · Windows/Mac: separate windows · Apple Watch: watch face |
+| 🌅 | **Heute** | Vers des Tages, nächstes Fest, Gebet für jetzt, Fortschritt, Spruch des Tages |
+| 📖 | **Bibel** | Übersetzungen: 7 offline, 2 online · Suche nach Wörtern und Stellen · Vorlesen |
+| ✨ | **Bibel-KI** | Fragen zur Bibel, zum Glauben oder zu deinen Sorgen – tippen oder sprechen, mit Bibelstellen |
+| 〰 | **Gespräch** | Freihändiges Gespräch mit der Bibel-KI, wie ein Anruf |
+| 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen |
+| 📅 | **Kalender** | Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
+| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz, großes Quiz mit 731 Fragen, 9 Spiele, Belohnungen |
+| 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
+| 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
+| 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
+| 🎨 | **Studio** | Eigene Wallpaper mit Vers, Schriften, Farben, Emojis und eigenem Foto |
+| 📌 | **Widgets** | iPhone: Sperr- und Home-Bildschirm · Android: Startbildschirm · Windows/Mac: eigene Fenster · Apple Watch: Zifferblatt |
 
-### 📖 Bible – 9 translations
+### 📖 Bibel – 9 Übersetzungen
 
-| Translation | Language | Offline |
+| Übersetzung | Sprache | Offline |
 |---|---|:---:|
-| King James Version | English | ✅ |
-| World English Bible | English | ✅ |
-| American Standard 1901 | English | ✅ |
-| Darby 1889 | English | ✅ |
-| Luther 1912 | German | ✅ |
-| Elberfelder 1905 | German | ✅ |
-| Schlachter 1951 | German | ✅ |
-| Schlachter 2000 · Luther 2017 | German | 🌐 online (iPhone) |
+| Luther 1912 | Deutsch | ✅ |
+| Elberfelder 1905 | Deutsch | ✅ |
+| Schlachter 1951 | Deutsch | ✅ |
+| King James Version | Englisch | ✅ |
+| World English Bible | Englisch | ✅ |
+| American Standard 1901 | Englisch | ✅ |
+| Darby 1889 | Englisch | ✅ |
+| Schlachter 2000 · Luther 2017 | Deutsch | 🌐 online (iPhone) |
 
-### 🎮 9 games
+### 🎮 9 Spiele
 
-Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
+Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
 
 ---
 
-## 📸 Screenshots
+## 📸 Bilder
 
-| Today | Calendar with church history |
+| Gespräch mit der Bibel-KI | Kalender mit Kirchengeschichte |
 |---|---|
-| ![Today](docs/screens/v26-heute.jpg) | ![Calendar](docs/screens/v26-kalender.jpg) |
-| **Bible AI & voice** | **Pray** |
-| ![Voice settings](docs/screens/v26-voice.jpg) | ![Pray](docs/screens/v26-beten.jpg) |
+| ![Gespräch](docs/screens/v26-call.jpg) | ![Kalender](docs/screens/v25-kalender.jpg) |
+| **Bibel-KI & Stimme** | **Darstellung** |
+| ![Stimme](docs/screens/v25-stimme.jpg) | ![Darstellung](docs/screens/v25-darstellung.jpg) |
 
-**A few of the 109 paintings**
+**Einige der 109 Gemälde**
 
-<table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/250px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" height="210" alt="Christ in the Storm · Rembrandt"><br><sub>Christ in the Storm · Rembrandt</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/250px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg" height="210" alt="The Transfiguration · Raphael"><br><sub>The Transfiguration · Raphael</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg/250px-Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg" height="210" alt="The Resurrection · Murillo"><br><sub>The Resurrection · Murillo</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg/250px-William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg" height="210" alt="Song of the Angels · Bouguereau"><br><sub>Song of the Angels · Bouguereau</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hoffman-ChristAndTheRichYoungRuler.jpg/250px-Hoffman-ChristAndTheRichYoungRuler.jpg" height="210" alt="Christ and the Rich Young Ruler · Heinrich Hofmann"><br><sub>Christ and the Rich Young Ruler · Heinrich Hofmann</sub></td></tr></table>
+<table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/250px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" height="210" alt="Christus im Sturm · Rembrandt"><br><sub>Christus im Sturm · Rembrandt</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/250px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg" height="210" alt="Die Verklärung · Raffael"><br><sub>Die Verklärung · Raffael</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg/250px-Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg" height="210" alt="Die Auferstehung · Murillo"><br><sub>Die Auferstehung · Murillo</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg/250px-William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg" height="210" alt="Lied der Engel · Bouguereau"><br><sub>Lied der Engel · Bouguereau</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hoffman-ChristAndTheRichYoungRuler.jpg/250px-Hoffman-ChristAndTheRichYoungRuler.jpg" height="210" alt="Jesus und der reiche Jüngling · Heinrich Hofmann"><br><sub>Jesus und der reiche Jüngling · Heinrich Hofmann</sub></td></tr></table>
 
-<sub>Screenshots from the Windows version – Android, Mac and iPhone look very similar.</sub>
+<sub>Bilder aus der Windows-Version – Android, Mac und iPhone sehen sehr ähnlich aus.</sub>
 
 ---
 
-## 📲 Install
+## 📲 Installieren
 
 **iPhone**
 
-1. Download the `.ipa` file from **[Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)**.
-2. Open **Sideloadly** (Windows/Mac), connect your iPhone by cable, drag in the IPA and sign in with your Apple ID.
-3. On the iPhone: *Settings → General → VPN & Device Management* → trust the developer.
+1. Unter **[Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)** die Datei `.ipa` herunterladen.
+2. **Sideloadly** (Windows/Mac) öffnen, iPhone per Kabel anschließen, IPA hineinziehen, mit der Apple-ID anmelden.
+3. Auf dem iPhone: *Einstellungen → Allgemein → VPN & Geräteverwaltung* → Entwickler vertrauen.
 
-> 🔁 **Re-sign every 7 days.** With a free Apple ID a self-installed app expires after 7 days (Apple's rule). Just drag the same IPA into Sideloadly again – **your data stays**. The app tells you when a new version is available.
+> 🔁 **Alle 7 Tage neu signieren.** Mit einer kostenlosen Apple-ID läuft eine selbst installierte App nach 7 Tagen ab (Regel von Apple). Einfach dieselbe IPA erneut in Sideloadly ziehen – **deine Daten bleiben erhalten**. Die App meldet sich, wenn eine neue Version da ist.
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v3.0.apk` from **Releases**.
-2. Open it and allow “Install from unknown sources”. Done – no computer needed.
+1. Unter **Releases** `Jesus-Bibel-Verse-v3.0.apk` herunterladen.
+2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v3.0.exe` and run it.
-2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
+1. `Jesus-Bibel-Verse-Windows-Setup-v3.0.exe` herunterladen und starten.
+2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
-**Mac (Intel and Apple silicon)**
+**Mac (Intel und Apple Silicon)**
 
-1. Download the `.dmg` file, open it and drag the app into **Applications**.
-2. On first launch: *System Settings → Privacy & Security* → **Open Anyway** (only once).
+1. Die `.dmg`-Datei herunterladen, öffnen und die App in **Programme** ziehen.
+2. Beim ersten Start: *Systemeinstellungen → Datenschutz & Sicherheit* → **Dennoch öffnen** (nur einmal).
 
-> 🔄 **Updates:** Android, Windows and Mac check for updates at start and every 30 minutes and install them for you (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
-
----
-
-## 🔐 Privacy & sources
-
-- **No account, no tracking.** Your progress stays on your device.
-- **Bible AI** (Google Gemini) and **voice** (Microsoft Azure Speech) only receive what you ask. Conversations are not stored – the history disappears when you close the app.
-- **No keys in the code.** API keys are stored as protected GitHub secrets and only inserted when the apps are built.
-- **Public domain content:** Bible texts (KJV, World English Bible, American Standard 1901, Darby 1889, Luther 1912, Elberfelder 1905, Schlachter 1951), prayers (Bible, Martin Luther, Augustine, Teresa of Ávila, Dietrich Bonhoeffer …) and paintings (Wikimedia Commons).
-- The Bible AI can make mistakes – please check the Bible references.
+> 🔄 **Updates:** Android, Windows und Mac prüfen beim Start und alle 30 Minuten und installieren neue Versionen selbst (*Mehr → Nach Updates suchen*). Die iPhone-App schickt ab Version 2.6 eine Mitteilung.
 
 ---
 
-## 🧩 Source code
+## 🔐 Datenschutz & Quellen
 
-The complete, current source code is in **[`quellcode/`](quellcode/)** and is refreshed automatically after every build.
+- **Kein Konto, kein Tracking.** Dein Fortschritt bleibt auf deinem Gerät.
+- **Bibel-KI** (Google Gemini) und **Stimme** (Microsoft Azure Speech) bekommen nur, was du fragst. Gespräche werden nicht gespeichert – der Verlauf verschwindet beim Schließen der App.
+- **Keine Schlüssel im Code.** API-Schlüssel liegen als geschützte GitHub-Secrets vor und werden nur beim Bauen eingefügt.
+- **Gemeinfreie Inhalte:** Bibeltexte (Luther 1912, Elberfelder 1905, Schlachter 1951, KJV, World English Bible, American Standard 1901, Darby 1889), Gebete (Bibel, Martin Luther, Augustinus, Teresa von Ávila, Dietrich Bonhoeffer …) und Gemälde (Wikimedia Commons).
+- Die Bibel-KI kann Fehler machen – bitte die Bibelstellen nachlesen.
 
-| Folder | Content | Technology |
+---
+
+## 🧩 Quellcode
+
+Der komplette, aktuelle Quellcode liegt im Ordner **[`quellcode/`](quellcode/)** und wird nach jedem Build automatisch erneuert.
+
+| Ordner | Inhalt | Technik |
 |---|---|---|
-| [`quellcode/iphone`](quellcode/iphone) | iPhone app with widgets, Apple Watch app | SwiftUI · XcodeGen |
-| [`quellcode/android-windows-mac/web`](quellcode/android-windows-mac/web) | Shared app for Android, Windows and Mac | HTML · CSS · JavaScript |
-| [`quellcode/android-windows-mac/android`](quellcode/android-windows-mac/android) | Android shell | Capacitor |
-| [`quellcode/android-windows-mac/desktop`](quellcode/android-windows-mac/desktop) | Windows and Mac app | Electron |
+| [`quellcode/iphone`](quellcode/iphone) | iPhone-App mit Widgets, Apple-Watch-App | SwiftUI · XcodeGen |
+| [`quellcode/android-windows-mac/web`](quellcode/android-windows-mac/web) | gemeinsame App für Android, Windows und Mac | HTML · CSS · JavaScript |
+| [`quellcode/android-windows-mac/android`](quellcode/android-windows-mac/android) | Android-Hülle | Capacitor |
+| [`quellcode/android-windows-mac/desktop`](quellcode/android-windows-mac/desktop) | Windows- und Mac-Programm | Electron |
 
-All apps are built automatically with GitHub Actions – iPhone (IPA), Android (APK), Windows (setup) and Mac (DMG).
+Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android (APK), Windows (Setup) und Mac (DMG).
 
 ---
 
-## 🗂 Version history
+## 🗂 Versionen
 
-**3.0** – Widgets on every platform · Apple Watch app · wallpaper studio · 731 quiz questions · 40 ranks · 504 quotes · three new English Bibles · faster Bible AI · less memory on PC (includes 2.7 to 2.9)
+**3.0** – Widgets auf jeder Plattform · Apple-Watch-App · Wallpaper-Studio · 731 Quizfragen · 40 Ränge · 504 Sprüche · drei neue englische Bibeln · schnellere Bibel-KI · weniger Arbeitsspeicher am PC (enthält 2.7 bis 2.9)
 
-**2.6** – Talk like a call · 100 paintings · 20 new colors, 12 icons, 12 candles · *Amen 🙏* to finish prayers · tappable sources · copy quotes · new rewards for games and the prophet quiz · slower ranks · system language · iPhone update notification · voice via Azure Speech only
+**2.6** – Gespräch wie ein Anruf · 100 Gemälde · 20 neue Farben, 12 Icons, 12 Kerzen · *Amen 🙏* zum Abschließen · Quellen antippbar · Sprüche kopieren · neue Belohnungen für Spiele und Propheten-Quiz · langsamere Ränge · Systemsprache · iPhone-Mitteilung bei Updates · Stimme nur über Azure Speech
 
-**2.5** – Natural Azure voices · new conversation design · *Appearance* and *Bible AI & voice* as separate pages · calendar with church history · prophet quiz with 253 questions · new daily quiz every day · 2 new games · fully English
+**2.5** – Natürliche Azure-Stimmen · neues Gesprächs-Design · *Darstellung* und *Bibel-KI & Stimme* als eigene Seiten · Kalender mit Kirchengeschichte · Propheten-Quiz mit 253 Fragen · jeden Tag ein neues Tagesquiz · 2 neue Spiele · komplett auf Englisch
 
 <div align="center">
 
-*Made with ❤️ and prayer · “And whatsoever ye do in word or deed, do all in the name of the Lord Jesus.” – Colossians 3:17*
+*Mit ❤️ und Gebet gemacht · „Alles, was ihr tut mit Worten oder mit Werken, das tut alles in dem Namen des Herrn Jesu.“ – Kolosser 3,17*
 
 </div>
