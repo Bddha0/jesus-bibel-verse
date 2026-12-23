@@ -62,7 +62,7 @@ jobs:
             case "$f" in */v30-*) continue ;; esac
             grep -qF "bilder/$(basename "$f")" README.md "$H/README.en.md" || { echo "Entferne $f"; rm -f "$f"; }
           done
-          printf '%s\n' '# Alle Dateien' '' '| Ordner | Inhalt |' '|---|---|' '| [`quellcode`](quellcode) | Quellcode von iPhone, Android, Windows und Mac |' '| [`zip`](zip) | Projekt-Pakete zum Bauen, ältere unter `alt` |' '| [`bilder`](bilder) | Bilder für die Startseite |' '' 'Die fertigen Apps gibt es unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest). · [Startseite](../README.md) · [English](README.en.md)' > "$H/README.md"
+          [ -f "$H/README.md" ] || printf '%s\n' '# Alle Dateien' '' '| Ordner | Inhalt |' '|---|---|' '| [`quellcode`](quellcode) | Quellcode von iPhone, Android, Windows und Mac |' '| [`zip`](zip) | Projekt-Pakete zum Bauen, ältere unter `alt` |' '| [`bilder`](bilder) | Bilder für die Startseite |' '' 'Die fertigen Apps gibt es unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest). · [Startseite](../README.md) · [English](README.en.md)' > "$H/README.md"
 
       - name: Hinweis in der README entfernen, sobald IPA und DMG da sind
         env:
