@@ -58,6 +58,9 @@ final class UpdateChecker: ObservableObject {
         UserDefaults.standard.set(latest, forKey: "upd.latest")
         notes = (json["body"] as? String ?? "")
             .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+            .replacingOccurrences(of: "(?m)^#+ *|\\*\\*|^>.*$", with: "", options: .regularExpression)
+            .replacingOccurrences(of: "\n{2,}", with: "\n", options: .regularExpression)
+            .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         if let assets = json["assets"] as? [[String: Any]],
            let ipa = assets.first(where: { ($0["name"] as? String ?? "").hasSuffix(".ipa") }),

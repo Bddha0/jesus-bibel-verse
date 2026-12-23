@@ -7,6 +7,7 @@ struct SettingsView: View {
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = 7 * 60
     @State private var confirmReset = false
+    @State private var showDonate = false
     @ObservedObject private var updater = UpdateChecker.shared
     @State private var resetDone = false
     @State private var showAppearance = false
@@ -194,6 +195,13 @@ struct SettingsView: View {
                                "Ranks, seeds, statistics, badges and unlocks start from zero. Prayers, journal and pictures stay.")
                              + " " + L3(lang)("Gilt nur für den aktuellen Bereich.", "Only affects the current area.", "يخص القسم الحالي فقط."))
                     }
+                }
+
+                if let donate = Donate.url {
+                    Button("☕ " + t("Hier spenden", "Donate here")) { showDonate = true }
+                        .font(.app(size: 13)).foregroundStyle(Theme.muted)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .sheet(isPresented: $showDonate) { DonateView(url: donate) }
                 }
 
                 Text("Jesus – Bibel & Verse v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")

@@ -6,29 +6,31 @@
 
 <!-- BUILD-HINWEIS -->
 > [!WARNING]
-> ⏳ **iPhone and Mac still need some waiting time.** Version 3.0 is finished, but GitHub currently has too few free Mac machines to build it. It keeps being retried, then the files will appear under [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
+> ⏳ **iPhone and Mac still need some waiting time.** Version 3.2 is finished, but GitHub currently has too few free Mac machines to build it. It keeps being retried, then the files will appear under [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
 >
 > | Android | Windows | iPhone | Mac |
 > |:---:|:---:|:---:|:---:|
-> | ✅ **3.0 ready** | ✅ **3.0 ready** | ⏳ waiting · 2.4 until then | ⏳ waiting · 2.4 until then |
+> | ✅ **3.2 ready** | ✅ **3.2 ready** | ⏳ waiting · 2.4 until then | ⏳ waiting · 2.4 until then |
 <!-- /BUILD-HINWEIS -->
 
 <div align="center">
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 3.0 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 3.2 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-3.0_coming-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-3.0_coming-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-3.2_coming-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%203.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%203.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-3.2_coming-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v30-en-widgets.jpg" width="49%" alt="Desktop widgets"> <img src="bilder/v30-en-heute.jpg" width="49%" alt="Today">
+<img src="bilder/v31-en-titel.jpg" width="100%" alt="Clock with verse, weather, day sheet, quote and rank as widgets">
+
+**🕰 Clock with verse  ·  ⛅ Weather  ·  📆 Day sheet  ·  📖 Bible  ·  🙏 Prayers  ·  🌱 40 ranks**
 
 </div>
 
@@ -38,7 +40,7 @@
 
 ## 📋 Contents
 
-- [What's new in 3.0](#-whats-new-in-30)
+- [What's new in 3.1 and 3.2](#-whats-new-in-31-and-32)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Install](#-install)
@@ -48,40 +50,62 @@
 
 ---
 
-## 🆕 What's new in 3.0
+## 🆕 What's new in 3.1 and 3.2
 
-> Includes everything from 2.7, 2.8 and 2.9.
+### ⛅ The weather – for your city
 
-### 📌 Widgets on every platform
+How warm it is, whether it will rain and what the next days bring. Small, wide or tall: the widget rearranges itself to fit the size you give it.
 
-Verse, calendar, tasks, rank, quotes, Bible and picture – for iPhone, Android, Windows and Mac.
+<img src="bilder/v31-en-wetter.jpg" width="100%" alt="Weather widget in six sizes and colors">
 
-<img src="bilder/skizze-widgets-en.svg" width="100%" alt="Widgets on every platform">
+> 📍 **Set your city:** Android, Windows and Mac: *More → Widgets → Weather → Choose city*. iPhone: long-press the widget → *Edit Widget*. The app never asks for your location.
 
-### 🎨 Wallpaper studio and big quiz
+### 🕰 Big clock with verse, and a day sheet
 
-Your own pictures with verses, colors, fonts and emojis – and 731 questions from easy to hard.
+A word from the Bible every time you check the time. The day sheet shows just what matters: the number and the weekday.
 
-<img src="bilder/skizze-studio-en.svg" width="100%" alt="Wallpaper studio and big quiz">
+<img src="bilder/v31-en-uhr.jpg" width="100%" alt="Clock with verse and day sheet">
 
-### 🏅 40 ranks – from seeker to prophet
+### 📌 Every widget redrawn
 
-Every daily task earns 60 mustard seeds, all three together 200.
+Sharp and readable at any size, in 12 colors. The calendar also tells you what we remember today – and what comes tomorrow.
 
-<img src="bilder/weg-en.svg" width="100%" alt="The path of the 40 ranks">
+<img src="bilder/v31-en-widgets.jpg" width="100%" alt="Verse, calendar, Bible, tasks, weather, rank, clock and quote as widgets">
+
+### 📅 Week numbers and 🙏 ten prayers a day
+
+| Week number to the left of Monday | The first 10 prayers a day count |
+|---|---|
+| ![Calendar with week numbers](bilder/v31-en-kalender.jpg) | ![Pray with daily counter](bilder/v31-en-beten.jpg) |
 
 | Area | What changed |
 |---|---|
-| 📌 **Widgets** | iPhone 9, Android 8, Windows and Mac 8 separate windows on the desktop |
-| ⌚ **Apple Watch** | Its own app and 4 watch face complications – as a separate file, not yet tested on a real watch |
-| 🎨 **Wallpaper studio** | Colors, fonts, emojis, 31 drawn designs, your own photo · for phone, story, post and PC |
-| ❓ **Big quiz** | 731 questions, 111 of them hard |
-| 🏅 **Ranks** | 40 instead of 20 · prophet at 40,000 mustard seeds |
-| 💬 **Quotes** | 504 instead of 54, always with a source |
-| 📖 **Bible** | Three new English translations · verse numbers now match in German and English Bibles |
-| ✨ **Bible AI** | Answers faster, the voice starts with the first sentence, interrupt at any time |
-| 💻 **PC** | Less memory: all widgets share one process |
-| 🖼 **Paintings** | 31 replaced, new *Old masters* filter |
+| ⛅ **Weather** | New widget for iPhone, Android, Windows and Mac |
+| 🕰 **Clock with verse** | Big clock, date and the verse of the day |
+| 📆 **Day sheet** | Number and weekday, with the memorial day when larger |
+| 📌 **Widgets** | iPhone 12, Android 11, Windows and Mac 11 · each size has its own layout |
+| 🍎 **iPhone** | Widgets in German by default, small, medium and large on the home screen |
+| 📅 **Calendar** | Week numbers in the app · widgets show the memorial day and tomorrow |
+| 🙏 **Pray** | Mustard seeds for 10 prayers a day – pray as often as you like, of course |
+| 🔄 **Updates** | Update check repaired, with a clear message instead of “No connection to GitHub” |
+
+<details>
+<summary><b>What came with 3.0</b> – 40 ranks, wallpaper studio, big quiz (tap to open)</summary>
+
+<br>
+
+<img src="bilder/skizze-studio-en.svg" width="100%" alt="Wallpaper studio and big quiz">
+
+<img src="bilder/weg-en.svg" width="100%" alt="The path of the 40 ranks">
+
+- ⌚ **Apple Watch:** its own app and 4 watch face complications – as a separate file, not yet tested on a real watch
+- 🎨 **Wallpaper studio:** colors, fonts, emojis, 31 drawn designs, your own photo
+- ❓ **Big quiz:** 731 questions, 111 of them hard
+- 🏅 **40 ranks:** prophet at 40,000 mustard seeds
+- 💬 **504 quotes** with sources · 📖 **three new English Bibles**
+- ✨ **Bible AI:** faster, the voice starts with the first sentence
+
+</details>
 
 ---
 
@@ -93,14 +117,14 @@ Every daily task earns 60 mustard seeds, all three together 200.
 | 📖 | **Bible** | Translations: 7 offline, 2 online · search words and references · read aloud |
 | ✨ | **Bible AI** | Ask about the Bible, faith or your worries – type or speak, answers with Bible references |
 | 〰 | **Talk** | Hands-free conversation with the Bible AI, like a phone call |
-| 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏* |
-| 📅 | **Calendar** | Feasts, memorial days, church year and 55 days of church history – each with its own color |
+| 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏*, 10 a day earn mustard seeds |
+| 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history – each with its own color |
 | 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz, big quiz with 731 questions, 9 games, rewards |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
 | 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
 | 🎨 | **Studio** | Your own wallpapers with verses, fonts, colors, emojis and photos |
-| 📌 | **Widgets** | iPhone: lock and home screen · Android: home screen · Windows/Mac: separate windows · Apple Watch: watch face |
+| 📌 | **Widgets** | Clock with verse, weather, day sheet, calendar, verse, tasks, rank, quotes, Bible, picture · iPhone: lock and home screen · Android: home screen · Windows/Mac: separate windows · Apple Watch: watch face |
 
 ### 📖 Bible – 9 translations
 
@@ -125,19 +149,19 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 | Today | Calendar with church history |
 |---|---|
-| ![Today](bilder/v30-en-heute.jpg) | ![Calendar](bilder/v30-en-kalender.jpg) |
+| ![Today](bilder/v30-en-heute.jpg) | ![Calendar](bilder/v31-en-kalender.jpg) |
 | **Pray** | **Grow** |
-| ![Pray](bilder/v30-en-beten.jpg) | ![Grow](bilder/v30-en-wachsen.jpg) |
+| ![Pray](bilder/v31-en-beten.jpg) | ![Grow](bilder/v30-en-wachsen.jpg) |
 | **Wallpaper studio** | **Wallpapers** |
 | ![Wallpaper studio](bilder/v30-en-studio.jpg) | ![Wallpapers](bilder/v30-en-wallpaper.jpg) |
-| **Bible AI & voice** | **Desktop widgets** |
-| ![Voice](bilder/v30-en-stimme.jpg) | ![Widgets](bilder/v30-en-widgets.jpg) |
+| **Bible AI & voice** | **Widgets** |
+| ![Voice](bilder/v30-en-stimme.jpg) | ![Widgets](bilder/v31-en-widgets.jpg) |
 
 **A few of the 109 paintings**
 
 <table><tr><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/250px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" height="210" alt="Christ in the Storm · Rembrandt"><br><sub>Christ in the Storm · Rembrandt</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/250px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg" height="210" alt="The Transfiguration · Raphael"><br><sub>The Transfiguration · Raphael</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg/250px-Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg" height="210" alt="The Resurrection · Murillo"><br><sub>The Resurrection · Murillo</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg/250px-William-Adolphe_Bouguereau_%281825-1905%29_-_Song_of_the_Angels_%281881%29.jpg" height="210" alt="Song of the Angels · Bouguereau"><br><sub>Song of the Angels · Bouguereau</sub></td><td align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hoffman-ChristAndTheRichYoungRuler.jpg/250px-Hoffman-ChristAndTheRichYoungRuler.jpg" height="210" alt="Christ and the Rich Young Ruler · Heinrich Hofmann"><br><sub>Christ and the Rich Young Ruler · Heinrich Hofmann</sub></td></tr></table>
 
-<sub>Screenshots from the Windows version – Android, Mac and iPhone look very similar.</sub>
+<sub>Screenshots from the Windows version, weather values and cities are examples – Android, Mac and iPhone look very similar.</sub>
 
 ---
 
@@ -153,12 +177,12 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v3.0.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v3.2.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v3.0.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v3.2.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -166,7 +190,7 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 1. Download the `.dmg` file, open it and drag the app into **Applications**.
 2. On first launch: *System Settings → Privacy & Security* → **Open Anyway** (only once).
 
-> 🔄 **Updates:** Android, Windows and Mac check for updates at start and every 30 minutes and install them for you (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
+> 🔄 **Updates:** Android, Windows and Mac look for new versions on their own and install them for you (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
 
 ---
 
@@ -174,6 +198,7 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 - **No account, no tracking.** Your progress stays on your device.
 - **Bible AI** (Google Gemini) and **voice** (Microsoft Azure Speech) only receive what you ask. Conversations are not stored – the history disappears when you close the app.
+- **Weather:** data from [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Only the city you chose and, as with any website, your IP address are sent – never your location.
 - **No keys in the code.** API keys are stored as protected GitHub secrets and only inserted when the apps are built.
 - **Public domain content:** Bible texts (KJV, World English Bible, American Standard 1901, Darby 1889, Luther 1912, Elberfelder 1905, Schlachter 1951), prayers (Bible, Martin Luther, Augustine, Teresa of Ávila, Dietrich Bonhoeffer …) and paintings (Wikimedia Commons).
 - The Bible AI can make mistakes – please check the Bible references.
@@ -196,6 +221,10 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**3.2** – Small fixes to the weather widget and one verse
+
+**3.1** – Weather widget · clock with verse · day sheet · every widget redrawn · iPhone widgets in German · week numbers · 10 prayers a day count · update check repaired
 
 **3.0** – Widgets on every platform · Apple Watch app · wallpaper studio · 731 quiz questions · 40 ranks · 504 quotes · three new English Bibles · faster Bible AI · less memory on PC (includes 2.7 to 2.9)
 

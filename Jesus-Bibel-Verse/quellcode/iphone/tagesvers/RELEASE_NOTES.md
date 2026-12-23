@@ -1,62 +1,68 @@
-# Version 3.1
+# ✨ Version 3.2 – kleine Verbesserungen
 
-**Neue Widgets und Gebete ohne Punkte-Jagd**
-- 🧩 **Widgets komplett überarbeitet:** gestochen scharf und in jeder Größe lesbar. Wird ein Widget kleiner, schrumpft nicht die Schrift – der Aufbau ändert sich (Monat → Woche → nur der Tag). Auch im Querformat und auf Tablets
-- 🕰 **Neu: Uhr mit Vers** – große Uhr, Datum und der Vers des Tages · **Neu: Tagesblatt** – nur Zahl und Wochentag
-- ⛅ **Neu: Wetter-Widget** – Wetter jetzt und die nächsten Tage für deinen Ort (Daten: Open-Meteo.com, CC BY 4.0; es wird nur der gewählte Ort übertragen, nicht dein Standort)
-- 📅 **Kalender zeigt, woran wir denken** („Heiligabend – Wir denken an die Geburt Jesu“) und was morgen kommt
-- 🔢 **Kalenderwochen** im Kalender der App, links neben dem Montag
-- 🍎 **iPhone und Apple Watch:** Widgets erscheinen auf Deutsch, alle Home-Bildschirm-Widgets gibt es klein, mittel und groß
-- 🙏 **10 Gebete am Tag zählen** – danach kannst du weiter beten und lesen, Senfkörner gibt es am nächsten Tag wieder. Gilt auf iPhone, Android, Windows und Mac
-- 🔢 Auf der Seite „Beten“ siehst du, wie viele Gebete heute schon gezählt haben
-- 🔄 **Update-Suche repariert:** statt „Keine Verbindung zu GitHub“ steht jetzt, bis wann GitHub Pause macht – und die App fragt viel seltener nach
-- 📔 Erhörte Anliegen im Gebetstagebuch (iPhone) zählen in dieselben 10 hinein
+- 🌤 **Wetter-Widget:** In einer Größe saß die letzte Zeile zu nah am Rand (Windows, Mac)
+- 📖 **Psalm 119,105** richtig geschrieben: „Dein Wort ist meines Fußes Leuchte“ (Android, Windows, Mac)
 
-# Version 3.0
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v31-de-titel.jpg" width="100%" alt="Uhr mit Vers, Wetter, Tagesblatt, Spruch und Rang">
 
-**Große Durchsicht – alles einmal geprüft und repariert**
-- 🖼 **Wallpaper laden wieder zuverlässig:** die neun Gemälde ganz oben und viele Bilder im Studio blieben leer – behoben. Ohne Internet gibt es jetzt eine klare Meldung mit „Nochmal versuchen“
-- 🎨 **31 Gemälde ausgetauscht** gegen scharfe, große Fassungen und berühmte Werke von Rembrandt, Raffael, Caravaggio, Murillo und Bouguereau · neuer Filter „Alte Meister“
-- 💻 **Weniger Arbeitsspeicher am PC:** alle Widgets teilen sich einen Prozess, das große Fenster gibt beim Schließen seinen Speicher frei, Bibeln und Bilder bleiben nicht mehr unnötig geladen
-- 🏅 **Prophet (Rang 40) ab 40.000 Senfkörnern** – mit den drei Tagesaufgaben (je 60, zusammen 200 am Tag) in etwa 6 bis 7 Monaten, höchstens 250 am Tag
-- ⚡ Wer schnell zwischen Seiten wechselt, landet immer auf der richtigen Seite
-- 🌍 Restliche deutsche Texte in der englischen Version übersetzt · Bibel-Kopfzeile und Handy-Ansicht aufgeräumt
-- 📱 **iPhone und Apple Watch:** kompletter Code mit einem Swift-Compiler geprüft, mehrere Fehler behoben
+## 📥 Welche Datei brauche ich?
 
-# Version 2.8
+| Gerät | Datei |
+|---|---|
+| 🤖 **Android** | `Jesus-Bibel-Verse-v3.2.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v3.2.exe` |
+| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
+| 🍏 **Mac** | die Datei mit `.dmg` |
 
-**Neu**
-- 🖼 **Widgets auf jeder Plattform:** Tagesvers, Kalender, Aufgaben, Rang, Spruch, Lieblingsspruch, Bibel, Bild mit Vers – iPhone, Android, Windows und Mac
-- ⌚ **Apple Watch:** eigene App mit Vers, Sprüchen, Aufgaben, Kirchenjahr und Stille, dazu vier Komplikationen (eigene Datei „mit-Apple-Watch“, noch nicht auf einer echten Uhr getestet)
-- 🎨 **Wallpaper-Studio:** eigene Bilder mit Vers, Farben, vielen Schriften, christlichen Emojis und gezeichneten Motiven – Formate für Handy, Story, Post und PC
-- 💬 **Über 500 Sprüche** in 10 Themen, alle mit Quelle – Bibelstelle antippen und weiterlesen
-- ❓ **Großes Quiz:** 731 Fragen von leicht bis schwer, mit Bibelstelle zum Nachschlagen
-- 🏅 **40 Ränge** statt 20 – die Senfkörner bleiben erhalten
-- 📖 **Drei neue englische Bibeln:** World English Bible, American Standard 1901, Darby 1889
+> ⏳ Steht bei iPhone oder Mac noch **2.4** im Namen, wird 3.2 dafür noch gebaut. GitHub hat gerade wenige freie Mac-Rechner. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
 
-**Verbessert**
-- 🙏 Bibelstelle beim Gebet in den Tagesaufgaben ist jetzt antippbar
-- 🔢 Verse werden überall richtig gezählt (z. B. Psalm 34,19 – die deutsche Bibel zählt anders als die englische)
+## ⛅ Aus 3.1: das Wetter für deinen Ort
 
-# Version 2.7
+Temperatur, Regen und die nächsten Tage – in jeder Größe.
 
-**Bibel-KI viel schneller**
-- ⚡ Schnelles KI-Modell zuerst, ohne langes „Nachdenken“ – keine Modell-Suche mehr vor der ersten Frage
-- 🔁 Antwortet ein Modell nicht rechtzeitig, übernimmt automatisch das nächste
-- 🗣 **Gespräch:** die Stimme beginnt schon beim ersten fertigen Satz, während der Rest noch geschrieben wird – ohne Pausen zwischen den Sätzen
-- ✋ **Unterbrechen:** Antwort stoppen und sofort etwas Neues fragen
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v31-de-wetter.jpg" width="100%" alt="Wetter-Widget in sechs Größen und Farben">
 
-# Version 2.6
+**Ort einstellen:** Android, Windows und Mac: *Mehr → Widgets → Wetter → Ort wählen* · iPhone: lange aufs Widget drücken → *Widget bearbeiten*
 
-**Neu**
-- 🖼 **100 neue Wallpaper:** gemeinfreie Gemälde von James Tissot, Carl Bloch und Gustave Doré – mit Filtern
-- 🎨 **Mehr Gestaltung:** 20 neue Farben (auch dezent und grau), 12 neue App-Icons (iPhone), 12 neue Kerzenfarben
-- 〰 **Gespräch mit der Bibel-KI** wie ein Anruf (Vollbild) · Eingabe wie bei Gemini (Mikrofon im Feld, „Sprechen“-Knopf)
-- 🙏 **Amen 🙏** schließt jedes Gebet ab – +5 Senfkörner · Grundgebete mit Pfeilen
-- 📖 **Quellen antippbar:** Bibelstellen bei Gebeten, Sprüchen und Aufgaben öffnen direkt in der Bibel · „Direkt weiterlesen“ bei Leseaufgaben
-- 💬 **Sprüche kopieren** und auf Englisch mit englischen Quellen
-- 🎮 **Spiele:** 1–2 Senfkörner je Sieg (nach Schwierigkeit) · **Propheten-Quiz:** 5–50 Senfkörner je nach Ergebnis, Fortschritt löschbar
-- ⛰ **Ränge langsamer:** etwa 4 Wochen bis Rang 10
-- 🌍 **Systemsprache:** die App startet in der Sprache des Geräts
-- 🔔 **iPhone:** Mitteilung, wenn eine neue Version da ist · Quiz-Knopf nicht mehr hinter der Leiste
-- 🔊 **Stimme nur noch über Azure Speech** (ohne Schlüssel: Gerätestimme) – ElevenLabs entfernt
+## 🕰 Aus 3.1: große Uhr mit Vers und Tagesblatt
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v31-de-uhr.jpg" width="100%" alt="Uhr mit Vers und Tagesblatt">
+
+## 📌 Aus 3.1: alle Widgets neu gezeichnet
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v31-de-widgets.jpg" width="100%" alt="Alle Widgets">
+
+- 🔍 **Scharf und lesbar** in jeder Größe, auch im Querformat und auf Tablets
+- 🎄 **Kalender-Widget** zeigt, woran wir denken, und was morgen kommt
+- 🍎 **iPhone-Widgets auf Deutsch**, auf dem Home-Bildschirm klein, mittel und groß
+
+## 💛 Auch aus 3.1
+
+- 📅 **Kalenderwochen** im Kalender der App, links neben dem Montag
+- 🙏 **10 Gebete am Tag** bringen Senfkörner – beten kannst du so oft du möchtest
+- 🔄 **Update-Suche repariert:** klare Meldung statt „Keine Verbindung zu GitHub“
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v31-en-titel.jpg" width="100%" alt="Clock with verse, weather, day sheet, quote and rank">
+
+- 🌤 **New in 3.2: tidier weather widget** (Windows, Mac) and a corrected verse
+
+**From 3.1:**
+
+- ⛅ **New: weather widget** for your city – temperature, rain and the next days
+- 🕰 **New: big clock with verse** and 📆 **day sheet**
+- 📌 **Every widget redrawn:** sharp and readable at any size
+- 🎄 **Calendar widget** shows what we remember today and what comes tomorrow
+- 📅 **Week numbers** in the app's calendar
+- 🙏 **10 prayers a day** earn mustard seeds – pray as often as you like
+- 🔄 **Update check repaired**
+
+Files: Android `.apk` · Windows `.exe` · iPhone `.ipa` · Mac `.dmg`. If iPhone or Mac still says 2.4, version 3.2 is still being built.
+
+</details>
+
+<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort. Wetterwerte und Orte auf den Bildern sind Beispiele.</sub>
