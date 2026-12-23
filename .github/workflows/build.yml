@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       need: ${{ steps.c.outputs.need }}
+      mac: ${{ steps.c.outputs.mac }}
     steps:
       - uses: actions/checkout@v4
       - id: c
@@ -34,12 +35,18 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null | grep -q '[.]ipa$'; then need=false; fi
           echo "Version $VER – bauen: $need"
           echo "need=$need" >> "$GITHUB_OUTPUT"
+          # Abwechselnd zwei verschiedene Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
+          if [ $(( GITHUB_RUN_NUMBER % 2 )) -eq 0 ]; then echo "mac=macos-15" >> "$GITHUB_OUTPUT"; else echo "mac=macos-26" >> "$GITHUB_OUTPUT"; fi
+      # Hält den gespeicherten Android-Schlüssel frisch (GitHub löscht ihn sonst nach 7 Tagen)
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        with: { path: ~/.android/debug.keystore, key: android-debug-key-v1 }
 
   build:
     needs: check
     if: ${{ needs.check.outputs.need == 'true' }}
     # Apple-Silicon-Runner: die alten Intel-Macs bekommen kaum noch freie Plätze (Job blieb in der Warteschlange)
-    runs-on: macos-15
+    runs-on: ${{ needs.check.outputs.mac }}
     timeout-minutes: 45
     defaults:
       run:
@@ -113,7 +120,7 @@ jobs:
 
       - name: Xcode auswählen
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$( (ls -d /Applications/Xcode_16*.app 2>/dev/null || ls -d /Applications/Xcode_26*.app) | sort -V | tail -1)"
           xcodebuild -version
 
       - name: XcodeGen installieren
@@ -172,6 +179,24 @@ jobs:
             gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --repo "$GITHUB_REPOSITORY" \
               --title "Jesus – Bibel & Verse v$VER" --notes-file RELEASE_NOTES.md --latest
           fi
+
+      # Zusätzliche IPA mit Apple-Watch-App – ein Fehler hier hält die normale iPhone-App nie auf
+      - name: Apple-Watch-App bauen und zweite IPA veröffentlichen
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -q 'JesusWatch:' project.yml || { echo "Keine Watch-App in dieser Version"; exit 0; }
+          set -o pipefail
+          xcodebuild -project Tagesvers.xcodeproj -scheme JesusWatch -configuration Release \
+            -sdk watchos -destination 'generic/platform=watchOS' -derivedDataPath build_watch \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | grep -E "error:|BUILD" | tail -n 40
+          mkdir -p Payload/Tagesvers.app/Watch
+          cp -R build_watch/Build/Products/Release-watchos/JesusWatch.app Payload/Tagesvers.app/Watch/
+          W="Jesus-Bibel-Verse-v$VER-mit-Apple-Watch.ipa"
+          zip -qry "$W" Payload
+          gh release upload "v$VER" "$W" --clobber --repo "$GITHUB_REPOSITORY"
 
       - name: Alte Versionen und Läufe aufräumen
         working-directory: .
