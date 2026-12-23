@@ -21,7 +21,7 @@ const HIDDEN = process.argv.includes('--widgets');
 const iconFile = n => path.join(__dirname, 'web', 'data', 'icons', (/^[a-z]+$/.test(n || '') ? n : 'standard') + '.png');
 
 // ---------- Desktop-Widgets: jedes in einem eigenen kleinen Fenster ----------
-const WK = { verse: [340, 210], calendar: [280, 300], tasks: [320, 210], rank: [300, 210], saying: [340, 210], fav: [340, 210], bible: [320, 300], picture: [300, 380] };
+const WK = { verse: [340, 210], calendar: [310, 370], tasks: [320, 210], rank: [300, 210], saying: [340, 210], fav: [340, 210], bible: [320, 300], picture: [300, 380], clock: [380, 270], day: [190, 200] };
 const wins = {};
 function openWidget(k) {
   if (!WK[k] || wins[k]) return;
@@ -30,7 +30,7 @@ function openWidget(k) {
   // Bildschirm abgesteckt? Dann zurück auf den sichtbaren Bereich
   const d = screen.getDisplayMatching(b).workArea;
   b = { ...b, x: Math.max(d.x, Math.min(b.x, d.x + d.width - 60)), y: Math.max(d.y, Math.min(b.y, d.y + d.height - 60)) };
-  const x = wins[k] = new BrowserWindow({ x: b.x, y: b.y, width: b.width, height: b.height, minWidth: 180, minHeight: 130, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
+  const x = wins[k] = new BrowserWindow({ x: b.x, y: b.y, width: b.width, height: b.height, minWidth: 150, minHeight: 110, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
     skipTaskbar: true, maximizable: false, fullscreenable: false, minimizable: false, alwaysOnTop: !!b.top, show: false, icon: path.join(__dirname, 'web', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false } });
   S.widgets[k] = { ...b }; saveState();

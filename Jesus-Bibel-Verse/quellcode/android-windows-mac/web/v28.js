@@ -281,24 +281,27 @@ wallpaperEditor = async function (bg) {
 };
 
 // ---------- WIDGETS ----------
+// Woran wir an diesem Tag denken – ein kurzer Satz für Kalender-Widgets
+const WHY = { Heiligabend: ['Wir denken an die Geburt Jesu.', 'We remember the birth of Jesus.'], Christfest: ['Weihnachten: Gott wird Mensch – Jesus ist geboren.', 'Christmas: God becomes man – Jesus is born.'], Stephanus: ['Wir denken an Stephanus, den ersten Märtyrer.', 'We remember Stephen, the first martyr.'], Karfreitag: ['Wir denken daran, dass Jesus am Kreuz für uns starb.', 'We remember that Jesus died for us on the cross.'], Ostersonntag: ['Christus ist auferstanden – das Grab ist leer!', 'Christ is risen – the tomb is empty!'] };
+const eventWhy = e => WHY[e.t] ? WHY[e.t][EN_MODE ? 1 : 0] : e.kind === 'antiphon' ? L('Alter Adventsruf: Die Kirche ruft Christus bei einem seiner Namen.', 'Ancient Advent call: the church calls Christ by one of his names.') : (window.T ? window.T(e.info || '') : e.info || '');
 async function widgetPayload() {
-  await content(); const vs = await load('daily_verses'), says = await load('sayings'), now = new Date(), days = [], cal = {};
+  await content(); const vs = await load('daily_verses'), says = await load('sayings'), now = new Date(), days = [], cal = {}, ci = {};
   const nice = s => s.replace(/\s+/g, ' ').trim();
   for (let i = 0; i < 60; i++) {
     const d = addDays(now, i), v = vs[dayIndex(d) % vs.length], s = says[(dayIndex(d) * 7 + d.getFullYear()) % says.length], noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
     days.push({ d: WDG.key(d), v: [nice(cleanPsalm(EN_MODE ? v.text_en : v.text_de)), `${BOOKS[v.b - 1]} ${v.c}${EN_MODE ? ':' : ','}${EN_MODE ? v.v : v.v + shiftOf(v.b, v.c)}`], s: [nice(s.de), s.src], t: tasksToday(noon.getTime()).map(t => (window.T ? window.T(t.t) : t.t)), z: window.T ? window.T(season(d)[0]) : season(d)[0] });
   }
-  for (let y = now.getFullYear(); y <= now.getFullYear() + 1; y++) for (const e of churchEvents(y)) if (e.kind !== 'history') { const k = WDG.key(e.d); if (!cal[k]) cal[k] = window.T ? window.T(e.t) : e.t; }
+  for (let y = now.getFullYear(); y <= now.getFullYear() + 1; y++) for (const e of churchEvents(y)) if (e.kind !== 'history') { const k = WDG.key(e.d); if (!cal[k]) { cal[k] = window.T ? window.T(e.t) : e.t; ci[k] = eventWhy(e); } }
   const lvl = Game.level(), ranks = CONTENT.ranks, r = ranks[lvl - 1], nx = ranks[lvl], f = favs.list()[0], fs = f && says.find(x => x.id === f), done = {}, tk = tasksToday();
   done[Game.today()] = (Game.d.done[Game.today()] || []).map(id => tk.findIndex(t => t.id === id)).filter(i => i >= 0);
   const bk = await bible(S.tr), ch = ((bk[S.pos.b - 1] || [])[S.pos.c - 1] || []);
-  return { v: 1, lang: EN_MODE ? 'en' : 'de', days, cal, done, fav: fs ? [nice(fs.de), fs.src] : null, bible: [`${BOOKS[S.pos.b - 1]} ${S.pos.c}`, nice(cleanPsalm(ch.slice(0, 8).map(cleanBibleText).join(' '))).slice(0, 420)],
+  return { v: 1, lang: EN_MODE ? 'en' : 'de', days, cal, ci, done, fav: fs ? [nice(fs.de), fs.src] : null, bible: [`${BOOKS[S.pos.b - 1]} ${S.pos.c}`, nice(cleanPsalm(ch.slice(0, 8).map(cleanBibleText).join(' '))).slice(0, 420)],
     rank: { l: lvl, of: ranks.length, n: r.n, d: r.d, xp: Game.d.xp, p: nx ? Math.max(3, Math.min(100, Math.round((Game.d.xp - r.xp) / (nx.xp - r.xp) * 100))) : 100, s: Game.streakNow() } };
 }
 let _wsT = null;
 function syncWidgets() { clearTimeout(_wsT); _wsT = setTimeout(async () => { try { const p = await widgetPayload(); store.set('wpay', p); const N = NATIVE(); if (N) await N.update({ json: JSON.stringify({ ...p, style: store.get('wstyle', {}), styleAll: store.get('wstyleAll', 'nacht'), styles: WDG.styles }) }); } catch (e) { console.warn('widgets', e); } }, 700); }
 async function setWidgetPicture(cv) {
-  const k = Math.min(1, 900 / Math.max(cv.width, cv.height)), c = document.createElement('canvas'); c.width = cv.width * k; c.height = cv.height * k; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
+  const k = Math.min(1, 1400 / Math.max(cv.width, cv.height)), c = document.createElement('canvas'); c.width = cv.width * k; c.height = cv.height * k; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
   const d = c.toDataURL('image/jpeg', .86); store.set('wpic', d); const N = NATIVE(); if (N) await N.setPicture({ data: d.split(',')[1] }); syncWidgets();
 }
 const _save28 = Game.save; Game.save = function () { _save28.call(this); syncWidgets(); };
@@ -307,12 +310,13 @@ PAGES.widgets = async () => {
   $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ ${L('Mehr', 'More')}</button><h1>Widgets</h1>
     <p class="sub">${DESK ? L('Lege Widgets auf deinen Desktop. Du kannst sie frei verschieben, größer ziehen und umfärben.', 'Put widgets on your desktop. Move, resize and recolor them freely.') : L('Lege Widgets auf deinen Startbildschirm. Lange drücken zum Vergrößern.', 'Put widgets on your home screen. Long-press to resize.')}</p>
     <h2>${L('Farbe für alle', 'Color for all')}</h2><div class="stu-cols big">${Object.entries(WDG.styles).map(([k, s]) => `<button class="stu-c ${k === all ? 'on' : ''}" style="background:linear-gradient(150deg,${s[0]},${s[1]})" data-ws="${k}" title="${s[EN_MODE ? 5 : 4]}" aria-label="${s[EN_MODE ? 5 : 4]}"></button>`).join('')}</div>
-    <div class="wg-grid">${Object.entries(WDG.kinds).map(([k, n]) => `<div class="card wg-card"><div class="wg-prev">${WDG.html(k, p, st[k] || all)}</div><div class="row" style="justify-content:space-between;margin-top:10px"><b>${n[2]} ${n[EN_MODE ? 1 : 0]}</b><span class="row" style="gap:6px"><button class="ico-btn" data-wc="${k}" title="${L('Farbe wechseln', 'Change color')}" aria-label="${L('Farbe wechseln', 'Change color')}">◐</button>
+    <div class="wg-grid">${Object.entries(WDG.kinds).map(([k, n]) => `<div class="card wg-card"><div class="wg-prev" data-wp="${k}"></div><div class="row" style="justify-content:space-between;margin-top:10px"><b>${n[2]} ${n[EN_MODE ? 1 : 0]}</b><span class="row" style="gap:6px"><button class="ico-btn" data-wc="${k}" title="${L('Farbe wechseln', 'Change color')}" aria-label="${L('Farbe wechseln', 'Change color')}">◐</button>
       <button class="btn small ${open.includes(k) ? 'ghost' : ''}" data-wa="${k}">${open.includes(k) ? L('Entfernen', 'Remove') : L('Hinzufügen', 'Add')}</button></span></div>${k === 'picture' ? `<button class="src-link" id="wPic" style="margin-top:8px">🎨 ${L('Eigenes Bild gestalten', 'Design your own picture')} ›</button>` : k === 'fav' ? `<button class="src-link" id="wFav" style="margin-top:8px">♥ ${L('Lieblingsspruch wählen', 'Choose a favorite quote')} ›</button>` : ''}</div>`).join('')}</div>
     ${DESK ? `<div class="card set-card" style="margin-top:14px"><div class="set-row"><span>${L('Widgets beim Hochfahren anzeigen', 'Show widgets at system start')}<small>${L('Die App startet dann unsichtbar im Hintergrund', 'The app then starts hidden in the background')}</small></span>${sw('wAuto', (await DESK.state()).autostart)}</div></div>` : ''}</div>`;
+  const paint = () => document.querySelectorAll('[data-wp]').forEach(x => WDG.mount(x, x.dataset.wp, p, (store.get('wstyle', {}))[x.dataset.wp] || all)); paint(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
   $('#back').onclick = () => go('mehr');
   document.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { store.set('wstyleAll', b.dataset.ws); store.set('wstyle', {}); syncWidgets(); PAGES.widgets(); });
-  document.querySelectorAll('[data-wc]').forEach(b => b.onclick = () => { const s = store.get('wstyle', {}), ks = Object.keys(WDG.styles), k = b.dataset.wc; s[k] = ks[(ks.indexOf(s[k] || all) + 1) % ks.length]; store.set('wstyle', s); syncWidgets(); b.closest('.wg-card').querySelector('.wg-prev').innerHTML = WDG.html(k, p, s[k]); });
+  document.querySelectorAll('[data-wc]').forEach(b => b.onclick = () => { const s = store.get('wstyle', {}), ks = Object.keys(WDG.styles), k = b.dataset.wc; s[k] = ks[(ks.indexOf(s[k] || all) + 1) % ks.length]; store.set('wstyle', s); syncWidgets(); WDG.mount(b.closest('.wg-card').querySelector('.wg-prev'), k, p, s[k]); });
   document.querySelectorAll('[data-wa]').forEach(b => b.onclick = async () => {
     const k = b.dataset.wa, N = NATIVE();
     if (DESK && DESK.wdg) { await DESK.wdg(open.includes(k) ? 'close' : 'add', k); PAGES.widgets(); return; }
@@ -338,7 +342,7 @@ const _mehr28 = PAGES.mehr;
 PAGES.mehr = async opts => {
   await _mehr28(opts); const c = [...document.querySelectorAll('#main .page .card')].find(x => x.querySelector('[data-tab="sprueche"]')); if (!c || $('#toWid')) return;
   c.insertAdjacentHTML('beforeend', `<button class="list-item" id="toStu"><span class="gold">🎨</span><div class="grow"><b>${L('Wallpaper-Studio', 'Wallpaper studio')}</b><small>${L('Eigene Bilder mit Versen, Schriften und Emojis', 'Your own pictures with verses, fonts and emojis')}</small></div><span class="chev">›</span></button>
-    <button class="list-item" id="toWid"><span class="gold">◱</span><div class="grow"><b>Widgets</b><small>${L('Vers, Kalender, Aufgaben, Rang, Sprüche, Bild', 'Verse, calendar, tasks, rank, quotes, picture')}</small></div><span class="chev">›</span></button>
+    <button class="list-item" id="toWid"><span class="gold">◱</span><div class="grow"><b>Widgets</b><small>${L('Uhr, Vers, Kalender mit KW, Aufgaben, Rang, Bild', 'Clock, verse, calendar, tasks, rank, picture')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toQz"><span class="gold">🔥</span><div class="grow"><b>${L('Großes Quiz', 'Big quiz')}</b><small>${L('Über 700 Fragen – leicht bis schwer', 'More than 700 questions – easy to hard')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toIc"><span class="gold">✝</span><div class="grow"><b>${L('App-Symbol', 'App icon')}</b><small>${L('24 Symbole zur Auswahl', '24 icons to choose from')}</small></div><span class="chev">›</span></button>`);
   $('#toStu').onclick = () => go('studio'); $('#toWid').onclick = () => go('widgets'); $('#toQz').onclick = () => go('quizwahl'); $('#toIc').onclick = () => go('symbole');

@@ -23,8 +23,14 @@ const Game = window.Game = {
   // Höchstens so viele Senfkörner am Tag; allein die drei Tagesaufgaben bringen 200
   DAY_LIMIT: 250,
   todaySeeds() { return this.d.day && this.d.day.d === this.today() ? this.d.day.n : 0; },
+  // v3.1: Höchstens 10 Gebete am Tag zählen – beten und lesen geht weiter, nur ohne Senfkörner
+  PRAYER_LIMIT: 10,
+  prayersToday() { const t = '.' + this.today(); return Object.keys(this.d.once).filter(k => k.startsWith('pray.') && k.endsWith(t)).length; },
+  prayersFull() { return this.prayersToday() >= this.PRAYER_LIMIT; },
+  prayerNote() { return this.prayersFull() ? (EN_MODE ? `Today ${this.PRAYER_LIMIT} of ${this.PRAYER_LIMIT} prayers – seeds are back tomorrow` : `Heute ${this.PRAYER_LIMIT} von ${this.PRAYER_LIMIT} Gebeten – Senfkörner gibt es morgen wieder`) : (EN_MODE ? `Today ${this.prayersToday()} of ${this.PRAYER_LIMIT} prayers` : `Heute ${this.prayersToday()} von ${this.PRAYER_LIMIT} Gebeten`); },
   award(want, onceKey, counter) {
     if (onceKey && this.d.once[onceKey]) return false;
+    if (onceKey && onceKey.startsWith('pray.') && this.prayersFull()) { toast(this.prayerNote()); return false; }
     if (onceKey) this.d.once[onceKey] = 1;
     const before = this.level(), had = this.todaySeeds(), n = want > 0 ? Math.min(want, Math.max(0, this.DAY_LIMIT - had)) : want;
     if (n > 0) this.d.day = { d: this.today(), n: had + n };
@@ -177,10 +183,13 @@ PAGES.kalender = async () => {
   const title = first.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' });
   const [sn, si] = season(sel);
   let cells = (EN_MODE ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] : ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']).map((l, i) => `<div class="cal-head ${i === 6 ? 'sun' : ''}">${l}</div>`).join('');
-  cells += '<div></div>'.repeat(lead);
+  // Kalenderwochen links (ISO, Montag bis Sonntag)
+  const nowKw = WDG.week(today), kwCell = d => { const k = WDG.week(d), on = k === nowKw && Math.abs(d - today) < 8 * 864e5; return `<div class="cal-kw ${on ? 'on' : ''}" title="${WDG.kw(d, EN_MODE)}">${k}</div>`; };
+  cells = `<div class="cal-kw">${EN_MODE ? 'Wk' : 'KW'}</div>` + cells + kwCell(first) + '<div></div>'.repeat(lead);
   for (let d = 1; d <= days; d++) {
     const date = new Date(y, m, d), ev = eventsOn(date), isT = sameDay(date, today), isS = sameDay(date, sel);
     const main = ev.find(x => x.kind === 'fest') || ev[0];
+    if (d > 1 && date.getDay() === 1) cells += kwCell(date);
     cells += `<button class="cal-day ${isT ? 'today' : ''} ${isS ? 'sel' : ''} ${date.getDay() === 0 ? 'sun' : ''}" data-d="${d}">
       <span>${d}</span>${main ? `<i style="background:${main.kind === 'fest' ? LCOL[main.col] === LCOL.white ? 'var(--gold)' : LCOL[main.col] : main.kind === 'history' ? LCOL[main.col] : 'var(--sage)'}"></i>` : ''}</button>`;
   }
@@ -197,7 +206,7 @@ PAGES.kalender = async () => {
         <span class="row" style="gap:5px"><i class="lg" style="border:2px solid var(--lav)"></i>Heute</span><span class="row" style="gap:5px"><i class="lg" style="background:var(--gold)"></i>Fest</span><span class="row" style="gap:5px"><i class="lg" style="background:var(--sage)"></i>Gedenktag</span></div>
       <div class="row" style="justify-content:center;gap:16px;margin-top:6px;font-size:.75em;flex-wrap:wrap">${Object.entries(HIST_LABEL).map(([k, l]) => `<span class="row" style="gap:5px"><i class="lg" style="background:${LCOL[k]}"></i>${EN_MODE ? l[1] : l[0]}</span>`).join('')}</div>
     </div>
-    <h2>${sel.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+    <h2>${sel.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })} <span class="muted" style="font-size:.72em;font-weight:600">· ${WDG.kw(sel, EN_MODE)}</span></h2>
     ${selEv.length ? selEv.map((ev, i) => { const dt = eventDetail(ev); return `<div class="card">
         <div class="eyebrow" ${ev.kind === 'history' ? `style="color:${LCOL[ev.col]}"` : ''}>${ev.kind === 'history' ? (HIST_LABEL[ev.col] || HIST_LABEL.event)[2] + ' ' + (EN_MODE ? (HIST_LABEL[ev.col] || HIST_LABEL.event)[1] : (HIST_LABEL[ev.col] || HIST_LABEL.event)[0]) : { fest: 'Fest', gedenk: 'Gedenktag', antiphon: 'Adventsruf' }[ev.kind]}</div>
         <div style="font-family:var(--serif);font-size:1.35em;margin:6px 0">${esc(ev.t)}</div>
@@ -763,10 +772,10 @@ renderWidget = async function (offset = 0) {
     await content();
     const st = renderWidget.cal || (renderWidget.cal = { sel: new Date() }), today = new Date(), y = today.getFullYear(), m = today.getMonth();
     const first = new Date(y, m, 1), pad = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-    let cells = (EN_MODE ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] : ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']).map(d => `<span class="h">${d}</span>`).join('') + '<span></span>'.repeat(pad);
-    for (let d = 1; d <= days; d++) { const dt = new Date(y, m, d); cells += `<span data-d="${d}" style="cursor:pointer" class="${sameDay(dt, today) ? 't' : ''} ${eventsOn(dt).length ? 'e' : ''} ${sameDay(dt, st.sel) && !sameDay(dt, today) ? 'gold' : ''}">${d}</span>`; }
+    let cells = `<span class="h">${EN_MODE ? 'Wk' : 'KW'}</span>` + (EN_MODE ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] : ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']).map(d => `<span class="h">${d}</span>`).join('') + `<span class="h">${WDG.week(first)}</span>` + '<span></span>'.repeat(pad);
+    for (let d = 1; d <= days; d++) { const dt = new Date(y, m, d); if (d > 1 && dt.getDay() === 1) cells += `<span class="h">${WDG.week(dt)}</span>`; cells += `<span data-d="${d}" style="cursor:pointer" class="${sameDay(dt, today) ? 't' : ''} ${eventsOn(dt).length ? 'e' : ''} ${sameDay(dt, st.sel) && !sameDay(dt, today) ? 'gold' : ''}">${d}</span>`; }
     const evs = eventsOn(st.sel), [sn] = season(st.sel);
-    body = `<div class="w-nav"><b>${first.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' })}</b><span class="muted" style="font-size:.75em">${sn}</span></div>
+    body = `<div class="w-nav"><b>${first.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' })}</b><span class="muted" style="font-size:.75em">${WDG.kw(today, EN_MODE)} · ${sn}</span></div>
       <div class="w-cal">${cells}</div>
       <div class="w-date" style="margin-top:4px">${st.sel.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       ${evs.length ? evs.map(ev => { const dt = eventDetail(ev); return `<div class="w-box"><small>${ev.kind === 'antiphon' ? 'Adventsruf' : ev.kind === 'gedenk' ? 'Gedenktag' : ev.kind === 'history' ? 'Kirchengeschichte' : 'Fest'}</small><b>${esc(ev.t)}</b><br>${esc((dt && dt.story ? dt.story : ev.info).slice(0, 160))}${(dt && dt.story || ev.info).length > 160 ? '…' : ''}</div>`; }).join('') : '<div class="w-box">Kein besonderer Tag – ein ganz normaler Tag mit Gott.</div>'}`;
@@ -781,6 +790,7 @@ renderWidget = async function (offset = 0) {
       W.innerHTML = head + `<div class="w-body">${body}</div>`;
       $('#wBack').onclick = () => { st.p = null; renderWidget(); };
       const ws = $('#wSrc'); if (ws) ws.onclick = () => { DESK.win('full'); setTimeout(() => showPassage(findPassage(p.s_de)), 300); };
+      if (Game.prayersFull() && !Game.d.once['pray.' + p.id + '.' + Game.today()]) { $('#wAmen').disabled = true; $('#wAmen').textContent = `${Game.PRAYER_LIMIT} / ${Game.PRAYER_LIMIT} ${EN_MODE ? 'prayers today' : 'Gebete heute'}`; }
       $('#wAmen').onclick = () => { Game.award(5, 'pray.' + p.id + '.' + Game.today(), 'pray'); st.p = null; renderWidget(); };
     } else {
       const order = ['vaterunser', 'credo', 'luther_morgen', 'luther_abend', 'franziskus', 'gloria'];

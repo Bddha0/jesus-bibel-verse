@@ -1,19 +1,30 @@
 package de.bddha0.jesusbibel;
 
+import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
+import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
+import android.util.SizeF;
+import android.util.TypedValue;
 import android.widget.RemoteViews;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
 
@@ -30,17 +41,21 @@ public abstract class JesusWidget extends AppWidgetProvider {
     public static class Bible extends JesusWidget { @Override String kind() { return "bible"; } }
     public static class Picture extends JesusWidget { @Override String kind() { return "picture"; } }
 
+    public static class Clock extends JesusWidget { @Override String kind() { return "clock"; } }
+    public static class Day extends JesusWidget { @Override String kind() { return "day"; } }
+
     static final Map<String, Class<? extends JesusWidget>> ALL = new LinkedHashMap<>();
     static {
         ALL.put("verse", Verse.class); ALL.put("calendar", Cal.class); ALL.put("tasks", Tasks.class); ALL.put("rank", Rank.class);
         ALL.put("saying", Saying.class); ALL.put("fav", Fav.class); ALL.put("bible", Bible.class); ALL.put("picture", Picture.class);
+        ALL.put("clock", Clock.class); ALL.put("day", Day.class);
     }
 
     abstract String kind();
 
     static String page(String kind) {
         switch (kind) {
-            case "calendar": return "kalender";
+            case "calendar": case "day": return "kalender";
             case "tasks": case "rank": return "wachsen";
             case "saying": case "fav": return "sprueche";
             case "bible": return "bibel";
@@ -51,6 +66,16 @@ public abstract class JesusWidget extends AppWidgetProvider {
     static File pictureFile(Context c) { return new File(c.getFilesDir(), "widget-bild.jpg"); }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) render(c, m, id, kind()); }
+    /** Kurz nach Mitternacht alle Widgets erneuern – neuer Tag, neuer Vers. */
+    static final String MIDNIGHT = "de.bddha0.jesusbibel.NEUER_TAG";
+    @Override public void onReceive(Context c, Intent i) { if (MIDNIGHT.equals(i.getAction())) refreshAll(c); else super.onReceive(c, i); }
+    private static void planMidnight(Context c) {
+        try {
+            AlarmManager a = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE); if (a == null) return;
+            Calendar k = Calendar.getInstance(); k.add(Calendar.DAY_OF_MONTH, 1); k.set(Calendar.HOUR_OF_DAY, 0); k.set(Calendar.MINUTE, 0); k.set(Calendar.SECOND, 3);
+            a.setAndAllowWhileIdle(AlarmManager.RTC, k.getTimeInMillis(), PendingIntent.getBroadcast(c, 7, new Intent(c, Verse.class).setAction(MIDNIGHT), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        } catch (Exception ignored) { } // dann erneuert Android die Widgets wie bisher alle 30 Minuten
+    }
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { render(c, m, id, kind()); }
 
     static void refreshAll(Context c) {
@@ -60,24 +85,70 @@ public abstract class JesusWidget extends AppWidgetProvider {
             for (int id : m.getAppWidgetIds(new ComponentName(c, e.getValue()))) render(c, m, id, e.getKey());
     }
 
+    /**
+     * Jede Größe bekommt ihr eigenes, pixelgenaues Bild – nichts wird mehr gezogen oder gestaucht.
+     * Hochformat = schmalste Breite × größte Höhe, Querformat = größte Breite × kleinste Höhe. Ab Android 12 nennt das System die genauen Größen.
+     */
     static void render(Context c, AppWidgetManager m, int id, String kind) {
+        planMidnight(c);
         Bundle o = m.getAppWidgetOptions(id);
-        float dp = c.getResources().getDisplayMetrics().density;
-        float wd = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), hd = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        if (wd < 60) wd = 250;
-        if (hd < 60) hd = 120;
-        float w = wd * dp, h = hd * dp, s = (float) Math.min(1, Math.sqrt(900000.0 / (w * h)));   // Speichergrenze für Widgets einhalten
-        Bitmap b = Bitmap.createBitmap(Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)), Bitmap.Config.ARGB_8888);
+        DisplayMetrics dm = c.getResources().getDisplayMetrics();
         JSONObject data = null;
         try { String j = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("data", null); if (j != null) data = new JSONObject(j); } catch (Exception ignored) { }
         Bitmap pic = null;
         if (kind.equals("picture") && pictureFile(c).exists()) { try { pic = BitmapFactory.decodeFile(pictureFile(c).getPath()); } catch (Throwable ignored) { } }
-        WidgetArt.draw(new Canvas(b), b.getWidth(), b.getHeight(), kind, data, pic, Calendar.getInstance());
 
-        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.jesus_widget);
+        List<float[]> sizes = new ArrayList<>(); boolean exact = false;
+        if (o != null && Build.VERSION.SDK_INT >= 31) {
+            ArrayList<SizeF> l = null; try { l = o.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES); } catch (Exception ignored) { }
+            if (l != null) for (SizeF z : l) if (z.getWidth() >= 30 && z.getHeight() >= 30 && sizes.size() < 4) sizes.add(new float[] {z.getWidth(), z.getHeight()});
+            exact = !sizes.isEmpty();
+        }
+        boolean known = exact;
+        if (!exact) {
+            float a = opt(o, AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), b = opt(o, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT), x = opt(o, AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH), y = opt(o, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
+            if (a >= 30 && b >= 30) sizes.add(new float[] {a, b});                                                  // Hochformat
+            if (x >= 30 && y >= 30 && (sizes.isEmpty() || x != a || y != b)) sizes.add(new float[] {x, y});         // Querformat
+            known = !sizes.isEmpty();
+        }
+        if (!known) { // Startbildschirm verrät die Größe nicht: Standardgröße, ohne Verzerren eingepasst
+            AppWidgetProviderInfo info = m.getAppWidgetInfo(id);
+            sizes.add(new float[] {info == null ? 250 : Math.max(110, info.minWidth / dm.density), info == null ? 110 : Math.max(60, info.minHeight / dm.density)});
+        }
+        // Android erlaubt je Widget rund 1,5 Bildschirme an Bilddaten. Erst wenn das nicht reicht, wird etwas gröber gezeichnet.
+        double px = 0; for (float[] z : sizes) px += (double) z[0] * z[1] * dm.density * dm.density;
+        float scale = dm.density * (float) Math.min(1, Math.sqrt(1.25 * dm.widthPixels * dm.heightPixels / px));
+
+        RemoteViews all;
+        if (exact) {
+            Map<SizeF, RemoteViews> map = new HashMap<>();
+            for (float[] z : sizes) map.put(new SizeF(z[0], z[1]), view(c, kind, data, pic, z, scale, true));
+            all = new RemoteViews(map);
+        } else if (sizes.size() == 2) all = new RemoteViews(view(c, kind, data, pic, sizes.get(1), scale, true), view(c, kind, data, pic, sizes.get(0), scale, true));
+        else all = view(c, kind, data, pic, sizes.get(0), scale, known);
+        try { m.updateAppWidget(id, all); }
+        catch (Exception e) { // Zu groß für das Gerät: ein Bild mit halber Auflösung statt gar keinem
+            m.updateAppWidget(id, view(c, kind, data, pic, sizes.get(0), scale * 0.5f, known));
+        }
+    }
+
+    private static float opt(Bundle o, String key) { return o == null ? 0 : o.getInt(key, 0); }
+
+    private static RemoteViews view(Context c, String kind, JSONObject data, Bitmap pic, float[] z, float scale, boolean fill) {
+        int w = Math.max(1, Math.round(z[0] * scale)), h = Math.max(1, Math.round(z[1] * scale));
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        WidgetArt.draw(new Canvas(b), w, h, scale, kind, data, pic, Calendar.getInstance());
+        RemoteViews v = new RemoteViews(c.getPackageName(), kind.equals("clock") ? R.layout.jesus_clock : fill ? R.layout.jesus_widget : R.layout.jesus_widget_fit);
+        if (kind.equals("clock")) { // echte, selbst laufende Uhr über dem Bild
+            float d = c.getResources().getDisplayMetrics().density; float[] k = WidgetArt.clockBox(z[0], z[1]);
+            Paint t = new Paint(); t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)); t.setTextSize(k[3] * d);
+            v.setTextViewTextSize(R.id.jesus_clock, TypedValue.COMPLEX_UNIT_PX, k[3] * d);
+            v.setTextColor(R.id.jesus_clock, WidgetArt.textColor(kind, data));
+            v.setViewPadding(R.id.jesus_clock, Math.round(k[0] * d), Math.max(0, Math.round(k[2] * d + t.getFontMetrics().ascent)), Math.round((z[0] - k[1]) * d), 0);
+        }
         v.setImageViewBitmap(R.id.jesus_widget_image, b);
         Intent i = new Intent(c, MainActivity.class).putExtra("jesus_page", page(kind)).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         v.setOnClickPendingIntent(R.id.jesus_widget_image, PendingIntent.getActivity(c, kind.hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        m.updateAppWidget(id, v);
+        return v;
     }
 }

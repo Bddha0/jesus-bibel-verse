@@ -7,7 +7,7 @@ function draw() {
   const p = get('wpay', null), w = document.getElementById('w');
   if (!p) { w.innerHTML = ''; return; }
   p.pic = get('wpic', null) || p.pic;
-  w.innerHTML = WDG.html(kind, p, styles()[kind] || get('wstyleAll', 'nacht')); lastDay = WDG.key(new Date());
+  WDG.mount(w, kind, p, styles()[kind] || get('wstyleAll', 'nacht')); lastDay = WDG.key(new Date());
   document.title = WDG.kinds[kind][p.lang === 'en' ? 1 : 0];
   const T = p.lang === 'en' ? ['Color', 'Always on top', 'Open the app', 'Remove widget'] : ['Farbe', 'Immer im Vordergrund', 'App öffnen', 'Widget entfernen'];
   document.querySelectorAll('#b button').forEach((b, i) => { b.title = T[i]; b.setAttribute('aria-label', T[i]); });
@@ -22,4 +22,8 @@ document.getElementById('b').onclick = e => {
 document.getElementById('w').ondblclick = () => window.desktop.wdg('open', WDG.kinds[kind][3]);
 window.addEventListener('storage', draw);
 setInterval(() => { if (WDG.key(new Date()) !== lastDay) draw(); }, 60000);
+// Neue Größe → neuer Aufbau
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(draw, 40); });
+// Uhr: genau zur vollen Minute weiterstellen
+if (kind === 'clock') { const tick = () => { const c = document.querySelector('[data-clock]'), p = get('wpay', null), n = new Date(); if (c) c.textContent = WDG.time(n, p && p.lang === 'en'); setTimeout(tick, 60000 - (n.getSeconds() * 1000 + n.getMilliseconds()) + 30); }; tick(); }
 draw();

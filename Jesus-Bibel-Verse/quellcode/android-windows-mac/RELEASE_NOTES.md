@@ -1,3 +1,15 @@
+# Version 3.1
+
+**Neue Widgets und Gebete ohne Punkte-Jagd**
+- 🧩 **Widgets komplett überarbeitet:** gestochen scharf und in jeder Größe lesbar. Wird ein Widget kleiner, schrumpft nicht die Schrift – der Aufbau ändert sich (Monat → Woche → nur der Tag). Auch im Querformat und auf Tablets
+- 🕰 **Neu: Uhr mit Vers** – große Uhr, Datum, Kalenderwoche und der Vers des Tages · **Neu: Tagesblatt** – nur Zahl, Wochentag und Kalenderwoche
+- 📅 **Kalender zeigt, woran wir denken** („Heiligabend – Wir denken an die Geburt Jesu“) und was morgen kommt · **Kalenderwochen** in allen Kalendern, auch in der App
+- 🍎 **iPhone und Apple Watch:** Widgets erscheinen auf Deutsch, alle Home-Bildschirm-Widgets gibt es klein, mittel und groß
+- 🙏 **10 Gebete am Tag zählen** – danach kannst du weiter beten und lesen, Senfkörner gibt es am nächsten Tag wieder. Gilt auf iPhone, Android, Windows und Mac
+- 🔢 Auf der Seite „Beten“ siehst du, wie viele Gebete heute schon gezählt haben
+- 🔄 **Update-Suche repariert:** statt „Keine Verbindung zu GitHub“ steht jetzt, bis wann GitHub Pause macht – und die App fragt viel seltener nach
+- 📔 Erhörte Anliegen im Gebetstagebuch (iPhone) zählen in dieselben 10 hinein
+
 # Version 3.0
 
 **Große Durchsicht – alles einmal geprüft und repariert**

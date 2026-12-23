@@ -353,7 +353,11 @@ async function showPrayer(p) {
     <button class="btn full" style="margin-top:18px" id="amen">Amen 🙏 <span style="opacity:.75;font-size:.85em">+5</span></button>`);
   const prayedKey = 'pray.' + p.id + '.' + (window.Game ? Game.today() : '');
   if (window.Game && Game.d.once[prayedKey]) { $('#amen').textContent = EN_MODE ? 'Amen 🙏 – prayer completed' : 'Amen 🙏 – Gebet abgeschlossen'; $('#amen').classList.add('ghost'); }
-  $('#amen').onclick = () => { const ok = window.Game && Game.award(5, prayedKey, 'pray'); closeSheet(); if (!ok) toast(EN_MODE ? 'Amen 🙏 – God bless you.' : 'Amen 🙏 – Gott segne dich.'); };
+  else if (window.Game && Game.prayersFull()) { // 10 Gebete am Tag zählen
+    const b = $('#amen'); b.disabled = true; b.textContent = EN_MODE ? `${Game.PRAYER_LIMIT} of ${Game.PRAYER_LIMIT} prayers today` : `${Game.PRAYER_LIMIT} von ${Game.PRAYER_LIMIT} Gebeten heute`; b.classList.add('ghost');
+    b.insertAdjacentHTML('afterend', `<p class="muted" style="font-size:.88em;text-align:center;margin:10px 0 0">${EN_MODE ? 'Keep praying as much as you like – seeds are back tomorrow.' : 'Du kannst weiter beten – Senfkörner gibt es morgen wieder.'}</p>`);
+  }
+  $('#amen').onclick = () => { const ok = window.Game && Game.award(5, prayedKey, 'pray'); const n = $('#prayCount'); if (n) n.textContent = Game.prayerNote(); closeSheet(); if (!ok) toast(EN_MODE ? 'Amen 🙏 – God bless you.' : 'Amen 🙏 – Gott segne dich.'); };
 }
 PAGES.beten = async (opts = {}) => {
   const prayers = await load('prayers');
@@ -369,6 +373,7 @@ PAGES.beten = async (opts = {}) => {
   $('#main').innerHTML = `<div class="page">
     <div class="row">${I.cross}<h1 style="margin:0">Beten</h1></div>
     <p class="verse-quote">„Betet ohne Unterlaß.“ – 1. Thessalonicher 5,17</p>
+    <p class="muted" id="prayCount" style="font-size:.88em;margin:-4px 0 12px">${window.Game ? Game.prayerNote() : ''}</p>
     <input id="pq" class="field" placeholder="Gebet suchen …">
     <div id="pres"></div>
     <div class="row" style="justify-content:space-between;align-items:center"><h2>Grundgebete</h2><div class="row" style="gap:6px"><button class="arrow-btn" id="qPrev" aria-label="${L('Zurück', 'Previous')}">‹</button><button class="arrow-btn" id="qNext" aria-label="${L('Weiter', 'Next')}">›</button></div></div>
@@ -664,9 +669,18 @@ const PLATFORM = DESK ? (/Mac/.test(navigator.platform) ? 'mac' : 'win') : 'andr
 const verNum = v => String(v).split('.').map(Number);
 const newer = (a, b) => { const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 async function checkUpdate(manual) {
+  // GitHub erlaubt je Internetanschluss nur 60 Abfragen in der Stunde – von selbst deshalb höchstens alle 3 Stunden fragen
+  const lastAsk = store.get('updAt', 0), nowAsk = Date.now();
+  if (!manual && nowAsk >= lastAsk && nowAsk - lastAsk < 3 * 36e5) return;
+  store.set('updAt', nowAsk);
   try {
     if (manual) toast(EN_MODE ? 'Checking for updates …' : 'Suche nach Updates …');
     const r = await fetch('https://api.github.com/repos/Bddha0/jesus-bibel-verse/releases/latest', { cache: 'no-store' });
+    if (r.status === 403 || r.status === 429) {
+      const t = +r.headers.get('x-ratelimit-reset') * 1000, at = t > Date.now() ? new Date(t + 6e4).toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit' }) : '';
+      if (manual) toast(EN_MODE ? `Too many update checks – GitHub needs a break${at ? ' until ' + at : ''}. The app works as usual.` : `Zu viele Update-Abfragen – GitHub macht Pause${at ? ' bis ' + at + ' Uhr' : ''}. Die App läuft ganz normal weiter.`);
+      return;
+    }
     if (!r.ok) throw new Error(r.status);
     const rel = await r.json(), ext = { android: /\.apk$/, win: /\.exe$/, mac: /\.dmg$/ }[PLATFORM];
     const asset = (rel.assets || []).find(x => ext.test(x.name));
@@ -693,6 +707,6 @@ async function checkUpdate(manual) {
   } catch (e) { if (manual) toast(EN_MODE ? 'No connection to GitHub' : 'Keine Verbindung zu GitHub'); }
 }
 // beim Start einmal am Tag still prüfen
-// beim Start und danach alle 30 Minuten nach Updates schauen (Hinweis nur, wenn wirklich neuer)
+// beim Start und danach regelmäßig nach Updates schauen (höchstens alle 3 Stunden, Hinweis nur, wenn wirklich neuer)
 setTimeout(() => checkUpdate(false), 4000);
 setInterval(() => checkUpdate(false), 30 * 60 * 1000);

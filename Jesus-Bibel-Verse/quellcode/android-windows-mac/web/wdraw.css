@@ -1,16 +1,39 @@
-.wg { width: 100%; height: 100%; box-sizing: border-box; border-radius: 22px; padding: 6% 7%; display: flex; flex-direction: column; overflow: hidden; container-type: size; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; text-align: left; position: relative; line-height: 1.35; }
-.wg > * { max-width: 100%; }
-.wg-eye { font-size: clamp(9px, 5.2cqmin, 15px); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--a); margin-bottom: 2.5cqh; flex: none; }
-.wg-text { font-family: Lora, Georgia, serif; font-size: calc(clamp(12px, 9.8cqmin, 34px) * var(--k, 1)); line-height: 1.36; flex: 1; overflow: hidden; }
-.wg-clip { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.wg-ref { font-size: clamp(9px, 5cqmin, 15px); opacity: .78; flex: none; margin-top: 1.5cqh; }
-.wg-big { font-family: Lora, Georgia, serif; font-size: clamp(16px, 12cqmin, 40px); font-weight: 600; line-height: 1.15; flex: none; margin-bottom: 1.5cqh; }
-.wg-bar { height: 7px; border-radius: 7px; background: color-mix(in srgb, currentColor 18%, transparent); overflow: hidden; flex: none; } .wg-bar i { display: block; height: 100%; border-radius: 7px; background: var(--a); }
-.wg-row { display: flex; justify-content: space-between; font-size: clamp(10px, 5.6cqmin, 16px); margin-top: 6px; font-weight: 600; flex: none; }
-.wg-tasks { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4cqh; font-size: clamp(11px, 6.2cqmin, 19px); overflow: hidden; }
-.wg-tasks div { display: flex; gap: 9px; align-items: center; } .wg-tasks .ok { opacity: .6; text-decoration: line-through; }
-.wg-tasks span { width: 1.25em; height: 1.25em; border-radius: 50%; border: 1.5px solid var(--a); display: grid; place-items: center; flex: none; font-size: .85em; font-weight: 800; color: var(--a); }
-.wg-cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: clamp(8px, 5cqmin, 17px); flex: 1; align-items: center; }
-.wg-cal i { font-style: normal; opacity: .6; font-size: .85em; } .wg-cal b { font-weight: 500; position: relative; line-height: 1.65; }
-.wg-cal .t { background: var(--a); color: var(--oa); border-radius: 50%; font-weight: 800; width: 1.7em; justify-self: center; } .wg-cal .e:not(.t) { color: var(--a); font-weight: 800; }
-.wg-pic { margin-top: auto; text-shadow: 0 1px 8px rgba(0,0,0,.55); } .wg-pic .wg-text { flex: none; }
+.wg { width: 100%; height: 100%; box-sizing: border-box; border-radius: 22px; padding: clamp(10px, 7cqmin, 22px); display: flex; flex-direction: column; overflow: hidden; container-type: size; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; text-align: left; position: relative; line-height: 1.32; font-size: 13px; }
+.wg { padding: clamp(11px, 5%, 20px) clamp(12px, 5.5%, 22px); }
+.wg > * { max-width: 100%; } .wg p { margin: 0; } .wg em { font-style: normal; } .wg u { text-decoration: none; }
+.wg-a { color: var(--a); }
+.wg-eye { font-size: clamp(11px, 5.4cqmin, 15px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--a); margin-bottom: clamp(3px, 2.5cqh, 10px); flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wg-text { font-family: Lora, Georgia, serif; font-size: 16px; line-height: 1.34; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; } .wg-text span { flex: none; }
+.wg-ref { font-size: clamp(12px, 5.4cqmin, 15px); opacity: .84; flex: none; margin-top: clamp(3px, 2cqh, 8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wg-sub { font-size: clamp(12.5px, 6cqmin, 18px); opacity: .86; flex: none; }
+.wg-read { font-family: Lora, Georgia, serif; font-size: clamp(14px, 6.4cqmin, 19px); line-height: 1.4; flex: 1; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 2.2em), transparent); mask-image: linear-gradient(#000 calc(100% - 2.2em), transparent); }
+.wg-big { font-family: Lora, Georgia, serif; font-size: clamp(19px, 13cqmin, 42px); font-weight: 600; line-height: 1.14; flex: none; margin-bottom: 1.5cqh; }
+.wg-bar { height: 8px; border-radius: 8px; background: color-mix(in srgb, currentColor 20%, transparent); overflow: hidden; flex: none; } .wg-bar i { display: block; height: 100%; border-radius: 8px; background: var(--a); }
+.wg-row { display: flex; justify-content: space-between; gap: 8px; font-size: clamp(12.5px, 6.4cqmin, 17px); margin-top: 7px; font-weight: 600; flex: none; }
+.wg-top { margin-top: 0; align-items: baseline; font-size: clamp(11.5px, 5.4cqmin, 15px); } .wg-top > b { flex: none; font-weight: 700; }
+.wg-tasks { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; font-size: clamp(13px, 8.8cqmin, 21px); line-height: 1.22; overflow: hidden; }
+.wg-tasks div { display: flex; gap: 10px; align-items: center; } .wg-tasks em { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .wg-tasks .ok em { opacity: .6; }
+.wg-tasks span { width: 1.35em; height: 1.35em; box-sizing: border-box; border-radius: 50%; border: 1.8px solid var(--a); display: grid; place-items: center; flex: none; font-size: .9em; font-weight: 800; } .wg-tasks .ok span { background: var(--a); color: var(--oa); }
+@container (max-height: 105px) { .wg-tasks em { -webkit-line-clamp: 1; } }
+.wg-cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; flex: 1; min-height: 0; align-items: center; font-size: clamp(11.5px, 5.6cqmin, 21px); font-variant-numeric: tabular-nums; line-height: 1; }
+.wg-cal.kw { grid-template-columns: .85fr repeat(7, 1fr); }
+.wg-cal i { font-style: normal; opacity: .65; font-size: .82em; font-weight: 600; } .wg-cal .wg-kw { opacity: .5; font-size: .72em; font-weight: 500; text-align: left; } .wg-cal .wg-kw.on { opacity: 1; color: var(--a); font-weight: 800; }
+.wg-cal b { font-weight: 500; } .wg-cal b u { display: inline-grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%; margin: -.3em 0; } .wg-cal .t u { background: var(--a); color: var(--oa); font-weight: 800; } .wg-cal .e:not(.t) { color: var(--a); font-weight: 800; }
+.wg-ag { flex: none; font-size: clamp(12.5px, 5.2cqmin, 17px); line-height: 1.3; margin-top: clamp(4px, 2cqh, 10px); min-width: 0; } .wg-ag > b { display: block; } .wg-ag p { opacity: .92; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.wg-nx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; } .wg-nx span, .wg-dim { opacity: .72 !important; }
+@container (max-height: 215px) { .wgk-calendar:not(.side) .wg-ag p, .wgk-calendar:not(.side) .wg-nx { display: none; } }
+@container (min-height: 98px) and (max-height: 184px) { .wgk-calendar:not(.side) .wg-wk + .wg-ag p { display: block; white-space: nowrap; text-overflow: ellipsis; } }
+.wg.side { flex-direction: row; gap: 18px; } .wg-lf { width: 38%; flex: none; display: flex; flex-direction: column; min-width: 0; overflow: hidden; } .wg-lf .wg-ag { font-size: clamp(12.5px, 5.6cqmin, 18px); }
+.wg-dn { font-family: Lora, Georgia, serif; font-size: clamp(40px, 27cqmin, 100px); font-weight: 700; line-height: 1; margin-bottom: 2cqh; }
+.wg-wk { display: flex; gap: 14px; flex: 1; min-height: 0; align-items: center; } .wg-wk .wg-cal { height: 100%; max-height: 78px; font-size: clamp(12px, 4.7cqw, 21px); }
+.wg-num { text-align: center; line-height: 1; } .wg-num b { display: block; font-family: Lora, Georgia, serif; font-size: clamp(30px, 26cqmin, 64px); font-weight: 700; } .wg-num small { font-size: clamp(11.5px, 6cqmin, 18px); font-weight: 600; opacity: .88; display: block; margin-top: .35em; white-space: nowrap; }
+.wg-wk .wg-num b { font-size: clamp(32px, 36cqmin, 64px); }
+.wg-tiny { display: flex; gap: 10px; align-items: center; flex: 1; min-height: 0; line-height: 1.25; } .wg-tiny span, .wg-tiny div > b { display: block; white-space: nowrap; } .wg-tiny .wg-num b { font-size: clamp(36px, 42cqmin, 74px); }
+.wgk-day { padding: 0 !important; } .wg-band { background: var(--a); color: var(--oa); font-weight: 700; font-size: clamp(12px, 12cqmin, 26px); padding: .38em 1em; display: flex; justify-content: center; flex: none; } .side .wg-band { justify-content: space-between; }
+.wgk-day.side { flex-direction: column; gap: 0; } .wg-sheet { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 6px 16px; } .wgk-day .wg-num b { font-size: clamp(34px, 44cqmin, 200px); } .wgk-day .wg-sheet .wg-num { flex: none; } .wgk-day.side .wg-ag { flex: 1; margin: 0; font-size: clamp(12.5px, 8cqmin, 18px); }
+.wg-ck { text-align: center; flex: none; } .wg-clock { font-weight: 700; font-size: min(34cqw, 40cqh); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .wg-date { color: var(--a); font-weight: 700; margin-top: .25em; white-space: nowrap; }
+.wgk-clock .wg-text, .wgk-clock .wg-ref { text-align: center; } .wgk-clock .wg-text { margin-top: 2cqh; }
+.wgk-clock.side { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: 1fr auto; gap: 0 16px; } .wgk-clock.side .wg-ck { grid-row: 1 / 3; align-self: center; } .wgk-clock.side .wg-clock { font-size: min(16.5cqw, 56cqh); } .wgk-clock.side .wg-text, .wgk-clock.side .wg-ref { text-align: left; }
+@container (max-height: 149px) { .wgk-clock:not(.side) .wg-ck { margin: auto 0; } }
+.wg-pic { margin-top: auto; } .wg-img .wg-pic { text-shadow: 0 1px 6px rgba(0,0,0,.75); } .wg-ptx { font-family: Lora, Georgia, serif; font-size: clamp(14px, 8.4cqmin, 30px); line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; } .wg-pic .wg-ref { opacity: 1; font-weight: 700; }
+@container (max-height: 160px) { .wg-ptx { -webkit-line-clamp: 2; } }
