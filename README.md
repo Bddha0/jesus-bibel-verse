@@ -5,12 +5,12 @@
 </div>
 
 <!-- BUILD-HINWEIS -->
-> [!WARNING]
-> ⏳ **iPhone und Mac brauchen noch etwas Wartezeit.** Version 3.2 ist fertig programmiert, aber GitHub hat zurzeit zu wenige freie Mac-Rechner zum Bauen. Es wird immer wieder neu versucht, danach erscheinen die Dateien unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest).
+> [!NOTE]
+> 🎉 **Version 3.2 ist für alle Geräte fertig gebaut.** Die Dateien für iPhone und Mac werden noch hochgeladen. Bis sie unter [Releases](https://github.com/Bddha0/jesus-bibel-verse/releases/latest) stehen, findest du dort für beide Version 2.4.
 >
 > | Android | Windows | iPhone | Mac |
 > |:---:|:---:|:---:|:---:|
-> | ✅ **3.2 fertig** | ✅ **3.2 fertig** | ⏳ Wartezeit · bis dahin 2.4 | ⏳ Wartezeit · bis dahin 2.4 |
+> | ✅ **3.2 fertig** | ✅ **3.2 fertig** | ⬆️ **3.2 kommt gleich** | ⬆️ **3.2 kommt gleich** |
 <!-- /BUILD-HINWEIS -->
 
 <div align="center">
@@ -174,6 +174,8 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 3. Auf dem iPhone: *Einstellungen → Allgemein → VPN & Geräteverwaltung* → Entwickler vertrauen.
 
 > 🔁 **Alle 7 Tage neu signieren.** Mit einer kostenlosen Apple-ID läuft eine selbst installierte App nach 7 Tagen ab (Regel von Apple). Einfach dieselbe IPA erneut in Sideloadly ziehen – **deine Daten bleiben erhalten**. Die App meldet sich, wenn eine neue Version da ist.
+
+> 📱 **Höchstens 3 Apps.** Mit einer kostenlosen Apple-ID erlaubt Apple nur drei selbst installierte Apps gleichzeitig. Meldet Sideloadly „maximum number of installed apps“, lösche eine davon (AltStore und SideStore zählen mit).
 
 **Android**
 
