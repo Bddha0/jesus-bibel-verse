@@ -90,8 +90,10 @@ jobs:
           rm -rf quellcode/iphone/plattform  # gleicher Code wie in android-windows-mac
           if [ -n "$A" ]; then
             unzip -q -o "$A" -d /tmp/plat
+            python3 zusatz/nachtrag.py /tmp/plat
             cp -r /tmp/plat/plattform/. quellcode/android-windows-mac/
           fi
+          python3 zusatz/nachtrag.py quellcode/iphone
           find quellcode -name '__pycache__' -prune -exec rm -rf {} + || true
           find quellcode -name 'node_modules' -prune -exec rm -rf {} + || true
           rm -rf quellcode/android-windows-mac/web/data/img
