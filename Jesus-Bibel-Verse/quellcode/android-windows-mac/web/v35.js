@@ -108,11 +108,14 @@ PAGES.mehr = async o => { await _mehr35(o); if (inDarst || inVoice || $('#guideL
 
 // ---------- Videos zu den Tönen (20 Sekunden, nahtlose Schleife). Fehlt eines, bleibt das gezeichnete Bild. ----------
 const Vid = { bad: {},
-  src: s => s && s.v && !(Vid.bad[s.v] > 2) ? 'data/videos/' + s.v : '',
+  // Hochkant gibt es eine eigene Fassung; fehlt sie, ist das ganze Bild zu sehen, mit weich verlängertem Hintergrund
+  pick(s, tall) { const ok = n => n && !(Vid.bad[n] > 2); return !s ? '' : tall && ok(s.h) ? s.h : ok(s.v) ? s.v : ''; },
   put(box, s) {
-    if (!box) return; let v = box.querySelector('video.tn-vid'); const u = Vid.src(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (!u) { if (v) v.remove(); return; }
-    if (!v) { v = document.createElement('video'); v.className = 'tn-vid'; v.muted = true; v.loop = true; v.playsInline = true; v.disablePictureInPicture = true; v.preload = 'auto'; v.onerror = () => { const n = v.dataset.v; console.warn('Video', n, v.error && v.error.code, v.error && v.error.message); v.remove(); if (n) { Vid.bad[n] = (Vid.bad[n] || 0) + 1; if (Vid.bad[n] < 3) setTimeout(toneUI, 900 * Vid.bad[n]); } }; const cv = box.querySelector('.tn-cv'); cv.after(v); }
-    if (v.dataset.v !== s.v) { v.dataset.v = s.v; v.poster = u + '.jpg'; v.src = u + '.mp4'; }
+    if (!box) return; let v = box.querySelector('video.tn-vid'), g = box.querySelector('.tn-back'); const tall = box.clientHeight > box.clientWidth * 1.2, n = Vid.pick(s, tall), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!n) { if (v) v.remove(); if (g) g.remove(); return; } const u = 'data/videos/' + n, fit = tall && n === s.v;
+    if (!v) { v = document.createElement('video'); v.className = 'tn-vid'; v.muted = true; v.loop = true; v.playsInline = true; v.disablePictureInPicture = true; v.preload = 'auto'; v.onerror = () => { const n = v.dataset.v; console.warn('Video', n, v.error && v.error.code); v.remove(); if (n) { Vid.bad[n] = (Vid.bad[n] || 0) + 1; if (Vid.bad[n] < 3 || Vid.bad[n] === 3) setTimeout(toneUI, 900 * Vid.bad[n]); } }; box.querySelector('.tn-cv').after(v); }
+    if (fit) { if (!g) { g = document.createElement('div'); g.className = 'tn-back'; box.querySelector('.tn-cv').after(g); } g.style.backgroundImage = `url(${u}.jpg)`; } else if (g) g.remove(); v.classList.toggle('fit', fit);
+    if (v.dataset.v !== n) { v.dataset.v = n; v.poster = u + '.jpg'; v.src = u + '.mp4'; }
     if (TN.on && !calm && !document.hidden) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause();
   },
   pic(cv, s) { const u = s && s.v ? 'data/videos/' + s.v : ''; if (!u) return; const i = new Image(); i.onload = () => { if (!cv.isConnected) return; const c = cv.getContext('2d'), k = Math.max(cv.width / i.width, cv.height / i.height); c.drawImage(i, (cv.width - i.width * k) / 2, (cv.height - i.height * k) / 2, i.width * k, i.height * k); }; i.src = u + '.jpg'; } };
@@ -120,6 +123,7 @@ const _toneUI35 = toneUI;
 toneUI = function () { _toneUI35(); if (!TN.list) return; const s = tById(TN.id) || TN.list.sounds[0]; Vid.put($('.tn-hero'), s); Vid.put($('#tnFull'), s); };
 const _sceneDraw = Scene.draw;
 Scene.draw = (cv, s, t) => { _sceneDraw.call(Scene, cv, s, t); if (cv && s && (cv.closest('.tn-pic') || cv.closest('#tnMini'))) Vid.pic(cv, s); };
+let vidT; addEventListener('resize', () => { clearTimeout(vidT); vidT = setTimeout(() => { if (TN.list && $('#tnFull')) toneUI(); }, 200); });
 document.addEventListener('visibilitychange', () => { if ($('.tn-hero') || $('#tnFull')) toneUI(); });
 
 // ---------- Nachtmodus: dunkle Uhr fürs Handy neben dem Bett ----------

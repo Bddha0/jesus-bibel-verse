@@ -329,8 +329,8 @@ async function prophetPool() { const [a, b, c] = await Promise.all(['prophet_qui
 const Candle = {
   n: () => store.get('candles', 0),
   add(k = 1) { store.set('candles', this.n() + k); this.settle(); },
-  /** Je 50 Kerzen ein Spielgewinn – auch wenn im Widget getippt wurde */
-  settle() { const b = Math.floor(this.n() / 50); let p = store.get('candlePaid', null); if (p === null) p = Math.max(0, b - (this.n() % 50 ? 0 : 1)); let g = 0; while (p < b) { p++; if (g++ < 10) Game.win(); } store.set('candlePaid', p); }
+  /** Je 10 Kerzen 1 Senfkorn, höchstens 10 am Tag – auch wenn im Widget getippt wurde */
+  settle() { const b = Math.floor(this.n() / 10); let p = store.get('candlePaid10', null); if (p === null) p = Math.max(0, b - (this.n() % 10 ? 0 : 1)); let g = 0; while (p < b) { p++; if (g++ < 10) Game.win(); } store.set('candlePaid10', p); }
 };
 window.addEventListener('storage', e => { if (e.key !== 'jbv.candles') return; Candle.settle(); if ($('#flameBtn')) PAGES.spiele({ g: 'candle' }); });
 function showRanks() {
@@ -450,7 +450,7 @@ PAGES.spiele = async (opts = {}) => {
     const vs = CONTENT.gameVerses;
     const draw = () => {
       const n = store.get('candles', 0), v = vs[Math.floor(n / 10) % vs.length];
-      $('#main').innerHTML = `<div class="page" style="text-align:center">${back}<h1>Licht der Welt</h1><p class="muted">${n} Kerzen angezündet</p>
+      $('#main').innerHTML = `<div class="page" style="text-align:center">${back}<h1>Licht der Welt</h1><p class="muted" style="margin-bottom:2px">${n} Kerzen angezündet</p><p class="gold" style="margin-top:0;font-size:.88em">${EN_MODE ? '1 seed per 10 candles, up to 10 a day' : 'Je 10 Kerzen 1 Senfkorn, bis zu 10 am Tag'}</p>
         <button id="flameBtn" class="big-flame" style="color:${candleColor()}">🕯️</button>
         <div style="font-size:1.4em;letter-spacing:4px;margin:10px 0">${Array.from({ length: 10 }, (_, i) => i < n % 10 ? '🔥' : '·').join('')}</div>
         ${n >= 10 ? `<div class="card"><div style="font-family:var(--serif);font-size:1.15em">„${esc(v.t)}“</div><div class="gold" style="font-size:.85em;margin-top:6px">${esc(v.r)}</div></div>` : ''}</div>`;
