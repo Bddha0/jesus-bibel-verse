@@ -51,7 +51,7 @@
 
 <img src="bilder/v35-ios.jpg" width="100%" alt="On the iPhone: home page, calendar, lock screen and widgets">
 
-- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, upright and sideways, offline too
+- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, always fully visible upright and sideways, offline too. Tap once (or wait 10 seconds) to see only the video, tap again to bring everything back
 - 🐢 **Three new sounds:** Aquarium, Under water and Rain in the city, 29 in total
 - 🌙 **Night mode:** put the phone sideways next to your bed, dim clock, one tap brightens it for a moment
 - 🌱 **Total mustard seeds** are now shown next to your rank, and the bar moves correctly again
