@@ -39,6 +39,14 @@ jobs:
            ("fall", "4/4b/Dark_Hollow_upper_falls_Shenandoah_NP_VA_2024-10-11_08-33-31_1.webm", 3, 20, 2, "G. Edward Johnson", "CC BY 4.0"),
            ("blitz", "9/9a/Lightning_Storm_in_Rolla.webm", 5, 24, 2, "sterwing", "CC BY 3.0"),
            ("strasse", "8/82/Cars_driving_at_night.webm", 60, 20, 2, "Editor (YouTube)", "CC BY 3.0"),
+           # Hochkant fürs Handy
+           ("aquarium_h","6/67/Barcelona_Aquarium_%28video%29.webm",1,18,2,"Eraevsky","CC0"),
+           ("riff_h","5/51/VIDEO_Lion%27s_mane_jelly_Aquarium_of_the_Pacific_July_2023.webm",0.5,17,2,"Benoît Prieur","CC0"),
+           ("meer_h","4/4a/Black_Head_Beach%2C_New_South_Wales.webm",0.2,8.5,1.5,"JaredMcKenzie","CC0"),
+           ("fall_h","5/56/GER_%E2%80%94_BY_%E2%80%93_Regierungsbezirk_Oberbayern_%E2%80%93_Landkreis_Miesbach_%E2%80%94_Gemeinde_Kreuth_%E2%80%94_Gemeindeteil_Wildbad_Kreuth_%E2%80%94_N%C3%A4he_Siebenh%C3%BCtten_%28Wasserfall_des_Hohlensteinbachs_kurz_vor_Abfluss_in_Hofbauernwei%C3%9Fach%29_2020.ogv",1,17,2,"Mateus2019","CC BY 3.0 DE"),
+           ("bach_h","f/f7/Waterfall_in_Huascar%C3%A1n_National_Park_-_Peru.webm",2,20,2,"CorraleH","CC0"),
+           ("regen_h","f/f0/%E1%80%99%E1%80%AD%E1%80%AF%E1%80%B8%E1%80%9B%E1%80%BD%E1%80%AC%E1%80%94%E1%80%B1%E1%80%9E%E1%80%8A%E1%80%B7%E1%80%BA_%E1%80%99%E1%80%AD%E1%80%AF%E1%80%B8%E1%80%9B%E1%80%AC%E1%80%9E%E1%80%AE.webm",5,20,2,"စာကလေး","CC0"),
+           ("stadt_h","f/f8/%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%E0%A7%87%E0%A6%B0_%E0%A6%9C%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE_%E0%A6%93_%E0%A6%AC%E0%A7%83%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF.webm",1,18,2,"WKA Zisan","CC0"),
           ]
           def ablegen(p):
               P = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + p
@@ -52,15 +60,16 @@ jobs:
               if os.path.exists(o + ".mp4") and os.path.getsize(o + ".mp4") > 50000: continue
               q0 = "/tmp/quelle" + os.path.splitext(f)[1]
               c = subprocess.run(["curl", "-sSL", "--retry", "4", "--retry-delay", "15", "-r", "0-320000000", "-o", q0, U + f]).returncode; print(n, c, os.path.exists(q0) and os.path.getsize(q0) // 1024, flush=True)
-              v = (f"[0:v]scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,fps=25,hqdn3d=1.5:1.5:5:5,format=yuv420p,setpts=PTS-STARTPTS,split=3[a][b][c];"
+              G = "720:1280" if n.endswith("_h") else "1280:720"
+              v = (f"[0:v]scale={G}:force_original_aspect_ratio=increase:flags=lanczos,crop={G},fps=25,hqdn3d=1.5:1.5:5:5,format=yuv420p,setpts=PTS-STARTPTS,split=3[a][b][c];"
                    f"[a]trim={x}:{d},setpts=PTS-STARTPTS,settb=1/25[A];[b]trim={d}:{d+x},setpts=PTS-STARTPTS,settb=1/25[B];[c]trim=0:{x},setpts=PTS-STARTPTS,settb=1/25[C];"
                    f"[B][C]xfade=transition=fade:duration={x-0.08}:offset=0.04,settb=1/25[D];[A][D]concat=n=2:v=1:a=0[o]")
               for t in range(3):
-                  r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(d + x + 0.5), "-i", q0, "-filter_complex", v, "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1500k", "-bufsize", "3000k", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "125", "-movflags", "+faststart", "-map_metadata", "-1", o + ".mp4"])
+                  r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(d + x + 0.5), "-i", q0, "-filter_complex", v, "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "1300k", "-bufsize", "3000k", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "125", "-movflags", "+faststart", "-map_metadata", "-1", o + ".mp4"])
                   if r.returncode == 0 and os.path.getsize(o + ".mp4") > 50000: break
                   time.sleep(2)
               if not os.path.exists(o + ".mp4") or os.path.getsize(o + ".mp4") < 50000: print("FEHLT", n); continue
-              subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2", "-i", o + ".mp4", "-frames:v", "1", "-vf", "scale=960:-1", "-q:v", "4", o + ".jpg"])
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2", "-i", o + ".mp4", "-frames:v", "1", "-vf", "scale='if(gt(iw,ih),960,540)':-1", "-q:v", "4", o + ".jpg"])
               ablegen(o + ".mp4"); ablegen(o + ".jpg"); time.sleep(3)
           if not os.path.exists(Z + "QUELLEN.md"): open(Z + "QUELLEN.md", "w").write("\n".join(q) + "\n"); ablegen(Z + "QUELLEN.md")
           PY
