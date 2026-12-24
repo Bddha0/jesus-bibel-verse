@@ -41,21 +41,25 @@ jobs:
            ("strasse", "8/82/Cars_driving_at_night.webm", 60, 20, 2, "Editor (YouTube)", "CC BY 3.0"),
           ]
           def ablegen(p):
-              json.dump({"message": "Video " + os.path.basename(p) + " [skip ci]", "branch": "main", "content": base64.b64encode(open(p, "rb").read()).decode()}, open("/tmp/b.json", "w"))
-              print(p, subprocess.run(["gh", "api", "-X", "PUT", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + p, "--input", "/tmp/b.json", "--silent"]).returncode, flush=True)
+              P = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + p
+              sha = subprocess.run(["gh", "api", P, "--jq", ".sha"], capture_output=True, text=True); alt = {"sha": sha.stdout.strip()} if sha.returncode == 0 else {}
+              json.dump({**alt, "message": "Video " + os.path.basename(p) + " [skip ci]", "branch": "main", "content": base64.b64encode(open(p, "rb").read()).decode()}, open("/tmp/b.json", "w"))
+              print(p, subprocess.run(["gh", "api", "-X", "PUT", P, "--input", "/tmp/b.json", "--silent"]).returncode, flush=True)
           q = ["# Videos zu den Tönen", "", "Alle Aufnahmen stammen von [Wikimedia Commons](https://commons.wikimedia.org). Sie wurden gekürzt, verkleinert, ohne Ton gespeichert und zu Schleifen geschnitten.", "", "| Datei | Urheber | Lizenz | Original |", "|---|---|---|---|"]
           for n, f, s, d, x, a, l in L:
               q.append(f"| `{n}.mp4` | {a} | {l} | [Quelle](https://commons.wikimedia.org/wiki/File:{f.split('/', 2)[2]}) |")
               o = Z + n
-              if os.path.exists(o + ".mp4"): continue
+              if os.path.exists(o + ".mp4") and os.path.getsize(o + ".mp4") > 50000: continue
+              q0 = "/tmp/quelle" + os.path.splitext(f)[1]
+              c = subprocess.run(["curl", "-sSL", "--retry", "4", "--retry-delay", "15", "-r", "0-320000000", "-o", q0, U + f]).returncode; print(n, c, os.path.exists(q0) and os.path.getsize(q0) // 1024, flush=True)
               v = (f"[0:v]scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,fps=25,hqdn3d=1.5:1.5:5:5,format=yuv420p,setpts=PTS-STARTPTS,split=3[a][b][c];"
                    f"[a]trim={x}:{d},setpts=PTS-STARTPTS,settb=1/25[A];[b]trim={d}:{d+x},setpts=PTS-STARTPTS,settb=1/25[B];[c]trim=0:{x},setpts=PTS-STARTPTS,settb=1/25[C];"
                    f"[B][C]xfade=transition=fade:duration={x-0.08}:offset=0.04,settb=1/25[D];[A][D]concat=n=2:v=1:a=0[o]")
               for t in range(3):
-                  r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(d + x + 0.5), "-i", U + f, "-filter_complex", v, "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1500k", "-bufsize", "3000k", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "125", "-movflags", "+faststart", "-map_metadata", "-1", o + ".mp4"])
-                  if r.returncode == 0: break
-                  time.sleep(20)
-              if r.returncode: print("FEHLT", n); continue
+                  r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(d + x + 0.5), "-i", q0, "-filter_complex", v, "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1500k", "-bufsize", "3000k", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "125", "-movflags", "+faststart", "-map_metadata", "-1", o + ".mp4"])
+                  if r.returncode == 0 and os.path.getsize(o + ".mp4") > 50000: break
+                  time.sleep(2)
+              if not os.path.exists(o + ".mp4") or os.path.getsize(o + ".mp4") < 50000: print("FEHLT", n); continue
               subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2", "-i", o + ".mp4", "-frames:v", "1", "-vf", "scale=960:-1", "-q:v", "4", o + ".jpg"])
               ablegen(o + ".mp4"); ablegen(o + ".jpg"); time.sleep(3)
           if not os.path.exists(Z + "QUELLEN.md"): open(Z + "QUELLEN.md", "w").write("\n".join(q) + "\n"); ablegen(Z + "QUELLEN.md")
