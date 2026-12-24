@@ -57,7 +57,7 @@
 - 🎄 **Feasts on the home page:** moving pictures for Advent, Christmas, New Year, Good Friday, Easter and Pentecost
 - 💡 **How everything works** and 🗂 **Contents:** two new pages under *More*, everything explained and in one place
 - ✅ **Finished tasks** can be viewed as often as you like until the next day
-- 📱 **iPhone:** light ring around the Dynamic Island, search right at the top of the Bible, church year in the calendar, bigger word search, no more edge at the core prayers, widget connection status
+- 📱 **iPhone:** search right at the top of the Bible, church year in the calendar, bigger word search, no more edge at the core prayers, widget connection status
 - 📋 **Take your progress with you** (Android, Windows, Mac): copy it and paste it on another device or after reinstalling
 
 > [!IMPORTANT]
@@ -319,7 +319,7 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 
 ## 🗂 Version history
 
-**3.5** – videos for the sounds · 29 sounds · night mode · total seeds and fixed bar · seeds for reading · feasts on the home page · contents and guide · light ring around the Dynamic Island
+**3.5** – videos for the sounds · 29 sounds · night mode · total seeds and fixed bar · seeds for reading · feasts on the home page · contents and guide
 
 **3.4** – 26 new sounds from real recordings, with thunder and storm · big player · small player stays open when paused · Bible AI at the top of *More* · prophet quiz with 462 questions · final test on every platform · clicker game as a widget · widgets always up to date · note after ten prayers · hidden buttons on iPhone fixed
 
