@@ -25,6 +25,10 @@ workflows:
           f=$(neu 'iPhone*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Apple*v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
+          # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
+          mkdir -p /tmp/vid; z=$(find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | tail -1); if [ -n "$z" ]; then unzip -q -o -j "$z" -d /tmp/vid; fi
+          cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg /tmp/vid/ 2>/dev/null || true
+          for x in /tmp/vid/*.mp4 /tmp/vid/*.jpg; do if [ -f "$x" ]; then cp "$x" "tagesvers/App/Resources/video_$(basename "$x")"; fi; done
           # Große Bibeltexte liegen nur einmal auf GitHub, im Mac-Paket (hält das iPhone-Paket unter 25 MB)
           m=$(neu 'Mac*v[0-9]*.zip')
           if [ -n "$m" ]; then
@@ -164,6 +168,10 @@ workflows:
           f=$(neu 'Mac*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
+          # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
+          mkdir -p /tmp/vid; z=$(find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | tail -1); if [ -n "$z" ]; then unzip -q -o -j "$z" -d /tmp/vid; fi
+          cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg /tmp/vid/ 2>/dev/null || true
+          mkdir -p plattform/web/data/videos; cp /tmp/vid/* plattform/web/data/videos/ 2>/dev/null || true
           VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
           python3 - "$VER" <<'PY'
           import os, random, sys
