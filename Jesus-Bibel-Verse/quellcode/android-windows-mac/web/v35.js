@@ -112,9 +112,9 @@ const Vid = { bad: {},
   pick(s, tall) { const ok = n => n && !(Vid.bad[n] > 2); return !s ? '' : tall && ok(s.h) ? s.h : ok(s.v) ? s.v : ''; },
   put(box, s) {
     if (!box) return; let v = box.querySelector('video.tn-vid'), g = box.querySelector('.tn-back'); const tall = box.clientHeight > box.clientWidth * 1.2, n = Vid.pick(s, tall), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!n) { if (v) v.remove(); if (g) g.remove(); return; } const u = 'data/videos/' + n, fit = tall && n === s.v;
+    if (!n) { if (v) v.remove(); if (g) g.remove(); return; } const u = 'data/videos/' + n, va = n === s.h && n !== s.v ? 9 / 16 : 16 / 9, ba = box.clientWidth / Math.max(1, box.clientHeight), fit = box.id === 'tnFull' && Math.abs(ba / va - 1) > .04;
     if (!v) { v = document.createElement('video'); v.className = 'tn-vid'; v.muted = true; v.loop = true; v.playsInline = true; v.disablePictureInPicture = true; v.preload = 'auto'; v.onerror = () => { const n = v.dataset.v; console.warn('Video', n, v.error && v.error.code); v.remove(); if (n) { Vid.bad[n] = (Vid.bad[n] || 0) + 1; if (Vid.bad[n] < 3 || Vid.bad[n] === 3) setTimeout(toneUI, 900 * Vid.bad[n]); } }; box.querySelector('.tn-cv').after(v); }
-    if (fit) { if (!g) { g = document.createElement('div'); g.className = 'tn-back'; box.querySelector('.tn-cv').after(g); } g.style.backgroundImage = `url(${u}.jpg)`; } else if (g) g.remove(); v.classList.toggle('fit', fit);
+    if (fit) { if (!g) { g = document.createElement('div'); g.className = 'tn-back'; box.querySelector('.tn-cv').after(g); } g.style.backgroundImage = `url(${u}.jpg)`; } else if (g) g.remove(); v.classList.toggle('fit', fit); v.classList.toggle('wide', fit && ba > va); v.classList.toggle('low', fit && ba < va && va > 1); v.style.aspectRatio = fit ? String(va) : '';
     if (v.dataset.v !== n) { v.dataset.v = n; v.poster = u + '.jpg'; v.src = u + '.mp4'; }
     if (TN.on && !calm && !document.hidden) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause();
   },
@@ -139,5 +139,10 @@ async function openNight() {
 }
 function closeNight() { const d = $('#night'); if (d) d.remove(); try { if (nightLock) nightLock.release(); nightLock = null; } catch {} try { screen.orientation.unlock(); } catch {} if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (TN.list) toneUI(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#night')) closeNight(); });
+// Nur das Video: einmal tippen blendet alles aus, noch einmal tippen holt es zurück, nach 10 Sekunden von selbst
+let cleanT; function cleanLater() { clearTimeout(cleanT); cleanT = setTimeout(() => { const d = $('#tnFull'); if (!d) return; if (!TN.on || $('#night') || ($('#sheet') && !$('#sheet').hidden) || d.contains(document.activeElement) && document.activeElement.matches(':focus-visible') && document.activeElement.matches('button')) return cleanLater(); d.classList.add('clean'); }, window.TEST_CLEAN || 10000); }
+function cleanInit(d) { let x0 = 0, y0 = 0; d.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; cleanLater(); }); d.addEventListener('input', cleanLater);
+  d.addEventListener('click', e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 12) return; if (d.classList.contains('clean')) d.classList.remove('clean'); else if (!e.target.closest('button, input, label')) d.classList.add('clean'); cleanLater(); }); cleanLater(); }
+document.addEventListener('keydown', () => { const d = $('#tnFull'); if (d) { d.classList.remove('clean'); cleanLater(); } });
 const _openTP = openTonePlayer;
-openTonePlayer = function () { _openTP(); const t = $('#tnFull .f-top'); if (!t || t.querySelector('.f-n8')) return; const b = document.createElement('button'); b.className = 'f-n8'; b.setAttribute('aria-label', L('Nachtmodus', 'Night mode')); b.title = L('Nachtmodus', 'Night mode'); b.textContent = '🌙'; b.onclick = openNight; t.insertBefore(b, t.lastElementChild); };
+openTonePlayer = function () { _openTP(); const D = $('#tnFull'); if (D && !D.dataset.c) { D.dataset.c = 1; cleanInit(D); } const t = $('#tnFull .f-top'); if (!t || t.querySelector('.f-n8')) return; const b = document.createElement('button'); b.className = 'f-n8'; b.setAttribute('aria-label', L('Nachtmodus', 'Night mode')); b.title = L('Nachtmodus', 'Night mode'); b.textContent = '🌙'; b.onclick = openNight; t.insertBefore(b, t.lastElementChild); };

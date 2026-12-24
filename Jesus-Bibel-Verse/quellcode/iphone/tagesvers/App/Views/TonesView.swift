@@ -193,6 +193,9 @@ struct TonePlayerFull: View {
     @State private var showAlarm = false
     @State private var showMix = false
     @State private var night = false
+    /// Nur das Video: einmal tippen blendet alles aus, noch einmal tippen holt es zurück, nach 10 Sekunden von selbst
+    @State private var clean = false
+    @State private var ping = 0
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduce
 
@@ -204,12 +207,14 @@ struct TonePlayerFull: View {
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !p.playing || reduce)) { ctx in
                     let time = ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
                     ZStack(alignment: .bottom) {
-                        ToneStage(tone: now, playing: p.playing && !reduce && !night, time: time)
-                        if p.playing { ToneBars(level: p.level, time: time).frame(height: 130).opacity(0.2) }
+                        ToneStage(tone: now, playing: p.playing && !reduce && !night, time: time, full: true, clean: clean)
+                        if p.playing && !clean { ToneBars(level: p.level, time: time).frame(height: 130).opacity(0.2) }
                     }
                 }
                 .ignoresSafeArea()
-                LinearGradient(colors: [Color.black.opacity(0), Color.black.opacity(0.82)], startPoint: .center, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false)
+                .contentShape(Rectangle())
+                .onTapGesture { withAnimation(.easeInOut(duration: 0.45)) { clean.toggle() }; ping += 1 }
+                LinearGradient(colors: [Color.black.opacity(0), Color.black.opacity(0.82)], startPoint: .center, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false).opacity(clean ? 0 : 1)
                 VStack(spacing: 0) {
                     HStack {
                         round("chevron.down", t("Verkleinern", "Minimize")) { dismiss() }
@@ -250,10 +255,21 @@ struct TonePlayerFull: View {
                 }
                 .foregroundStyle(Color.white)
                 .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 22)
+                .opacity(clean ? 0 : 1).allowsHitTesting(!clean)
             }
         }
         .contentShape(Rectangle())
         .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in if v.translation.height > 120 && abs(v.translation.width) < 80 { dismiss() } })
+        .statusBarHidden(clean).persistentSystemOverlays(clean ? .hidden : .automatic)
+        .onChange(of: p.volume) { _, _ in ping += 1 }
+        .onChange(of: p.playing) { _, _ in ping += 1 }
+        .onChange(of: p.current) { _, _ in ping += 1 }
+        .onChange(of: showMix || showAlarm || night) { _, _ in ping += 1 }
+        .task(id: ping) {
+            try? await Task.sleep(for: .seconds(10))
+            guard !Task.isCancelled, p.playing, !showMix, !showAlarm, !night, !UIAccessibility.isVoiceOverRunning else { return }
+            withAnimation(.easeInOut(duration: 0.6)) { clean = true }
+        }
         .overlay { if night { NightClock { night = false } } }
         .onAppear { Turn.set(.allButUpsideDown); if UserDefaults.standard.bool(forKey: "probe.night") { night = true } }
         .onDisappear { Turn.set(.portrait, force: true) }

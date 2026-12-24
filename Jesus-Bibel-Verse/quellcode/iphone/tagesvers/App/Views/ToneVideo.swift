@@ -9,35 +9,38 @@ enum ToneVideo {
     static func poster(_ t: Tone) -> UIImage? { image(t.v) }
 }
 
-/// Video, wenn vorhanden – sonst das gezeichnete Bild. Hochkant läuft eine eigene Fassung; fehlt sie,
-/// ist das ganze Bild zu sehen, mit weich verlängertem Hintergrund. Nichts wird vergrößert.
+/// Video, wenn vorhanden – sonst das gezeichnete Bild. Im großen Player ist hochkant und quer immer das ganze Bild
+/// zu sehen; was übrig bleibt, füllt derselbe Ausschnitt unscharf.
 struct ToneStage: View {
     let tone: Tone
     let playing: Bool
     var time: Double = 3.7
+    var full = false
+    /// Nur das Video: dann sitzt es genau in der Mitte
+    var clean = false
     var body: some View {
         GeometryReader { g in
-            let tall = g.size.height > g.size.width * 1.2, own = tall && ToneVideo.file(tone.h, "mp4") != nil, name = own ? tone.h : tone.v
+            let W = g.size.width, H = max(1, g.size.height), tall = H > W * 1.2
+            let own = tall && ToneVideo.file(tone.h, "mp4") != nil, name = own ? tone.h : tone.v
             if let u = ToneVideo.file(name, "mp4") {
-                let img = ToneVideo.image(name)
-                if tall && !own {
-                    ZStack(alignment: .top) {
-                        if let img { Image(uiImage: img).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).blur(radius: 28).overlay(Color.black.opacity(0.35)).clipped() }
-                        LoopVideo(url: u, playing: playing).frame(width: g.size.width, height: g.size.width * 9 / 16)
-                            .mask { LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.09), .init(color: .black, location: 0.91), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom) }
-                            .padding(.top, g.size.height * 0.17)
-                    }
-                } else {
-                    ZStack {
-                        if let img { Image(uiImage: img).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).clipped() }
-                        LoopVideo(url: u, playing: playing).frame(width: g.size.width, height: g.size.height)
-                    }
+                let img = ToneVideo.image(name), va: CGFloat = own ? 9 / 16 : 16 / 9, fit = full && abs(W / H / va - 1) > 0.04
+                let w = fit ? min(W, H * va) : W, h = fit ? w / va : H, side = w < W
+                ZStack {
+                    if let img { Image(uiImage: img).resizable().scaledToFill().frame(width: W, height: H).blur(radius: fit ? 28 : 0, opaque: true).overlay(Color.black.opacity(fit ? 0.35 : 0)).clipped() }
+                    LoopVideo(url: u, playing: playing).frame(width: w, height: h)
+                        .mask {
+                            LinearGradient(stops: fit ? [.init(color: .clear, location: 0), .init(color: .black, location: 0.06), .init(color: .black, location: 0.94), .init(color: .clear, location: 1)] : [.init(color: .black, location: 0), .init(color: .black, location: 1)],
+                                           startPoint: side ? .leading : .top, endPoint: side ? .trailing : .bottom)
+                        }
+                        .offset(y: fit && !side && !own && !clean ? -H * 0.19 : 0)
                 }
+                .frame(width: W, height: H)
             } else { ToneScene(tone: tone, time: time) }
         }
         .accessibilityHidden(true)
     }
 }
+
 /// Kleines Bild für die Kacheln
 struct ToneThumb: View {
     let tone: Tone
