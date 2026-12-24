@@ -72,7 +72,12 @@ jobs:
         run: |
           V=$(find . -name 'Android-Windows*v[0-9]*.zip' -printf '%f\n' | sed -E 's/^.*v([0-9.]+)\.zip$/\1/' | sort -V | tail -1)
           A=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' || true)
+          # Links und Schilder umstellen, sobald die Datei wirklich im Release liegt
+          D="https://github.com/$GITHUB_REPOSITORY/releases/download/v$V"; L="README.md Jesus-Bibel-Verse/README.en.md"
+          if echo "$A" | grep -qxF "Jesus-Bibel-Verse-v$V.ipa"; then sed -i -E "s#IPA%20[0-9.]+-#IPA%20$V-#; s#\[⬇️ [0-9.]+ \(IPA\)\]\([^)]*\)#[⬇️ $V (IPA)]($D/Jesus-Bibel-Verse-v$V.ipa)#" $L; fi
+          if echo "$A" | grep -qxF "Jesus-Bibel-Verse-macOS-v$V.dmg"; then sed -i -E "s#DMG%20[0-9.]+-#DMG%20$V-#; s#\[⬇️ [0-9.]+ \(DMG\)\]\([^)]*\)#[⬇️ $V (DMG)]($D/Jesus-Bibel-Verse-macOS-v$V.dmg)#" $L; fi
           if echo "$A" | grep -qF "v$V.ipa" && echo "$A" | grep -qF "v$V.dmg"; then
+            sed -i -E 's/ iPhone und Mac bekommen [0-9.]+ in Kürze, bis dahin gibt es dort [0-9]+[.][0-9]+[.]//; s/ iPhone and Mac get [0-9.]+ shortly; until then [0-9]+[.][0-9]+ is available there[.]//' $L
             sed -i '/<!-- BUILD-HINWEIS -->/,/<!-- \/BUILD-HINWEIS -->/d' README.md Jesus-Bibel-Verse/README.en.md
             sed -i -E "s/iPhone-[0-9.]+_(folgt|coming)-/iPhone-IPA%20$V-/; s/macOS-[0-9.]+_(folgt|coming)-/macOS-DMG%20$V-/" README.md Jesus-Bibel-Verse/README.en.md
           fi
