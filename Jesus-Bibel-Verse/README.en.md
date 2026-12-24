@@ -12,34 +12,149 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 3.5 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 4.0 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%203.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%204.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%204.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%203.7-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v31-en-titel.jpg" width="100%" alt="Clock with verse, weather, day sheet, quote and rank as widgets">
+<img src="bilder/v40-titel.jpg" width="100%" alt="Lion, lamb, donkey, sheep and dove in front of the ark">
 
-**🕰 Clock with verse  ·  ⛅ Weather  ·  📆 Day sheet  ·  📖 Bible  ·  🙏 Prayers  ·  🌱 40 ranks**
+**🦁 3D animals  ·  ✝ Way of Jesus  ·  🌱 Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
 
 </div>
 
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 3.5 is here!
-> **Real videos for the sounds, night mode for your bedside and seeds for reading the Bible.**
+> ### 🎉 OUT NOW – version 4.0 is here!
+> **Ark Friends: your own pet in 3D, a garden and 24 stations from the life of Jesus.** iPhone and Mac get 4.0 shortly; until then 3.7 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-v3.5.apk) | [⬇️ 3.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-Windows-Setup-v3.5.exe) | [⬇️ 3.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ 3.7 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
+> | [⬇️ 4.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.apk) | [⬇️ 4.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-Windows-Setup-v4.0.exe) | [⬇️ 3.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ 3.7 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
+
+---
+
+## 📋 Contents
+
+- [What's new in 4.0](#-whats-new-in-40): [the animals](#-four-animals-in-3d) · [the Way of Jesus](#-the-way-of-jesus) · [the garden](#-your-garden) · [the places](#-four-places-for-a-walk) · [mustard seeds](#-how-to-earn-mustard-seeds)
+- [A tour of the app](#-a-tour-of-the-app)
+- [What's new in 3.6 and 3.7](#-whats-new-in-36-and-37)
+- [What's new in 3.5](#-whats-new-in-35)
+- [What's new in 3.4](#-whats-new-in-34)
+- [What's new in 3.3](#-whats-new-in-33)
+- [What's new in 3.1 and 3.2](#-whats-new-in-31-and-32)
+- [Everything new since 2.4](#-everything-new-since-24)
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Install](#-install)
+- [Privacy & sources](#-privacy--sources)
+- [Source code](#-source-code)
+- [Version history](#-version-history)
+
+---
+
+## 🦁 What's new in 4.0
+
+### 🐑 Four animals in 3D
+
+In **Ark Friends** you choose an animal, give it a name and look after it: feed, water, wash, stroke, tidy up, put it to bed. Drag sideways across the picture to turn your pet.
+
+<img src="bilder/v40-en-tiere.jpg" width="100%" alt="Lamb, donkey, dove and lion in the app">
+
+It grows from a baby to a full-grown animal. The dove even hatches from an egg:
+
+<img src="bilder/v40-wachsen.jpg" width="100%" alt="Lamb, donkey, dove and lion in four sizes">
+
+| Animal | Why this one? |
+|---|---|
+| 🐑 **Lamb** | Jesus is the good shepherd and the Lamb of God |
+| 🫏 **Donkey** | Jesus rode into Jerusalem on a donkey |
+| 🕊 **Dove** | At his baptism the Spirit of God came down like a dove |
+| 🦁 **Lion** | Jesus is called the Lion of the tribe of Judah |
+
+### ✝ The Way of Jesus
+
+You get to know Jesus while you play. Every walk opens the next of **24 stations**: a short story, the Bible verse, then a question. Tap first, then confirm, then see the answer with an explanation. Wrong guess? Just try again.
+
+<img src="bilder/v40-en-weg.jpg" width="100%" alt="The stations, a story, the question and the answer">
+
+| Part | Stations |
+|---|---|
+| ⭐ **Childhood** | The angel visits Mary · Born in Bethlehem · The shepherds in the field · The star and the wise men · Jesus at twelve in the temple |
+| 🌊 **On the road** | Baptised in the Jordan · Forty days in the desert · Fishermen become friends · The wedding at Cana · The Sermon on the Mount · The Lord's Prayer · The storm on the lake |
+| ❤️ **Jesus helps** | The little girl lives · Five loaves and two fish · Jesus walks on the water · The good Samaritan · The lost sheep · Jesus and the children · Zacchaeus in the tree |
+| ✝ **Cross and resurrection** | Entering Jerusalem · The Last Supper · On the cross · He is alive! · I am with you |
+
+### 🌱 Your garden
+
+You can grow the food for your pet yourself: three beds, sow, water, harvest. The plants keep growing in real time even when the app is closed. If you forget to water them they only pause, they never die.
+
+<img src="bilder/v40-en-garten.jpg" width="100%" alt="The garden, sowing, harvesting and feeding">
+
+| Plant | Ripe after | Harvest | Its verse |
+|---|:---:|:---:|---|
+| 🌾 **Grain** | 4 h | 3 | Mark 4:28 |
+| 🥕 **Carrots** | 6 h | 3 | Genesis 8:22 |
+| 🌿 **Mustard** | 12 h | 2 and 1 mustard seed | Matthew 13:32 |
+
+### 🥾 Four places for a walk
+
+Green pastures, the Sea of Galilee, Jerusalem and Mount Ararat. Jump over stones and collect treats on the way. At home the ark stands in the meadow, by day, at sunset and under the stars.
+
+<img src="bilder/v40-en-orte.jpg" width="100%" alt="Walks in green pastures, at the Sea of Galilee, to Jerusalem and on Ararat">
+
+### 🌾 How to earn mustard seeds
+
+| What you do | Mustard seeds |
+|---|:---:|
+| 🥾 Finish a walk | +1 |
+| ✝ Correct answer on the Way of Jesus | +1, last station +2 |
+| 🌿 Harvest mustard in the garden | +1 |
+| 🐣 Your pet grows bigger | +2 |
+
+All games together earn at most 10 mustard seeds a day. Feeding and caring earn none, but they make your pet grow.
+
+### 🔊 Sound and more
+
+- 🔊 **Sound:** animal voices, steps, munching, birds, crickets and waves. The speaker in the picture mutes everything
+- 🐾 **Bar:** “Pets” is now at the bottom, the sounds have moved to *More*
+- 📖 **Settings:** the Bible translations fold open and closed
+- 🔋 **Easy on the battery:** at rest the game runs at no more than 30 frames per second
+- 📴 **Offline:** the whole game works without internet
+
+<img src="bilder/v40-en-pc.jpg" width="100%" alt="Ark Friends on a PC">
+
+---
+
+## 🧭 A tour of the app
+
+**Today · Bible · Calendar · Pray**
+
+<img src="bilder/v40-en-app1.jpg" width="100%" alt="Today, Bible, calendar and pray">
+
+**Grow · Games · Sounds · More**
+
+<img src="bilder/v40-en-app2.jpg" width="100%" alt="Grow, games, sounds and more">
+
+<sub>The 4.0 pictures come from the shared app for Android, Windows and Mac. On the iPhone the game is the same, the other pages look very similar.</sub>
+
+---
+
+## 📅 What's new in 3.6 and 3.7
+
+- 🌱 **More mustard seeds:** up to 2,500 a day
+- ✅ **Quiz:** tap an answer, then confirm, only then is it revealed
+- 📅 **Subscribe to the calendar:** feasts and memorial days in your own calendar on phone, PC or Mac (*Calendar → Add to my calendar*)
+- 🇺🇸 **More complete English:** Bible AI, widgets, colors and voices on the iPhone, remaining messages on Android, Windows and Mac
 
 ---
 
@@ -145,22 +260,6 @@ All sounds are new and based on **real recordings**: rain on the roof, tent and 
 
 ---
 
-## 📋 Contents
-
-- [What's new in 3.5](#-whats-new-in-35)
-- [What's new in 3.4](#-whats-new-in-34)
-- [What's new in 3.3](#-whats-new-in-33)
-- [What's new in 3.1 and 3.2](#-whats-new-in-31-and-32)
-- [Everything new since 2.4](#-everything-new-since-24)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Install](#-install)
-- [Privacy & sources](#-privacy--sources)
-- [Source code](#-source-code)
-- [Version history](#-version-history)
-
----
-
 ## 🆕 What's new in 3.1 and 3.2
 
 ### ⛅ The weather – for your city
@@ -170,6 +269,8 @@ How warm it is, whether it will rain and what the next days bring. Small, wide o
 <img src="bilder/v31-en-wetter.jpg" width="100%" alt="Weather widget in six sizes and colors">
 
 > 📍 **Set your city:** Android, Windows and Mac: *More → Widgets → Weather → Choose city*. iPhone: long-press the widget → *Edit Widget*. The app never asks for your location.
+
+<img src="bilder/v31-en-titel.jpg" width="100%" alt="Clock with verse, weather, day sheet, quote and rank as widgets">
 
 ### 🕰 Big clock with verse, and a day sheet
 
@@ -235,7 +336,8 @@ This is what has been added since version 2.4:
 | 〰 | **Talk** | Hands-free conversation with the Bible AI, like a phone call |
 | 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏*, 10 a day earn mustard seeds |
 | 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history – each with its own color |
-| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 9 games, rewards |
+| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 10 games, rewards |
+| 🐾 | **Pets** | Ark Friends: care for your 3D pet, tend the garden, go for walks and get to know Jesus at 24 stations |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
 | 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
@@ -255,9 +357,9 @@ This is what has been added since version 2.4:
 | Schlachter 1951 | German | ✅ |
 | Schlachter 2000 · Luther 2017 | German | 🌐 online |
 
-### 🎮 9 games
+### 🎮 10 games
 
-Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
+Ark Friends · Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
 
 ---
 
@@ -275,12 +377,12 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v3.5.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v4.0.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v3.5.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v4.0.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -288,7 +390,7 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 1. Download the `.dmg` file, open it and drag the app into **Applications**.
 2. On first launch: *System Settings → Privacy & Security* → **Open Anyway** (only once).
 
-> 🔄 **Updates:** Android, Windows and Mac look for new versions on their own and install them for you (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
+> 🔄 **Updates:** Android, Windows and Mac look for new versions on their own. Windows and Mac install them directly, on Android you have to uninstall the old app first (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
 
 ---
 
@@ -321,6 +423,12 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**4.0** – Ark Friends: lamb, donkey, dove and lion in 3D · Way of Jesus with 24 stations · garden · four places for a walk · sound in the game · pets in the bar, sounds under *More* (includes 3.8 and 3.9)
+
+**3.7** – up to 2,500 mustard seeds a day · quiz with confirm · calendar subscription
+
+**3.6** – more complete English, above all on the iPhone
 
 **3.5** – videos for the sounds · 29 sounds · night mode · total seeds and fixed bar · seeds for reading · feasts on the home page · contents and guide
 

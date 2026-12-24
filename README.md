@@ -12,34 +12,149 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.5 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 4.0 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%203.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%204.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%204.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%203.7-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v31-de-titel.jpg" width="100%" alt="Uhr mit Vers, Wetter, Tagesblatt, Spruch und Rang als Widgets">
+<img src="Jesus-Bibel-Verse/bilder/v40-titel.jpg" width="100%" alt="Löwe, Lamm, Esel, Schaf und Taube vor der Arche">
 
-**🕰 Uhr mit Vers  ·  ⛅ Wetter  ·  📆 Tagesblatt  ·  📖 Bibel  ·  🙏 Gebete  ·  🌱 40 Ränge**
+**🦁 3D-Tiere  ·  ✝ Jesus-Weg  ·  🌱 Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
 
 </div>
 
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 3.5 ist da!
-> **Echte Videos zu den Tönen, Nachtmodus fürs Bett und Senfkörner fürs Bibellesen.**
+> ### 🎉 OUT NOW – Version 4.0 ist da!
+> **Arche-Freunde: dein eigenes Tier in 3D, ein Garten und 24 Stationen aus dem Leben Jesu.** iPhone und Mac bekommen 4.0 in Kürze, bis dahin gibt es dort 3.7.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-v3.5.apk) | [⬇️ 3.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-Windows-Setup-v3.5.exe) | [⬇️ 3.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ 3.7 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
+> | [⬇️ 4.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.apk) | [⬇️ 4.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-Windows-Setup-v4.0.exe) | [⬇️ 3.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ 3.7 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
+
+---
+
+## 📋 Inhalt
+
+- [Neu in 4.0](#-neu-in-40): [die Tiere](#-vier-tiere-in-3d) · [der Jesus-Weg](#-der-jesus-weg) · [der Garten](#-dein-garten) · [die Orte](#-vier-orte-zum-spazieren) · [Senfkörner](#-so-bekommst-du-senfkörner)
+- [Ein Rundgang durch die App](#-ein-rundgang-durch-die-app)
+- [Neu in 3.6 und 3.7](#-neu-in-36-und-37)
+- [Neu in 3.5](#-neu-in-35)
+- [Neu in 3.4](#-neu-in-34)
+- [Neu in 3.3](#-neu-in-33)
+- [Neu in 3.1 und 3.2](#-neu-in-31-und-32)
+- [Alles Neue seit 2.4](#-alles-neue-seit-24)
+- [Was die App kann](#-was-die-app-kann)
+- [Bilder](#-bilder)
+- [Installieren](#-installieren)
+- [Datenschutz & Quellen](#-datenschutz--quellen)
+- [Quellcode](#-quellcode)
+- [Versionen](#-versionen)
+
+---
+
+## 🦁 Neu in 4.0
+
+### 🐑 Vier Tiere in 3D
+
+In **Arche-Freunde** suchst du dir ein Tier aus, gibst ihm einen Namen und kümmerst dich darum: füttern, tränken, waschen, streicheln, aufräumen, schlafen legen. Seitlich über das Bild ziehen dreht dein Tier.
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-tiere.jpg" width="100%" alt="Lamm, Esel, Taube und Löwe in der App">
+
+Es wächst vom Baby bis zum großen Tier. Die Taube schlüpft sogar aus dem Ei:
+
+<img src="Jesus-Bibel-Verse/bilder/v40-wachsen.jpg" width="100%" alt="Lamm, Esel, Taube und Löwe in vier Größen">
+
+| Tier | Warum gerade dieses? |
+|---|---|
+| 🐑 **Lamm** | Jesus ist der gute Hirte und das Lamm Gottes |
+| 🫏 **Esel** | Auf einem Esel zog Jesus in Jerusalem ein |
+| 🕊 **Taube** | Bei der Taufe kam der Geist Gottes wie eine Taube herab |
+| 🦁 **Löwe** | Jesus wird der Löwe aus dem Stamm Juda genannt |
+
+### ✝ Der Jesus-Weg
+
+Beim Spielen lernst du Jesus kennen. Jeder Spaziergang öffnet die nächste von **24 Stationen**: kurz lesen, was geschah, den Bibelvers dazu, dann eine Frage. Erst tippen, dann bestätigen, dann kommt die Auflösung mit Erklärung. Falsch geraten? Einfach nochmal versuchen.
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-weg.jpg" width="100%" alt="Die Stationen, eine Geschichte, die Frage und die Auflösung">
+
+| Abschnitt | Stationen |
+|---|---|
+| ⭐ **Kindheit** | Der Engel kommt zu Maria · Geboren in Bethlehem · Die Hirten auf dem Feld · Der Stern und die Weisen · Jesus mit zwölf im Tempel |
+| 🌊 **Unterwegs** | Die Taufe im Jordan · Vierzig Tage in der Wüste · Fischer werden Freunde · Die Hochzeit in Kana · Die Bergpredigt · Das Vaterunser · Der Sturm auf dem See |
+| ❤️ **Jesus hilft** | Das kleine Mädchen lebt · Fünf Brote und zwei Fische · Jesus geht auf dem Wasser · Der barmherzige Samariter · Das verlorene Schaf · Jesus und die Kinder · Zachäus auf dem Baum |
+| ✝ **Kreuz und Auferstehung** | Einzug in Jerusalem · Das letzte Abendmahl · Am Kreuz · Er lebt! · Ich bin bei euch |
+
+### 🌱 Dein Garten
+
+Du kannst das Futter für dein Tier selbst anbauen: drei Beete, säen, gießen, ernten. Die Pflanzen wachsen in echter Zeit weiter, auch wenn die App zu ist. Vergisst du das Gießen, machen sie nur Pause, sie gehen nicht ein.
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-garten.jpg" width="100%" alt="Der Garten, säen, ernten und füttern">
+
+| Pflanze | Reif nach | Ernte | Vers dazu |
+|---|:---:|:---:|---|
+| 🌾 **Korn** | 4 Std. | 3 | Markus 4,28 |
+| 🥕 **Karotten** | 6 Std. | 3 | 1. Mose 8,22 |
+| 🌿 **Senf** | 12 Std. | 2 und 1 Senfkorn | Matthäus 13,32 |
+
+### 🥾 Vier Orte zum Spazieren
+
+Grüne Aue, See Genezareth, Jerusalem und der Berg Ararat. Unterwegs springst du über Steine und sammelst Leckereien. Zu Hause steht die Arche auf der Wiese, bei Tag, im Abendrot und unter Sternen.
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-orte.jpg" width="100%" alt="Spaziergang auf der grünen Aue, am See Genezareth, nach Jerusalem und am Ararat">
+
+### 🌾 So bekommst du Senfkörner
+
+| Was du tust | Senfkörner |
+|---|:---:|
+| 🥾 Spaziergang beendet | +1 |
+| ✝ Frage auf dem Jesus-Weg richtig | +1, bei der letzten Station +2 |
+| 🌿 Senf im Garten geerntet | +1 |
+| 🐣 Dein Tier wird größer | +2 |
+
+Alle Spiele zusammen bringen höchstens 10 Senfkörner am Tag. Füttern und Pflegen gibt keine, lässt dein Tier aber wachsen.
+
+### 🔊 Klang und sonst noch
+
+- 🔊 **Klang:** Tierstimmen, Schritte, Fressen, Vögel, Grillen und Wellen. Der Lautsprecher im Bild macht alles still
+- 🐾 **Leiste:** „Tiere“ steht jetzt unten, die Töne findest du unter *Mehr*
+- 📖 **Einstellungen:** Die Bibelübersetzungen klappen auf und zu
+- 🔋 **Schonend:** In Ruhe läuft das Spiel mit höchstens 30 Bildern pro Sekunde
+- 📴 **Offline:** Das ganze Spiel läuft ohne Internet
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-pc.jpg" width="100%" alt="Arche-Freunde am PC">
+
+---
+
+## 🧭 Ein Rundgang durch die App
+
+**Heute · Bibel · Kalender · Beten**
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-app1.jpg" width="100%" alt="Heute, Bibel, Kalender und Beten">
+
+**Wachsen · Spiele · Töne · Mehr**
+
+<img src="Jesus-Bibel-Verse/bilder/v40-de-app2.jpg" width="100%" alt="Wachsen, Spiele, Töne und Mehr">
+
+<sub>Die Bilder zu 4.0 stammen aus der gemeinsamen App für Android, Windows und Mac. Auf dem iPhone ist das Spiel dasselbe, die übrigen Seiten sehen sehr ähnlich aus.</sub>
+
+---
+
+## 📅 Neu in 3.6 und 3.7
+
+- 🌱 **Mehr Senfkörner:** bis zu 2.500 am Tag
+- ✅ **Quiz:** erst Antwort antippen, dann bestätigen, erst danach wird aufgedeckt
+- 📅 **Kalender abonnieren:** Feste und Gedenktage im eigenen Kalender auf Handy, PC oder Mac (*Kalender → In meinen Kalender*)
+- 🇺🇸 **Englisch vollständiger:** Bibel-KI, Widgets, Farben und Stimmen auf dem iPhone, restliche Meldungen auf Android, Windows und Mac
 
 ---
 
@@ -145,22 +260,6 @@ Alle Töne sind neu und beruhen auf **echten Aufnahmen**: Regen auf Dach, Zelt u
 
 ---
 
-## 📋 Inhalt
-
-- [Neu in 3.5](#-neu-in-35)
-- [Neu in 3.4](#-neu-in-34)
-- [Neu in 3.3](#-neu-in-33)
-- [Neu in 3.1 und 3.2](#-neu-in-31-und-32)
-- [Alles Neue seit 2.4](#-alles-neue-seit-24)
-- [Was die App kann](#-was-die-app-kann)
-- [Bilder](#-bilder)
-- [Installieren](#-installieren)
-- [Datenschutz & Quellen](#-datenschutz--quellen)
-- [Quellcode](#-quellcode)
-- [Versionen](#-versionen)
-
----
-
 ## 🆕 Neu in 3.1 und 3.2
 
 ### ⛅ Das Wetter – für deinen Ort
@@ -170,6 +269,8 @@ Wie warm es ist, ob es regnet und was die nächsten Tage kommt. Klein, breit ode
 <img src="Jesus-Bibel-Verse/bilder/v31-de-wetter.jpg" width="100%" alt="Wetter-Widget in sechs Größen und Farben">
 
 > 📍 **Ort einstellen:** Android, Windows und Mac: *Mehr → Widgets → Wetter → Ort wählen*. iPhone: lange aufs Widget drücken → *Widget bearbeiten*. Die App fragt deinen Standort nicht ab.
+
+<img src="Jesus-Bibel-Verse/bilder/v31-de-titel.jpg" width="100%" alt="Uhr mit Vers, Wetter, Tagesblatt, Spruch und Rang als Widgets">
 
 ### 🕰 Große Uhr mit Vers und Tagesblatt
 
@@ -235,7 +336,8 @@ Das ist seit Version 2.4 dazugekommen:
 | 〰 | **Gespräch** | Freihändiges Gespräch mit der Bibel-KI, wie ein Anruf |
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
 | 📅 | **Kalender** | Kalenderwochen, Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
-| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, 9 Spiele, Belohnungen |
+| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, 10 Spiele, Belohnungen |
+| 🐾 | **Tiere** | Arche-Freunde: dein Tier in 3D pflegen, Garten bestellen, spazieren gehen und auf 24 Stationen Jesus kennenlernen |
 | 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
 | 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
@@ -255,9 +357,9 @@ Das ist seit Version 2.4 dazugekommen:
 | Darby 1889 | Englisch | ✅ |
 | Schlachter 2000 · Luther 2017 | Deutsch | 🌐 online |
 
-### 🎮 9 Spiele
+### 🎮 10 Spiele
 
-Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
+Arche-Freunde · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
 
 ---
 
@@ -275,12 +377,12 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v3.5.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v4.0.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v3.5.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v4.0.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -321,6 +423,12 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**4.0** – Arche-Freunde: Lamm, Esel, Taube und Löwe in 3D · Jesus-Weg mit 24 Stationen · Garten · vier Orte zum Spazieren · Klang im Spiel · Tiere in der Leiste, Töne unter *Mehr* (enthält 3.8 und 3.9)
+
+**3.7** – bis zu 2.500 Senfkörner am Tag · Quiz mit Bestätigen · Kalender zum Abonnieren
+
+**3.6** – Englisch vollständiger, vor allem auf dem iPhone
 
 **3.5** – Videos zu den Tönen · 29 Töne · Nachtmodus · Senfkörner insgesamt und Balken repariert · Senfkörner fürs Lesen · Feste auf der Startseite · Inhalte und Anleitung
 
