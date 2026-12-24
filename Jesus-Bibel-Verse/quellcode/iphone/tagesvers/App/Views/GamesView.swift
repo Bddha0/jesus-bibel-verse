@@ -208,9 +208,10 @@ struct CandleClickerView: View {
         VStack(spacing: 20) {
             Text(t("Licht der Welt", "Light of the world")).font(.app(size: 26, weight: .bold)).foregroundStyle(Theme.text)
             Text(t("\(candles) Kerzen angezündet", "\(candles) candles lit")).font(.app(size: 15)).foregroundStyle(Theme.muted)
+            Text(t("Je 10 Kerzen 1 Senfkorn, bis zu 10 am Tag", "1 seed per 10 candles, up to 10 a day")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.gold)
             Button {
                 candles += 1
-                if candles % 50 == 0 { game.win() }
+                if candles % 10 == 0 { game.win() } // je 10 Kerzen 1 Senfkorn, höchstens 10 am Tag
                 WidgetSync.soon()
             } label: {
                 ZStack {

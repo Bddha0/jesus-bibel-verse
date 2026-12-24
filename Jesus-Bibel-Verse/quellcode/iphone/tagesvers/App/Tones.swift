@@ -15,6 +15,8 @@ struct Tone: Decodable, Identifiable, Equatable {
     let col: [String], scene: [String]
     let len: Double
     let v: String?
+    /// Fassung fürs Hochformat
+    let h: String?
     func name(_ e: Bool) -> String { e ? en : de }
     func sub(_ e: Bool) -> String { e ? sen : sde }
 }

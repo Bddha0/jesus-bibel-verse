@@ -120,7 +120,6 @@ struct RootView: View {
                     .transition(.opacity)
                     .zIndex(5)
             }
-            IslandGlow().zIndex(8)
             if let r = game.levelUp {
                 LevelUpOverlay(rank: r) { withAnimation { game.levelUp = nil } }
                     .transition(.opacity)

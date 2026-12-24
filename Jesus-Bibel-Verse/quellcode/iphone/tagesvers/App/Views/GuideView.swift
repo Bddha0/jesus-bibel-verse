@@ -3,7 +3,6 @@ import SwiftUI
 /// „So funktioniert alles“ – kurze Erklärungen in den Einstellungen
 struct GuideView: View {
     @AppStorage("lang") private var lang = "de"
-    @AppStorage("island") private var island = true
     var body: some View {
         let t = Loc(lang)
         ScrollView {
@@ -19,8 +18,6 @@ struct GuideView: View {
                 row("🎧", t("Töne", "Sounds"), t("Tippe auf das große Bild für den ganzen Bildschirm. Der Mond öffnet den Nachtmodus: Handy quer neben das Bett legen, dunkle Uhr, kurz antippen macht hell. Der Ton läuft auch bei ausgeschaltetem Bildschirm weiter.", "Tap the big picture for full screen. The moon opens night mode: put the phone sideways next to your bed, dim clock, a tap brightens it. The sound keeps playing with the screen off."))
                 row("🧩", "Widgets", t("Die Widgets bekommen Rang, Aufgaben und Kerzen aus der App. Ob die Verbindung steht, siehst du unter Mehr → Widgets.", "The widgets get rank, tasks and candles from the app. You can check the connection under More → Widgets."))
                 row("🔒", t("Deine Daten", "Your data"), t("Fortschritt, Gebete und Notizen bleiben auf deinem Gerät. Nur Fragen an die Bibel-KI und das Wetter brauchen das Internet.", "Progress, prayers and notes stay on your device. Only questions to the Bible AI and the weather need the internet."))
-                Toggle(isOn: $island) { Text(t("Lichtring um die Dynamic Island", "Light ring around the Dynamic Island")).font(.app(size: 15, weight: .semibold)).foregroundStyle(Theme.text) }
-                    .tint(Theme.gold).padding(16).card(radius: 18)
             }
             .padding(.horizontal, 20).padding(.top, 8)
             .tabBarSpace()

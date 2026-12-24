@@ -21,11 +21,11 @@ enum WidgetSync {
         if all { WidgetCenter.shared.reloadAllTimelines() }
         else { for k in ["RangWidget", "AufgabenWidget", "KerzenWidget"] { WidgetCenter.shared.reloadTimelines(ofKind: k) } }
     }
-    /// Im Widget angezündete Kerzen übernehmen, je 50 gibt es wie im Spiel einen Gewinn
+    /// Im Widget angezündete Kerzen übernehmen, je 10 gibt es wie im Spiel einen Gewinn
     private static func mergeCandles(_ n: Int) {
         let d = UserDefaults.standard, mine = d.integer(forKey: "game.candles")
         guard n > mine else { return }
         d.set(n, forKey: "game.candles")
-        for _ in 0..<min(10, n / 50 - mine / 50) { GameStore.shared.win() }
+        for _ in 0..<min(10, n / 10 - mine / 10) { GameStore.shared.win() }
     }
 }

@@ -49,11 +49,14 @@
 
 <img src="bilder/v35-en-handy.jpg" width="100%" alt="Christmas home page, Under water full screen, night mode and rank on the phone">
 
-- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, offline too
+<img src="bilder/v35-ios.jpg" width="100%" alt="On the iPhone: home page, calendar, lock screen and widgets">
+
+- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, upright and sideways, offline too
 - 🐢 **Three new sounds:** Aquarium, Under water and Rain in the city, 29 in total
 - 🌙 **Night mode:** put the phone sideways next to your bed, dim clock, one tap brightens it for a moment
 - 🌱 **Total mustard seeds** are now shown next to your rank, and the bar moves correctly again
 - 📖 **Reading pays off:** if you read the Bible for longer and turn pages, you collect seeds along the way
+- 🕯 **Light of the world:** 1 seed per 10 candles, up to 10 a day
 - 🎄 **Feasts on the home page:** moving pictures for Advent, Christmas, New Year, Good Friday, Easter and Pentecost
 - 💡 **How everything works** and 🗂 **Contents:** two new pages under *More*, everything explained and in one place
 - ✅ **Finished tasks** can be viewed as often as you like until the next day
@@ -296,7 +299,7 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 - **Weather:** data from [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Only the city you chose and, as with any website, your IP address are sent – never your location.
 - **No keys in the code.** API keys are stored as protected GitHub secrets and only inserted when the apps are built.
 - **Sounds:** real recordings by [alex36917](https://freesound.org/people/alex36917/sounds/524605/), [Garuda1982](https://freesound.org/people/Garuda1982/sounds/523397/), [Luftrum](https://freesound.org/people/Luftrum/sounds/48412/), [straget](https://freesound.org/people/straget/sounds/489073/), [juskiddink](https://freesound.org/people/juskiddink/), [matucha](https://freesound.org/people/matucha/), [Benboncan](https://freesound.org/people/Benboncan/), [caquet](https://freesound.org/people/caquet/), [csengeri](https://freesound.org/people/csengeri/), [dobroide](https://freesound.org/people/dobroide/), [Leandros.Ntounis](https://freesound.org/people/Leandros.Ntounis/), [Bosk1](https://freesound.org/people/Bosk1/) (CC BY, freesound.org), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (CC0, freesound.org) and Lisa Redfern (public domain, soundbible.com). Edited and mixed.
-- **Videos to the sounds:** [Wikimedia Commons](https://commons.wikimedia.org) – free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Extemporalist, slavikfi (CC0), Sora/OpenAI (public domain, AI video). Other scenes: our own animations.
+- **Videos to the sounds:** [Wikimedia Commons](https://commons.wikimedia.org) – free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Mateus2019 (CC BY 3.0 DE), Extemporalist, slavikfi, Eraevsky, Benoît Prieur, JaredMcKenzie, CorraleH, WKA Zisan (CC0), Sora/OpenAI (public domain, AI video). Other scenes: our own animations.
 - **Public domain content:** Bible texts (KJV, World English Bible, American Standard 1901, Darby 1889, Luther 1912, Elberfelder 1905, Schlachter 1951), prayers (Bible, Martin Luther, Augustine, Teresa of Ávila, Dietrich Bonhoeffer …) and paintings (Wikimedia Commons).
 - The Bible AI can make mistakes – please check the Bible references.
 

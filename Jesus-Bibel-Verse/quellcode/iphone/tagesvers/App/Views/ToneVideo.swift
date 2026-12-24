@@ -4,23 +4,38 @@ import AVFoundation
 
 /// Kurze Videos zu den Tönen: 20 Sekunden, nahtlose Schleife, ohne eigenen Ton
 enum ToneVideo {
-    static func url(_ t: Tone) -> URL? { t.v.flatMap { Bundle.main.url(forResource: "video_" + $0, withExtension: "mp4") } }
-    static func poster(_ t: Tone) -> UIImage? { t.v.flatMap { Bundle.main.url(forResource: "video_" + $0, withExtension: "jpg") }.flatMap { UIImage(contentsOfFile: $0.path) } }
+    static func file(_ n: String?, _ ext: String) -> URL? { n.flatMap { Bundle.main.url(forResource: "video_" + $0, withExtension: ext) } }
+    static func image(_ n: String?) -> UIImage? { file(n, "jpg").flatMap { UIImage(contentsOfFile: $0.path) } }
+    static func poster(_ t: Tone) -> UIImage? { image(t.v) }
 }
 
-/// Video, wenn vorhanden – sonst das gezeichnete Bild
+/// Video, wenn vorhanden – sonst das gezeichnete Bild. Hochkant läuft eine eigene Fassung; fehlt sie,
+/// ist das ganze Bild zu sehen, mit weich verlängertem Hintergrund. Nichts wird vergrößert.
 struct ToneStage: View {
     let tone: Tone
     let playing: Bool
     var time: Double = 3.7
     var body: some View {
-        if let u = ToneVideo.url(tone) {
-            ZStack {
-                if let p = ToneVideo.poster(tone) { Color.clear.overlay(Image(uiImage: p).resizable().scaledToFill()).clipped() }
-                LoopVideo(url: u, playing: playing)
-            }
-            .accessibilityHidden(true)
-        } else { ToneScene(tone: tone, time: time) }
+        GeometryReader { g in
+            let tall = g.size.height > g.size.width * 1.2, own = tall && ToneVideo.file(tone.h, "mp4") != nil, name = own ? tone.h : tone.v
+            if let u = ToneVideo.file(name, "mp4") {
+                let img = ToneVideo.image(name)
+                if tall && !own {
+                    ZStack(alignment: .top) {
+                        if let img { Image(uiImage: img).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).blur(radius: 28).overlay(Color.black.opacity(0.35)).clipped() }
+                        LoopVideo(url: u, playing: playing).frame(width: g.size.width, height: g.size.width * 9 / 16)
+                            .mask { LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.09), .init(color: .black, location: 0.91), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom) }
+                            .padding(.top, g.size.height * 0.17)
+                    }
+                } else {
+                    ZStack {
+                        if let img { Image(uiImage: img).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).clipped() }
+                        LoopVideo(url: u, playing: playing).frame(width: g.size.width, height: g.size.height)
+                    }
+                }
+            } else { ToneScene(tone: tone, time: time) }
+        }
+        .accessibilityHidden(true)
     }
 }
 /// Kleines Bild für die Kacheln

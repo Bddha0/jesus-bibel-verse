@@ -50,17 +50,6 @@ enum Fest: String {
         case .pentecost: return ["#5a2030", "#ff9a4a"]
         }
     }
-    /// Farben für den Lichtring um die Dynamic Island
-    var ring: [Color] {
-        switch self {
-        case .advent: return [.purple, Theme.gold, .purple]
-        case .xmas: return [.red, Theme.gold, .green, Theme.gold, .red]
-        case .newyear: return [.pink, .yellow, .cyan, .purple, .pink]
-        case .good: return [Color(hexString: "#7a2a2a"), Color(hexString: "#c8563a"), Color(hexString: "#7a2a2a")]
-        case .easter: return [.yellow, .white, .mint, .yellow]
-        case .pentecost: return [.red, .orange, .yellow, .red]
-        }
-    }
 }
 
 struct FestCard: View {
@@ -200,34 +189,5 @@ struct FestPainter {
             p.addQuadCurve(to: CGPoint(x: bx + h * 0.06, y: by - wi), control: CGPoint(x: bx + h * 0.02, y: by - wi * 0.2 - h * 0.01))
             c.stroke(p, with: .color(.white), style: StrokeStyle(lineWidth: h * 0.013, lineCap: .round))
         }
-    }
-}
-
-// MARK: - Lichtring um die Dynamic Island, solange die App offen ist
-
-struct IslandGlow: View {
-    @AppStorage("island") private var on = true
-    @Environment(\.accessibilityReduceMotion) private var reduce
-    @ObservedObject private var p = TonePlayer.shared
-    var body: some View {
-        GeometryReader { g in
-            let top = g.safeAreaInsets.top
-            if on && top >= 59 && g.size.width < g.size.height {
-                let cols = Fest.today()?.ring ?? [Theme.gold.opacity(0.15), Theme.gold, Theme.gold.opacity(0.15), Theme.lav, Theme.gold.opacity(0.15)]
-                TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduce)) { ctx in
-                    let t = ctx.date.timeIntervalSinceReferenceDate, a = (t * 45).truncatingRemainder(dividingBy: 360), pulse = p.playing ? 0.5 + 0.5 * sin(t * 3) : 0.4
-                    ZStack {
-                        Capsule().stroke(AngularGradient(colors: cols, center: .center, angle: .degrees(a)), lineWidth: 5).blur(radius: 5 + 3 * pulse)
-                        Capsule().stroke(AngularGradient(colors: cols, center: .center, angle: .degrees(a)), lineWidth: 1.6)
-                    }
-                    .frame(width: 131, height: 42)
-                }
-                // 14/15 Pro, 15, 16: Mitte bei 30 pt · 16/17 Pro: Mitte bei 32,5 pt
-                .position(x: g.size.width / 2, y: top >= 62 ? 32.5 : 29.8)
-                .ignoresSafeArea()
-            }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }

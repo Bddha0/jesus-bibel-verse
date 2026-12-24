@@ -49,11 +49,14 @@
 
 <img src="Jesus-Bibel-Verse/bilder/v35-de-handy.jpg" width="100%" alt="Startseite zu Weihnachten, Unter Wasser im ganzen Bildschirm, Nachtmodus und Rang am Handy">
 
-- 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, auch ohne Internet
+<img src="Jesus-Bibel-Verse/bilder/v35-ios.jpg" width="100%" alt="Auf dem iPhone: Startseite, Kalender, Sperrbildschirm und Widgets">
+
+- 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, hochkant und quer, auch ohne Internet
 - 🐢 **Drei neue Töne:** Aquarium, Unter Wasser und Regen in der Stadt, zusammen jetzt 29
 - 🌙 **Nachtmodus:** Handy quer neben das Bett legen, dunkle Uhr, einmal antippen macht kurz hell
 - 🌱 **Senfkörner insgesamt** stehen jetzt neben deinem Rang, und der Balken bewegt sich wieder richtig
 - 📖 **Lesen lohnt sich:** Wer länger in der Bibel liest und weiterblättert, sammelt nebenbei Senfkörner
+- 🕯 **Licht der Welt:** je 10 Kerzen gibt es 1 Senfkorn, bis zu 10 am Tag
 - 🎄 **Feste auf der Startseite:** bewegte Bilder zu Advent, Weihnachten, Neujahr, Karfreitag, Ostern und Pfingsten
 - 💡 **So funktioniert alles** und 🗂 **Inhalte:** zwei neue Seiten unter *Mehr*, alles kurz erklärt und auf einen Blick
 - ✅ **Erledigte Aufgaben** kannst du bis zum nächsten Tag so oft ansehen, wie du willst
@@ -296,7 +299,7 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 - **Wetter:** Daten von [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Übertragen werden nur der gewählte Ort und wie bei jeder Internetseite deine IP-Adresse – nie dein Standort.
 - **Keine Schlüssel im Code.** API-Schlüssel liegen als geschützte GitHub-Secrets vor und werden nur beim Bauen eingefügt.
 - **Töne:** echte Aufnahmen von [alex36917](https://freesound.org/people/alex36917/sounds/524605/), [Garuda1982](https://freesound.org/people/Garuda1982/sounds/523397/), [Luftrum](https://freesound.org/people/Luftrum/sounds/48412/), [straget](https://freesound.org/people/straget/sounds/489073/), [juskiddink](https://freesound.org/people/juskiddink/), [matucha](https://freesound.org/people/matucha/), [Benboncan](https://freesound.org/people/Benboncan/), [caquet](https://freesound.org/people/caquet/), [csengeri](https://freesound.org/people/csengeri/), [dobroide](https://freesound.org/people/dobroide/), [Leandros.Ntounis](https://freesound.org/people/Leandros.Ntounis/), [Bosk1](https://freesound.org/people/Bosk1/) (CC BY, freesound.org), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (CC0, freesound.org) und Lisa Redfern (gemeinfrei, soundbible.com). Bearbeitet und gemischt.
-- **Videos zu den Tönen:** [Wikimedia Commons](https://commons.wikimedia.org) – free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Extemporalist, slavikfi (CC0), Sora/OpenAI (Public Domain, KI-Video). Übrige Szenen: eigene Animationen.
+- **Videos zu den Tönen:** [Wikimedia Commons](https://commons.wikimedia.org) – free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Mateus2019 (CC BY 3.0 DE), Extemporalist, slavikfi, Eraevsky, Benoît Prieur, JaredMcKenzie, CorraleH, WKA Zisan (CC0), Sora/OpenAI (Public Domain, KI-Video). Übrige Szenen: eigene Animationen.
 - **Gemeinfreie Inhalte:** Bibeltexte (Luther 1912, Elberfelder 1905, Schlachter 1951, KJV, World English Bible, American Standard 1901, Darby 1889), Gebete (Bibel, Martin Luther, Augustinus, Teresa von Ávila, Dietrich Bonhoeffer …) und Gemälde (Wikimedia Commons).
 - Die Bibel-KI kann Fehler machen – bitte die Bibelstellen nachlesen.
 

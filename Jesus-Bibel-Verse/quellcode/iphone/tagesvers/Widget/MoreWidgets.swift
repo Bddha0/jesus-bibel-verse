@@ -260,10 +260,13 @@ struct MonthWidgetView: View {
                     AgendaView(day: day, accent: accent, size: 14, list: 2, whyLines: 2).padding(.top, 4)
                 }
             default: // mittel: links heute, rechts der Monat
-                Frame(style: entry.style, title: text("EEEE") + ", " + text(en ? "LLLL yyyy" : "LLLL yyyy")) {
+                Frame(style: entry.style, title: text("EEEE")) {
                     HStack(alignment: .top, spacing: 14) {
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(number).font(.system(size: 38, weight: .bold, design: .serif)).lineLimit(1)
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Text(number).font(.system(size: 38, weight: .bold, design: .serif)).lineLimit(1)
+                                Text(text("LLLL")).font(.system(size: 13, weight: .medium)).opacity(0.85).lineLimit(1).minimumScaleFactor(0.7)
+                            }
                             Spacer(minLength: 0)
                             AgendaView(day: day, accent: accent, size: 12, list: 1, whyLines: 2)
                         }
