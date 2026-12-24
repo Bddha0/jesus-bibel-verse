@@ -1,3 +1,10 @@
+# ✨ Version 3.6 – Englisch vollständiger
+
+- 🇺🇸 **iPhone:** Die Bibel-KI antwortet auf Englisch, zitiert die King James Bible und verlinkt englische Bibelstellen
+- 🧩 **iPhone-Widgets:** Einstellungen und Beschreibungen auf Englisch (folgt der Sprache des iPhones)
+- 🎨 **iPhone:** Farbnamen, Stimmen und einzelne Hinweise übersetzt
+- 💬 **Android, Windows & Mac:** restliche deutsche Meldungen übersetzt
+
 # ✨ Version 3.5 – Echte Videos zu den Tönen, Nachtmodus und mehr Senfkörner
 
 - 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, hochkant und quer, auch ohne Internet

@@ -335,7 +335,7 @@ struct StreakChip: View {
         }
         .padding(.horizontal, 12).frame(height: 38)
         .card(radius: 19)
-        .accessibilityLabel("\(days) Tage in Folge")
+        .accessibilityLabel((UserDefaults.standard.string(forKey: "lang") ?? "de") == "de" ? "\(days) Tage in Folge" : "\(days) days in a row")
     }
 }
 

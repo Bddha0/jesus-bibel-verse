@@ -149,7 +149,11 @@
   };
   Object.assign(EN, { '7 Tage am Stück': '7 days in a row', '10 Kapitel gelesen': '10 chapters read', '100 Kapitel gelesen': '100 chapters read', '20-mal gebetet': 'Prayed 20 times', '30 Aufgaben': '30 tasks', '5-mal Stille Zeit': '5 quiet times',
     '10 Quizze geschafft': '10 quizzes done', '10 Fragen an die Bibel-KI': '10 questions to the Bible AI', '10 Spiele gewonnen': '10 games won' });
+  Object.assign(EN, { 'Die Flamme zählt, an wie vielen Tagen hintereinander du etwas mit Gott erlebt hast – eine Aufgabe, ein Gebet, das Quiz oder die Bibel-KI. Bester Wert:': 'The flame counts how many days in a row you have spent time with God – a task, a prayer, the quiz or the Bible AI. Best:' });
   const RX = [
+    [/^([+−-]?[\d.,]+) Senfkörner$/, '$1 mustard seeds'], [/^🎉 Neuer Rang: (.+)!$/, (m, a) => '🎉 New rank: ' + (EN[a] || a) + '!'],
+    [/^Schriftart der App \((\d+)\)$/, 'App font ($1)'],
+    [/^(.+?) (\d+) · \+(\d+)$/, (m, b, c, n) => { const k = BOOKS_DE.indexOf(b); return k >= 0 ? BOOKS_EN[k] + ' ' + c + ' · +' + n : m; }],
     [/^(.+) · aktiv$/, (m, a) => (EN[a] || a) + ' · active'], [/^(.+) · ab Rang (\d+)$/, (m, a, n) => (EN[a] || a) + ' · from rank ' + n],
     [/^Rang (\d+) von (\d+)$/, 'Rank $1 of $2'], [/^RANG (\d+) VON (\d+)$/, 'RANK $1 OF $2'], [/^Rang (\d+)$/, 'Rank $1'], [/^noch ([\d.,]+) bis (.+)$/, '$1 more to $2'],
     [/^(?:🌱 )?([\d.,]+) Senfkörner$/, '$1 mustard seeds'], [/^([\d.,]+) Senfkörner · Rang (\d+)$/, '$1 mustard seeds · rank $2'], [/^(\d+)\/3 Aufgaben heute erledigt$/, '$1/3 tasks done today'],

@@ -40,7 +40,6 @@ struct ToneStage: View {
         .accessibilityHidden(true)
     }
 }
-
 /// Kleines Bild für die Kacheln
 struct ToneThumb: View {
     let tone: Tone

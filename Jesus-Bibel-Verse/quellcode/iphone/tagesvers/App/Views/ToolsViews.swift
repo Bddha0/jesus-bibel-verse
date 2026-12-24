@@ -458,13 +458,13 @@ enum VerseFrequency: String, CaseIterable {
         default: return ""
         }
     }
-    var widgetName: String {
+    func widgetName(_ en: Bool) -> String {
         switch self {
-        case .jederBlick: return "Alle 15 Minuten"
-        case .halbeStunde: return "Alle 30 Minuten"
-        case .stunde: return "Jede Stunde"
-        case .dreimal: return "Morgens · Mittags · Abends"
-        case .taeglich: return "Einmal am Tag"
+        case .jederBlick: return en ? "Every 15 minutes" : "Alle 15 Minuten"
+        case .halbeStunde: return en ? "Every 30 minutes" : "Alle 30 Minuten"
+        case .stunde: return en ? "Every hour" : "Jede Stunde"
+        case .dreimal: return en ? "Morning · Noon · Evening" : "Morgens · Mittags · Abends"
+        case .taeglich: return en ? "Once a day" : "Einmal am Tag"
         }
     }
 }
@@ -526,8 +526,8 @@ struct FrequencyView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Label(t("Fürs Widget", "For the widget"), systemImage: "square.grid.2x2").font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
-                    Text(t("Lange auf das Widget drücken → „Widget bearbeiten“ → „Neuer Vers“: \(freq.widgetName). iOS lässt Widgets höchstens etwa alle 15 Minuten wechseln.",
-                           "Long-press the widget → \"Edit Widget\" → \"New verse\": \(freq.widgetName). iOS refreshes widgets at most about every 15 minutes."))
+                    Text(t("Lange auf das Widget drücken → „Widget bearbeiten“ → „Neuer Vers“: \(freq.widgetName(false)). iOS lässt Widgets höchstens etwa alle 15 Minuten wechseln.",
+                           "Long-press the widget → \"Edit Widget\" → \"New verse\": \(freq.widgetName(true)). iOS refreshes widgets at most about every 15 minutes."))
                         .font(.app(size: 12.5)).foregroundStyle(Theme.muted)
                 }
                 .padding(14).card(Theme.goldSoft, radius: 20)

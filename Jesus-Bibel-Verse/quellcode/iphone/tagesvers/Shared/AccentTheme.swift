@@ -213,7 +213,38 @@ enum AccentTheme: String, CaseIterable {
         }
     }
 
+    private var englishTitle: String? {
+        switch self {
+        case .salbei: return "Sage"
+        case .lavendel: return "Lavender"
+        case .himmel: return "Sky"
+        case .glut: return "Ember"
+        case .purpur: return "Purple"
+        case .tuerkis: return "Turquoise"
+        case .oliv: return "Mount of Olives"
+        case .mitternacht: return "Midnight"
+        case .koralle: return "Coral"
+        case .silber: return "Silver"
+        case .wueste: return "Desert"
+        case .smaragd: return "Emerald"
+        case .ozean: return "Ocean"
+        case .sonne: return "Sun"
+        case .rubin: return "Ruby"
+        case .kupfer: return "Copper"
+        case .minze: return "Mint"
+        case .himbeere: return "Raspberry"
+        case .schiefer: return "Slate"
+        case .weinrot: return "Wine"
+        case .graphit: return "Graphite"
+        case .nebel: return "Mist"
+        case .stein: return "Stone"
+        case .asche: return "Ash"
+        default: return nil
+        }
+    }
+
     var title: String {
+        if (UserDefaults.standard.string(forKey: "lang") ?? "de") != "de", let e = englishTitle { return e }
         switch self {
         case .gold: return "Gold"
         case .salbei: return "Salbei"

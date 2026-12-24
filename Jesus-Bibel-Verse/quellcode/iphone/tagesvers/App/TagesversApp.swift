@@ -207,7 +207,7 @@ extension View {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button { hideKeyboard() } label: {
-                        Label("Fertig", systemImage: "keyboard.chevron.compact.down")
+                        Label((UserDefaults.standard.string(forKey: "lang") ?? "de") == "de" ? "Fertig" : "Done", systemImage: "keyboard.chevron.compact.down")
                     }
                 }
             }

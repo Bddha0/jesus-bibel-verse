@@ -336,7 +336,7 @@ struct VoiceSettingsView: View {
                     HStack {
                         Text(t("Deutsche Stimme", "German voice")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
                         Spacer(minLength: 8)
-                        Picker("", selection: $azDe) { ForEach(AzureSpeech.de, id: \.id) { Text($0.name).tag($0.id) } }.pickerStyle(.menu).labelsHidden().tint(Theme.gold)
+                        Picker("", selection: $azDe) { ForEach(AzureSpeech.de, id: \.id) { v in Text(t(v.name, v.name.components(separatedBy: " – ")[0])).tag(v.id) } }.pickerStyle(.menu).labelsHidden().tint(Theme.gold)
                     }
                     HStack {
                         Text(t("Englische Stimme (US)", "English voice (US)")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
