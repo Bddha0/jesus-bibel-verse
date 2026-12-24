@@ -25,6 +25,12 @@ workflows:
           f=$(neu 'iPhone*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Apple*v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
+          # Große Bibeltexte liegen nur einmal auf GitHub, im Mac-Paket (hält das iPhone-Paket unter 25 MB)
+          m=$(neu 'Mac*v[0-9]*.zip')
+          if [ -n "$m" ]; then
+            mkdir -p /tmp/bibel && unzip -q -o -j "$m" 'plattform/web/data/bible_*.json' -d /tmp/bibel || true
+            for b in /tmp/bibel/bible_*.json; do n="tagesvers/App/Resources/$(basename "$b")"; [ -f "$n" ] || { cp "$b" "$n"; echo "aus dem Mac-Paket: $(basename "$b")"; }; done
+          fi
       - name: Schlüssel einbauen
         script: |
           #!/usr/bin/env bash
@@ -119,10 +125,13 @@ workflows:
           [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b >/dev/null
           xcrun simctl install "$DEV" "$APP"
-          for t in heute bibel kalender beten wachsen ki toene mehr; do
+          for t in heute beten ki toene mehr player stimme; do
+            tab=$t; more=""
+            [ $t = player ] && tab=toene && more="-probe.big YES"
+            [ $t = stimme ] && tab=mehr && more="-probe.voice YES"
             xcrun simctl terminate "$DEV" org.jesusbibelverse.tagesvers 2>/dev/null
-            xcrun simctl launch "$DEV" org.jesusbibelverse.tagesvers -onboarded YES -lang de -probe.tab $t -probe.tone YES >/dev/null
-            sleep 6
+            xcrun simctl launch "$DEV" org.jesusbibelverse.tagesvers -onboarded YES -lang de -probe.tab $tab -probe.tone YES $more >/dev/null
+            sleep 9
             xcrun simctl io "$DEV" screenshot /tmp/p.png >/dev/null 2>&1
             sips -Z 640 -s format jpeg -s formatOptions 45 /tmp/p.png --out /tmp/p.jpg >/dev/null
             echo "BILD-$t:"; base64 -i /tmp/p.jpg | tr -d '\n' | fold -w 2000; echo; echo "ENDE-$t"
