@@ -30,7 +30,7 @@ jobs:
           unzip -q -o "$f"
           # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
           V=plattform/web/data/videos; mkdir -p "$V"
-          z=$(find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | tail -1); [ -z "$z" ] || unzip -q -o -j "$z" -d "$V"
+          find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | while read -r z; do unzip -q -o -j "$z" -d "$V"; done
           cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg "$V/" 2>/dev/null || true; ls "$V" | wc -l
           VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
           python3 - "$VER" <<'PY'
