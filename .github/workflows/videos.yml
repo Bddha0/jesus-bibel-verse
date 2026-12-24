@@ -1,0 +1,62 @@
+name: Videos zu den Tönen holen
+
+# Holt frei nutzbare Aufnahmen von Wikimedia Commons (CC0, Public Domain, CC BY), schneidet
+# daraus nahtlose Schleifen ohne Ton und legt sie unter Jesus-Bibel-Verse/videos ab.
+# Urheber und Lizenzen stehen in Jesus-Bibel-Verse/videos/QUELLEN.md
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/videos.yml' ]
+
+permissions:
+  contents: write
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Holen, schneiden und ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import subprocess, os, time, json, base64
+          Z = "Jesus-Bibel-Verse/videos/"; U = "https://upload.wikimedia.org/wikipedia/commons/"; os.makedirs(Z, exist_ok=True)
+          # Name, Datei, Start, Länge, Überblendung, Urheber, Lizenz
+          L = [
+           ("kaminnah", "b/bb/Fantastic-fireplace-fire-chimney-hearth-_background_-_texture_-_motion_graphics_-_free_video_library.webm", 1, 20, 2, "free video library", "CC BY 3.0"),
+           ("aquarium", "2/24/Tropical_Fish_Banner_Fish_on_Coral_Reef.webm", 0.3, 10, 2, "underwatercam", "CC BY 3.0"),
+           ("riff", "c/c2/Loggerhead_sea_turtle_%28Caretta_caretta%29.webm", 6, 20, 2, "Robert Davenport", "CC BY 3.0"),
+           ("stadt", "0/0e/OpenAI_Sora_in_Action-_Tokyo_Walk.webm", 0.5, 16, 2, "Sora / OpenAI", "Public Domain"),
+           ("tropfen", "9/95/Raindrops_against_the_window_in_the_night_city%2C_Las_Palmas.webm", 0.5, 15, 2, "slavikfi (Vjatseslav Robtsenkov)", "CC0"),
+           ("meer", "4/4c/%E2%99%A5%E2%99%A5_Relaxing_3_Hour_Video_of_a_Waterfall_on_an_Ocean_Beach_at_Sunset.webm", 300, 20, 2, "MoneySavingVideos", "CC BY 3.0"),
+           ("bach", "e/ee/Diana_Creek_Rapids.webm", 3, 20, 2, "Extemporalist", "CC0"),
+           ("morgen", "e/ed/Golden_hour_rays_break_through_mist_on_Diana_Creek.webm", 3, 20, 2, "Extemporalist", "CC0"),
+           ("fall", "4/4b/Dark_Hollow_upper_falls_Shenandoah_NP_VA_2024-10-11_08-33-31_1.webm", 3, 20, 2, "G. Edward Johnson", "CC BY 4.0"),
+           ("blitz", "9/9a/Lightning_Storm_in_Rolla.webm", 5, 24, 2, "sterwing", "CC BY 3.0"),
+           ("strasse", "8/82/Cars_driving_at_night.webm", 60, 20, 2, "Editor (YouTube)", "CC BY 3.0"),
+          ]
+          def ablegen(p):
+              json.dump({"message": "Video " + os.path.basename(p) + " [skip ci]", "branch": "main", "content": base64.b64encode(open(p, "rb").read()).decode()}, open("/tmp/b.json", "w"))
+              print(p, subprocess.run(["gh", "api", "-X", "PUT", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + p, "--input", "/tmp/b.json", "--silent"]).returncode, flush=True)
+          q = ["# Videos zu den Tönen", "", "Alle Aufnahmen stammen von [Wikimedia Commons](https://commons.wikimedia.org). Sie wurden gekürzt, verkleinert, ohne Ton gespeichert und zu Schleifen geschnitten.", "", "| Datei | Urheber | Lizenz | Original |", "|---|---|---|---|"]
+          for n, f, s, d, x, a, l in L:
+              q.append(f"| `{n}.mp4` | {a} | {l} | [Quelle](https://commons.wikimedia.org/wiki/File:{f.split('/', 2)[2]}) |")
+              o = Z + n
+              if os.path.exists(o + ".mp4"): continue
+              v = (f"[0:v]scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,fps=25,hqdn3d=1.5:1.5:5:5,format=yuv420p,setpts=PTS-STARTPTS,split=3[a][b][c];"
+                   f"[a]trim={x}:{d},setpts=PTS-STARTPTS,settb=1/25[A];[b]trim={d}:{d+x},setpts=PTS-STARTPTS,settb=1/25[B];[c]trim=0:{x},setpts=PTS-STARTPTS,settb=1/25[C];"
+                   f"[B][C]xfade=transition=fade:duration={x-0.08}:offset=0.04,settb=1/25[D];[A][D]concat=n=2:v=1:a=0[o]")
+              for t in range(3):
+                  r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(d + x + 0.5), "-i", U + f, "-filter_complex", v, "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1500k", "-bufsize", "3000k", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "125", "-movflags", "+faststart", "-map_metadata", "-1", o + ".mp4"])
+                  if r.returncode == 0: break
+                  time.sleep(20)
+              if r.returncode: print("FEHLT", n); continue
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2", "-i", o + ".mp4", "-frames:v", "1", "-vf", "scale=960:-1", "-q:v", "4", o + ".jpg"])
+              ablegen(o + ".mp4"); ablegen(o + ".jpg"); time.sleep(3)
+          if not os.path.exists(Z + "QUELLEN.md"): open(Z + "QUELLEN.md", "w").write("\n".join(q) + "\n"); ablegen(Z + "QUELLEN.md")
+          PY
