@@ -57,7 +57,7 @@
 - 🎄 **Feste auf der Startseite:** bewegte Bilder zu Advent, Weihnachten, Neujahr, Karfreitag, Ostern und Pfingsten
 - 💡 **So funktioniert alles** und 🗂 **Inhalte:** zwei neue Seiten unter *Mehr*, alles kurz erklärt und auf einen Blick
 - ✅ **Erledigte Aufgaben** kannst du bis zum nächsten Tag so oft ansehen, wie du willst
-- 📱 **iPhone:** Lichtring um die Dynamic Island, Suche direkt oben in der Bibel, Kirchenjahr im Kalender, größere Wortsuche, kein Rand mehr bei den Grundgebeten, Verbindung der Widgets zum Nachsehen
+- 📱 **iPhone:** Suche direkt oben in der Bibel, Kirchenjahr im Kalender, größere Wortsuche, kein Rand mehr bei den Grundgebeten, Verbindung der Widgets zum Nachsehen
 - 📋 **Fortschritt mitnehmen** (Android, Windows, Mac): kopieren und auf einem anderen Gerät oder nach dem Neuinstallieren einfügen
 
 > [!IMPORTANT]
@@ -319,7 +319,7 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 
 ## 🗂 Versionen
 
-**3.5** – Videos zu den Tönen · 29 Töne · Nachtmodus · Senfkörner insgesamt und Balken repariert · Senfkörner fürs Lesen · Feste auf der Startseite · Inhalte und Anleitung · Lichtring um die Dynamic Island
+**3.5** – Videos zu den Tönen · 29 Töne · Nachtmodus · Senfkörner insgesamt und Balken repariert · Senfkörner fürs Lesen · Feste auf der Startseite · Inhalte und Anleitung
 
 **3.4** – 26 neue Klänge aus echten Aufnahmen, mit Gewitter und Sturm · großer Player · kleiner Player bleibt bei Pause offen · Bibel-KI ganz oben unter *Mehr* · Propheten-Quiz mit 462 Fragen · Abschlusstest auf jeder Plattform · Klickspiel als Widget · Widgets immer aktuell · Hinweis nach zehn Gebeten · verdeckte Knöpfe am iPhone repariert
 
