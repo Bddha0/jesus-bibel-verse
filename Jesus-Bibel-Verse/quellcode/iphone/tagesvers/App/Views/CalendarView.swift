@@ -138,6 +138,7 @@ struct CalendarView: View {
                 }
                 .padding(14)
                 .card(radius: 24)
+                .riseIn(0)
 
                 // Feste und Gedenktage im Apple-Kalender abonnieren
                 if let url = URL(string: "webcal://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bibelkalender-\(en ? "en" : "de").ics") {
@@ -148,7 +149,6 @@ struct CalendarView: View {
                             .background(Theme.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                     }
                 }
-                .riseIn(0)
 
                 heroCard(selEvents.first, season).riseIn(0.05)
 

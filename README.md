@@ -17,10 +17,10 @@
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%203.6-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%203.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%203.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%203.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%203.6-999999?style=for-the-badge&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%203.7-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 <img src="Jesus-Bibel-Verse/bilder/v31-de-titel.jpg" width="100%" alt="Uhr mit Vers, Wetter, Tagesblatt, Spruch und Rang als Widgets">
@@ -37,7 +37,7 @@
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-v3.5.apk) | [⬇️ 3.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-Windows-Setup-v3.5.exe) | [⬇️ 3.6 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.6/Jesus-Bibel-Verse-v3.6.ipa) | [⬇️ 3.6 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.6/Jesus-Bibel-Verse-macOS-v3.6.dmg) |
+> | [⬇️ 3.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-v3.5.apk) | [⬇️ 3.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-Windows-Setup-v3.5.exe) | [⬇️ 3.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ 3.7 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
