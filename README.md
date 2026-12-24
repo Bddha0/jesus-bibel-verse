@@ -51,7 +51,7 @@
 
 <img src="Jesus-Bibel-Verse/bilder/v35-ios.jpg" width="100%" alt="Auf dem iPhone: Startseite, Kalender, Sperrbildschirm und Widgets">
 
-- 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, hochkant und quer, auch ohne Internet
+- 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, hochkant und quer immer ganz zu sehen, auch ohne Internet. Einmal tippen (oder 10 Sekunden warten) zeigt nur das Video, nochmal tippen holt alles zurück
 - 🐢 **Drei neue Töne:** Aquarium, Unter Wasser und Regen in der Stadt, zusammen jetzt 29
 - 🌙 **Nachtmodus:** Handy quer neben das Bett legen, dunkle Uhr, einmal antippen macht kurz hell
 - 🌱 **Senfkörner insgesamt** stehen jetzt neben deinem Rang, und der Balken bewegt sich wieder richtig
