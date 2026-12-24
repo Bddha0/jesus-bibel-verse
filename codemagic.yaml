@@ -25,6 +25,7 @@ workflows:
           f=$(neu 'iPhone*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Apple*v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
+          python3 Jesus-Bibel-Verse/zusatz/nachtrag.py .
           # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
           mkdir -p /tmp/vid; find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | while read -r z; do unzip -q -o -j "$z" -d /tmp/vid; done
           cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg /tmp/vid/ 2>/dev/null || true
@@ -168,6 +169,7 @@ workflows:
           f=$(neu 'Mac*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
           echo "Verwende: $f"
           unzip -q -o "$f"
+          python3 Jesus-Bibel-Verse/zusatz/nachtrag.py .
           # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
           mkdir -p /tmp/vid; find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | while read -r z; do unzip -q -o -j "$z" -d /tmp/vid; done
           cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg /tmp/vid/ 2>/dev/null || true
