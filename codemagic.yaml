@@ -40,6 +40,11 @@ workflows:
           #!/usr/bin/env bash
           set -e -o pipefail
           cd tagesvers
+          # 3.5: Lichtring um die Dynamic Island entfernt (ab dem nächsten Paket schon im Quellcode)
+          perl -ni -e 'print unless /IslandGlow\(\)\.zIndex/' App/TagesversApp.swift
+          perl -0pi -e 's/ *Toggle\(isOn: \$island\).*\n.*\n//; s/ *\@AppStorage\("island"\).*\n//' App/Views/GuideView.swift
+          perl -pi -e 's/CURRENT_PROJECT_VERSION: "30"/CURRENT_PROJECT_VERSION: "31"/' project.yml
+          if grep -q 'IslandGlow()' App/TagesversApp.swift || grep -q 'island' App/Views/GuideView.swift; then echo "Ring noch da"; exit 1; fi
           # Eigene App-Kennung aus dem Secret einsetzen (Fortschritt auf dem iPhone bleibt erhalten)
           if [ -n "$BUNDLE_PREFIX" ]; then grep -rlF 'org.jesusbibelverse' project.yml App Widget Shared 2>/dev/null | while read -r x; do perl -pi -e 's/org\.jesusbibelverse/$ENV{BUNDLE_PREFIX}/g' "$x"; done; fi
           perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
