@@ -91,7 +91,7 @@ struct GrowView: View {
                     ForEach(tasks) { task in
                         let done = doneToday.contains(task.id)
                         let isNext = task.id == nextID
-                        Button { if !done { openTask = task } } label: {
+                        Button { openTask = task } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: done ? "checkmark.circle.fill" : task.icon)
                                     .font(.app(size: done ? 26 : 18))
@@ -181,9 +181,11 @@ struct GrowView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { WeeklyChallenge.checkReward(game) }
         .sheet(item: $openTask) { task in
-            TaskSheet(task: task) { complete(task) }
+            TaskSheet(task: task, done: doneToday.contains(task.id)) { complete(task) }
         }
     }
+
+    static func number(_ n: Int, _ en: Bool) -> String { n.formatted(.number.locale(Locale(identifier: en ? "en_US" : "de_DE"))) }
 
     private var rankCard: some View {
         let r = game.rank
@@ -197,9 +199,10 @@ struct GrowView: View {
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 0) {
-                        Text("\(game.seeds)").font(.app(size: 20, weight: .bold)).foregroundStyle(Theme.gold)
+                        Text("🌱 " + Self.number(game.xp, en)).font(.app(size: 21, weight: .bold)).foregroundStyle(Theme.gold)
                             .contentTransition(.numericText())
-                        Text(t("Senfkörner", "Mustard seeds")).font(.app(size: 11)).foregroundStyle(Theme.muted)
+                        Text(t("Senfkörner insgesamt", "seeds in total")).font(.app(size: 11)).foregroundStyle(Theme.muted)
+                        Text(t("(\(Self.number(game.seeds, en)) zum Einlösen)", "(\(Self.number(game.seeds, en)) to spend)")).font(.app(size: 11)).foregroundStyle(Theme.muted)
                     }
                 }
                 GeometryReader { geo in
@@ -215,7 +218,7 @@ struct GrowView: View {
                     Text(t("Abschlusstest für „\(Ranks.rank(game.faith == .islam ? 20 : 40, faith: game.faith).de)“ ist bereit!", "Final test for \"\(Ranks.rank(game.faith == .islam ? 20 : 40, faith: game.faith).en)\" is ready!"))
                         .font(.app(size: 12, weight: .semibold)).foregroundStyle(Theme.gold)
                 } else if let next {
-                    Text(t("Noch \(next.xp - game.xp) bis „\(next.name(false))“", "\(next.xp - game.xp) to go until \"\(next.name(true))\""))
+                    Text(t("Noch \(Self.number(next.xp - game.xp, en)) bis „\(next.name(false))“", "\(Self.number(next.xp - game.xp, en)) to go until \"\(next.name(true))\""))
                         .font(.app(size: 12)).foregroundStyle(Theme.muted)
                     Text(game.todaySeeds >= GameStore.dayLimit
                          ? t("Heute alle \(GameStore.dayLimit) Senfkörner geschafft – morgen geht es weiter.", "All \(GameStore.dayLimit) seeds for today collected – come back tomorrow.")

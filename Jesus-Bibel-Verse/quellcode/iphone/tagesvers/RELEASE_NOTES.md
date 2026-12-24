@@ -1,47 +1,50 @@
-# ✨ Version 3.4 – Echte Töne, größtes Propheten-Quiz, lebendige Widgets
+# ✨ Version 3.5 – Echte Videos zu den Tönen, Nachtmodus und mehr Senfkörner
 
-- ⛈ **26 neue Klänge aus echten Aufnahmen:** Neu sind Gewitter, fernes Gewitter, Sturm, Sturmnacht im Haus, Regen im Zelt und ein Wasserfall. Alle anderen Töne wurden komplett überarbeitet
-- 🎧 **Großer Player:** unten auf den laufenden Ton tippen, dann füllt er den ganzen Bildschirm, mit Lautstärke, Timer, Mischen und Wecker
-- ⏸ **Pause:** Der kleine Player bleibt offen, bis du ihn mit ✕ schließt
-- 🎛 **Leiste:** „Töne“ steht jetzt immer unten. Die Bibel-KI findest du ganz oben unter *Mehr* als eigene Seite
-- 📜 **Propheten-Quiz:** mit 462 Fragen jetzt das größte Quiz der App, 129 davon ganz neu. Das große Quiz heißt nun **Bibel-Quiz**
-- 🎓 **Abschlusstest:** öffnet sich am Ende von Stufe 39. Wer 12 von 15 Fragen schafft, wird Prophet (Stufe 40), jetzt auf jeder Plattform
-- 🕯 **Neues Widget „Licht der Welt“:** das Klickspiel zum Antippen, auf iPhone, Android, Windows und Mac
-- 🔄 **Widgets aktuell:** Rang, Aufgaben und Kerzen kommen sofort aus der App. Auf dem iPhone musst du den Rang nicht mehr von Hand einstellen
-- 📌 **PC und Mac:** Stecknadel „Anheften“ direkt neben „Groß“, so bleibt das kleine Fenster vorne. Auch Spiele, Quiz und Töne laufen jetzt im kleinen Fenster
-- 🙏 **Beten:** Nach zehn Gebeten am Tag sagt dir die App, dass es morgen weitergeht
-- 📱 **iPhone:** „Vorlesen“ und andere Knöpfe liegen nicht mehr hinter der Leiste, Stimmen wählst du in einem kleinen Menü
+- 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, auch ohne Internet
+- 🐢 **Drei neue Töne:** Aquarium, Unter Wasser und Regen in der Stadt, zusammen jetzt 29
+- 🌙 **Nachtmodus:** Handy quer neben das Bett legen, dunkle Uhr, einmal antippen macht kurz hell
+- 🌱 **Senfkörner insgesamt** stehen jetzt neben deinem Rang, und der Balken bewegt sich wieder richtig
+- 📖 **Lesen lohnt sich:** Wer länger in der Bibel liest und weiterblättert, sammelt nebenbei Senfkörner
+- 🎄 **Feste auf der Startseite:** bewegte Bilder zu Advent, Weihnachten, Neujahr, Karfreitag, Ostern und Pfingsten
+- 💡 **So funktioniert alles** und 🗂 **Inhalte:** zwei neue Seiten unter *Mehr*, alles kurz erklärt und auf einen Blick
+- ✅ **Erledigte Aufgaben** kannst du bis zum nächsten Tag so oft ansehen, wie du willst
+- 📱 **iPhone:** Lichtring um die Dynamic Island, Suche direkt oben in der Bibel, Kirchenjahr im Kalender, größere Wortsuche, kein Rand mehr bei den Grundgebeten, Verbindung der Widgets zum Nachsehen
+- 📋 **Fortschritt mitnehmen** (Android, Windows, Mac): kopieren und auf einem anderen Gerät oder nach dem Neuinstallieren einfügen
+
+> [!IMPORTANT]
+> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Beim Löschen geht der bisherige Fortschritt verloren. Ab 3.5 kannst du ihn vorher unter *Mehr → So funktioniert alles* kopieren und danach wieder einfügen.
 
 <details>
 <summary>🇬🇧 <b>English</b></summary>
 
 <br>
 
-- ⛈ **26 new sounds from real recordings:** new are thunderstorm, distant thunder, storm, stormy night indoors, rain in the tent and a waterfall. All other sounds were completely reworked
-- 🎧 **Big player:** tap the running sound at the bottom and it fills the whole screen, with volume, timer, mixing and alarm
-- ⏸ **Pause:** the small player stays open until you close it with ✕
-- 🎛 **Bar:** “Sounds” is now always at the bottom. The Bible AI is at the very top of *More* as its own page
-- 📜 **Prophet quiz:** with 462 questions now the biggest quiz in the app, 129 of them brand new. The big quiz is now called **Bible quiz**
-- 🎓 **Final test:** opens at the end of rank 39. Get 12 of 15 right and you become Prophet (rank 40), now on every platform
-- 🕯 **New widget “Light of the world”:** the clicker game to tap, on iPhone, Android, Windows and Mac
-- 🔄 **Up-to-date widgets:** rank, tasks and candles come straight from the app. On iPhone you no longer set your rank by hand
-- 📌 **PC and Mac:** a “Pin” button right next to “Full” keeps the small window in front. Games, quizzes and sounds now run in the small window too
-- 🙏 **Prayer:** after ten prayers a day the app tells you that it continues tomorrow
-- 📱 **iPhone:** “Read aloud” and other buttons no longer hide behind the bar, voices are chosen in a small menu
+- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, offline too
+- 🐢 **Three new sounds:** Aquarium, Under water and Rain in the city, 29 in total
+- 🌙 **Night mode:** put the phone sideways next to your bed, dim clock, one tap brightens it for a moment
+- 🌱 **Total mustard seeds** are now shown next to your rank, and the bar moves correctly again
+- 📖 **Reading pays off:** if you read the Bible for longer and turn pages, you collect seeds along the way
+- 🎄 **Feasts on the home page:** moving pictures for Advent, Christmas, New Year, Good Friday, Easter and Pentecost
+- 💡 **How everything works** and 🗂 **Contents:** two new pages under *More*, everything explained and in one place
+- ✅ **Finished tasks** can be viewed as often as you like until the next day
+- 📱 **iPhone:** light ring around the Dynamic Island, search right at the top of the Bible, church year in the calendar, bigger word search, no more edge at the core prayers, widget connection status
+- 📋 **Take your progress with you** (Android, Windows, Mac): copy it and paste it on another device or after reinstalling
+
+> **Android:** uninstall the old app before you install the new APK, otherwise Android says “App not installed”. Uninstalling removes your progress. From 3.5 on you can copy it first under *More → How everything works* and paste it back afterwards.
 
 </details>
 
-<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v34-de-handy.jpg" width="100%" alt="Töne, großer Player, Bibel-KI und Beten am Handy">
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v35-de-handy.jpg" width="100%" alt="Startseite zu Weihnachten, Unter Wasser im ganzen Bildschirm, Nachtmodus und Rang am Handy">
 
 ## 📥 Welche Datei brauche ich?
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v3.4.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v3.4.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v3.5.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v3.5.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 
-> Steht bei iPhone oder Mac noch **3.2** im Namen, wird 3.4 dafür gerade noch gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
+> Steht bei iPhone oder Mac noch **3.2** im Namen, wird 3.5 dafür gerade noch gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
 
 <sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>

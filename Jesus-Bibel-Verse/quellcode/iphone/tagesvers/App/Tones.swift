@@ -14,6 +14,7 @@ struct Tone: Decodable, Identifiable, Equatable {
     let id: String, cat: String, de: String, en: String, sde: String, sen: String
     let col: [String], scene: [String]
     let len: Double
+    let v: String?
     func name(_ e: Bool) -> String { e ? en : de }
     func sub(_ e: Bool) -> String { e ? sen : sde }
 }

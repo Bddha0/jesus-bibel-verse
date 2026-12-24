@@ -52,6 +52,7 @@ struct SettingsView: View {
                     .padding(.top, 12)
 
                 BibleAICard()
+                NavigationLink { ContentsView() } label: { MenuRow(icon: "🗂", title: t("Inhalte", "Contents"), sub: t("Quizze, Spiele, Töne, Sprüche, Wallpaper – alles auf einen Blick", "Quizzes, games, sounds, quotes, wallpapers – all in one place")) }.buttonStyle(.plain)
                 moreLink("waveform", t("Bibel-KI & Stimme", "Bible AI & voice"), t("KI-Icon, Stimmen, Vorlesen", "AI icon, voices, read aloud"), Theme.gold, .voice)
 
                 section(t("Bibel", "Bible"))
@@ -79,6 +80,7 @@ struct SettingsView: View {
                 VStack(spacing: 8) {
                     moreLink("textformat", t("Darstellung", "Appearance"), t("\(AccentTheme.allCases.count) Farben, \(AppFont.allCases.count) Schriften, Größe, Glas", "\(AccentTheme.allCases.count) colors, \(AppFont.allCases.count) fonts, size, glass"), Theme.gold, .appearance)
                     moreLink("gift", t("Belohnungen", "Rewards"), t("App-Icons, Abzeichen, Kerzen, Freischalt-Code", "App icons, badges, candles, unlock code"), Theme.lav, .rewards)
+                    NavigationLink { GuideView() } label: { MenuRow(icon: "💡", title: t("So funktioniert alles", "How everything works"), sub: t("Senfkörner, Ränge, Lesezeit, Nachtmodus", "Seeds, ranks, reading time, night mode")) }.buttonStyle(.plain)
                     moreLink("square.grid.2x2", "Widgets", t("Vers, Kalender, Aufgaben, Rang, Sprüche, Bild", "Verse, calendar, tasks, rank, quotes, picture"), Theme.sage, .widgets)
                     moreLink("paintpalette", t("Wallpaper-Studio", "Wallpaper studio"), t("Eigene Bilder mit Versen, Schriften, Emojis", "Your own pictures with verses, fonts, emojis"), Theme.gold, .studio)
                     moreLink("photo.on.rectangle", "Wallpaper", t("Über 70 Motive", "More than 70 designs"), Theme.rose, .wallpaper)
@@ -116,8 +118,8 @@ struct SettingsView: View {
 
                 section("App")
                 segmented(t("Sprache", "Language"), AppLang.options, $lang)
-                Text(t("Töne: echte Aufnahmen von alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) und Lisa Redfern (soundbible.com, gemeinfrei). Bearbeitet und gemischt; Autobahn in der Ferne und Tiefes Rauschen sind selbst gemacht.",
-                       "Sounds: real recordings by alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) and Lisa Redfern (soundbible.com, public domain). Edited and mixed; Distant motorway and Deep noise are our own."))
+                Text(t("Töne: echte Aufnahmen von alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, Tim_Verberne, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) und Lisa Redfern (soundbible.com, gemeinfrei). Bearbeitet und gemischt; Autobahn in der Ferne und Tiefes Rauschen sind selbst gemacht. Videos (Wikimedia Commons, gekürzt): free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Extemporalist, slavikfi (CC0), Sora/OpenAI (Public Domain, KI-Video). Übrige Szenen: eigene Animationen.",
+                       "Sounds: real recordings by alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, Tim_Verberne, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) and Lisa Redfern (soundbible.com, public domain). Edited and mixed; Distant motorway and Deep noise are our own. Videos (Wikimedia Commons, shortened): free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Extemporalist, slavikfi (CC0), Sora/OpenAI (public domain, AI video). Other scenes: our own animations."))
                     .font(.app(size: 11)).foregroundStyle(Theme.muted)
                     .padding(.horizontal, 4)
                 Text(t("Bibeltexte offline: Luther 1912, Elberfelder 1905, Schlachter 1951, King James, World English Bible, American Standard 1901, Darby 1889 (gemeinfrei). Luther 2017 und Schlachter 2000 werden online über bibleserver.com angezeigt. Alle Daten bleiben auf deinem iPhone.",

@@ -100,6 +100,13 @@ struct CalendarView: View {
                 }
                 .padding(.top, 12)
 
+                HStack(spacing: 10) {
+                    Text(season.name(en)).font(.app(size: 13, weight: .bold)).foregroundStyle(Color(hexString: "#1A1A1A"))
+                        .padding(.horizontal, 12).padding(.vertical, 6).background(season.color.color, in: Capsule())
+                    Text(season.info(en)).font(.app(size: 13.5)).foregroundStyle(Theme.muted).lineLimit(2)
+                    Spacer(minLength: 0)
+                }
+
                 VStack(spacing: 12) {
                     HStack {
                         Button { withAnimation { monthOffset -= 1 } } label: { Image(systemName: "chevron.left") }

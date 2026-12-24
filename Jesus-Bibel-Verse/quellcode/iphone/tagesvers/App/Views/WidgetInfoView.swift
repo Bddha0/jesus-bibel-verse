@@ -64,6 +64,8 @@ struct WidgetInfoView: View {
                     }
                 }
 
+                WidgetLink()
+
                 VStack(alignment: .leading, spacing: 10) {
                     Eyebrow(text: t("13 Widgets", "13 widgets"), color: Theme.muted)
                     ForEach(Self.list, id: \.1) { w in
@@ -166,5 +168,27 @@ struct WidgetInfoView: View {
             Text(text).font(.app(size: 14)).foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+}
+
+/// Zeigt, ob die Widgets den Stand der App bekommen
+private struct WidgetLink: View {
+    @AppStorage("lang") private var lang = "de"
+    @State private var seen: Date? = nil
+    var body: some View {
+        let t = Loc(lang)
+        VStack(alignment: .leading, spacing: 8) {
+            Label(seen == nil ? t("Noch keine Verbindung zu den Widgets", "No connection to the widgets yet") : t("Verbunden mit den Widgets", "Connected to the widgets"), systemImage: seen == nil ? "exclamationmark.triangle" : "checkmark.circle.fill")
+                .font(.app(size: 15, weight: .semibold)).foregroundStyle(seen == nil ? Theme.gold : Theme.sage)
+            Text(seen.map { t("Zuletzt abgeholt: ", "Last update: ") + $0.formatted(date: .abbreviated, time: .shortened) } ?? t("Lege „Mein Rang“ auf den Home-Bildschirm und tippe dann hier auf „Aktualisieren“. Bleibt es so, stelle im Widget „Automatisch aus der App“ aus und wähle deinen Rang von Hand.", "Put “My rank” on the home screen and then tap “Refresh”. If nothing changes, turn off “Automatically from the app” in the widget and choose your rank by hand."))
+                .font(.app(size: 12.5)).foregroundStyle(Theme.muted)
+            HStack {
+                Button(t("Aktualisieren", "Refresh")) { WidgetSync.push(all: true); DispatchQueue.main.asyncAfter(deadline: .now() + 2) { seen = Bridge.lastSeen } }.font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.gold)
+                Spacer()
+                Text(Bridge.ways).font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted.opacity(0.7))
+            }
+        }
+        .padding(16).card(radius: 18)
+        .onAppear { seen = Bridge.lastSeen }
     }
 }

@@ -183,6 +183,10 @@ struct PrayerView: View {
                 }
                 .scrollTargetLayout()
             }
+            // bis zum Bildschirmrand, damit beim Wischen links und rechts keine Kante zu sehen ist
+            .contentMargins(.horizontal, 20, for: .scrollContent)
+            .padding(.horizontal, -20)
+            .scrollClipDisabled()
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.viewAligned)
             .scrollPosition(id: Binding(get: { coreIndex }, set: { if let v = $0 { coreIndex = v } }), anchor: .leading)

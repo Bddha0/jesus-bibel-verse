@@ -218,7 +218,8 @@ final class WidgetArt {
         p.setStyle(Paint.Style.FILL); p.setColor(alpha(text, 0.2f)); c.drawRoundRect(new RectF(pad, by, w - pad, by + barH), barH / 2, barH / 2, p);
         p.setColor(accent); c.drawRoundRect(new RectF(pad, by, pad + Math.max(barH, max * r.optInt("p") / 100f), by + barH), barH / 2, barH / 2, p);
         if (foot) {
-            font(fs, text, false, true); String xp = "🌱 " + r.optInt("xp"), st = "🔥 " + streak(r, now);
+            font(fs, text, false, true); String xp = "🌱 " + String.format(en ? Locale.US : Locale.GERMANY, "%,d", r.optInt("xp")), lang = xp + (en ? " seeds in total" : " Senfkörner insgesamt"), st = "🔥 " + streak(r, now);
+            if (p.measureText(lang) + p.measureText(st) + 16 < max) xp = lang;
             c.drawText(xp, pad, h - pad - fs * 0.12f, p); if (p.measureText(xp) + p.measureText(st) + 8 < max) c.drawText(st, w - pad - p.measureText(st), h - pad - fs * 0.12f, p);
         }
         y = title(no, pad, max) + ts * 0.45f;

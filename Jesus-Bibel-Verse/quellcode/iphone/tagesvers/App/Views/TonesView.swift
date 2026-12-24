@@ -58,7 +58,7 @@ struct TonesView: View {
         TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !p.playing || reduce)) { ctx in
             let time = ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
             ZStack(alignment: .bottom) {
-                ToneScene(tone: now, time: time)
+                ToneStage(tone: now, playing: p.playing && !reduce && !p.big, time: time)
                 if p.playing { ToneBars(level: p.level, time: time).frame(height: 70).opacity(0.34) }
             }
         }
@@ -141,7 +141,7 @@ struct TonesView: View {
         let on = p.playing && p.current == s.id
         return Button { if on { p.stop() } else { p.play(s.id) } } label: {
             VStack(alignment: .leading, spacing: 3) {
-                ToneScene(tone: s).aspectRatio(1, contentMode: .fit)
+                ToneThumb(tone: s).aspectRatio(1, contentMode: .fit)
                     .overlay(alignment: .bottomTrailing) {
                         Image(systemName: on ? "pause.fill" : "play.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(on ? Theme.onGold : Color.white)
                             .frame(width: 40, height: 40).background(on ? Theme.gold : Color.black.opacity(0.45), in: Circle()).padding(10)
@@ -192,6 +192,7 @@ struct TonePlayerFull: View {
     @ObservedObject private var p = TonePlayer.shared
     @State private var showAlarm = false
     @State private var showMix = false
+    @State private var night = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduce
 
@@ -203,7 +204,7 @@ struct TonePlayerFull: View {
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !p.playing || reduce)) { ctx in
                     let time = ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
                     ZStack(alignment: .bottom) {
-                        ToneScene(tone: now, time: time)
+                        ToneStage(tone: now, playing: p.playing && !reduce && !night, time: time)
                         if p.playing { ToneBars(level: p.level, time: time).frame(height: 130).opacity(0.2) }
                     }
                 }
@@ -213,6 +214,7 @@ struct TonePlayerFull: View {
                     HStack {
                         round("chevron.down", t("Verkleinern", "Minimize")) { dismiss() }
                         Spacer()
+                        round("moon.zzz.fill", t("Nachtmodus", "Night mode")) { night = true }
                         let on = p.favorites.contains(now.id)
                         round(on ? "heart.fill" : "heart", t("Favorit", "Favorite")) { if on { p.favorites.removeAll { $0 == now.id } } else { p.favorites.append(now.id) } }
                     }
@@ -252,6 +254,9 @@ struct TonePlayerFull: View {
         }
         .contentShape(Rectangle())
         .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in if v.translation.height > 120 && abs(v.translation.width) < 80 { dismiss() } })
+        .overlay { if night { NightClock { night = false } } }
+        .onAppear { Turn.set(.allButUpsideDown); if UserDefaults.standard.bool(forKey: "probe.night") { night = true } }
+        .onDisappear { Turn.set(.portrait, force: true) }
         .sheet(isPresented: $showAlarm) { AlarmSheet().presentationDetents([.large]) }
         .sheet(isPresented: $showMix) { MixSheet().presentationDetents([.medium, .large]) }
         .onAppear { p.meter(true) }
@@ -269,7 +274,7 @@ private struct GlassChip: ViewModifier {
 }
 
 /// Auswahl für den Schlaf-Timer
-private struct SleepMenu: View {
+struct SleepMenu: View {
     @AppStorage("lang") private var lang = "de"
     @ObservedObject private var p = TonePlayer.shared
     var body: some View {
@@ -291,7 +296,7 @@ struct MiniTonePlayer: View {
             HStack(spacing: 11) {
                 Button(action: open) {
                     HStack(spacing: 11) {
-                        ToneScene(tone: s).frame(width: 42, height: 42).clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                        ToneThumb(tone: s).frame(width: 42, height: 42).clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
                         VStack(alignment: .leading, spacing: 1) {
                             Text(s.name(lang != "de")).font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
                             if !p.playing { Text(lang == "de" ? "Pausiert" : "Paused").font(.app(size: 11.5)).foregroundStyle(Theme.muted) }

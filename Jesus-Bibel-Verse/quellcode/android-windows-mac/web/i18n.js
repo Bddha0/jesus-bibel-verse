@@ -151,8 +151,8 @@
     '10 Quizze geschafft': '10 quizzes done', '10 Fragen an die Bibel-KI': '10 questions to the Bible AI', '10 Spiele gewonnen': '10 games won' });
   const RX = [
     [/^(.+) · aktiv$/, (m, a) => (EN[a] || a) + ' · active'], [/^(.+) · ab Rang (\d+)$/, (m, a, n) => (EN[a] || a) + ' · from rank ' + n],
-    [/^Rang (\d+) von (\d+)$/, 'Rank $1 of $2'], [/^RANG (\d+) VON (\d+)$/, 'RANK $1 OF $2'], [/^Rang (\d+)$/, 'Rank $1'], [/^noch (\d+) bis (.+)$/, '$1 more to $2'],
-    [/^(\d+) Senfkörner$/, '$1 mustard seeds'], [/^(\d+) Senfkörner · Rang (\d+)$/, '$1 mustard seeds · rank $2'], [/^(\d+)\/3 Aufgaben heute erledigt$/, '$1/3 tasks done today'],
+    [/^Rang (\d+) von (\d+)$/, 'Rank $1 of $2'], [/^RANG (\d+) VON (\d+)$/, 'RANK $1 OF $2'], [/^Rang (\d+)$/, 'Rank $1'], [/^noch ([\d.,]+) bis (.+)$/, '$1 more to $2'],
+    [/^(?:🌱 )?([\d.,]+) Senfkörner$/, '$1 mustard seeds'], [/^([\d.,]+) Senfkörner · Rang (\d+)$/, '$1 mustard seeds · rank $2'], [/^(\d+)\/3 Aufgaben heute erledigt$/, '$1/3 tasks done today'],
     [/^ab ([\d.,]+) Senfkörnern$/, 'from $1 mustard seeds'], [/^Du bist Rang (\d+) · (.+)$/, 'You are rank $1 · $2'], [/^(.+) · ab ([\d.,]+) Senfkörnern$/, '$1 · from $2 mustard seeds'],
     [/^in (\d+) Tagen$/, 'in $1 days'], [/^morgen$/, 'tomorrow'], [/^heute$/, 'today'], [/^(\d+)\. Advent$/, (m, n) => ['', '1st', '2nd', '3rd', '4th'][+n] + ' Sunday of Advent'],
     [/^Heute vor (\d+) Jahren \((\d+)\)\.$/, '$1 years ago today ($2).'], [/^Frage (\d+) von (\d+)$/, 'Question $1 of $2'], [/^(\d+) von (\d+) richtig$/, '$1 of $2 correct'],
@@ -163,7 +163,7 @@
     [/^(.+) · (\d+) Gebete$/, (m, a, n) => (EN[a] || a) + ' · ' + n + ' prayers'], [/^Lies: (.+)$/, 'Read: $1'], [/^Nachlesen: (.+)$/, 'Read: $1'], [/^📖 Nachlesen: (.+)$/, '📖 Read: $1'],
     [/^(\d+) Gemälde konnten nicht geladen werden – mit Internet erneut öffnen\.$/, '$1 paintings could not be loaded – open again with internet.'], [/^Gespeichert in „(.+)“.*$/, 'Saved in “$1”'],
     [/^(.+) erreicht$/, (m, a) => (EN[a] || a) + ' reached'], [/^(\d+) Kerzen angezündet$/, '$1 candles lit'], [/^([+−-]?\d+) Senfkörner \((\d+) richtig, (\d+) falsch\)$/, '$1 mustard seeds ($2 right, $3 wrong)'],
-    [/^(.+) · (\d+) Senfkörner$/, (m, a, n) => (EN[a] || a) + ' · ' + n + ' mustard seeds'], [/^(.+) · (\d+)$/, (m, a, n) => EN[a] ? EN[a] + ' · ' + n : m],
+    [/^(.+) · ([\d.,]+) Senfkörner$/, (m, a, n) => (EN[a] || a) + ' · ' + n + ' mustard seeds'], [/^(.+) · (\d+)$/, (m, a, n) => EN[a] ? EN[a] + ' · ' + n : m],
     [/^(\d+)\. (.+)$/, (m, n, a) => EN[a] ? n + '. ' + EN[a] : m],
     [/^— (.+?) (\d+),(\d+(?:-\d+)?) \(Luther 1912\)$/, (m, b, c, v) => { const k = BOOKS_DE.indexOf(b); return '— ' + (k >= 0 ? BOOKS_EN[k] : b) + ' ' + c + ':' + v + ' (KJV)'; }],
     [/^(.+?) (\d+),(\d+(?:-\d+)?) \(Luther 1912\)$/, (m, b, c, v) => { const k = BOOKS_DE.indexOf(b); return (k >= 0 ? BOOKS_EN[k] : b) + ' ' + c + ':' + v + ' (KJV)'; }],

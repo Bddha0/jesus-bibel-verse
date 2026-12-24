@@ -249,6 +249,14 @@ final class GameStore: ObservableObject {
         owned = Set(d.stringArray(forKey: p + "owned") ?? [])
         awarded = Set(d.stringArray(forKey: p + "awarded") ?? [])
         finalPassed = d.bool(forKey: p + "final")
+        lift()
+    }
+
+    /// v3.5: Senfkörner gehören zum Rang. Seit den 40 Rängen (v2.8) konnte der Rang höher sein als die gezählten
+    /// Senfkörner – dann bewegte sich der Balken nie. Deshalb zählt mindestens der Startwert des erreichten Rangs.
+    private func lift() {
+        let least = rank.xp
+        if xp < least { xp = least; d.set(xp, forKey: p + "xp") }
     }
 
     /// Stufe 40 gibt es erst nach bestandenem Abschlusstest.
@@ -325,10 +333,10 @@ final class GameStore: ObservableObject {
             d.set(Array(awarded), forKey: p + "awarded")
         }
         if let counter { bump(counter) }
-        let before = level
+        let before = level, least = rank.xp
         let amount = wanted > 0 ? min(wanted, max(0, Self.dayLimit - todaySeeds)) : wanted
         if amount > 0 { d.set(todaySeeds + amount, forKey: p + "day.\(DayKey.of(Date()))") }
-        xp = max(0, xp + amount)
+        xp = max(least, xp + amount)
         seeds = max(0, seeds + amount)
         d.set(xp, forKey: p + "xp")
         d.set(seeds, forKey: p + "seeds")

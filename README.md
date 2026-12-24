@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.3 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 3.5 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%203.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%203.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%203.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%203.2-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
@@ -32,18 +32,66 @@
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 3.3 ist da!
-> **Flüssiger am Handy, klarer im Kalender.** iPhone und Mac bekommen 3.3 in Kürze, bis dahin gibt es dort 3.2.
+> ### 🎉 OUT NOW – Version 3.5 ist da!
+> **Echte Videos zu den Tönen, Nachtmodus fürs Bett und Senfkörner fürs Bibellesen.** iPhone und Mac bekommen 3.5 in Kürze, bis dahin gibt es dort 3.2.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.3 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.3/Jesus-Bibel-Verse-v3.3.apk) | [⬇️ 3.3 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.3/Jesus-Bibel-Verse-Windows-Setup-v3.3.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
+> | [⬇️ 3.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-v3.5.apk) | [⬇️ 3.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-Windows-Setup-v3.5.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
 >
-> **Du hast noch eine ältere Version?** Android, Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
+> **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
 ---
 
-## ⚡ Neu in 3.3
+## ⚡ Neu in 3.5
+
+### 🎬 Videos zu den Tönen und Nachtmodus
+
+<img src="Jesus-Bibel-Verse/bilder/v35-de-handy.jpg" width="100%" alt="Startseite zu Weihnachten, Unter Wasser im ganzen Bildschirm, Nachtmodus und Rang am Handy">
+
+- 🎬 **Videos zu den Tönen:** Kaminfeuer, Lagerfeuer am See, Regen in der Stadt, Wellen, Waldbach, Korallenriff und mehr laufen im ganzen Bildschirm als endlose Schleife, auch ohne Internet
+- 🐢 **Drei neue Töne:** Aquarium, Unter Wasser und Regen in der Stadt, zusammen jetzt 29
+- 🌙 **Nachtmodus:** Handy quer neben das Bett legen, dunkle Uhr, einmal antippen macht kurz hell
+- 🌱 **Senfkörner insgesamt** stehen jetzt neben deinem Rang, und der Balken bewegt sich wieder richtig
+- 📖 **Lesen lohnt sich:** Wer länger in der Bibel liest und weiterblättert, sammelt nebenbei Senfkörner
+- 🎄 **Feste auf der Startseite:** bewegte Bilder zu Advent, Weihnachten, Neujahr, Karfreitag, Ostern und Pfingsten
+- 💡 **So funktioniert alles** und 🗂 **Inhalte:** zwei neue Seiten unter *Mehr*, alles kurz erklärt und auf einen Blick
+- ✅ **Erledigte Aufgaben** kannst du bis zum nächsten Tag so oft ansehen, wie du willst
+- 📱 **iPhone:** Lichtring um die Dynamic Island, Suche direkt oben in der Bibel, Kirchenjahr im Kalender, größere Wortsuche, kein Rand mehr bei den Grundgebeten, Verbindung der Widgets zum Nachsehen
+- 📋 **Fortschritt mitnehmen** (Android, Windows, Mac): kopieren und auf einem anderen Gerät oder nach dem Neuinstallieren einfügen
+
+> [!IMPORTANT]
+> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Beim Löschen geht der bisherige Fortschritt verloren. Ab 3.5 kannst du ihn vorher unter *Mehr → So funktioniert alles* kopieren und danach wieder einfügen.
+
+---
+
+## 🎧 Neu in 3.4
+
+### ⛈ 26 echte Klänge mit großem Player
+
+Alle Töne sind neu und beruhen auf **echten Aufnahmen**: Regen auf Dach, Zelt und Dachfenster, der Holzofen im Wohnwagen, Wellen, Wasserfall. Neu dabei sind **Gewitter und Sturm**. Endlos, ohne Internet und ohne Werbung.
+
+<img src="Jesus-Bibel-Verse/bilder/v34-de-toene.jpg" width="100%" alt="Töne am PC: Gewitter">
+
+<img src="Jesus-Bibel-Verse/bilder/v34-de-handy.jpg" width="100%" alt="Am Handy: Töne, großer Player, Bibel-KI unter Mehr und der Hinweis nach zehn Gebeten">
+
+| Bereich | Was ist neu |
+|---|---|
+| ⛈ **Gewitter und Sturm** | Gewitter, fernes Gewitter, Sturm und eine Sturmnacht im Haus |
+| 🎧 **Großer Player** | Unten auf den laufenden Ton tippen: Bild, Lautstärke, Timer, Mischen und Wecker über den ganzen Bildschirm |
+| ⏸ **Pause** | Der kleine Player bleibt offen, bis du ihn mit ✕ schließt |
+| 🎛 **Leiste** | „Töne“ steht jetzt immer unten, die Bibel-KI findest du ganz oben unter *Mehr* als eigene Seite |
+| 📜 **Propheten-Quiz** | Mit 462 Fragen das größte Quiz der App, 129 davon neu. Das große Quiz heißt jetzt **Bibel-Quiz** (398 Fragen) |
+| 🎓 **Abschlusstest** | Am Ende von Stufe 39: 12 von 15 Fragen schaffen und Prophet werden, auf jeder Plattform |
+| 🕯 **Licht der Welt** | Das Klickspiel als Widget für iPhone, Android, Windows und Mac |
+| 🔄 **Widgets** | Rang, Aufgaben und Kerzen kommen sofort aus der App, auch auf dem iPhone |
+| 📌 **PC und Mac** | „Anheften“ direkt neben „Groß“ hält das kleine Fenster vorne. Spiele, Quiz und Töne laufen dort jetzt auch |
+| 🙏 **Beten** | Nach zehn Gebeten sagt dir die App, dass es morgen weitergeht |
+| 📱 **iPhone** | „Vorlesen“ und andere Knöpfe liegen nicht mehr hinter der Leiste, Stimmen wählst du in einem kleinen Menü |
+
+---
+
+## 🌟 Neu in 3.3
 
 <img src="Jesus-Bibel-Verse/bilder/v33-de-handy.jpg" width="100%" alt="Kalender mit Kreuz für Todestage, Bibel-KI, Gebet zum Gedrückthalten und Stille Zeit am Handy">
 
@@ -60,6 +108,11 @@
 
 | Bereich | Was ist neu |
 |---|---|
+| 📖 **Bibel** | Luther 2017 und Schlachter 2000 sind auf jeder Plattform wählbar, sie öffnen sich online beim offiziellen Anbieter |
+| ✝ **Todestage** | Mehr als 120 neue: Einstein, Gutenberg, Beethoven, Goethe, Robert Koch, Bonifatius, Edith Stein und viele mehr |
+| 🎛 **Leiste** | „Töne“ ist neu dabei, Sprüche und Wallpaper stehen unter *Mehr* |
+| ↩️ **Zurück** | Führt aus einer Einstellung wieder in die Einstellungen, nicht auf die Startseite |
+| 🖥 **PC und Mac** | Das Fenster behält beim Wechsel zum Mini-Widget Größe und Bildschirm, auch mit mehreren Monitoren |
 | 📅 **Kalender** | Jeder besondere Tag hat eine feste Farbe: Fest, Gedenktag, Geburtstag oder Kirchengeschichte. Todestage tragen ein **Kreuz** statt eines Punktes, die Erklärung steht direkt darunter |
 | 🙏 **Beten** | Zum Abschließen „Amen 🙏“ **gedrückt halten**, so geht nichts aus Versehen |
 | 💬 **Bibel-KI** | Das Schreibfeld ist am Handy immer zu sehen, die Tastatur verdeckt keinen Knopf mehr |
@@ -91,6 +144,8 @@
 
 ## 📋 Inhalt
 
+- [Neu in 3.5](#-neu-in-35)
+- [Neu in 3.4](#-neu-in-34)
 - [Neu in 3.3](#-neu-in-33)
 - [Neu in 3.1 und 3.2](#-neu-in-31-und-32)
 - [Alles Neue seit 2.4](#-alles-neue-seit-24)
@@ -155,7 +210,7 @@ Das ist seit Version 2.4 dazugekommen:
 | 📖 **Bibel** | 3 neue englische Bibeln, Bibelstellen antippen und direkt weiterlesen |
 | 🙏 **Beten** | Gebete mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
 | 🌱 **Wachsen** | 40 Ränge vom Suchenden bis zum Propheten, neue Spiele und Belohnungen |
-| ❓ **Quiz** | Großes Quiz mit 731 Fragen, Propheten-Quiz mit 253 Fragen, jeden Tag ein neues Tagesquiz |
+| ❓ **Quiz** | Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, jeden Tag ein neues Tagesquiz |
 | 📅 **Kalender** | 55 Tage Kirchengeschichte, Kalenderwochen |
 | 🎨 **Wallpaper** | Studio für eigene Bilder mit Vers, 109 Gemälde – auch von Rembrandt, Raffael und Caravaggio |
 | 💬 **Sprüche** | 504 Sprüche mit Quelle, zum Kopieren und Teilen |
@@ -177,7 +232,7 @@ Das ist seit Version 2.4 dazugekommen:
 | 〰 | **Gespräch** | Freihändiges Gespräch mit der Bibel-KI, wie ein Anruf |
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
 | 📅 | **Kalender** | Kalenderwochen, Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
-| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz, großes Quiz mit 731 Fragen, 9 Spiele, Belohnungen |
+| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, 9 Spiele, Belohnungen |
 | 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
 | 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
@@ -195,7 +250,7 @@ Das ist seit Version 2.4 dazugekommen:
 | World English Bible | Englisch | ✅ |
 | American Standard 1901 | Englisch | ✅ |
 | Darby 1889 | Englisch | ✅ |
-| Schlachter 2000 · Luther 2017 | Deutsch | 🌐 online (iPhone) |
+| Schlachter 2000 · Luther 2017 | Deutsch | 🌐 online |
 
 ### 🎮 9 Spiele
 
@@ -217,12 +272,12 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v3.3.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v3.5.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v3.3.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v3.5.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -230,7 +285,7 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 1. Die `.dmg`-Datei herunterladen, öffnen und die App in **Programme** ziehen.
 2. Beim ersten Start: *Systemeinstellungen → Datenschutz & Sicherheit* → **Dennoch öffnen** (nur einmal).
 
-> 🔄 **Updates:** Android, Windows und Mac suchen von selbst nach neuen Versionen und installieren sie (*Mehr → Nach Updates suchen*). Die iPhone-App schickt ab Version 2.6 eine Mitteilung.
+> 🔄 **Updates:** Android, Windows und Mac suchen von selbst nach neuen Versionen. Windows und Mac installieren sie direkt, bei Android musst du die alte App vorher löschen (*Mehr → Nach Updates suchen*). Die iPhone-App schickt ab Version 2.6 eine Mitteilung.
 
 ---
 
@@ -240,6 +295,8 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 - **Bibel-KI** (Google Gemini) und **Stimme** (Microsoft Azure Speech) bekommen nur, was du fragst. Gespräche werden nicht gespeichert – der Verlauf verschwindet beim Schließen der App.
 - **Wetter:** Daten von [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Übertragen werden nur der gewählte Ort und wie bei jeder Internetseite deine IP-Adresse – nie dein Standort.
 - **Keine Schlüssel im Code.** API-Schlüssel liegen als geschützte GitHub-Secrets vor und werden nur beim Bauen eingefügt.
+- **Töne:** echte Aufnahmen von [alex36917](https://freesound.org/people/alex36917/sounds/524605/), [Garuda1982](https://freesound.org/people/Garuda1982/sounds/523397/), [Luftrum](https://freesound.org/people/Luftrum/sounds/48412/), [straget](https://freesound.org/people/straget/sounds/489073/), [juskiddink](https://freesound.org/people/juskiddink/), [matucha](https://freesound.org/people/matucha/), [Benboncan](https://freesound.org/people/Benboncan/), [caquet](https://freesound.org/people/caquet/), [csengeri](https://freesound.org/people/csengeri/), [dobroide](https://freesound.org/people/dobroide/), [Leandros.Ntounis](https://freesound.org/people/Leandros.Ntounis/), [Bosk1](https://freesound.org/people/Bosk1/) (CC BY, freesound.org), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (CC0, freesound.org) und Lisa Redfern (gemeinfrei, soundbible.com). Bearbeitet und gemischt.
+- **Videos zu den Tönen:** [Wikimedia Commons](https://commons.wikimedia.org) – free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Extemporalist, slavikfi (CC0), Sora/OpenAI (Public Domain, KI-Video). Übrige Szenen: eigene Animationen.
 - **Gemeinfreie Inhalte:** Bibeltexte (Luther 1912, Elberfelder 1905, Schlachter 1951, KJV, World English Bible, American Standard 1901, Darby 1889), Gebete (Bibel, Martin Luther, Augustinus, Teresa von Ávila, Dietrich Bonhoeffer …) und Gemälde (Wikimedia Commons).
 - Die Bibel-KI kann Fehler machen – bitte die Bibelstellen nachlesen.
 
@@ -262,7 +319,11 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 
 ## 🗂 Versionen
 
-**3.3** – Flüssiges Scrollen am Handy · Kalender mit festen Farben und Kreuz für Todestage · Amen gedrückt halten · Bibel-KI und Stille Zeit am Handy aufgeräumt
+**3.5** – Videos zu den Tönen · 29 Töne · Nachtmodus · Senfkörner insgesamt und Balken repariert · Senfkörner fürs Lesen · Feste auf der Startseite · Inhalte und Anleitung · Lichtring um die Dynamic Island
+
+**3.4** – 26 neue Klänge aus echten Aufnahmen, mit Gewitter und Sturm · großer Player · kleiner Player bleibt bei Pause offen · Bibel-KI ganz oben unter *Mehr* · Propheten-Quiz mit 462 Fragen · Abschlusstest auf jeder Plattform · Klickspiel als Widget · Widgets immer aktuell · Hinweis nach zehn Gebeten · verdeckte Knöpfe am iPhone repariert
+
+**3.3** – 21 Töne mit Schlaf-Timer, Mischen und Wecker · über 120 neue Todestage · Luther 2017 und Schlachter 2000 online · Fenstergröße am PC repariert · flüssiges Scrollen am Handy · Kalender mit festen Farben und Kreuz für Todestage · Amen gedrückt halten · Bibel-KI und Stille Zeit am Handy aufgeräumt
 
 **3.2** – Kleine Korrekturen am Wetter-Widget und an einem Verstext
 

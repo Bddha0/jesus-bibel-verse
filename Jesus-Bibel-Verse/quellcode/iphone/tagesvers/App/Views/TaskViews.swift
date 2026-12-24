@@ -60,6 +60,8 @@ struct HoldToConfirm: View {
 /// Eine Aufgabe öffnen, machen und dann bestätigen.
 struct TaskSheet: View {
     let task: GrowTask
+    /// Heute schon erledigt: ansehen ja, noch einmal abhaken nein
+    var done = false
     let onDone: () -> Void
     @EnvironmentObject var bible: BibleStore
     @Environment(\.dismiss) private var dismiss
@@ -150,15 +152,16 @@ struct TaskSheet: View {
             .background(AppBackground())
             .sheet(item: $readPassage) { p in PassageSheet(passage: p) }
             .safeAreaInset(edge: .bottom) {
-                HoldToConfirm(enabled: ready, label: holdLabel) {
-                    finish()
+                Group {
+                    if done { Label(t("Geschafft! Bis morgen kannst du es dir so oft ansehen, wie du willst.", "Done! You can look at it as often as you like until tomorrow."), systemImage: "checkmark.seal.fill").font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.sage).multilineTextAlignment(.center).padding(.horizontal, 22).padding(.vertical, 8) }
+                    else { HoldToConfirm(enabled: ready, label: holdLabel) { finish() } }
                 }
                 .padding(.top, 10).padding(.bottom, 6)
                 .frame(maxWidth: .infinity)
                 .background(.ultraThinMaterial)
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { Button(t("Später", "Later")) { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) { Button(done ? t("Fertig", "Done") : t("Später", "Later")) { dismiss() } }
             }
             .navigationBarTitleDisplayMode(.inline)
         }

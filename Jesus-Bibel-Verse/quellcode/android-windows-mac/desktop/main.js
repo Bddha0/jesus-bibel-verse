@@ -140,6 +140,15 @@ app.whenReady().then(() => {
     const u = new URL(req.url);
     const file = path.normalize(path.join(root, decodeURIComponent(u.pathname)));
     if (!file.startsWith(root)) return new Response('nein', { status: 403 });
+    // Videos brauchen Teilabrufe (Range), sonst können sie nicht nahtlos von vorn beginnen
+    if (/\.mp4$/.test(file)) {
+      return fs.promises.readFile(file).then(b => {
+        const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || ''), h = { 'content-type': 'video/mp4', 'accept-ranges': 'bytes' };
+        if (!m) return new Response(b, { headers: { ...h, 'content-length': String(b.length) } });
+        const a = m[1] ? +m[1] : Math.max(0, b.length - +m[2]), z = m[1] && m[2] ? Math.min(+m[2], b.length - 1) : b.length - 1;
+        return new Response(b.subarray(a, z + 1), { status: 206, headers: { ...h, 'content-length': String(z - a + 1), 'content-range': `bytes ${a}-${z}/${b.length}` } });
+      }).catch(() => new Response('', { status: 404 }));
+    }
     return net.fetch(pathToFileURL(file).toString());
   });
   ipcMain.handle('state', () => ({ top: S.top, opacity: S.opacity, autostart: app.getLoginItemSettings(process.platform === 'win32' ? { args: S.autoArgs || [] } : {}).openAtLogin, widgetStart: S.widgetStart, mode: S.mode }));

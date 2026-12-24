@@ -1,5 +1,8 @@
 import Foundation
 import Security
+#if os(iOS)
+import UIKit
+#endif
 
 /// Was die Widgets von der App wissen müssen
 struct AppData: Codable {
@@ -39,31 +42,89 @@ enum Bridge {
         return nil
     }()
 
-    private static let keyGroups: [String] = (entitlements["keychain-access-groups"] as? [String] ?? []).map { $0.hasSuffix("*") ? String($0.dropLast()) + base + ".widgets" : $0 }
-    private static func query(_ group: String) -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "jesus.widgets", kSecAttrAccount as String: "stand", kSecAttrAccessGroup as String: group]
+    /// Mögliche gemeinsame Fächer im Schlüsselbund. Welches erlaubt ist, hängt vom Installationsprofil ab – es werden alle versucht.
+    private static let keyGroups: [String] = {
+        let own = (entitlements["keychain-access-groups"] as? [String] ?? [])
+        var out = own.filter { !$0.hasSuffix("*") }
+        var team = own.first { $0.hasSuffix("*") }.map { String($0.dropLast()) }
+        if team == nil, let id = entitlements["application-identifier"] as? String, let dot = id.firstIndex(of: ".") { team = String(id[...dot]) }
+        if let team {
+            var app = Bundle.main.bundleIdentifier ?? base
+            if app.hasSuffix(".widget") { app = String(app.dropLast(7)) }
+            out += [team + base + ".widgets", team + app, team + app + ".widget"]
+        }
+        var seen = Set<String>()
+        return out.filter { seen.insert($0).inserted }
+    }()
+    private static func query(_ group: String, _ account: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "jesus.widgets", kSecAttrAccount as String: account, kSecAttrAccessGroup as String: group]
     }
+    private static func keyRead(_ group: String, _ account: String) -> Data? {
+        var q = query(group, account); q[kSecReturnData as String] = true
+        var out: AnyObject?
+        return SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess ? out as? Data : nil
+    }
+    @discardableResult
+    private static func keyWrite(_ d: Data, _ group: String, _ account: String) -> Bool {
+        let q = query(group, account), set: [String: Any] = [kSecValueData as String: d, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        let s = SecItemUpdate(q as CFDictionary, set as CFDictionary)
+        if s == errSecItemNotFound { return SecItemAdd(q.merging(set) { a, _ in a } as CFDictionary, nil) == errSecSuccess }
+        return s == errSecSuccess
+    }
+
+    static let isWidget = Bundle.main.bundleURL.pathExtension == "appex"
+
+    #if os(iOS)
+    /// Dritter Weg: eine benannte Ablage, die nur Teile derselben App sehen. Das Widget merkt sich, was es dort gelesen hat.
+    private static func board(_ part: String) -> UIPasteboard? { UIPasteboard(name: UIPasteboard.Name(base + ".widgets." + part), create: true) }
+    #endif
+    private static func boardRead(_ part: String) -> Data? {
+        #if os(iOS)
+        return board(part)?.data(forPasteboardType: "public.json")
+        #else
+        return nil
+        #endif
+    }
+    private static func boardWrite(_ d: Data, _ part: String) {
+        #if os(iOS)
+        board(part)?.setData(d, forPasteboardType: "public.json")
+        #endif
+    }
+
+    /// Wann hat zuletzt ein Widget den Stand der App bekommen? (nil = noch nie)
+    static var lastSeen: Date? {
+        var all: [Data] = keyGroups.compactMap { keyRead($0, "gesehen") }
+        if let f = file, let d = try? Data(contentsOf: f.deletingLastPathComponent().appendingPathComponent("gesehen.json")) { all.append(d) }
+        if let d = boardRead("gesehen") { all.append(d) }
+        return all.compactMap { try? JSONDecoder().decode(Date.self, from: $0) }.max()
+    }
+    private static func confirm() {
+        guard isWidget, let d = try? JSONEncoder().encode(Date()) else { return }
+        if let f = file { try? d.write(to: f.deletingLastPathComponent().appendingPathComponent("gesehen.json"), options: .atomic) }
+        for g in keyGroups { keyWrite(d, g, "gesehen") }
+        boardWrite(d, "gesehen")
+    }
+    /// Kurzzeichen für die Fehlersuche: gemeinsame Ablage, Schlüsselbund
+    static var ways: String { "A\(file == nil ? "–" : "+") S\(keyGroups.filter { keyRead($0, "stand") != nil }.count)/\(keyGroups.count)" }
 
     /// Neuester Stand – nil, wenn das iPhone keinen gemeinsamen Speicher erlaubt
     static func load() -> AppData? {
-        var all: [AppData] = []
-        if let f = file, let d = try? Data(contentsOf: f), let v = try? JSONDecoder().decode(AppData.self, from: d) { all.append(v) }
-        for g in keyGroups {
-            var q = query(g); q[kSecReturnData as String] = true
-            var out: AnyObject?
-            if SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data, let v = try? JSONDecoder().decode(AppData.self, from: d) { all.append(v) }
-        }
-        return all.max { $0.at < $1.at }
+        var raw: [Data] = keyGroups.compactMap { keyRead($0, "stand") }
+        if let f = file, let d = try? Data(contentsOf: f) { raw.append(d) }
+        if let d = boardRead("stand") { raw.append(d) }
+        if isWidget, let d = UserDefaults.standard.data(forKey: "stand") { raw.append(d) }
+        let best = raw.compactMap { d in (try? JSONDecoder().decode(AppData.self, from: d)).map { ($0, d) } }.max { $0.0.at < $1.0.at }
+        if isWidget, let best { UserDefaults.standard.set(best.1, forKey: "stand"); confirm() }
+        return best?.0
     }
 
     static func save(_ data: AppData) {
         var v = data; v.at = Date()
         guard let d = try? JSONEncoder().encode(v) else { return }
         if let f = file { try? d.write(to: f, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
-        for g in keyGroups {
-            let q = query(g), set: [String: Any] = [kSecValueData as String: d, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
-            if SecItemUpdate(q as CFDictionary, set as CFDictionary) == errSecItemNotFound { _ = SecItemAdd(q.merging(set) { a, _ in a } as CFDictionary, nil) }
-        }
+        for g in keyGroups { keyWrite(d, g, "stand") }
+        boardWrite(d, "stand")
+        if isWidget { UserDefaults.standard.set(d, forKey: "stand") }
     }
 
     /// Kerzen im Klickspiel-Widget; ohne gemeinsamen Speicher zählt das Widget für sich

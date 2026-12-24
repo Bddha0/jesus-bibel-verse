@@ -4,6 +4,10 @@
 // ---------- Senfkörner, Serie, Zähler ----------
 const Game = window.Game = {
   d: store.get('game', { xp: 0, last: '', streak: 0, best: 0, counts: {}, once: {}, done: {} }),
+  // v3.5: Senfkörner gehören zum Rang. Seit den 40 Rängen konnte der Rang höher sein als die gezählten Senfkörner – der Balken bewegte sich dann nie.
+  least() { const r = RANKS()[this.level() - 1]; return r ? r.xp : 0; },
+  lift() { if (RANKS().length > 1 && this.d.xp < this.least()) { this.d.xp = this.least(); this.save(); } },
+  num(n = this.d.xp) { return n.toLocaleString(EN_MODE ? 'en' : 'de'); },
   today(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
   save() { store.set('game', this.d); },
   // v2.8: aus 20 Rängen wurden 40 – der erreichte Rang bleibt gleich, nur die Nummer ändert sich
@@ -32,16 +36,16 @@ const Game = window.Game = {
   prayersToday() { const t = '.' + this.today(); return Object.keys(this.d.once).filter(k => k.startsWith('pray.') && k.endsWith(t)).length; },
   prayersFull() { return this.prayersToday() >= this.PRAYER_LIMIT; },
   prayerNote() { return this.prayersFull() ? (EN_MODE ? `Today ${this.PRAYER_LIMIT} of ${this.PRAYER_LIMIT} prayers – seeds are back tomorrow` : `Heute ${this.PRAYER_LIMIT} von ${this.PRAYER_LIMIT} Gebeten – Senfkörner gibt es morgen wieder`) : (EN_MODE ? `Today ${this.prayersToday()} of ${this.PRAYER_LIMIT} prayers` : `Heute ${this.prayersToday()} von ${this.PRAYER_LIMIT} Gebeten`); },
-  award(want, onceKey, counter) {
+  award(want, onceKey, counter, quiet) {
     if (onceKey && this.d.once[onceKey]) return false;
     if (onceKey && onceKey.startsWith('pray.') && this.prayersFull()) { toast(this.prayerNote()); return false; }
     if (onceKey) this.d.once[onceKey] = 1;
-    const before = this.level(), had = this.todaySeeds(), n = want > 0 ? Math.min(want, Math.max(0, this.DAY_LIMIT - had)) : want;
+    const before = this.level(), least = this.least(), had = this.todaySeeds(), n = want > 0 ? Math.min(want, Math.max(0, this.DAY_LIMIT - had)) : want;
     if (n > 0) this.d.day = { d: this.today(), n: had + n };
-    this.d.xp = Math.max(0, this.d.xp + n); if (counter) this.d.counts[counter] = (this.d.counts[counter] || 0) + 1;
+    this.d.xp = Math.max(least, this.d.xp + n); if (counter) this.d.counts[counter] = (this.d.counts[counter] || 0) + 1;
     this.touch(); this.save();
     const after = this.level();
-    toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Well done! You already have all ${this.DAY_LIMIT} seeds for today – come back tomorrow.` : `Stark! Deine ${this.DAY_LIMIT} Senfkörner für heute hast du schon – morgen geht es weiter.`) : `${n > 0 ? '+' : ''}${n} Senfkörner`);
+    if (!quiet || after > before) toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Well done! You already have all ${this.DAY_LIMIT} seeds for today – come back tomorrow.` : `Stark! Deine ${this.DAY_LIMIT} Senfkörner für heute hast du schon – morgen geht es weiter.`) : `${n > 0 ? '+' : ''}${n} Senfkörner`);
     return true;
   },
   level() { let l = 1; for (const r of RANKS()) if (this.d.xp >= r.xp) l = r.l; if (l > (this.d.maxLvl || 1)) { this.d.maxLvl = l; } l = Math.max(l, this.d.maxLvl || 1); return l >= 40 && !this.d.final ? 39 : l; },
@@ -69,7 +73,7 @@ async function content() {
   if (!CONTENT) {
     const [d, dq] = await Promise.all([load('app_content'), load('daily_quiz').catch(() => null)]);
     const pool = dq ? dq.map(q => ({ id: 'd' + q.id, q: EN_MODE ? q.q_en : q.q, o: EN_MODE ? q.o_en : q.o, c: 0, w: EN_MODE ? q.r_en : q.r })) : d.quiz;
-    CONTENT = { ...d, quiz: pool.map(q => shuffleOptions(q, 'q')) };
+    CONTENT = { ...d, quiz: pool.map(q => shuffleOptions(q, 'q')) }; Game.lift();
   }
   return CONTENT;
 }
@@ -250,11 +254,11 @@ PAGES.wachsen = async () => {
     <div class="row" style="justify-content:space-between"><h1>Näher zu Jesus finden</h1>
       <button class="chip" id="flame" style="font-size:1em">🔥 ${Game.streakNow()}</button></div>
     <div class="card hero" id="rankCard" style="cursor:pointer">
-      <div class="eyebrow">Rang ${lvl} von ${RANKS().length}</div>
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><div class="eyebrow">Rang ${lvl} von ${RANKS().length}</div><div class="rank-sum"><b>🌱 ${Game.num()}</b><small>${EN_MODE ? 'seeds in total' : 'Senfkörner insgesamt'}</small></div></div>
       <div style="font-family:var(--serif);font-size:1.6em;margin:6px 0 2px">${esc(r.n)}</div>
       <div class="muted" style="font-size:.88em">${esc(r.d)}</div>
       <div class="bar"><i style="width:${Math.round(prog * 100)}%"></i></div>
-      <div class="row rank-line"><span class="gold">${Game.d.xp} Senfkörner</span><span class="muted">${EN_MODE ? 'today' : 'heute'} ${Game.todaySeeds()}/${Game.DAY_LIMIT}</span><span class="muted">${next && Game.d.xp < next.xp ? `noch ${next.xp - Game.d.xp} bis ${esc(next.n)}` : next ? '' : 'Höchster Rang erreicht'}</span></div>
+      <div class="row rank-line"><span class="gold">${EN_MODE ? 'Today' : 'Heute'} ${Game.todaySeeds()} / ${Game.DAY_LIMIT}</span><span class="muted">${next && Game.d.xp < next.xp ? `noch ${Game.num(next.xp - Game.d.xp)} bis ${esc(next.n)}` : next ? '' : 'Höchster Rang erreicht'}</span></div>
     </div>${finalCard()}
     <h2>Aufgaben für heute</h2>
     <div class="card">${tasks.map((t, i) => `<button class="list-item task ${done.includes(t.id) ? 'done' : ''}" data-t="${i}">
@@ -362,7 +366,7 @@ async function openTask(t) {
     body = `<p style="line-height:1.6">${esc(t.d || 'Werde ruhig. Atme tief. Sei einfach da – vor Gott.')}</p><div class="card still-box"><div class="still-ring"><div><div id="still" style="font-size:2.4em;font-weight:700" class="gold">${min}:00</div></div></div><button class="btn ghost full" id="stillGo">Stille starten</button></div>`;
   } else body = `<p style="line-height:1.7;font-size:1.05em">${esc(t.d || t.s)}</p>${t.s && findPassage(t.s) ? readButton(t.s) : ''}`;
   sheet(`<div class="eyebrow">Aufgabe für heute</div><h1 style="margin:6px 0 14px">${esc(t.t)}</h1>${body}
-    <div style="position:sticky;bottom:0;padding-top:14px">${done ? '<div class="btn ghost full">✓ Schon erledigt</div>' : holdButton('holdDone', 'Gedrückt halten: Erledigt', finish)}</div>`);
+    <div style="position:sticky;bottom:0;padding-top:14px">${done ? `<div class="btn ghost full" style="height:auto;white-space:normal">✓ ${L('Geschafft! Bis morgen kannst du es dir so oft ansehen, wie du willst.', 'Done! You can look at it as often as you like until tomorrow.')}</div>` : holdButton('holdDone', 'Gedrückt halten: Erledigt', finish)}</div>`);
   const sg = $('#stillGo'); if (sg) sg.onclick = () => { let s = (+a || 3) * 60; sg.closest('.still-box').classList.add('run'); sg.remove(); const iv = setInterval(() => { s--; const el = $('#still'); if (!el || s < 0) { if (el) el.closest('.still-box').classList.remove('run'); return clearInterval(iv); } el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000); };
 }
 
@@ -667,7 +671,7 @@ PAGES.belohnungen = async () => {
     ['❓', '10 Quizze geschafft', c('quiz') >= 10], ['✨', '10 Fragen an die Bibel-KI', c('ai') >= 10], ['🎮', '10 Spiele gewonnen', c('game') >= 10],
     ['✒️', 'Schreiber erreicht', lvl >= 19], ['👑', 'Prophet erreicht', lvl >= 40]];
   const cur = store.get('candle', 'gold');
-  $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ Wachsen</button><h1>Belohnungen</h1><p class="sub">${Game.d.xp} Senfkörner · Rang ${lvl}</p>
+  $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ Wachsen</button><h1>Belohnungen</h1><p class="sub">${Game.num()} Senfkörner · Rang ${lvl}</p>
     <h2>Abzeichen</h2><div class="badges">${badges.map(([i, n, ok]) => `<div class="badge ${ok ? 'on' : ''}"><span>${ok ? i : '🔒'}</span><small>${n}</small></div>`).join('')}</div>
     <h2>Kerzen für „Licht der Welt“</h2><div class="badges">${CANDLES.map(([id, n, col, l]) => { const open = lvl >= 2 * l - 1; return `<button class="badge ${open ? 'on' : ''} ${cur === id ? 'sel' : ''}" data-c="${id}" ${open ? '' : 'disabled'}><span style="color:${col}">${open ? '●' : '🔒'}</span><small>${n}${open ? (cur === id ? ' · aktiv' : '') : ' · ab Rang ' + (2 * l - 1)}</small></button>`; }).join('')}</div>
     <p class="fine">Farben, Schriften und Darstellung sind kostenlos – unter Mehr → Darstellung.</p></div>`;
@@ -761,7 +765,7 @@ PAGES.heute = async () => {
   await _heute(); await content();
   const done = (Game.d.done[Game.today()] || []).length, lvl = Game.level(), r = CONTENT.ranks[lvl - 1];
   const box = document.createElement('div'); box.className = 'card'; box.style.marginTop = '12px'; box.style.cursor = 'pointer';
-  box.innerHTML = `<div class="row" style="justify-content:space-between"><div><div class="eyebrow">Näher zu Jesus finden</div><b style="font-size:1.05em">${esc(r.n)} · ${Game.d.xp} Senfkörner</b><div class="muted" style="font-size:.82em">${done}/3 Aufgaben heute erledigt</div></div><span style="font-size:1.4em">🔥 ${Game.streakNow()}</span></div>`;
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><div><div class="eyebrow">Näher zu Jesus finden</div><b style="font-size:1.05em">${esc(r.n)} · ${Game.num()} Senfkörner</b><div class="muted" style="font-size:.82em">${done}/3 Aufgaben heute erledigt</div></div><span style="font-size:1.4em">🔥 ${Game.streakNow()}</span></div>`;
   box.onclick = () => go('wachsen');
   const ki = $('#kiCard'); if (ki) ki.after(box);
 };
@@ -866,7 +870,7 @@ renderWidget = async function (offset = 0) {
     const prog = nx ? Math.min(1, Math.max(0, (Game.d.xp - r.xp) / (nx.xp - r.xp))) : 1, done = Game.d.done[Game.today()] || [], tasks = tasksToday();
     const qz = renderWidget.qz || (renderWidget.qz = { i: dayIndex() * 7 % CONTENT.quiz.length, a: null }), q = CONTENT.quiz[qz.i % CONTENT.quiz.length];
     body = `<div class="w-box"><small>Rang ${lvl} von ${RANKS().length}</small><b style="font-family:var(--serif);font-size:1.25em">${esc(r.n)}</b> <span class="muted">· 🔥 ${Game.streakNow()}</span>
-        <div class="w-bar" style="margin:6px 0 3px"><i style="width:${Math.round(prog * 100)}%"></i></div><span class="muted">${Game.d.xp} Senfkörner${nx ? ` · noch ${nx.xp - Game.d.xp} bis ${esc(nx.n)}` : ''}</span></div>
+        <div class="w-bar" style="margin:6px 0 3px"><i style="width:${Math.round(prog * 100)}%"></i></div><span class="muted">🌱 ${Game.num()} Senfkörner${nx ? ` · noch ${Game.num(nx.xp - Game.d.xp)} bis ${esc(nx.n)}` : ''}</span></div>
       <div class="w-date">Aufgaben für heute (${done.length}/3)</div>
       ${tasks.map((t, i) => `<button class="w-item" data-t="${i}">${done.includes(t.id) ? '✅' : '⭕'} <b>${esc(t.t)}</b><small>${esc(t.s)}</small></button>`).join('')}
       <div class="w-date">Quizfrage</div>

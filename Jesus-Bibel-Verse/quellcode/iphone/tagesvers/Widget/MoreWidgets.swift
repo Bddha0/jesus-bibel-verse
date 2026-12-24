@@ -90,6 +90,8 @@ struct DayEntry: TimelineEntry {
     var rank = 1
     /// Stand aus der App (nil = kein gemeinsamer Speicher)
     var app: AppData? = nil
+    /// Automatisch gewählt, aber noch nichts von der App bekommen
+    var waiting = false
     var candles = 0
     var saying: Saying? = nil
     var image: UIImage? = nil
@@ -116,7 +118,7 @@ struct StyleProvider: AppIntentTimelineProvider {
     }
 }
 struct RankProvider: AppIntentTimelineProvider {
-    private func entry(_ c: RankConfig) -> DayEntry { let a = c.auto ? Bridge.load() : nil; return DayEntry(date: Date(), style: c.style.colors, en: c.language == .en, rank: min(40, max(1, a?.level ?? c.rank)), app: a) }
+    private func entry(_ c: RankConfig) -> DayEntry { let a = c.auto ? Bridge.load() : nil; return DayEntry(date: Date(), style: c.style.colors, en: c.language == .en, rank: min(40, max(1, a?.level ?? c.rank)), app: a, waiting: c.auto && a == nil) }
     func placeholder(in context: Context) -> DayEntry { DayEntry(date: Date(), style: .gold) }
     func snapshot(for c: RankConfig, in context: Context) async -> DayEntry { entry(c) }
     func timeline(for c: RankConfig, in context: Context) async -> Timeline<DayEntry> { Timeline(entries: [entry(c)], policy: .after(Date().addingTimeInterval(1800))) }
@@ -333,8 +335,9 @@ struct RankWidgetView: View {
                     ProgressView(value: entry.app.map { min(1, max(0, $0.progress)) } ?? Double(entry.rank) / 40).tint(entry.style.accent)
                     if let a = entry.app {
                         let live = [Bridge.day(Date()), Bridge.day(Date().addingTimeInterval(-86_400))].contains(a.streakDay)
-                        HStack { Text("🌱 \(a.xp)"); Spacer(minLength: 4); Text("🔥 \(live ? a.streak : 0)") }.font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
-                    } else if entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
+                        HStack { Text("🌱 " + a.xp.formatted(.number.locale(Locale(identifier: en ? "en_US" : "de_DE"))) + (family == .systemSmall ? "" : en ? " seeds in total" : " Senfkörner insgesamt")); Spacer(minLength: 4); Text("🔥 \(live ? a.streak : 0)") }.font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    } else if entry.waiting { Text(en ? "Open the app once" : "App einmal öffnen").font(.system(size: 11)).opacity(0.75).lineLimit(1) }
+                    else if entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
                 }
             }
         }

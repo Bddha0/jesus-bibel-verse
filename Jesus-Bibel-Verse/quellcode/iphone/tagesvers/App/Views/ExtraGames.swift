@@ -42,9 +42,8 @@ struct WordSearchView: View {
                                 ForEach(0..<n, id: \.self) { c in
                                     let isPick = first == [r, c], isHit = found.contains(r * n + c), isWrong = wrong == [r, c]
                                     Button { tap(r, c) } label: {
-                                        Text(String(grid[r][c]))
-                                            .font(.system(size: 16, weight: .bold, design: .rounded))
-                                            .frame(maxWidth: .infinity).aspectRatio(1, contentMode: .fit)
+                                        Color.clear.aspectRatio(1, contentMode: .fit).frame(maxWidth: .infinity)
+                                            .overlay(Text(String(grid[r][c])).font(.system(size: 18, weight: .bold, design: .rounded)))
                                             .foregroundStyle(isPick ? Theme.lavBg : Theme.text)
                                             .background(isPick ? Theme.gold : isHit ? Theme.sage.opacity(0.35) : isWrong ? Theme.rose.opacity(0.35) : Theme.text.opacity(0.06),
                                                         in: RoundedRectangle(cornerRadius: 7))
@@ -55,7 +54,7 @@ struct WordSearchView: View {
                             }
                         }
                     }
-                    .padding(10).card(radius: 18)
+                    .frame(maxWidth: .infinity).padding(8).card(radius: 18).padding(.horizontal, -8)
                     FlowChips(items: placed.map { ($0.found ? "✓ " : "") + $0.word }, done: placed.map { $0.found })
                     if placed.allSatisfy({ $0.found }) {
                         Label(xEn ? "All words found!" : "Alle Wörter gefunden!", systemImage: "checkmark.seal.fill")

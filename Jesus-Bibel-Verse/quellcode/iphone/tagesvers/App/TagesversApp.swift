@@ -28,6 +28,7 @@ final class AppState: ObservableObject {
 
 @main
 struct TagesversApp: App {
+    @UIApplicationDelegateAdaptor(Turn.self) private var turn
     @StateObject private var state = AppState()
     @StateObject private var bible = BibleStore()
     @AppStorage("appearance") private var appearance = "dark"
@@ -119,6 +120,7 @@ struct RootView: View {
                     .transition(.opacity)
                     .zIndex(5)
             }
+            IslandGlow().zIndex(8)
             if let r = game.levelUp {
                 LevelUpOverlay(rank: r) { withAnimation { game.levelUp = nil } }
                     .transition(.opacity)

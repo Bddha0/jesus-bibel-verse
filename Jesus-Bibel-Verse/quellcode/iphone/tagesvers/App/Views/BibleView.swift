@@ -3,6 +3,7 @@ import UIKit
 import WebKit
 
 struct BibleView: View {
+    @Environment(\.scenePhase) private var phase
     @EnvironmentObject var state: AppState
     @EnvironmentObject var bible: BibleStore
     @ObservedObject private var speaker = Speaker.shared
@@ -84,11 +85,13 @@ struct BibleView: View {
         .background(AppBackground())
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { bible.load(source); bible.load("de"); countRead() }
+        .simultaneousGesture(DragGesture(minimumDistance: 8).onEnded { _ in ReadClock.shared.touched() })
+        .task(id: phase) { while phase == .active, !Task.isCancelled { try? await Task.sleep(for: .seconds(60)); if !Task.isCancelled, state.tab == .bibel { ReadClock.shared.minute() } } }
         .onChange(of: state.chapter) { _, _ in countRead() }
         .onChange(of: state.book) { _, _ in countRead() }
         .onChange(of: translation) { _, _ in bible.load(source) }
         .sheet(isPresented: $showPicker) { BookPicker(translation: source).presentationDetents([.large]) }
-        .sheet(isPresented: $showSearch) { BibleSearch(translation: source) }
+        .sheet(isPresented: $showSearch) { BibleSearch(translation: source).presentationDetents([.large]) }
         .onDisappear { speaker.stop() }
     }
 
@@ -126,17 +129,18 @@ struct BibleView: View {
                     .card(radius: 22)
             }
             .accessibilityLabel(t("Übersetzung wählen", "Choose translation"))
+            Button { showSearch = true } label: { Image(systemName: "magnifyingglass").font(.app(size: 16, weight: .semibold)).foregroundStyle(Theme.text).frame(width: 44, height: 44).card(radius: 22) }
+                .buttonStyle(.plain).accessibilityLabel(t("Bibel durchsuchen", "Search the Bible"))
             Menu {
                 Button(t("Größer", "Larger")) { fontSize = min(30, fontSize + 2) }
                 Button(t("Kleiner", "Smaller")) { fontSize = max(15, fontSize - 2) }
-                Button(t("Suchen", "Search")) { showSearch = true }
             } label: {
                 Text("Aa").font(.app(size: 16, weight: .medium, design: .serif))
                     .foregroundStyle(Theme.text)
                     .frame(width: 44, height: 44)
                     .card(radius: 22)
             }
-            .accessibilityLabel(t("Schrift und Suche", "Text size and search"))
+            .accessibilityLabel(t("Schriftgröße", "Text size"))
         }
         .padding(.top, 12)
     }
@@ -144,6 +148,7 @@ struct BibleView: View {
     /// +10 Senfkörner pro gelesenem Kapitel (einmal am Tag je Kapitel)
     private func countRead() {
         let b = state.book, c = state.chapter
+        ReadClock.shared.page("\(b).\(c)")
         DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
             guard state.book == b, state.chapter == c, state.tab == .bibel else { return }
             let g = GameStore.shared

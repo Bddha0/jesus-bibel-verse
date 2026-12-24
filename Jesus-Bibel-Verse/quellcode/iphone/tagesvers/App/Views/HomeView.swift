@@ -34,6 +34,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 header
+                if let f = Fest.today() { FestCard(fest: f).riseIn(0) }
                 UpdateBanner()
                 verseCard.riseIn(0)
                 churchCard.riseIn(0.08)

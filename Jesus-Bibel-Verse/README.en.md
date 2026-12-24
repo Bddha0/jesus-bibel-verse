@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 3.3 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 3.5 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%203.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%203.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%203.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%203.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%203.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%203.2-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
@@ -32,18 +32,66 @@
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 3.3 is here!
-> **Smoother on phones, clearer in the calendar.** iPhone and Mac get 3.3 shortly; until then 3.2 is available there.
+> ### 🎉 OUT NOW – version 3.5 is here!
+> **Real videos for the sounds, night mode for your bedside and seeds for reading the Bible.** iPhone and Mac get 3.5 shortly; until then 3.2 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 3.3 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.3/Jesus-Bibel-Verse-v3.3.apk) | [⬇️ 3.3 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.3/Jesus-Bibel-Verse-Windows-Setup-v3.3.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
+> | [⬇️ 3.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-v3.5.apk) | [⬇️ 3.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.5/Jesus-Bibel-Verse-Windows-Setup-v3.5.exe) | [⬇️ 3.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-v3.2.ipa) | [⬇️ 3.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.2/Jesus-Bibel-Verse-macOS-v3.2.dmg) |
 >
-> **Still on an older version?** Android, Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
+> **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
 ---
 
-## ⚡ What's new in 3.3
+## ⚡ What's new in 3.5
+
+### 🎬 Videos for the sounds and night mode
+
+<img src="bilder/v35-en-handy.jpg" width="100%" alt="Christmas home page, Under water full screen, night mode and rank on the phone">
+
+- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, offline too
+- 🐢 **Three new sounds:** Aquarium, Under water and Rain in the city, 29 in total
+- 🌙 **Night mode:** put the phone sideways next to your bed, dim clock, one tap brightens it for a moment
+- 🌱 **Total mustard seeds** are now shown next to your rank, and the bar moves correctly again
+- 📖 **Reading pays off:** if you read the Bible for longer and turn pages, you collect seeds along the way
+- 🎄 **Feasts on the home page:** moving pictures for Advent, Christmas, New Year, Good Friday, Easter and Pentecost
+- 💡 **How everything works** and 🗂 **Contents:** two new pages under *More*, everything explained and in one place
+- ✅ **Finished tasks** can be viewed as often as you like until the next day
+- 📱 **iPhone:** light ring around the Dynamic Island, search right at the top of the Bible, church year in the calendar, bigger word search, no more edge at the core prayers, widget connection status
+- 📋 **Take your progress with you** (Android, Windows, Mac): copy it and paste it on another device or after reinstalling
+
+> [!IMPORTANT]
+> **Android:** uninstall the old app before you install the new APK, otherwise Android says “App not installed”. Uninstalling removes your progress. From 3.5 on you can copy it first under *More → How everything works* and paste it back afterwards.
+
+---
+
+## 🎧 What's new in 3.4
+
+### ⛈ 26 real sounds with a big player
+
+All sounds are new and based on **real recordings**: rain on the roof, tent and skylight, the wood stove in the camper, waves, a waterfall. **Thunder and storm** are new as well. Endless, without internet and without ads.
+
+<img src="bilder/v34-en-toene.jpg" width="100%" alt="Sounds on a PC: thunderstorm">
+
+<img src="bilder/v34-en-handy.jpg" width="100%" alt="On a phone: sounds, big player, Bible AI under More and the note after ten prayers">
+
+| Area | What's new |
+|---|---|
+| ⛈ **Thunder and storm** | Thunderstorm, distant thunder, storm and a stormy night indoors |
+| 🎧 **Big player** | Tap the running sound at the bottom: picture, volume, timer, mixing and alarm on the whole screen |
+| ⏸ **Pause** | The small player stays open until you close it with ✕ |
+| 🎛 **Bar** | “Sounds” is now always at the bottom, the Bible AI is at the very top of *More* as its own page |
+| 📜 **Prophet quiz** | With 462 questions the biggest quiz in the app, 129 of them new. The big quiz is now called **Bible quiz** (398 questions) |
+| 🎓 **Final test** | At the end of rank 39: get 12 of 15 right and become Prophet, on every platform |
+| 🕯 **Light of the world** | The clicker game as a widget for iPhone, Android, Windows and Mac |
+| 🔄 **Widgets** | Rank, tasks and candles come straight from the app, on iPhone too |
+| 📌 **PC and Mac** | “Pin” right next to “Full” keeps the small window in front. Games, quizzes and sounds run there now too |
+| 🙏 **Prayer** | After ten prayers the app tells you that it continues tomorrow |
+| 📱 **iPhone** | “Read aloud” and other buttons no longer hide behind the bar, voices are chosen in a small menu |
+
+---
+
+## 🌟 What's new in 3.3
 
 <img src="bilder/v33-en-handy.jpg" width="100%" alt="Calendar with a cross for days of death, Bible AI, press-and-hold prayer and quiet time on a phone">
 
@@ -60,6 +108,11 @@
 
 | Area | What's new |
 |---|---|
+| 📖 **Bible** | Luther 2017 and Schlachter 2000 (German) can be chosen on every platform and open online at the official provider |
+| ✝ **Days of death** | More than 120 new ones: Einstein, Gutenberg, Beethoven, Goethe, Robert Koch, Boniface, Edith Stein and many more |
+| 🎛 **Navigation** | “Sounds” is new; quotes and wallpapers are now under *More* |
+| ↩️ **Back** | Leads from a setting back to the settings, not to the start page |
+| 🖥 **PC and Mac** | The window keeps its size and screen when switching to the mini widget, even with several monitors |
 | 📅 **Calendar** | Every special day has a fixed color: feast, memorial day, birthday or church history. Days of death show a **cross** instead of a dot, with a legend right below |
 | 🙏 **Prayer** | **Press and hold** “Amen 🙏” to finish, so nothing happens by accident |
 | 💬 **Bible AI** | The text field is always visible on phones, and the keyboard no longer covers a button |
@@ -91,6 +144,8 @@
 
 ## 📋 Contents
 
+- [What's new in 3.5](#-whats-new-in-35)
+- [What's new in 3.4](#-whats-new-in-34)
 - [What's new in 3.3](#-whats-new-in-33)
 - [What's new in 3.1 and 3.2](#-whats-new-in-31-and-32)
 - [Everything new since 2.4](#-everything-new-since-24)
@@ -155,7 +210,7 @@ This is what has been added since version 2.4:
 | 📖 **Bible** | 3 new English Bibles, tap a reference and keep reading |
 | 🙏 **Pray** | Finish prayers with *Amen 🙏*, 10 a day earn mustard seeds |
 | 🌱 **Grow** | 40 ranks from seeker to prophet, new games and rewards |
-| ❓ **Quiz** | Big quiz with 731 questions, prophet quiz with 253 questions, a new daily quiz every day |
+| ❓ **Quiz** | Prophet quiz with 462 questions, Bible quiz with 398 questions, a new daily quiz every day |
 | 📅 **Calendar** | 55 days of church history, week numbers |
 | 🎨 **Wallpapers** | Studio for your own pictures with verses, 109 paintings – including Rembrandt, Raphael and Caravaggio |
 | 💬 **Quotes** | 504 quotes with sources, to copy and share |
@@ -177,7 +232,7 @@ This is what has been added since version 2.4:
 | 〰 | **Talk** | Hands-free conversation with the Bible AI, like a phone call |
 | 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏*, 10 a day earn mustard seeds |
 | 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history – each with its own color |
-| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz, big quiz with 731 questions, 9 games, rewards |
+| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 9 games, rewards |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
 | 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
@@ -195,7 +250,7 @@ This is what has been added since version 2.4:
 | Luther 1912 | German | ✅ |
 | Elberfelder 1905 | German | ✅ |
 | Schlachter 1951 | German | ✅ |
-| Schlachter 2000 · Luther 2017 | German | 🌐 online (iPhone) |
+| Schlachter 2000 · Luther 2017 | German | 🌐 online |
 
 ### 🎮 9 games
 
@@ -217,12 +272,12 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v3.3.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v3.5.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v3.3.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v3.5.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -240,6 +295,8 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 - **Bible AI** (Google Gemini) and **voice** (Microsoft Azure Speech) only receive what you ask. Conversations are not stored – the history disappears when you close the app.
 - **Weather:** data from [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Only the city you chose and, as with any website, your IP address are sent – never your location.
 - **No keys in the code.** API keys are stored as protected GitHub secrets and only inserted when the apps are built.
+- **Sounds:** real recordings by [alex36917](https://freesound.org/people/alex36917/sounds/524605/), [Garuda1982](https://freesound.org/people/Garuda1982/sounds/523397/), [Luftrum](https://freesound.org/people/Luftrum/sounds/48412/), [straget](https://freesound.org/people/straget/sounds/489073/), [juskiddink](https://freesound.org/people/juskiddink/), [matucha](https://freesound.org/people/matucha/), [Benboncan](https://freesound.org/people/Benboncan/), [caquet](https://freesound.org/people/caquet/), [csengeri](https://freesound.org/people/csengeri/), [dobroide](https://freesound.org/people/dobroide/), [Leandros.Ntounis](https://freesound.org/people/Leandros.Ntounis/), [Bosk1](https://freesound.org/people/Bosk1/) (CC BY, freesound.org), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (CC0, freesound.org) and Lisa Redfern (public domain, soundbible.com). Edited and mixed.
+- **Videos to the sounds:** [Wikimedia Commons](https://commons.wikimedia.org) – free video library, underwatercam, Robert Davenport, MoneySavingVideos, sterwing (CC BY 3.0), G. Edward Johnson (CC BY 4.0), Extemporalist, slavikfi (CC0), Sora/OpenAI (public domain, AI video). Other scenes: our own animations.
 - **Public domain content:** Bible texts (KJV, World English Bible, American Standard 1901, Darby 1889, Luther 1912, Elberfelder 1905, Schlachter 1951), prayers (Bible, Martin Luther, Augustine, Teresa of Ávila, Dietrich Bonhoeffer …) and paintings (Wikimedia Commons).
 - The Bible AI can make mistakes – please check the Bible references.
 
@@ -262,7 +319,11 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 
 ## 🗂 Version history
 
-**3.3** – Smooth scrolling on phones · calendar with fixed colors and a cross for days of death · press and hold Amen · Bible AI and quiet time tidied up on phones
+**3.5** – videos for the sounds · 29 sounds · night mode · total seeds and fixed bar · seeds for reading · feasts on the home page · contents and guide · light ring around the Dynamic Island
+
+**3.4** – 26 new sounds from real recordings, with thunder and storm · big player · small player stays open when paused · Bible AI at the top of *More* · prophet quiz with 462 questions · final test on every platform · clicker game as a widget · widgets always up to date · note after ten prayers · hidden buttons on iPhone fixed
+
+**3.3** – 21 sounds with sleep timer, mixing and alarm · more than 120 new days of death · Luther 2017 and Schlachter 2000 online · window size on PC fixed · smooth scrolling on phones · calendar with fixed colors and a cross for days of death · press and hold Amen · Bible AI and quiet time tidied up on phones
 
 **3.2** – Small fixes to the weather widget and one verse
 
