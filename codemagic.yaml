@@ -110,6 +110,11 @@ workflows:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
           ls Payload/Tagesvers.app/PlugIns
+          # Gemeinsame Ablage für App und Widgets anmelden – Sideloadly übernimmt das beim Signieren
+          G="group.$(grep -m1 'static let base' Shared/Bridge.swift | sed -E 's/.*"([^"]+)".*/\1/')"
+          printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>com.apple.security.application-groups</key><array><string>%s</string></array></dict></plist>' "$G" > /tmp/gruppe.plist
+          for x in Payload/Tagesvers.app/PlugIns/*.appex Payload/Tagesvers.app; do codesign -f -s - --entitlements /tmp/gruppe.plist "$x"; done
+          codesign -d --entitlements - Payload/Tagesvers.app/PlugIns/*.appex 2>&1 | grep -o 'group\.[a-z.]*' | head -1 || true
           zip -qry "$CM_BUILD_DIR/Jesus-Bibel-Verse-v$VER.ipa" Payload
           ls -lh "$CM_BUILD_DIR"/*.ipa
       - name: Probe im iPhone-Simulator (Bilder im Protokoll)
@@ -125,7 +130,7 @@ workflows:
           [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b >/dev/null
           xcrun simctl install "$DEV" "$APP"
-          for t in heute beten ki toene mehr player stimme; do
+          for t in heute beten wachsen ki toene mehr player stimme; do
             tab=$t; more=""
             [ $t = player ] && tab=toene && more="-probe.big YES"
             [ $t = stimme ] && tab=mehr && more="-probe.voice YES"
