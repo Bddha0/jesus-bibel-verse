@@ -119,9 +119,9 @@ workflows:
           [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b >/dev/null
           xcrun simctl install "$DEV" "$APP"
-          for t in heute bibel kalender beten wachsen ki mehr; do
+          for t in heute bibel kalender beten wachsen ki toene mehr; do
             xcrun simctl terminate "$DEV" org.jesusbibelverse.tagesvers 2>/dev/null
-            xcrun simctl launch "$DEV" org.jesusbibelverse.tagesvers -onboarded YES -lang de -probe.tab $t >/dev/null
+            xcrun simctl launch "$DEV" org.jesusbibelverse.tagesvers -onboarded YES -lang de -probe.tab $t -probe.tone YES >/dev/null
             sleep 6
             xcrun simctl io "$DEV" screenshot /tmp/p.png >/dev/null 2>&1
             sips -Z 640 -s format jpeg -s formatOptions 45 /tmp/p.png --out /tmp/p.jpg >/dev/null
