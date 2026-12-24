@@ -5,12 +5,15 @@ enum AppTab: Hashable, CaseIterable { case heute, bibel, kalender, beten, wachse
 
 /// Unterseiten der Einstellungen. Der Weg dorthin bleibt gemerkt: Ändert man Farbe oder Schrift, baut sich die App neu auf
 /// und man ist trotzdem noch auf derselben Seite. Zurück führt in die Einstellungen.
-enum SettingsRoute: Hashable { case voice, appearance, rewards, widgets, studio, wallpaper, frequency, sayings, keys, tones }
+enum SettingsRoute: Hashable { case voice, appearance, rewards, widgets, studio, wallpaper, frequency, sayings, keys }
 
 /// Gemeinsamer Zustand: welcher Tab offen ist und wo die Bibel aufgeschlagen ist.
 final class AppState: ObservableObject {
     @Published var tab: AppTab = AppTab.allCases.first { "\($0)" == UserDefaults.standard.string(forKey: "probe.tab") } ?? .heute
-    @Published var settingsPath: [SettingsRoute] = UserDefaults.standard.bool(forKey: "probe.look") ? [.appearance] : []
+    @Published var settingsPath: [SettingsRoute] = UserDefaults.standard.bool(forKey: "probe.look") ? [.appearance] : UserDefaults.standard.bool(forKey: "probe.voice") ? [.voice] : []
+    /// Von wo die Bibel-KI geöffnet wurde – dorthin führt „Zurück“
+    @Published private(set) var kiFrom: AppTab = .mehr
+    func openKI() { if tab != .ki { kiFrom = tab }; tab = .ki }
     @Published var book: Int = 19
     @Published var chapter: Int = 23
     @Published var highlight: Int? = 1
@@ -70,7 +73,7 @@ struct RootView: View {
     @AppStorage("ki.icon") private var kiIcon = true
     @State private var kiOpen = false
     @ObservedObject private var tones = TonePlayer.shared
-    private var mini: Bool { tones.playing && state.tab != .toene && state.tab != .ki }
+    private var mini: Bool { tones.shown && state.tab != .toene && state.tab != .ki }
     private var styleKey: String { "\(uiFont)\(uiSize)\(uiBold)\(uiItalic)\(uiGlass)" }
     @Environment(\.scenePhase) private var phase
 
@@ -86,6 +89,13 @@ struct RootView: View {
                 case .wachsen: NavigationStack { GrowView().keyboardDone() }
                 case .ki: NavigationStack {
                     ChatView(model: ChatModel.shared, inTab: true)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button { state.tab = state.kiFrom } label: {
+                                    HStack(spacing: 4) { Image(systemName: "chevron.left"); Text(lang == "de" ? "Zurück" : "Back") }
+                                }
+                            }
+                        }
                 }
                 case .koran, .gebet, .weg: NavigationStack { HomeView().keyboardDone() }
                 case .toene: NavigationStack { TonesView() }
@@ -96,9 +106,10 @@ struct RootView: View {
             .safeAreaInset(edge: .bottom) { Color.clear.frame(height: state.tab == .ki ? 0 : mini ? 142 : 76) }
             .id(accent + faith + lang + styleKey)
             VStack(spacing: 8) {
-                if mini { MiniTonePlayer { state.tab = .toene }.transition(.move(edge: .bottom).combined(with: .opacity)) }
+                if mini { MiniTonePlayer { tones.big = true }.transition(.move(edge: .bottom).combined(with: .opacity)) }
                 FloatingTabBar(tab: $state.tab) { if state.tab == .mehr { state.settingsPath = [] } }
             }
+                .fullScreenCover(isPresented: $tones.big) { TonePlayerFull() }
                 .padding(.horizontal, 12)
                 .padding(.bottom, 6)
                 .id("tab-" + accent + faith + lang + styleKey)
@@ -128,6 +139,7 @@ struct RootView: View {
             case "wachsen": state.tab = .wachsen
             case "bibel": state.tab = .bibel
             case "toene": state.tab = .toene
+            case "kerzen": state.tab = .wachsen
             default: state.tab = .heute
             }
         }
@@ -144,7 +156,6 @@ struct RootView: View {
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
-        .onChange(of: kiIcon) { _, on in if on && state.tab == .ki { state.tab = .mehr } }
         .onChange(of: lang) { _, l in
             // Sprache gewechselt: Bibel automatisch passend umstellen
             let d = UserDefaults.standard
@@ -167,8 +178,8 @@ struct RootView: View {
             }
         }
         .onChange(of: phase) { _, p in
-            if p == .active { dailyOpen(); Task { await UpdateChecker.shared.check(auto: true) } }
-            if p == .background { UpdateChecker.scheduleBackground() }
+            if p == .active { dailyOpen(); WidgetSync.push(all: true); Task { await UpdateChecker.shared.check(auto: true) } }
+            if p == .background { WidgetSync.push(); UpdateChecker.scheduleBackground() }
         }
     }
 

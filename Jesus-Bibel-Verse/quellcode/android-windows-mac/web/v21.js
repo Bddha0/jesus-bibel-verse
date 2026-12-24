@@ -61,16 +61,9 @@ async function azSTT(blob) {
 S.voiceActive = store.get('voiceActive', 'auto');
 const curVoice = () => ((S.voiceActive === 'auto' ? EN_MODE : S.voiceActive === 'en') ? S.voiceEn : S.voiceDe);
 
-// ---------- KI-Reiter nur, wenn der schwebende Knopf aus ist ----------
+// ---------- Die Bibel-KI steht ganz oben unter „Mehr“, nicht mehr in der Leiste ----------
 function syncKiTab() {
-  const i = TABS.findIndex(t => t[0] === 'ki');
-  if (S.kiIcon && i >= 0) TABS.splice(i, 1);
-  if (!S.kiIcon && i < 0) TABS.splice(5, 0, ['ki', 'Bibel-KI']);
-  const m = MOBILE_TABS.indexOf('ki');
-  if (S.kiIcon && m >= 0) MOBILE_TABS.splice(m, 1);
-  if (!S.kiIcon && m < 0) MOBILE_TABS.splice(4, 0, 'ki');
-  // Mit eigener KI-Seite wäre die Leiste am Handy zu voll: Töne stehen dann unter „Mehr“
-  const tn = MOBILE_TABS.indexOf('toene'); if (!S.kiIcon && tn >= 0) MOBILE_TABS.splice(tn, 1); if (S.kiIcon && tn < 0) MOBILE_TABS.splice(MOBILE_TABS.length - 1, 0, 'toene');
+  const i = TABS.findIndex(t => t[0] === 'ki'); if (i >= 0) TABS.splice(i, 1);
   renderNav();
 }
 
@@ -459,7 +452,7 @@ function openKiPanel(ask) {
 function closeKiPanel() { const p = $('#kiPanel'); if (p) p.classList.remove('open'); }
 const _go = go;
 go = function (t, opts, fromBack) {
-  if (t === 'ki' && S.kiIcon) { openKiPanel(opts && opts.ask); return; }
+  if (t === 'ki' && S.kiIcon && !(opts && opts.page)) { openKiPanel(opts && opts.ask); return; }
   closeKiPanel(); return _go(t, opts, fromBack);
 };
 
@@ -487,7 +480,7 @@ new MutationObserver(() => { clearTimeout(addReadButtons.t); addReadButtons.t = 
 
 // ---------- Propheten-Quiz: 100 Fragen über Jesus ----------
 let PQ = null;
-async function pq() { if (!PQ) PQ = await (await fetch('data/prophet_quiz.json')).json(); return PQ; }
+async function pq() { if (!PQ) PQ = await prophetPool(); return PQ; }
 const PQ_BADGES = [[90, '🏆', L('Prophet in Gold', 'Gold prophet')], [75, '🥈', L('Prophet in Silber', 'Silver prophet')], [50, '🥉', L('Prophet in Bronze', 'Bronze prophet')]];
 function pqBadge(n) { return PQ_BADGES.find(b => n >= b[0]); }
 const PQ_REWARDS = [[90, 50], [80, 40], [70, 30], [60, 20], [50, 10], [40, 5]];
@@ -527,12 +520,12 @@ PAGES.prophet = async () => {
   const start = () => { store.set('pq', { order: all.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 100), i: 0, score: 0, pick: null, ord: [0, 1, 2, 3].sort(() => Math.random() - 0.5) }); play(); };
   const got = store.get('pqBadges', []);
   $('#main').innerHTML = `<div class="page"><button class="btn small ghost back-btn" id="back">‹ ${L('Wachsen', 'Grow')}</button>
-    <h1>📜 ${L('Propheten-Quiz', 'Prophet quiz')}</h1><p class="sub">${L('253 Fragen über Jesus und die Propheten – je Runde 100 davon. Jederzeit spielbar.', '253 questions about Jesus and the prophets – 100 per round. Play any time.')}</p>
+    <h1>📜 ${L('Propheten-Quiz', 'Prophet quiz')}</h1><p class="sub">${L(`Das größte Quiz der App: ${all.length} Fragen über Jesus und die Propheten, je Runde 100 davon. Jederzeit spielbar.`, `The biggest quiz in the app: ${all.length} questions about Jesus and the prophets, 100 per round. Play any time.`)}</p>
     <div class="card"><div class="row" style="justify-content:space-between"><span>${L('Bestes Ergebnis', 'Best score')}</span><b class="gold">${best} / 100 ${bb ? bb[1] : ''}</b></div>
       <div class="row" style="gap:14px;margin-top:12px;justify-content:center">${PQ_BADGES.slice().reverse().map(b => `<div style="text-align:center;opacity:${got.includes(b[0]) ? 1 : .3}"><div style="font-size:2em">${b[1]}</div><small>${b[2]}<br>${L('ab', 'from')} ${b[0]}</small></div>`).join('')}</div></div>
     <div class="card"><b>${L('Senfkörner je Runde (einmal am Tag)', 'Mustard seeds per round (once a day)')}</b>
       <div class="row" style="gap:6px;margin-top:10px">${PQ_REWARDS.map(r => `<div style="flex:1;text-align:center;padding:8px 0;border-radius:10px;background:color-mix(in srgb,var(--gold) 12%,transparent)"><small class="muted">${r[0]}+</small><br><b class="gold">+${r[1]}</b></div>`).join('')}</div></div>
-    <p class="fine">${L('Abzeichen: Bronze ab 50, Silber ab 75, Gold ab 90 richtigen Antworten. Jede Runde zieht 100 von 253 Fragen.', 'Badges: bronze from 50, silver from 75, gold from 90 correct answers. Each round draws 100 of 253 questions.')}</p>
+    <p class="fine">${L('Abzeichen: Bronze ab 50, Silber ab 75, Gold ab 90 richtigen Antworten. Jede Runde zieht 100 von ' + all.length + ' Fragen.', 'Badges: bronze from 50, silver from 75, gold from 90 correct answers. Each round draws 100 of ' + all.length + ' questions.')}</p>
     ${st && st.i < 100 ? `<button class="btn full" id="cont">${L('Weiterspielen', 'Continue')} (${L('Frage', 'question')} ${st.i + 1})</button><button class="btn ghost full" id="new" style="margin-top:8px">${L('Neu beginnen', 'Start over')}</button>`
       : `<button class="btn full" id="new">${L('Quiz starten', 'Start quiz')}</button>`}
     ${best || got.length ? `<button class="btn ghost full" id="pqReset" style="margin-top:8px;color:var(--rose,#e3a6a6)">↺ ${L('Fortschritt löschen und neu anfangen', 'Delete progress and start over')}</button>` : ''}</div>`;
@@ -546,7 +539,7 @@ PAGES.wachsen = async (...a) => {
   const q = $('#quizBtn'); if (!q || $('#pqBtn')) return;
   const t = document.createElement('button'); t.className = 'tile'; t.id = 'pqBtn'; t.style.setProperty('--tint', '#E6BE85');
   const best = store.get('pqBest', 0), b = pqBadge(best);
-  t.innerHTML = `<span class="dot">📜</span><div><b>${L('Propheten-Quiz', 'Prophet quiz')}</b><br><small>${L('Jesus & die Propheten', 'Jesus & the prophets')}${best ? ' · ' + best + '/100 ' + (b ? b[1] : '') : ''}</small></div>`;
+  t.innerHTML = `<span class="dot">📜</span><div><b>${L('Propheten-Quiz', 'Prophet quiz')}</b><br><small>${L('462 Fragen – das größte Quiz', '462 questions – the biggest quiz')}${best ? ' · ' + best + '/100 ' + (b ? b[1] : '') : ''}</small></div>`;
   t.onclick = () => go('prophet'); q.after(t);
 };
 
@@ -588,7 +581,7 @@ PAGES.mehr = async (opts) => {
     const vSel = (k, list, cur) => `<select class="field" id="${k}">${list.map(([id, n]) => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
     const box = document.createElement('div');
     box.innerHTML = `<h2>${L('Bibel-KI', 'Bible AI')}</h2><div class="card set-card">
-        <div class="set-row"><span>${L('Schwebender Jesus-Knopf', 'Floating Jesus button')}<small>${L('Aus = die Bibel-KI ist eine eigene Seite im Menü', 'Off = the Bible AI is its own page in the menu')}</small></span>${sw('swFab', S.kiIcon)}</div>
+        <div class="set-row"><span>${L('Schwebender Jesus-Knopf', 'Floating Jesus button')}<small>${L('Die Bibel-KI findest du auch ganz oben unter „Mehr“', 'The Bible AI is also at the very top of “More”')}</small></span>${sw('swFab', S.kiIcon)}</div>
         <div class="set-row"><span>${L('Antworten automatisch vorlesen', 'Read answers aloud automatically')}</span>${sw('swAuto2', S.autoRead)}</div>
         <button class="list-item" id="openTalk"><span class="gold">〰</span><div class="grow"><b>${L('Gespräch starten', 'Start a conversation')}</b><small>${L('Sprechen und Antworten hören', 'Speak and hear the answers')}</small></div><span class="chev">›</span></button></div>
       <h2>${L('Stimme', 'Voice')}</h2><div class="card set-card">

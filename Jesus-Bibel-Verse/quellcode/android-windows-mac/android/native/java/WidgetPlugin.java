@@ -31,9 +31,16 @@ public class WidgetPlugin extends Plugin {
     static final String[] ICONS = {/*ICONS*/};
 
     @PluginMethod public void update(PluginCall call) {
-        getContext().getSharedPreferences(JesusWidget.PREFS, Context.MODE_PRIVATE).edit().putString("data", call.getString("json", "{}")).apply();
+        getContext().getSharedPreferences(JesusWidget.PREFS, Context.MODE_PRIVATE).edit().putString("data", call.getString("json", "{}")).commit();
         JesusWidget.refreshAll(getContext());
         call.resolve();
+    }
+
+    /** Im Widget angezündete Kerzen an die App übergeben (danach zählt die App sie mit). */
+    @PluginMethod public void takeCandles(PluginCall call) {
+        JSObject r = new JSObject();
+        synchronized (JesusWidget.class) { android.content.SharedPreferences s = getContext().getSharedPreferences(JesusWidget.PREFS, Context.MODE_PRIVATE); r.put("n", s.getInt("candles", 0)); s.edit().putInt("candles", 0).commit(); }
+        call.resolve(r);
     }
 
     @PluginMethod public void getOpen(PluginCall call) {

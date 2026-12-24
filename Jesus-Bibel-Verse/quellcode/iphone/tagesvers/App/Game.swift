@@ -337,6 +337,7 @@ final class GameStore: ObservableObject {
             levelUp = rank
         }
         markActiveToday()
+        WidgetSync.soon()
         return true
     }
 
@@ -403,6 +404,7 @@ final class GameStore: ObservableObject {
         d.set(seeds, forKey: p + "seeds")
         bump("final")
         levelUp = rank
+        WidgetSync.soon()
     }
 
     /// Setzt Fortschritt, Statistik, Senfkörner und Freischaltungen komplett zurück.
@@ -420,6 +422,7 @@ final class GameStore: ObservableObject {
         awarded = []
         levelUp = nil
         lastGain = 0
+        WidgetSync.soon()
     }
 
     // MARK: Abzeichen

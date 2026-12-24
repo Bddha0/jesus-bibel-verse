@@ -36,7 +36,7 @@ const Tones = {
   },
   async play(id) {
     await tones(); if (typeof Speech !== 'undefined' && Speech.audio && !Speech.audio.paused) { try { stopSpeak(); } catch {} }
-    if (id) { TN.id = id; store.set('toneLast', id); } TN.on = true; this.audio(); const n = TN.ctx.currentTime;
+    if (id) { TN.id = id; store.set('toneLast', id); } TN.on = true; TN.shown = true; this.audio(); const n = TN.ctx.currentTime;
     if (!TN.until) { TN.fade.gain.cancelScheduledValues(n); TN.fade.gain.setValueAtTime(1, n); }
     toneUI();
     try { await this.slot('main', TN.id, TN.vol); if (TN.mixId && (!TN.mix || TN.mix.id !== TN.mixId)) await this.slot('mix', TN.mixId, TN.mixVol); }
@@ -81,7 +81,7 @@ PAGES.toene = async () => {
     $('#tnGrid').innerHTML = l.length ? l.map(s => `<button class="tn-card" data-tone="${s.id}"><span class="tn-pic"><canvas width="240" height="240"></canvas><i>${T_IC.play}</i></span><b>${tName(s)}</b><small>${EN_MODE ? s.sen : s.sde}</small></button>`).join('') : `<p class="muted">${L('Tippe beim Abspielen auf ♥, dann liegt dein Ton hier.', 'Tap ♥ while playing and your sound will appear here.')}</p>`;
     document.querySelectorAll('#tnGrid [data-tone]').forEach(b => { Scene.draw(b.querySelector('canvas'), tById(b.dataset.tone), 3.7); b.onclick = () => { if (TN.on && TN.id === b.dataset.tone) Tones.stop(); else { Tones.play(b.dataset.tone); if (!wide()) $('#main').scrollTo({ top: 0, behavior: 'smooth' }); } }; }); toneUI(); };
   document.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { TN.cat = b.dataset.tc; document.querySelectorAll('[data-tc]').forEach(x => x.classList.toggle('on', x === b)); grid(); });
-  $('#tnPlay').onclick = () => Tones.toggle(); $('#tnPrev').onclick = () => Tones.step(-1); $('#tnNext').onclick = () => Tones.step(1);
+  $('#tnCv').parentElement.addEventListener('click', e => { if (!e.target.closest('button')) openTonePlayer(); }); $('#tnPlay').onclick = () => Tones.toggle(); $('#tnPrev').onclick = () => Tones.step(-1); $('#tnNext').onclick = () => Tones.step(1);
   $('#tnVol').oninput = e => Tones.volume('main', +e.target.value);
   $('#tnFav').onclick = () => { TN.fav = TN.fav.includes(TN.id) ? TN.fav.filter(x => x !== TN.id) : [...TN.fav, TN.id]; store.set('toneFav', TN.fav); if (TN.cat === 'fav') grid(); else toneUI(); };
   $('#tnTimer').onclick = timerSheet; $('#tnMix').onclick = mixSheet; $('#tnWk').onclick = weckerSheet; grid(); animate();
@@ -117,24 +117,41 @@ function toneUI() {
   if (onPage) { $('#tnName').textContent = tName(s); $('#tnSub').textContent = (EN_MODE ? s.sen : s.sde) + (TN.mixId ? ' · + ' + tName(tById(TN.mixId)) : ''); $('#tnPlay').innerHTML = TN.on ? T_IC.pause : T_IC.play; $('#tnPlay').setAttribute('aria-label', TN.on ? L('Pause', 'Pause') : L('Abspielen', 'Play'));
     $('#tnFav').classList.toggle('on', TN.fav.includes(TN.id)); $('#tnTimer').textContent = '🌙 ' + (TN.until ? leftText() : L('Schlaf-Timer', 'Sleep timer')); $('#tnTimer').classList.toggle('on', !!TN.until); $('#tnMix').textContent = '🎚 ' + (TN.mixId ? tName(tById(TN.mixId)) : L('Dazu mischen', 'Mix in')); $('#tnMix').classList.toggle('on', !!TN.mixId); $('#tnWk').textContent = '⏰ ' + (WKR.on ? wkTime() : L('Wecker', 'Alarm')); $('#tnWk').classList.toggle('on', WKR.on);
     document.querySelectorAll('#tnGrid [data-tone]').forEach(b => { const me = b.dataset.tone === TN.id; b.classList.toggle('on', me && TN.on); b.querySelector('i').innerHTML = me && TN.on ? T_IC.pause : T_IC.play; }); }
-  // kleiner Player auf allen anderen Seiten
-  let m = $('#tnMini'); const show = TN.on && !onPage; document.documentElement.classList.toggle('mini-on', show);
-  if (show && !m) { m = document.createElement('div'); m.id = 'tnMini'; m.innerHTML = `<canvas width="88" height="88"></canvas><button class="mi-t"><b></b><small></small></button><button class="mi-p" aria-label="${L('Pause', 'Pause')}">${T_IC.pause}</button>`; document.body.appendChild(m); m.querySelector('.mi-t').onclick = m.querySelector('canvas').onclick = () => { if (!$('#sheet').hidden) closeSheet(); go('toene'); }; m.querySelector('.mi-p').onclick = () => Tones.stop(); }
-  if (m) { m.hidden = !show; if (show) { m.querySelector('b').textContent = tName(s); m.querySelector('small').textContent = TN.until ? '🌙 ' + leftText() : L('Endlosschleife', 'Endless loop'); if (m.dataset.id !== s.id) { m.dataset.id = s.id; Scene.draw(m.querySelector('canvas'), s, 3.7); } } }
+  const F = $('#tnFull'); if (F) { F.querySelector('.f-n').textContent = tName(s); F.querySelector('.f-s').textContent = (EN_MODE ? s.sen : s.sde) + (TN.mixId ? ' · + ' + tName(tById(TN.mixId)) : ''); F.querySelector('.tn-play').innerHTML = TN.on ? T_IC.pause : T_IC.play; F.querySelector('.tn-heart').classList.toggle('on', TN.fav.includes(TN.id));
+    const q = F.querySelectorAll('.tn-quick button'); q[0].textContent = '🌙 ' + (TN.until ? leftText() : L('Schlaf-Timer', 'Sleep timer')); q[1].textContent = '🎚 ' + (TN.mixId ? tName(tById(TN.mixId)) : L('Dazu mischen', 'Mix in')); q[2].textContent = '⏰ ' + (WKR.on ? wkTime() : L('Wecker', 'Alarm')); }
+  // Kleiner Player auf allen anderen Seiten: bleibt auch bei Pause offen, Antippen macht ihn groß
+  let m = $('#tnMini'); const show = !!TN.shown && !onPage && !F; document.documentElement.classList.toggle('mini-on', show);
+  if (show && !m) { m = document.createElement('div'); m.id = 'tnMini'; m.innerHTML = `<canvas width="88" height="88"></canvas><button class="mi-t"><b></b><small></small></button><button class="mi-p"></button><button class="mi-x" aria-label="${L('Schließen', 'Close')}">✕</button>`; document.body.appendChild(m); m.querySelector('.mi-t').onclick = m.querySelector('canvas').onclick = () => { if (!$('#sheet').hidden) closeSheet(); openTonePlayer(); }; m.querySelector('.mi-p').onclick = () => Tones.toggle(); m.querySelector('.mi-x').onclick = () => { TN.shown = false; if (TN.on) Tones.stop(); else toneUI(); }; }
+  if (m) { m.hidden = !show; if (show) { m.querySelector('b').textContent = tName(s); m.querySelector('small').textContent = !TN.on ? L('Pausiert', 'Paused') : TN.until ? '🌙 ' + leftText() : L('Endlosschleife', 'Endless loop'); m.querySelector('.mi-p').innerHTML = TN.on ? T_IC.pause : T_IC.play; m.querySelector('.mi-p').setAttribute('aria-label', TN.on ? 'Pause' : L('Abspielen', 'Play')); if (m.dataset.id !== s.id) { m.dataset.id = s.id; Scene.draw(m.querySelector('canvas'), s, 3.7); } } }
 }
+// ---------- Großer Player über den ganzen Bildschirm ----------
+function openTonePlayer() {
+  if ($('#tnFull')) return; const d = document.createElement('div'); d.id = 'tnFull';
+  d.innerHTML = `<canvas class="tn-cv"></canvas><div class="tn-shade"></div><canvas class="tn-bars"></canvas>
+    <div class="f-top"><button class="f-x" aria-label="${L('Verkleinern', 'Minimize')}"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tn-heart" aria-label="${L('Favorit', 'Favorite')}">♥</button></div>
+    <div class="f-in"><b class="f-n"></b><small class="f-s"></small><div class="tn-ctl"><button aria-label="${L('Zurück', 'Previous')}">${T_IC.prev}</button><button class="tn-play"></button><button aria-label="${L('Weiter', 'Next')}">${T_IC.next}</button></div>
+      <label class="tn-row"><span>🔊</span><input type="range" min="0" max="1" step=".02" value="${TN.vol}" aria-label="${L('Lautstärke', 'Volume')}"></label><div class="tn-quick"><button class="chip"></button><button class="chip"></button><button class="chip"></button></div></div>`;
+  document.body.appendChild(d); document.documentElement.classList.add('tone-full'); const c = d.querySelectorAll('.tn-ctl button'), q = d.querySelectorAll('.tn-quick button');
+  d.querySelector('.f-x').onclick = closeTonePlayer; c[0].onclick = () => Tones.step(-1); c[1].onclick = () => Tones.toggle(); c[2].onclick = () => Tones.step(1); q[0].onclick = timerSheet; q[1].onclick = mixSheet; q[2].onclick = weckerSheet;
+  d.querySelector('input').oninput = e => { Tones.volume('main', +e.target.value); const v = $('#tnVol'); if (v) v.value = e.target.value; };
+  d.querySelector('.tn-heart').onclick = () => { TN.fav = TN.fav.includes(TN.id) ? TN.fav.filter(x => x !== TN.id) : [...TN.fav, TN.id]; store.set('toneFav', TN.fav); toneUI(); };
+  let y0 = null; d.addEventListener('pointerdown', e => { y0 = e.target.closest('button, input') ? null : e.clientY; }); d.addEventListener('pointerup', e => { if (y0 !== null && e.clientY - y0 > 90) closeTonePlayer(); y0 = null; });
+  toneUI(); animate();
+}
+function closeTonePlayer() { const d = $('#tnFull'); if (d) d.remove(); document.documentElement.classList.remove('tone-full'); toneUI(); if (tab === 'toene') animate(); }
 // Zeichnet höchstens 30 Bilder pro Sekunde, nur wenn die Seite sichtbar ist und etwas spielt
 let aniOn = false, aniLast = 0, aniT = 5;
 function animate() {
   if (aniOn) return; aniOn = true; const bins = new Uint8Array(64), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const f = now => { const cv = $('#tnCv'); if (!cv || document.hidden) { aniOn = false; return; } requestAnimationFrame(f); if (now - aniLast < 32) return; const dt = Math.min(.1, (now - aniLast) / 1000); aniLast = now;
+  const f = now => { const full = $('#tnFull'), cv = full ? full.querySelector('.tn-cv') : $('#tnCv'); if (!cv || document.hidden) { aniOn = false; return; } requestAnimationFrame(f); if (now - aniLast < 32) return; const dt = Math.min(.1, (now - aniLast) / 1000); aniLast = now;
     const r = Math.min(1.5, devicePixelRatio || 1), W = Math.round(cv.clientWidth * r), H = Math.round(cv.clientHeight * r), size = cv.width !== W || cv.height !== H; if (size) { cv.width = W; cv.height = H; }
-    const top = $('#main').scrollTop > cv.offsetTop + cv.clientHeight + 60; if (top) return;
+    const top = !full && $('#main').scrollTop > cv.offsetTop + cv.clientHeight + 60; if (top) return;
     if (TN.on && !calm) aniT += dt; if (TN.on || size || cv.dataset.id !== TN.id) { cv.dataset.id = TN.id; Scene.draw(cv, tById(TN.id) || TN.list.sounds[0], aniT); }
-    const b = $('#tnBars'); if (b.width !== W) { b.width = W; b.height = Math.round(b.clientHeight * r); } const c = b.getContext('2d'); c.clearRect(0, 0, b.width, b.height); if (!TN.on || !TN.an) return; TN.an.getByteFrequencyData(bins); const n = 40, g = b.width / n; c.fillStyle = 'rgba(255,255,255,.55)';
+    const b = full ? full.querySelector('.tn-bars') : $('#tnBars'); if (b.width !== W) { b.width = W; b.height = Math.round(b.clientHeight * r); } const c = b.getContext('2d'); c.clearRect(0, 0, b.width, b.height); if (!TN.on || !TN.an) return; TN.an.getByteFrequencyData(bins); const n = 40, g = b.width / n; c.fillStyle = 'rgba(255,255,255,.55)';
     for (let i = 0; i < n; i++) { const k = Math.abs(i - (n - 1) / 2) / (n / 2), v = bins[Math.floor(Math.pow(k, 1.4) * 34) + 1] / 255 * (1 - k * .35), h = Math.max(2, v * v * b.height); c.fillRect(i * g + g * .22, b.height - h, g * .56, h); } };
   requestAnimationFrame(f);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && tab === 'toene') animate(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (tab === 'toene' || $('#tnFull'))) animate(); });
 setInterval(() => { if (TN.until && !document.hidden) toneUI(); }, 1000);
 
 // ---------- Wecker am Computer (Android klingelt über das System) ----------
@@ -155,6 +172,6 @@ if (!window.Capacitor) setInterval(() => {
 }, 5000);
 document.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (DESK && DESK.set && WKR.on) { DESK.set('alarm', true); DESK.set('awake', true); }
   const J = JSound(); if (J && J.addListener) { J.addListener('stop', () => Tones.stop()); J.addListener('alarmOff', () => { WKR.on = false; store.set('wecker', WKR); toneUI(); }); const look = () => J.state().then(r => { if (!r) return; if (r.on === false && WKR.on) { WKR.on = false; store.set('wecker', WKR); toneUI(); } if (r.ringing) wkRing(true); else if ($('#wkScreen')) $('#wkScreen').remove(); }).catch(() => {}); look(); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); } }, 1200); });
-// Sprüche und Wallpaper liegen unter „Mehr“ und bekommen dort einen Zurück-Knopf
-for (const k of ['sprueche', 'wallpaper']) { const f = PAGES[k]; PAGES[k] = async (...a) => { await f(...a); const p = $('#main .page'); if (tab !== k || !p || $('#main #back')) return; const b = document.createElement('button'), prev = navHist[navHist.length - 1]; b.className = 'btn small ghost'; b.id = 'back'; b.textContent = '‹ ' + L('Mehr', 'More'); b.onclick = () => go('mehr'); if (prev) { b.dataset.root = '1'; const n = TABS.find(x => x[0] === prev); if (n) b.textContent = '‹ ' + n[1]; } p.prepend(b); }; }
+// Sprüche, Wallpaper und Bibel-KI liegen unter „Mehr“ und bekommen dort einen Zurück-Knopf
+for (const k of ['sprueche', 'wallpaper', 'ki']) { const f = PAGES[k]; PAGES[k] = async (...a) => { await f(...a); const p = $('#main .page'); if (tab !== k || !p || $('#main #back')) return; const b = document.createElement('button'), prev = navHist[navHist.length - 1]; b.className = 'btn small ghost'; b.id = 'back'; b.textContent = '‹ ' + L('Mehr', 'More'); b.onclick = () => go('mehr'); if (prev) { b.dataset.root = '1'; const n = TABS.find(x => x[0] === prev); if (n) b.textContent = '‹ ' + n[1]; } p.prepend(b); }; }
 const _goTone = go; go = function (t, ...a) { const r = _goTone(t, ...a); toneUI(); return r; };

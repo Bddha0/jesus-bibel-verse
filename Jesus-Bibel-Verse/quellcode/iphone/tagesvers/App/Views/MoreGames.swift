@@ -234,6 +234,7 @@ struct MemoryGameView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if cards.isEmpty { reset() } }
@@ -332,6 +333,7 @@ struct WhoAmIView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if order.isEmpty { reset() } }
@@ -400,6 +402,7 @@ struct GapTextView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if verses.isEmpty { reset() } }
@@ -503,6 +506,7 @@ struct TrueFalseView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if order.isEmpty { reset() } }

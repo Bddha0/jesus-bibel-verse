@@ -92,6 +92,7 @@ struct VersePuzzleView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if pool.isEmpty && placed.isEmpty { reset() } }
@@ -186,6 +187,7 @@ struct BooksOrderView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if shuffled.isEmpty { reset() } }
@@ -209,6 +211,7 @@ struct CandleClickerView: View {
             Button {
                 candles += 1
                 if candles % 50 == 0 { game.win() }
+                WidgetSync.soon()
             } label: {
                 ZStack {
                     Circle().fill(Theme.gold.opacity(0.15)).frame(width: 200, height: 200)

@@ -8,7 +8,6 @@ struct FloatingTabBar: View {
     var again: () -> Void = {}
     @AppStorage("lang") private var lang = "de"
     @AppStorage("faith") private var faith = "christ"
-    @AppStorage("ki.icon") private var kiIcon = true
 
     var body: some View {
         let t = L3(lang)
@@ -25,7 +24,7 @@ struct FloatingTabBar: View {
                 item(.kalender, "calendar", t("Kalender", "Calendar", "التقويم"))
                 item(.beten, "heart", t("Beten", "Pray", "صلاة"))
                 item(.wachsen, "leaf", t("Wachsen", "Grow", "النمو"))
-                if kiIcon { item(.toene, "waveform", t("Töne", "Sounds", "")) } else { item(.ki, "sparkles", "KI") }
+                item(.toene, "waveform", t("Töne", "Sounds", ""))
                 item(.mehr, "slider.horizontal.3", t("Mehr", "More", "المزيد"))
             }
         }
@@ -36,7 +35,7 @@ struct FloatingTabBar: View {
     }
 
     private func item(_ value: AppTab, _ icon: String, _ label: String) -> some View {
-        let on = tab == value
+        let on = tab == value || (value == .mehr && tab == .ki) // die Bibel-KI gehört zu „Mehr“
         return Button {
             if tab == value { again() }
             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { tab = value }
@@ -83,7 +82,13 @@ extension View {
     }
 
     /// Platz unten, damit die schwebende Tab-Leiste nichts verdeckt.
-    func tabBarSpace() -> some View { padding(.bottom, 110) }
+    func tabBarSpace() -> some View { modifier(TabBarSpace()) }
+}
+
+/// Platz unter dem Inhalt, damit Leiste und kleiner Player nie einen Knopf verdecken
+private struct TabBarSpace: ViewModifier {
+    @ObservedObject private var tones = TonePlayer.shared
+    func body(content: Content) -> some View { content.padding(.bottom, tones.shown ? 180 : 110) }
 }
 
 struct Eyebrow: View {

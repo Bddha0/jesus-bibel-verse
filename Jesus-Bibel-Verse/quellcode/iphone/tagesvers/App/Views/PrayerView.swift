@@ -52,6 +52,7 @@ struct PrayerView: View {
                      ? t("Heute \(GameStore.prayerLimit) von \(GameStore.prayerLimit) Gebeten – Senfkörner gibt es morgen wieder", "Today \(GameStore.prayerLimit) of \(GameStore.prayerLimit) prayers – seeds are back tomorrow")
                      : t("Heute \(game.prayersToday) von \(GameStore.prayerLimit) Gebeten", "Today \(game.prayersToday) of \(GameStore.prayerLimit) prayers"))
                     .font(.app(size: 13)).foregroundStyle(Theme.muted)
+                if game.prayersFull { TomorrowCard() }
 
                 if query.isEmpty {
                     prayerOfDay.riseIn(0)
@@ -406,6 +407,24 @@ func prayerRow(icon: String, title: String, sub: String, badge: String? = nil, i
     .card(radius: 18)
 }
 
+/// Alle zehn Gebete geschafft: deutlich sagen, dass es morgen weitergeht
+struct TomorrowCard: View {
+    @AppStorage("lang") private var lang = "de"
+    var body: some View {
+        let t = Loc(lang)
+        VStack(spacing: 6) {
+            Image(systemName: "moon.stars.fill").font(.system(size: 26)).foregroundStyle(Theme.gold)
+            Text(t("Alle \(GameStore.prayerLimit) Gebete für heute geschafft", "All \(GameStore.prayerLimit) prayers done today"))
+                .font(.app(size: 17, weight: .bold)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+            Text(t("Komm morgen wieder: Dann zählen deine Gebete neu und du sammelst wieder Senfkörner. Weiterbeten kannst du heute natürlich trotzdem.",
+                   "Come back tomorrow: then your prayers count again and you collect new mustard seeds. You can of course keep praying today."))
+                .font(.app(size: 14)).foregroundStyle(Theme.muted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(18).frame(maxWidth: .infinity)
+        .card(Theme.goldSoft, stroke: Theme.gold.opacity(0.35), radius: 22)
+    }
+}
+
 struct PrayerDetail: View {
     let title: String
     let source: String
@@ -421,6 +440,7 @@ struct PrayerDetail: View {
         let t = Loc(lang)
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                if game.prayersFull { TomorrowCard().padding(.top, 10) }
                 HStack { Spacer(); CandleView(); Spacer() }.padding(.top, 10)
                 VStack(alignment: .leading, spacing: 6) {
                     Eyebrow(text: source, color: Theme.muted)

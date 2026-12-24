@@ -1,31 +1,28 @@
 import SwiftUI
 
-/// Großes Quiz: alle Fragen der App, nach Schwierigkeit – noch nicht gewusste Fragen kommen zuerst.
+/// Bibel-Quiz: Fragen quer durch die Bibel, nach Schwierigkeit (Jesus und die Propheten haben ihr eigenes, größtes Quiz) – noch nicht gewusste Fragen kommen zuerst.
 enum BigQuiz: String, CaseIterable, Identifiable {
-    case leicht, jesus, schwer, mix
+    case leicht, schwer, mix
     var id: String { rawValue }
     func title(_ en: Bool) -> String {
         switch self {
         case .leicht: return en ? "Bible basics" : "Bibel-Grundwissen"
-        case .jesus: return en ? "Jesus & the prophets" : "Jesus & die Propheten"
         case .schwer: return en ? "For experts – hard" : "Für Bibelkenner – schwer"
         case .mix: return en ? "Everything mixed" : "Alles gemischt"
         }
     }
-    var icon: String { ["leicht": "leaf", "jesus": "scroll", "schwer": "flame", "mix": "shuffle"][rawValue] ?? "questionmark" }
+    var icon: String { ["leicht": "leaf", "schwer": "flame", "mix": "shuffle"][rawValue] ?? "questionmark" }
 
     private static func load(_ file: String, _ base: Int) -> [QuizQuestion] {
-        guard let url = Bundle.main.url(forResource: file, withExtension: "json"), let d = try? Data(contentsOf: url),
-              let l = try? JSONDecoder().decode([ProphetQuestion].self, from: d) else { return [] }
+        let l = ProphetQuestion.load(file).filter { $0.p != 1 }
         return l.map { QuizQuestion(id: base + $0.id, de: $0.q, en: $0.q_en, optDe: $0.o, optEn: $0.o_en, correct: 0, whereDe: $0.r, whereEn: $0.r_en) }
     }
-    private static let easy = load("daily_quiz", 10_000), prophets = load("prophet_quiz", 20_000), hard = load("quiz_hard", 30_000)
+    private static let easy = load("daily_quiz", 10_000), hard = load("quiz_hard", 30_000)
     var pool: [QuizQuestion] {
         switch self {
         case .leicht: return Self.easy
-        case .jesus: return Self.prophets
         case .schwer: return Self.hard
-        case .mix: return Self.easy + Self.prophets + Self.hard
+        case .mix: return Self.easy + Self.hard
         }
     }
     static var known: Set<Int> {
@@ -67,9 +64,9 @@ struct BigQuizView: View {
     }
 
     @ViewBuilder private func menu(_ t: Loc) -> some View {
-        Text(t("Großes Quiz", "Big quiz")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
-        Text(t("Alle Fragen der App – mit Bibelstelle zum Nachlesen. Fragen, die du noch nicht wusstest, kommen zuerst.",
-               "All questions in the app – each with a Bible passage to look up. Questions you have not known yet come first."))
+        Text(t("Bibel-Quiz", "Bible quiz")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
+        Text(t("Fragen quer durch die ganze Bibel – mit Bibelstelle zum Nachlesen. Fragen, die du noch nicht wusstest, kommen zuerst.",
+               "Questions from the whole Bible – each with a Bible passage to look up. Questions you have not known yet come first."))
             .font(.app(size: 14)).foregroundStyle(Theme.muted)
         ForEach(BigQuiz.allCases) { s in
             let pool = s.pool

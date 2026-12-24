@@ -198,7 +198,9 @@ enum QuizBank {
     /// Fragen mit gemischten Antworten (Reihenfolge je Tag/Versuch fest).
     static func pick(_ faith: FaithMode, count: Int, seed: Int) -> [QuizQuestion] {
         var rng = SeededRNG(seed: UInt64(truncatingIfNeeded: seed &* 2654435761 &+ 1))
-        return Array(questions(faith).shuffled(using: &rng).prefix(count))
+        let pool = faith == .islam || ProphetQuiz.all.isEmpty ? questions(faith)
+            : ProphetQuiz.all.enumerated().map { QuizQuestion(id: 40_000 + $0.offset, de: $0.element.q, en: $0.element.q_en, optDe: $0.element.o, optEn: $0.element.o_en, correct: 0, whereDe: $0.element.r, whereEn: $0.element.r_en) }
+        return Array(pool.shuffled(using: &rng).prefix(count))
     }
 }
 
@@ -339,12 +341,13 @@ struct DailyQuizView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
     }
 }
 
-// MARK: - Abschlusstest Stufe 40
+// MARK: - Abschlusstest: von Stufe 39 zu Stufe 40
 
 enum FinalTest {
     static let count = 15
@@ -369,7 +372,7 @@ struct FinalTestCard: View {
             HStack {
                 Image(systemName: game.finalPassed ? "crown.fill" : (game.finalReady ? "graduationcap.fill" : "lock.fill"))
                     .foregroundStyle(Theme.gold)
-                Text(t("Abschlusstest · Stufe 20", "Final test · rank 20")).font(.app(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                Text(t("Abschlusstest · von Stufe 39 zu 40", "Final test · from rank 39 to 40")).font(.app(size: 15, weight: .bold)).foregroundStyle(Theme.text)
             }
             if game.finalPassed {
                 Text(t("Bestanden – du bist „\(top.name(en))“.", "Passed – you are \"\(top.name(en))\"."))
@@ -380,8 +383,8 @@ struct FinalTestCard: View {
                     .font(.app(size: 13)).foregroundStyle(Theme.muted)
                 Button(t("Test starten", "Start test")) { open = true }.buttonStyle(PrimaryButtonStyle())
             } else {
-                Text(t("Ab \(top.xp) Punkten freigeschaltet. Die Fragen kennst du aus Lesen, Beten und den Tagesquizzen.",
-                       "Unlocks at \(top.xp) points. You know the questions from reading, praying and the daily quizzes."))
+                Text(t("Öffnet sich am Ende von Stufe 39, bei \(top.xp.formatted()) Senfkörnern. Noch \(max(0, top.xp - game.xp).formatted()). Die Fragen kommen aus dem Propheten-Quiz.",
+                       "Opens at the end of rank 39, at \(top.xp.formatted()) seeds. \(max(0, top.xp - game.xp).formatted()) to go. The questions come from the prophet quiz."))
                     .font(.app(size: 13)).foregroundStyle(Theme.muted)
             }
         }

@@ -22,7 +22,7 @@ const HIDDEN = process.argv.includes('--widgets');
 const iconFile = n => path.join(__dirname, 'web', 'data', 'icons', (/^[a-z]+$/.test(n || '') ? n : 'standard') + '.png');
 
 // ---------- Desktop-Widgets: jedes in einem eigenen kleinen Fenster ----------
-const WK = { verse: [340, 210], calendar: [310, 370], tasks: [320, 210], rank: [300, 210], saying: [340, 210], fav: [340, 210], bible: [320, 300], picture: [300, 380], clock: [380, 270], day: [190, 200], weather: [320, 190] };
+const WK = { verse: [340, 210], calendar: [310, 370], tasks: [320, 210], rank: [300, 210], saying: [340, 210], fav: [340, 210], bible: [320, 300], picture: [300, 380], clock: [380, 270], day: [190, 200], weather: [320, 190], candle: [260, 300] };
 const wins = {};
 function openWidget(k) {
   if (!WK[k] || wins[k]) return;
@@ -36,6 +36,7 @@ function openWidget(k) {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false } });
   S.widgets[k] = { ...b }; saveState();
   x.loadURL('app://bundle/widget.html?k=' + k + '&id=' + k);
+  if (b.top) x.setAlwaysOnTop(true, 'floating');
   x.once('ready-to-show', () => x.showInactive());
   const keep = () => { if (S.widgets[k] && !x.isDestroyed()) { S.widgets[k] = { ...S.widgets[k], ...x.getBounds() }; saveState(); } };
   x.on('moved', keep); x.on('resized', keep);
@@ -153,6 +154,7 @@ app.whenReady().then(() => {
   });
   ipcMain.handle('wdg', (_e, a, k) => {
     if (a === 'list') return Object.keys(S.widgets);
+    if (a === 'pinned') return !!(wins[k] && wins[k].isAlwaysOnTop());
     if (a === 'add') openWidget(k); else if (a === 'close') closeWidget(k); else if (a === 'open') showMain(String(k));
     else if (a === 'pin' && wins[k]) { const on = !wins[k].isAlwaysOnTop(); wins[k].setAlwaysOnTop(on, 'floating'); S.widgets[k].top = on; saveState(); return on; }
     return true;

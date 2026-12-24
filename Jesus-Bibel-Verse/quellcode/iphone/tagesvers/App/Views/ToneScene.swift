@@ -64,6 +64,9 @@ private struct Painter {
         case "skylight": hole({ q in q.addLines([p(w * 0.2, h * 0.12), p(w * 0.1, h * 0.84), p(w * 0.9, h * 0.84), p(w * 0.8, h * 0.12)]); q.closeSubpath() }, Color(hexString: "#12151F"))
         case "car": car()
         case "van": van()
+        case "tent": tent()
+        case "fallw": fall()
+        case "gust": gust()
         default: break
         }
     }
@@ -176,5 +179,30 @@ private struct Painter {
         let r = CGRect(x: w * 0.14, y: h * 0.18, width: w * 0.72, height: h * 0.4)
         hole({ q in q.addRoundedRect(in: r, cornerSize: CGSize(width: w * 0.07, height: w * 0.07)) }, Color(hexString: "#17131A"))
         let k = Color(hexString: "#D6785A").opacity(0.5); rect(r.minX - w * 0.03, r.minY - h * 0.02, w * 0.07, r.height + h * 0.05, k); rect(r.maxX - w * 0.04, r.minY - h * 0.02, w * 0.07, r.height + h * 0.05, k)
+    }
+    private func tent() {
+        hole({ q in q.addLines([p(w * 0.5, h * 0.1), p(w * 0.14, h * 0.86), p(w * 0.86, h * 0.86)]); q.closeSubpath() }, Color(hexString: "#0B110B"))
+        var q = Path(); let top = p(w * 0.5, h * 0.1)
+        q.move(to: top); q.addQuadCurve(to: p(w * 0.14, h * 0.86), control: p(w * 0.34, h * 0.5)); q.addLine(to: p(w * 0.3, h * 0.86)); q.addQuadCurve(to: top, control: p(w * 0.42, h * 0.5))
+        q.move(to: top); q.addQuadCurve(to: p(w * 0.86, h * 0.86), control: p(w * 0.66, h * 0.5)); q.addLine(to: p(w * 0.7, h * 0.86)); q.addQuadCurve(to: top, control: p(w * 0.58, h * 0.5))
+        c.fill(q, with: .color(Color(hexString: "#C4843E").opacity(0.55)))
+    }
+    private func fall() {
+        let r = CGRect(x: w * 0.36, y: h * 0.18, width: w * 0.28, height: h * 0.66)
+        c.fill(Path(r), with: .linearGradient(Gradient(colors: [Color(hexString: "#CDEBF5").opacity(0.75), Color(hexString: "#96CDDC").opacity(0.35)]), startPoint: p(0, r.minY), endPoint: p(0, r.maxY)))
+        for i in 0..<34 { rect(w * (0.365 + rnd(i + 9) * 0.26), h * (0.18 + loop(i, 0.35 + rnd(i + 2) * 0.25) * 0.62), w * 0.006, h * 0.05, Color.white.opacity(0.5)) }
+        for i in 0..<9 { oval(w * (0.3 + rnd(i) * 0.4), h * (0.84 + 0.012 * osc(1, Double(i))), w * 0.12, h * 0.04, Color.white.opacity(0.15)) }
+    }
+    private func gust() {
+        for i in 0..<16 {
+            let x = (loop(i, 0.16 + rnd(i + 4) * 0.2, 1.4) - 0.2) * w, y = h * (0.12 + rnd(i + 11) * 0.66), l = w * (0.12 + rnd(i + 21) * 0.18)
+            var q = Path(); q.move(to: p(x - l, y))
+            q.addCurve(to: p(x, y - h * 0.006), control1: p(x - l * 0.5, y - h * 0.025), control2: p(x - l * 0.3, y + h * 0.025))
+            c.stroke(q, with: .color(Color(hexString: "#DCEBF5").opacity(0.1 + Double(rnd(i + 31)) * 0.16)), style: StrokeStyle(lineWidth: max(1, w * (0.003 + rnd(i + 41) * 0.004)), lineCap: .round))
+        }
+        for i in 0..<12 {
+            let x = (loop(i + 50, 0.2 + rnd(i + 54) * 0.2, 1.2) - 0.1) * w, y = h * (0.3 + rnd(i + 58) * 0.5 + 0.04 * osc(3, Double(i)))
+            oval(x, y, w * 0.008, w * 0.004, Color(hexString: "#967846").opacity(0.75))
+        }
     }
 }

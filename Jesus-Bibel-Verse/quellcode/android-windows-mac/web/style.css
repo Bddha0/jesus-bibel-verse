@@ -529,3 +529,25 @@ html.mini-on #main { padding-bottom: calc(158px + var(--safe-b)); }
 #wkScreen { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; text-align: center; color: #fff; } #wkScreen canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #wkScreen > div { position: relative; width: min(420px, 88vw); padding: 26px; border-radius: 26px; background: rgba(8,10,18,.62); } #wkScreen b { display: block; font-size: 4.4em; line-height: 1.1; } #wkScreen p { font-family: var(--serif); line-height: 1.5; } #wkScreen .btn { margin-top: 10px; } #wkScreen .ghost { color: #fff; }
 @media (max-width: 899px) { .tn-hero { aspect-ratio: 1/1.02; max-height: 58vh; } .tn-info { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; bottom: 18px; } .tn-ctl { justify-content: center; gap: 20px; } .tn-shade { top: 30%; } .tn-bars { height: 22%; opacity: .32; } }
+
+/* ---------- 3.4: großer Player, KI unter „Mehr“, morgen wiederkommen ---------- */
+.more-ki { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin: 14px 0 6px; background: color-mix(in srgb, var(--gold) 14%, var(--card-solid)); border-color: color-mix(in srgb, var(--gold) 35%, transparent); } .more-ki .mk-ic { width: 46px; height: 46px; border-radius: 14px; background: var(--gold); display: grid; place-items: center; font-size: 22px; flex: none; } .more-ki .grow { flex: 1; min-width: 0; } .more-ki b { display: block; font-size: 1.08em; } .more-ki small { color: var(--muted); }
+.tomorrow { text-align: center; margin-bottom: 16px; background: color-mix(in srgb, var(--gold) 14%, var(--card-solid)); border-color: color-mix(in srgb, var(--gold) 40%, transparent); } .tomorrow span { font-size: 2em; } .tomorrow b { display: block; font-size: 1.15em; margin: 4px 0; } .tomorrow p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95em; }
+#sheet .tomorrow { margin-top: 26px; }
+.tn-hero { cursor: pointer; }
+#tnMini .mi-x { width: 30px; height: 42px; color: var(--muted); flex: none; } @media (min-width: 900px) { #tnMini { width: 212px; } }
+#tnFull { position: fixed; inset: 0; z-index: 49; background: #0b0f18; color: #fff; overflow: hidden; animation: tnUp .28s ease-out; } @keyframes tnUp { from { transform: translateY(30%); opacity: 0; } }
+#tnFull .tn-shade { inset: 45% 0 0; background: linear-gradient(transparent, rgba(5,8,14,.88)); } #tnFull .tn-bars { height: 20%; opacity: .22; }
+.f-top { position: absolute; top: calc(14px + var(--safe-t, env(safe-area-inset-top, 0px))); left: 16px; right: 16px; display: flex; justify-content: space-between; } .f-top button { position: static; width: 46px; height: 46px; border-radius: 50%; background: rgba(0,0,0,.38); color: #fff; display: grid; place-items: center; } .f-top svg { width: 24px; height: 24px; } .f-top .tn-heart { color: rgba(255,255,255,.75); } .f-top .tn-heart.on { color: #FF7A8A; }
+html.desktop .f-top { top: 50px; }
+.f-in { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(34px + var(--safe-b)); width: min(520px, calc(100% - 44px)); text-align: center; } .f-n { display: block; font-size: 1.8em; line-height: 1.2; } .f-s { opacity: .82; display: block; margin: 6px 0 20px; }
+.f-in .tn-ctl { justify-content: center; gap: 26px; margin-bottom: 22px; } .f-in .tn-play { width: 74px; height: 74px; } .f-in .tn-quick { justify-content: center; margin-top: 16px; } .f-in .chip { background: rgba(255,255,255,.14); color: #fff; }
+html.tone-full #kiFab { display: none; }
+@media (max-height: 620px) { .f-in .tn-play { width: 60px; height: 60px; } .f-in .tn-ctl { margin-bottom: 10px; } .f-s { margin-bottom: 10px; } }
+
+/* Kleines Fenster: Stecknadel mit Beschriftung, laufende Seiten (Spiele, Quiz, Töne …) */
+#widget .w-btns button.w-pin { white-space: nowrap; font-size: 12px; } #widget .w-btns button.w-pin.on { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+html.widget.live #widget { bottom: auto; height: 60px; padding: 12px 14px; z-index: 30; }
+html.widget.live #shell { display: flex !important; top: 58px; } html.widget.live #nav, html.widget #kiFab { display: none !important; }
+html.widget.live #main { padding: 6px 16px 18px; }
+.wg-card > .row { flex-wrap: wrap; gap: 8px; } .wg-card > .row > b { min-width: 0; } .wg-card > .row > .row { margin-left: auto; }

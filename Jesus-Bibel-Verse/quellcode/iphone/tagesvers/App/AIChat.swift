@@ -783,10 +783,10 @@ struct AskAIButton: View {
 
 struct BibleAICard: View {
     @AppStorage("lang") private var lang = "de"
-    @State private var open = false
+    @EnvironmentObject private var state: AppState
     var body: some View {
         let t = Loc(lang)
-        Button { hideKeyboard(); open = true } label: {
+        Button { hideKeyboard(); state.openKI() } label: {
             HStack(spacing: 14) {
                 Image(systemName: "sparkles").font(.app(size: 20)).foregroundStyle(Theme.onGold)
                     .frame(width: 44, height: 44).background(Theme.gold, in: RoundedRectangle(cornerRadius: 14))
@@ -802,13 +802,5 @@ struct BibleAICard: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .sheet(isPresented: $open) {
-            NavigationStack {
-                ChatView()
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) { Button(t("Schließen", "Close")) { open = false } }
-                    }
-            }
-        }
     }
 }

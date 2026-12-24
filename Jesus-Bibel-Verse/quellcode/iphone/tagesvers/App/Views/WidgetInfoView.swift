@@ -8,6 +8,7 @@ struct WidgetInfoView: View {
         ("calendar", "Kalender", "Calendar", "Heute und woran wir denken", "Today and what we remember"),
         ("checklist", "Aufgaben für heute", "Today’s tasks", "Deine drei Aufgaben", "Your three tasks"),
         ("medal", "Mein Rang", "My rank", "Von 1 bis 40", "From 1 to 40"),
+        ("flame", "Licht der Welt", "Light of the world", "Klickspiel: Kerzen direkt im Widget anzünden", "Clicker game: light candles right in the widget"),
         ("heart", "Lieblingsspruch", "Favorite quote", "Aus über 500 Sprüchen", "From over 500 quotes"),
         ("book", "Aus der Bibel", "From the Bible", "Jede Stunde ein anderer Vers", "A new verse every hour"),
         ("photo", "Bild mit Vers", "Picture with verse", "Echte Gemälde", "Real paintings"),
@@ -64,7 +65,7 @@ struct WidgetInfoView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Eyebrow(text: t("12 Widgets", "12 widgets"), color: Theme.muted)
+                    Eyebrow(text: t("13 Widgets", "13 widgets"), color: Theme.muted)
                     ForEach(Self.list, id: \.1) { w in
                         HStack(spacing: 12) {
                             Image(systemName: w.0).foregroundStyle(.white).frame(width: 42, height: 42)
@@ -75,8 +76,8 @@ struct WidgetInfoView: View {
                             }
                         }
                     }
-                    Text(t("Rang-Widget: lange drücken → „Widget bearbeiten“ und deinen Rang einstellen. Apple erlaubt selbst installierten Apps nicht, das automatisch abzugleichen.",
-                           "Rank widget: long-press → “Edit Widget” and set your rank. Apple does not let self-installed apps sync this automatically."))
+                    Text(t("Rang, Aufgaben und Kerzen kommen automatisch aus der App. Zeigt das Rang-Widget trotzdem den falschen Rang: lange drücken → „Widget bearbeiten“ → „Automatisch“ ausschalten und deinen Rang einstellen.",
+                           "Rank, tasks and candles come from the app automatically. If the rank widget still shows the wrong rank: long-press → “Edit Widget” → turn off “Automatic” and set your rank."))
                         .font(.app(size: 12)).foregroundStyle(Theme.muted)
                     Text(t("Wetter-Widget: lange drücken → „Widget bearbeiten“ → Ort eingeben. Daten: Open-Meteo.com (CC BY 4.0). An den Dienst gehen nur der Ort und deine IP-Adresse.",
                            "Weather widget: long-press → “Edit Widget” → enter your city. Data: Open-Meteo.com (CC BY 4.0). Only the city and your IP address are sent to the service."))

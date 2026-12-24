@@ -10,7 +10,7 @@ KINDS = [  # Klasse, Kürzel, deutsch, englisch, Breite, Höhe (Zellen)
     ('Rank', 'rank', 'Mein Rang', 'My rank', 4, 2), ('Saying', 'saying', 'Spruch des Tages', 'Quote of the day', 4, 2), ('Fav', 'fav', 'Lieblingsspruch', 'Favorite quote', 4, 2),
     ('Bible', 'bible', 'Weiterlesen', 'Keep reading', 4, 3), ('Picture', 'picture', 'Bild mit Vers', 'Picture with verse', 3, 4),
     ('Clock', 'clock', 'Uhr mit Vers', 'Clock with verse', 4, 3), ('Day', 'day', 'Tagesblatt', 'Day', 2, 2),
-    ('Weather', 'weather', 'Wetter', 'Weather', 4, 2)]
+    ('Weather', 'weather', 'Wetter', 'Weather', 4, 2), ('Candle', 'candle', 'Licht der Welt', 'Light of the world', 2, 2)]
 icons = ['standard'] + sorted(f[3:-4] for f in os.listdir(os.path.join(HERE, 'res', 'drawable-nodpi')) if f.startswith('ji_'))
 
 def write(path, text):
@@ -27,7 +27,7 @@ write('res/layout/jesus_clock.xml', X + '<FrameLayout xmlns:android="http://sche
     '<ImageView android:id="@+id/jesus_widget_image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/app_name" />'
     '<TextClock android:id="@+id/jesus_clock" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="top|center_horizontal" android:includeFontPadding="false" android:maxLines="1" android:fontFamily="sans-serif-medium" android:format24Hour="HH:mm" android:format12Hour="h:mm" android:textColor="#FFFFFFFF" /></FrameLayout>\n')
 for cls, k, de, en, cw, ch in KINDS:
-    write(f'res/xml/jw_{k}.xml', X + f'<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="{70*cw-30}dp" android:minHeight="{70*ch-30}dp" android:minResizeWidth="{50 if k == "day" else 110}dp" android:minResizeHeight="50dp" android:targetCellWidth="{cw}" android:targetCellHeight="{ch}" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:initialLayout="@layout/{"jesus_clock" if k == "clock" else "jesus_widget"}" android:previewImage="@drawable/jw_prev_{k}" />\n')
+    write(f'res/xml/jw_{k}.xml', X + f'<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="{70*cw-30}dp" android:minHeight="{70*ch-30}dp" android:minResizeWidth="{50 if k in ("day", "candle") else 110}dp" android:minResizeHeight="50dp" android:targetCellWidth="{cw}" android:targetCellHeight="{ch}" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:initialLayout="@layout/{"jesus_clock" if k == "clock" else "jesus_widget"}" android:previewImage="@drawable/jw_prev_{k}" />\n')
 for i in icons[1:]:
     write(f'res/mipmap-anydpi-v26/ji_{i}.xml', X + f'<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ja_{i}" /><foreground android:drawable="@android:color/transparent" /></adaptive-icon>\n')
     os.makedirs(os.path.join(APP, 'res/mipmap-xxhdpi'), exist_ok=True); shutil.copy(os.path.join(HERE, 'res/drawable-nodpi', f'ji_{i}.png'), os.path.join(APP, 'res/mipmap-xxhdpi', f'ji_{i}.png')); 

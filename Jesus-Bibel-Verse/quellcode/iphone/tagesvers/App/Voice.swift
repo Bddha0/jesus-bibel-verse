@@ -313,7 +313,7 @@ struct VoiceSettingsView: View {
                 Text(t("Bibel-KI & Stimme", "Bible AI & voice")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
                 VStack(spacing: 0) {
                     Toggle(t("KI-Icon (schwebender Knopf)", "AI icon (floating button)"), isOn: $kiIcon).tint(Theme.gold).padding(.vertical, 8)
-                    Text(t("Aus = die Bibel-KI ist ein eigener Reiter unten.", "Off = the Bible AI is its own tab at the bottom."))
+                    Text(t("Die Bibel-KI findest du auch ganz oben unter „Mehr“.", "The Bible AI is also at the very top of “More”."))
                         .font(.app(size: 12)).foregroundStyle(Theme.muted).frame(maxWidth: .infinity, alignment: .leading)
                     Divider().overlay(Theme.line).padding(.vertical, 6)
                     Toggle(t("Antworten automatisch vorlesen", "Read answers aloud automatically"), isOn: $autoRead).tint(Theme.gold).padding(.vertical, 8)
@@ -329,14 +329,20 @@ struct VoiceSettingsView: View {
                     .fullScreenCover(isPresented: $talk) { TalkView(model: ChatModel.shared) }
                     Text(t("Sprache der Stimme", "Voice language")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
                     Picker("", selection: $voiceActive) {
-                        Text(t("Automatisch (App-Sprache)", "Automatic (app language)")).tag("auto")
-                        Text(t("Deutsche Stimme", "German voice")).tag("de")
-                        Text(t("Englische Stimme", "English voice")).tag("en")
+                        Text(t("Automatisch", "Automatic")).tag("auto")
+                        Text(t("Deutsch", "German")).tag("de")
+                        Text(t("Englisch", "English")).tag("en")
                     }.pickerStyle(.segmented)
-                    Text(t("Deutsche Stimme", "German voice")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
-                    Picker("", selection: $azDe) { ForEach(AzureSpeech.de, id: \.id) { Text($0.name).tag($0.id) } }.pickerStyle(.inline).labelsHidden()
-                    Text(t("Englische Stimme (US)", "English voice (US)")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
-                    Picker("", selection: $azEn) { ForEach(AzureSpeech.en, id: \.id) { Text($0.name).tag($0.id) } }.pickerStyle(.inline).labelsHidden()
+                    HStack {
+                        Text(t("Deutsche Stimme", "German voice")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
+                        Spacer(minLength: 8)
+                        Picker("", selection: $azDe) { ForEach(AzureSpeech.de, id: \.id) { Text($0.name).tag($0.id) } }.pickerStyle(.menu).labelsHidden().tint(Theme.gold)
+                    }
+                    HStack {
+                        Text(t("Englische Stimme (US)", "English voice (US)")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
+                        Spacer(minLength: 8)
+                        Picker("", selection: $azEn) { ForEach(AzureSpeech.en, id: \.id) { Text($0.name).tag($0.id) } }.pickerStyle(.menu).labelsHidden().tint(Theme.gold)
+                    }
                     Text(az ? t("Stimmen von Microsoft Azure", "Voices by Microsoft Azure") : t("Kein Stimmen-Schlüssel – es spricht die iPhone-Stimme.", "No voice key – the iPhone voice is used."))
                         .font(.app(size: 12)).foregroundStyle(Theme.muted)
                     HStack { Text(t("Lautstärke", "Volume")).font(.app(size: 13, weight: .semibold)).foregroundStyle(Theme.muted); Spacer(); Text("\(Int((vol * 100).rounded())) %").font(.app(size: 13)).foregroundStyle(Theme.muted) }
@@ -368,6 +374,7 @@ struct VoiceSettingsView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
     }
@@ -383,15 +390,18 @@ struct ProphetQuestion: Decodable, Identifiable {
     let o_en: [String]
     let r: String
     let r_en: String
+    /// 1 = gehört zu Jesus und den Propheten (steht in einer anderen Sammlung)
+    var p: Int? = nil
+
+    static func load(_ file: String) -> [ProphetQuestion] {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "json"), let data = try? Data(contentsOf: url) else { return [] }
+        return (try? JSONDecoder().decode([ProphetQuestion].self, from: data)) ?? []
+    }
 }
 
 enum ProphetQuiz {
-    static let all: [ProphetQuestion] = {
-        guard let url = Bundle.main.url(forResource: "prophet_quiz", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let list = try? JSONDecoder().decode([ProphetQuestion].self, from: data) else { return [] }
-        return list
-    }()
+    /// Das größte Quiz der App: eigene Fragen und alle passenden aus den anderen Sammlungen
+    static let all: [ProphetQuestion] = ProphetQuestion.load("prophet_quiz") + ["daily_quiz", "quiz_hard"].flatMap { ProphetQuestion.load($0).filter { $0.p == 1 } }
     static let badges: [(min: Int, icon: String, de: String, en: String)] = [
         (90, "🏆", "Prophet in Gold", "Gold prophet"), (75, "🥈", "Prophet in Silber", "Silver prophet"), (50, "🥉", "Prophet in Bronze", "Bronze prophet")
     ]
@@ -427,6 +437,7 @@ struct ProphetQuizView: View {
                 else { intro(t) }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .navigationTitle(t("Propheten-Quiz", "Prophet quiz"))
@@ -437,7 +448,7 @@ struct ProphetQuizView: View {
     private func intro(_ t: Loc) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("📜 " + t("Propheten-Quiz", "Prophet quiz")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
-            Text(t("253 Fragen über Jesus und die Propheten – je Runde 100 davon. Jederzeit spielbar.", "253 questions about Jesus and the prophets – 100 per round. Play any time."))
+            Text(t("Das größte Quiz der App: \(ProphetQuiz.all.count) Fragen über Jesus und die Propheten, je Runde 100 davon. Jederzeit spielbar.", "The biggest quiz in the app: \(ProphetQuiz.all.count) questions about Jesus and the prophets, 100 per round. Play any time."))
                 .font(.app(size: 15)).foregroundStyle(Theme.muted)
             VStack(spacing: 12) {
                 HStack { Text(t("Bestes Ergebnis", "Best score")); Spacer(); Text("\(best) / 100 \(ProphetQuiz.badge(best)?.icon ?? "")").foregroundStyle(Theme.gold).bold() }

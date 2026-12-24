@@ -13,8 +13,9 @@ struct StyleConfig: WidgetConfigurationIntent {
 
 struct RankConfig: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Mein Rang"
-    static var description = IntentDescription("Stell hier deinen Rang aus der App ein (1–40).")
-    @Parameter(title: "Mein Rang", default: 1, inclusiveRange: (1, 40)) var rank: Int
+    static var description = IntentDescription("Automatisch = der Rang kommt aus der App.")
+    @Parameter(title: "Automatisch aus der App", default: true) var auto: Bool
+    @Parameter(title: "Mein Rang (von Hand)", default: 1, inclusiveRange: (1, 40)) var rank: Int
     @Parameter(title: "Farbstil", default: .gold) var style: WidgetStyle
     @Parameter(title: "Sprache", default: .de) var language: VerseLanguage
 }
@@ -87,6 +88,9 @@ struct DayEntry: TimelineEntry {
     var style: WidgetStyleColors = .nacht
     var en = false
     var rank = 1
+    /// Stand aus der App (nil = kein gemeinsamer Speicher)
+    var app: AppData? = nil
+    var candles = 0
     var saying: Saying? = nil
     var image: UIImage? = nil
     var showVerse = true
@@ -112,10 +116,10 @@ struct StyleProvider: AppIntentTimelineProvider {
     }
 }
 struct RankProvider: AppIntentTimelineProvider {
-    private func entry(_ c: RankConfig) -> DayEntry { DayEntry(date: Date(), style: c.style.colors, en: c.language == .en, rank: c.rank) }
+    private func entry(_ c: RankConfig) -> DayEntry { let a = c.auto ? Bridge.load() : nil; return DayEntry(date: Date(), style: c.style.colors, en: c.language == .en, rank: min(40, max(1, a?.level ?? c.rank)), app: a) }
     func placeholder(in context: Context) -> DayEntry { DayEntry(date: Date(), style: .gold) }
     func snapshot(for c: RankConfig, in context: Context) async -> DayEntry { entry(c) }
-    func timeline(for c: RankConfig, in context: Context) async -> Timeline<DayEntry> { Timeline(entries: [entry(c)], policy: .never) }
+    func timeline(for c: RankConfig, in context: Context) async -> Timeline<DayEntry> { Timeline(entries: [entry(c)], policy: .after(Date().addingTimeInterval(1800))) }
 }
 struct FavProvider: AppIntentTimelineProvider {
     private func entry(_ c: FavConfig, _ d: Date) -> DayEntry {
@@ -275,18 +279,18 @@ struct TasksWidgetView: View {
     let entry: DayEntry
     @Environment(\.widgetFamily) private var family
     var body: some View {
-        let en = entry.en, tasks = GrowTasks.today(entry.date)
+        let en = entry.en, tasks = GrowTasks.today(entry.date), a = Bridge.load(), done = a?.doneDay == Bridge.day(entry.date) ? a?.done ?? [] : []
         Group {
             if family == .accessoryRectangular {
-                VStack(alignment: .leading, spacing: 1) { ForEach(tasks) { t in Label(t.title(en), systemImage: t.icon).font(.system(size: 12, weight: .semibold)).lineLimit(1) } }
+                VStack(alignment: .leading, spacing: 1) { ForEach(tasks) { t in Label(t.title(en), systemImage: done.contains(t.id) ? "checkmark.circle.fill" : t.icon).font(.system(size: 12, weight: .semibold)).lineLimit(1) } }
                     .frame(maxWidth: .infinity, alignment: .leading).containerBackground(for: .widget) { Color.clear }
             } else {
-                Frame(style: entry.style, title: en ? "Today’s tasks" : "Aufgaben heute") {
+                Frame(style: entry.style, title: en ? "Today’s tasks" : "Aufgaben heute", right: done.isEmpty ? nil : "\(done.count)/3") {
                     Spacer(minLength: 0)
                     ForEach(tasks) { t in
                         HStack(spacing: 8) {
-                            Image(systemName: t.icon).font(.system(size: 12, weight: .semibold)).foregroundStyle(entry.style.accent).frame(width: 18)
-                            Text(t.title(en)).font(.system(size: family == .systemSmall ? 13 : family == .systemLarge ? 20 : 15, weight: .medium)).lineLimit(family == .systemLarge ? 3 : 2).minimumScaleFactor(0.8)
+                            Image(systemName: done.contains(t.id) ? "checkmark.circle.fill" : t.icon).font(.system(size: 12, weight: .semibold)).foregroundStyle(entry.style.accent).frame(width: 18)
+                            Text(t.title(en)).font(.system(size: family == .systemSmall ? 13 : family == .systemLarge ? 20 : 15, weight: .medium)).lineLimit(family == .systemLarge ? 3 : 2).minimumScaleFactor(0.8).opacity(done.contains(t.id) ? 0.6 : 1)
                         }
                     }
                     Spacer(minLength: 0)
@@ -326,8 +330,11 @@ struct RankWidgetView: View {
                     Text(r.0).font(.system(size: family == .systemSmall ? 21 : family == .systemLarge ? 40 : 27, weight: .semibold, design: .serif)).lineLimit(2).minimumScaleFactor(0.6)
                     Text(r.1).font(.system(size: family == .systemLarge ? 18 : 13)).opacity(0.8).lineLimit(family == .systemLarge ? 4 : 2)
                     Spacer(minLength: 0)
-                    ProgressView(value: Double(entry.rank), total: 40).tint(entry.style.accent)
-                    if entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
+                    ProgressView(value: entry.app.map { min(1, max(0, $0.progress)) } ?? Double(entry.rank) / 40).tint(entry.style.accent)
+                    if let a = entry.app {
+                        let live = [Bridge.day(Date()), Bridge.day(Date().addingTimeInterval(-86_400))].contains(a.streakDay)
+                        HStack { Text("🌱 \(a.xp)"); Spacer(minLength: 4); Text("🔥 \(live ? a.streak : 0)") }.font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    } else if entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
                 }
             }
         }
@@ -663,12 +670,66 @@ struct WeatherWidget: Widget {
     }
 }
 
+// MARK: - Licht der Welt: Klickspiel direkt im Widget
+
+struct LightCandleIntent: AppIntent {
+    static var title: LocalizedStringResource = "Kerze anzünden"
+    static var isDiscoverable = false
+    func perform() async throws -> some IntentResult { Bridge.lightCandle(); return .result() }
+}
+
+struct CandleProvider: AppIntentTimelineProvider {
+    private func entry(_ c: StyleConfig) -> DayEntry { DayEntry(date: Date(), style: c.style.colors, en: c.language == .en, candles: Bridge.candles) }
+    func placeholder(in context: Context) -> DayEntry { DayEntry(date: Date(), candles: 7) }
+    func snapshot(for c: StyleConfig, in context: Context) async -> DayEntry { entry(c) }
+    func timeline(for c: StyleConfig, in context: Context) async -> Timeline<DayEntry> { Timeline(entries: [entry(c)], policy: .never) }
+}
+
+struct CandleWidgetView: View {
+    let entry: DayEntry
+    @Environment(\.widgetFamily) private var family
+    var body: some View {
+        let en = entry.en, n = entry.candles, large = family == .systemLarge
+        Group {
+            if family == .accessoryCircular {
+                Button(intent: LightCandleIntent()) {
+                    ZStack { AccessoryWidgetBackground(); VStack(spacing: 0) { Image(systemName: "flame.fill").font(.system(size: 20)); Text("\(n)").font(.system(size: 13, weight: .bold)).lineLimit(1).minimumScaleFactor(0.5) }.padding(4) }
+                }
+                .buttonStyle(.plain).containerBackground(for: .widget) { Color.clear }
+            } else {
+                Frame(style: entry.style, title: en ? "Light of the world" : "Licht der Welt") {
+                    Button(intent: LightCandleIntent()) {
+                        VStack(spacing: large ? 12 : 3) {
+                            Image(systemName: "flame.fill").font(.system(size: large ? 120 : 44)).foregroundStyle(Color(hex: 0xF2C14E))
+                            Text("\(n)").font(.system(size: large ? 44 : 22, weight: .bold)).contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.5)
+                            HStack(spacing: large ? 8 : 4) { ForEach(0..<10, id: \.self) { i in Circle().fill(i < n % 10 ? entry.style.accent : Color.white.opacity(0.25)).frame(width: large ? 12 : 7, height: large ? 12 : 7) } }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(en ? "Light a candle, \(n) lit" : "Kerze anzünden, \(n) angezündet")
+                }
+            }
+        }
+        .widgetURL(URL(string: "jbv://kerzen"))
+    }
+}
+
+struct CandleWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "KerzenWidget", intent: StyleConfig.self, provider: CandleProvider()) { CandleWidgetView(entry: $0) }
+            .configurationDisplayName("Licht der Welt").description("Klickspiel: Tippe und zünde Kerzen an.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular])
+    }
+}
+
 /// Eigene Gruppe, weil Apple höchstens zehn Widgets je Gruppe erlaubt
 struct NewWidgets: WidgetBundle {
     var body: some Widget {
         ClockWidget()
         DaySheetWidget()
         WeatherWidget()
+        CandleWidget()
     }
 }
 
@@ -689,7 +750,7 @@ struct TasksWidget: Widget {
 struct RankWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "RangWidget", intent: RankConfig.self, provider: RankProvider()) { RankWidgetView(entry: $0) }
-            .configurationDisplayName("Mein Rang").description("Lange drücken und deinen Rang einstellen.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular])
+            .configurationDisplayName("Mein Rang").description("Dein Rang aus der App, mit Fortschritt.").supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular])
     }
 }
 struct FavoriteWidget: Widget {

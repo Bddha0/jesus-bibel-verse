@@ -87,7 +87,8 @@ final class WidgetArt {
                 break;
             }
             case "bible": bible(pair(d.optJSONArray("bible")), en); break;
-            case "rank": rank(d.optJSONObject("rank"), en); break;
+            case "rank": rank(d.optJSONObject("rank"), now, en); break;
+            case "candle": candle(d.optInt("candles"), en); break;
             case "tasks": tasks(day.optJSONArray("t"), d.optJSONObject("done"), today, en); break;
             case "calendar": calendar(d.optJSONObject("cal"), d.optJSONObject("ci"), now, day.optString("z"), en); break;
             case "day": sheet(d.optJSONObject("cal"), d.optJSONObject("ci"), now, day.optString("z"), en); break;
@@ -186,7 +187,28 @@ final class WidgetArt {
 
     // ---------- Rang ----------
 
-    private void rank(JSONObject r, boolean en) {
+    /** Licht der Welt: antippen zündet eine Kerze an (siehe JesusWidget.Candle). */
+    private void candle(int n, boolean en) {
+        float max = w - 2 * pad, y = h >= 120 ? title(en ? "Light of the world" : "Licht der Welt", pad, max) + ts * 0.3f : pad, room = h - pad - y;
+        boolean side = w >= h * 1.6f; String no = String.format(en ? Locale.US : Locale.GERMANY, "%,d", n), sub = en ? "candles lit" : "Kerzen";
+        float f = side ? clamp(Math.min(room * 0.92f, max * 0.36f), 26, 130) : clamp(Math.min(room * 0.52f, max * 0.7f), 26, 130), b = clamp(side ? room * 0.34f : room * 0.17f, 16, 40), s = clamp(ts, 12, 16);
+        p.setStyle(Paint.Style.FILL); font(f, text, false, false); float fw = p.measureText("🔥"), cx = side ? pad + fw + (max - fw) / 2 : w / 2, ty;
+        if (side) { c.drawText("🔥", pad, y + (room - f) / 2 + f * 0.86f, p); ty = y + (room - b * 1.1f - s * 2.4f) / 2; }
+        else { float need = f * 1.08f + b * 1.1f + s * 2.4f; float t0 = y + Math.max(0, (room - need) / 2); c.drawText("🔥", (w - fw) / 2, t0 + f * 0.86f, p); ty = t0 + f * 1.08f; }
+        font(b, text, false, true); c.drawText(no, cx - p.measureText(no) / 2, ty + b * 0.86f, p); ty += b * 1.1f;
+        font(s, alpha(text, 0.85f), false, false); if (ty + s <= h - pad * 0.4f) c.drawText(sub, cx - p.measureText(sub) / 2, ty + s * 0.86f, p); ty += s * 1.6f;
+        float r = s * 0.2f, g = r * 3.1f, x0 = cx - g * 4.5f;
+        for (int i = 0; i < 10 && ty + 2 * r <= h - pad * 0.5f; i++) { p.setColor(i < n % 10 ? accent : alpha(text, 0.25f)); c.drawRoundRect(new RectF(x0 + i * g - r, ty, x0 + i * g + r, ty + 2 * r), r, r, p); }
+    }
+
+    /** Tage in Folge – reißt die Serie ab, zeigt das Widget das auch ohne die App. */
+    private static int streak(JSONObject r, Calendar now) {
+        String l = r.optString("sl", ""); if (!r.has("sl")) return r.optInt("s");
+        Calendar y = (Calendar) now.clone(); y.add(Calendar.DAY_OF_MONTH, -1);
+        return l.equals(key(now)) || l.equals(key(y)) ? r.optInt("s") : 0;
+    }
+
+    private void rank(JSONObject r, Calendar now, boolean en) {
         if (r == null) return;
         float max = w - 2 * pad, fs = clamp(ts * 1.05f, 12, 16), barH = clamp(h * 0.035f, 5, 9), y;
         String no = (en ? "Rank " : "Rang ") + r.optInt("l") + (en ? " of " : " von ") + r.optInt("of");
@@ -196,7 +218,7 @@ final class WidgetArt {
         p.setStyle(Paint.Style.FILL); p.setColor(alpha(text, 0.2f)); c.drawRoundRect(new RectF(pad, by, w - pad, by + barH), barH / 2, barH / 2, p);
         p.setColor(accent); c.drawRoundRect(new RectF(pad, by, pad + Math.max(barH, max * r.optInt("p") / 100f), by + barH), barH / 2, barH / 2, p);
         if (foot) {
-            font(fs, text, false, true); String xp = "🌱 " + r.optInt("xp"), st = "🔥 " + r.optInt("s");
+            font(fs, text, false, true); String xp = "🌱 " + r.optInt("xp"), st = "🔥 " + streak(r, now);
             c.drawText(xp, pad, h - pad - fs * 0.12f, p); if (p.measureText(xp) + p.measureText(st) + 8 < max) c.drawText(st, w - pad - p.measureText(st), h - pad - fs * 0.12f, p);
         }
         y = title(no, pad, max) + ts * 0.45f;

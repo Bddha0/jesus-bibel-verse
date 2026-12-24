@@ -173,12 +173,13 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 // ---------- Navigation ----------
 const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['toene', 'Töne'], ['mehr', 'Mehr']];
 const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'toene', 'mehr'];
+const MORE_TABS = ['ki', 'sprueche', 'wallpaper', 'widgets', 'studio', 'symbole'];
 let tab = 'heute';
 const wide = () => window.matchMedia('(min-width: 900px)').matches;
 function renderNav() {
   const items = TABS.filter(([k]) => wide() || MOBILE_TABS.includes(k));
   $('#nav').innerHTML = `<div class="nav-head">${I.cross}<span>Bibel &amp; Verse</span></div>` +
-    items.map(([k, n]) => `<button class="nav-item ${tab === k ? 'on' : ''}" data-tab="${k}">${I[k]}<span>${n}</span></button>`).join('');
+    items.map(([k, n]) => `<button class="nav-item ${tab === k || (k === 'mehr' && MORE_TABS.includes(tab)) ? 'on' : ''}" data-tab="${k}">${I[k]}<span>${n}</span></button>`).join('');
 }
 const navHist = [], navTop = {};
 let backing = false;
@@ -214,6 +215,7 @@ window.addEventListener('resize', () => { renderNav(); });
 function goBack() {
   if (document.documentElement.classList.contains('widget') && DESK) { DESK.win('full'); return true; }
   if (!$('#sheet').hidden) { closeSheet(); return true; }
+  if ($('#tnFull')) { closeTonePlayer(); return true; }
   const b = document.querySelector('#main #back, #main #backRead');
   if (b) { b.click(); return true; }
   if (navHist.length) { go(navHist.pop(), undefined, true); return true; }
@@ -379,10 +381,12 @@ async function showPrayer(p) {
   if (window.Game && Game.d.once[prayedKey]) { $('#amen').textContent = EN_MODE ? 'Amen 🙏 – prayer completed' : 'Amen 🙏 – Gebet abgeschlossen'; $('#amen').classList.add('ghost'); $('#amen').disabled = true; }
   else if (window.Game && Game.prayersFull()) { // 10 Gebete am Tag zählen
     const b = $('#amen'); b.disabled = true; b.textContent = EN_MODE ? `${Game.PRAYER_LIMIT} of ${Game.PRAYER_LIMIT} prayers today` : `${Game.PRAYER_LIMIT} von ${Game.PRAYER_LIMIT} Gebeten heute`; b.classList.add('ghost');
-    b.insertAdjacentHTML('afterend', `<p class="muted" style="font-size:.88em;text-align:center;margin:10px 0 0">${EN_MODE ? 'Keep praying as much as you like – seeds are back tomorrow.' : 'Du kannst weiter beten – Senfkörner gibt es morgen wieder.'}</p>`);
+    $('#sheet .sheet-body').insertAdjacentHTML('afterbegin', tomorrowCard());
   }
-  function amenDone() { const ok = window.Game && Game.award(5, prayedKey, 'pray'); const n = $('#prayCount'); if (n) n.textContent = Game.prayerNote(); closeSheet(); if (!ok) toast(EN_MODE ? 'Amen 🙏 – God bless you.' : 'Amen 🙏 – Gott segne dich.'); }
+  function amenDone() { const ok = window.Game && Game.award(5, prayedKey, 'pray'); const n = $('#prayCount'); if (n) n.textContent = Game.prayerNote(); closeSheet(); if (ok && Game.prayersFull()) setTimeout(() => sheet(`${tomorrowCard()}<button class="btn full" id="tmOk">Amen 🙏</button>`) || ($('#tmOk').onclick = closeSheet), 1500); else if (!ok) toast(EN_MODE ? 'Amen 🙏 – God bless you.' : 'Amen 🙏 – Gott segne dich.'); }
 }
+// Alle zehn Gebete geschafft: deutlich sagen, dass es morgen weitergeht
+function tomorrowCard() { return `<div class="card tomorrow"><span>🌙</span><b>${EN_MODE ? 'All 10 prayers done today' : 'Alle 10 Gebete für heute geschafft'}</b><p>${EN_MODE ? 'Come back tomorrow: then your prayers count again and you collect new mustard seeds. You can of course keep praying today.' : 'Komm morgen wieder: Dann zählen deine Gebete neu und du sammelst wieder Senfkörner. Weiterbeten kannst du heute natürlich trotzdem.'}</p></div>`; }
 PAGES.beten = async (opts = {}) => {
   const prayers = await load('prayers');
   if (opts.cat) {
@@ -397,7 +401,7 @@ PAGES.beten = async (opts = {}) => {
   $('#main').innerHTML = `<div class="page">
     <div class="row">${I.cross}<h1 style="margin:0">Beten</h1></div>
     <p class="verse-quote">„Betet ohne Unterlaß.“ – 1. Thessalonicher 5,17</p>
-    <p class="muted" id="prayCount" style="font-size:.88em;margin:-4px 0 12px">${window.Game ? Game.prayerNote() : ''}</p>
+    <p class="muted" id="prayCount" style="font-size:.88em;margin:-4px 0 12px">${window.Game ? Game.prayerNote() : ''}</p>${window.Game && Game.prayersFull() ? tomorrowCard() : ''}
     <input id="pq" class="field" placeholder="Gebet suchen …">
     <div id="pres"></div>
     <div class="row" style="justify-content:space-between;align-items:center"><h2>Grundgebete</h2><div class="row" style="gap:6px"><button class="arrow-btn" id="qPrev" aria-label="${L('Zurück', 'Previous')}">‹</button><button class="arrow-btn" id="qNext" aria-label="${L('Weiter', 'Next')}">›</button></div></div>
@@ -624,7 +628,7 @@ PAGES.mehr = async () => {
   $('#about').onclick = () => sheet(`<h1 style="margin-top:0">Jesus – Bibel &amp; Verse</h1><p class="sub">Version ${window.APP_VERSION || '1.0'} ${EN_MODE ? 'for Android, Windows and Mac' : 'für Android, Windows und Mac'}</p>
     <div class="card"><b>${EN_MODE ? 'Bible texts (public domain, offline)' : 'Bibeltexte (gemeinfrei, offline)'}</b><p class="muted" style="font-size:.9em">Luther 1912 · Elberfelder 1905 · Schlachter 1951 · King James Version · World English Bible · American Standard 1901 · Darby 1889</p>
     <b>${EN_MODE ? 'Prayers' : 'Gebete'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Bible (KJV / Luther 1912), Martin Luther (Small Catechism 1529), Augustine, Teresa of Ávila, Nicholas of Flüe, Dietrich Bonhoeffer, Prayer for Peace (1912)' : 'Bibel (Luther 1912), Martin Luther (Kleiner Katechismus 1529), Augustinus, Teresa von Ávila, Niklaus von Flüe, Dietrich Bonhoeffer, Friedensgebet (1912)'}</p>
-    <b>${EN_MODE ? 'Sounds' : 'Töne'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Based on recordings from' : 'Auf Grundlage von Aufnahmen von'} alex36917 (${EN_MODE ? 'rain' : 'Regen'}), Digifish music (${EN_MODE ? 'storm' : 'Gewitter'}), Luftrum (${EN_MODE ? 'waves' : 'Wellen'}), SDLx (${EN_MODE ? 'train' : 'Zug'}) – freesound.org, CC BY; kvgarlic, Falcet, gluckose, felix.blume – freesound.org, CC0; ezwa, Lisa Redfern – soundbible.com, ${EN_MODE ? 'public domain. Edited and mixed; roof, window, car, camper and motorway sounds are our own additions.' : 'gemeinfrei. Bearbeitet und gemischt; Dach, Fenster, Auto, Wohnwagen und Autobahn sind eigene Ergänzungen.'}</p>
+    <b>${EN_MODE ? 'Sounds' : 'Töne'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Real recordings by alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) and Lisa Redfern (soundbible.com, public domain). Edited and mixed; Distant motorway and Deep noise are our own.' : 'Echte Aufnahmen von alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) und Lisa Redfern (soundbible.com, gemeinfrei). Bearbeitet und gemischt; Autobahn in der Ferne und Tiefes Rauschen sind selbst gemacht.'}</p>
     <b>${EN_MODE ? 'Bible AI & voice' : 'Bibel-KI & Stimme'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Google Gemini (answers) · Microsoft Azure Speech (voice) – answers can contain mistakes. Please check the Bible references.' : 'Google Gemini (Antworten) · Microsoft Azure Speech (Stimme) – Antworten können Fehler enthalten. Bitte Bibelstellen nachlesen.'}</p></div>
     <p class="fine">${EN_MODE ? 'Made with ❤️ and prayer' : 'Mit ❤️ und Gebet gemacht'} · github.com/Bddha0/jesus-bibel-verse</p>`);
   $('#adv').onclick = () => {
@@ -671,7 +675,8 @@ window.setMode = mode => {
   const w = mode === 'widget';
   document.documentElement.classList.toggle('widget', w);
   $('#widget').hidden = !w;
-  if (w) renderWidget(); else go(tab);
+  const live = document.documentElement.classList.contains('live');
+  if (w) renderWidget(); else { document.documentElement.classList.remove('live'); if (live) renderNav(); else go(tab); } // ein laufendes Spiel läuft weiter
 };
 
 // ---------- Start ----------

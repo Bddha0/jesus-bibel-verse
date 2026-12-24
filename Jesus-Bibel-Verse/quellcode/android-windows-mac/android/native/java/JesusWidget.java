@@ -53,11 +53,22 @@ public abstract class JesusWidget extends AppWidgetProvider {
 
     public static class Weather extends JesusWidget { @Override String kind() { return "weather"; } }
 
+    /** Klickspiel: jede Berührung zündet eine Kerze an. Die App holt sich die Zahl beim Öffnen ab (WidgetPlugin.takeCandles). */
+    public static class Candle extends JesusWidget {
+        static final String TAP = "de.bddha0.jesusbibel.KERZE";
+        @Override String kind() { return "candle"; }
+        @Override public void onReceive(Context c, Intent i) {
+            if (!TAP.equals(i.getAction())) { super.onReceive(c, i); return; }
+            synchronized (JesusWidget.class) { SharedPreferences s = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); s.edit().putInt("candles", s.getInt("candles", 0) + 1).commit(); }
+            AppWidgetManager m = AppWidgetManager.getInstance(c); if (m != null) for (int id : m.getAppWidgetIds(new ComponentName(c, Candle.class))) render(c, m, id, "candle");
+        }
+    }
+
     static final Map<String, Class<? extends JesusWidget>> ALL = new LinkedHashMap<>();
     static {
         ALL.put("verse", Verse.class); ALL.put("calendar", Cal.class); ALL.put("tasks", Tasks.class); ALL.put("rank", Rank.class);
         ALL.put("saying", Saying.class); ALL.put("fav", Fav.class); ALL.put("bible", Bible.class); ALL.put("picture", Picture.class);
-        ALL.put("clock", Clock.class); ALL.put("day", Day.class); ALL.put("weather", Weather.class);
+        ALL.put("clock", Clock.class); ALL.put("day", Day.class); ALL.put("weather", Weather.class); ALL.put("candle", Candle.class);
     }
 
     abstract String kind();
@@ -70,6 +81,7 @@ public abstract class JesusWidget extends AppWidgetProvider {
             case "bible": return "bibel";
             case "picture": return "wallpaper";
             case "weather": return "widgets";
+            case "candle": return "spiele";
             default: return "heute";
         }
     }
@@ -86,7 +98,7 @@ public abstract class JesusWidget extends AppWidgetProvider {
     private static JSONObject data(Context c) {
         try {
             SharedPreferences s = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); String j = s.getString("data", null); if (j == null) return null;
-            JSONObject d = new JSONObject(j), a = d.optJSONObject("w"); String k = s.getString("weather", null);
+            JSONObject d = new JSONObject(j), a = d.optJSONObject("w"); d.put("candles", d.optInt("candles") + s.getInt("candles", 0)); String k = s.getString("weather", null);
             if (a != null && k != null) { JSONObject b = new JSONObject(k); if (a.optDouble("lat") == b.optDouble("lat") && a.optDouble("lon") == b.optDouble("lon") && b.optLong("at") > a.optLong("at")) d.put("w", b); }
             return d;
         } catch (Exception e) { return null; }
@@ -197,7 +209,9 @@ public abstract class JesusWidget extends AppWidgetProvider {
         }
         v.setImageViewBitmap(R.id.jesus_widget_image, b);
         Intent i = new Intent(c, MainActivity.class).putExtra("jesus_page", page(kind)).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        v.setOnClickPendingIntent(R.id.jesus_widget_image, PendingIntent.getActivity(c, kind.hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        if (kind.equals("candle") && data != null)
+            v.setOnClickPendingIntent(R.id.jesus_widget_image, PendingIntent.getBroadcast(c, 11, new Intent(c, Candle.class).setAction(Candle.TAP).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        else v.setOnClickPendingIntent(R.id.jesus_widget_image, PendingIntent.getActivity(c, kind.hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         return v;
     }
 }

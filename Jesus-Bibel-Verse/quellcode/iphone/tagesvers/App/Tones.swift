@@ -36,6 +36,10 @@ enum ToneStore {
 final class TonePlayer: ObservableObject {
     static let shared = TonePlayer()
     @Published private(set) var playing = false
+    /// Der kleine Player bleibt auch bei Pause sichtbar, bis man ihn schließt
+    @Published private(set) var shown = false
+    /// Großer Player über den ganzen Bildschirm
+    @Published var big = false
     @Published private(set) var current: String
     @Published private(set) var mix: String
     @Published private(set) var until: Date?
@@ -91,7 +95,7 @@ final class TonePlayer: ObservableObject {
         if mix == current { mix = ""; store.set("", forKey: "tone.mix") }
         AmbientSound.shared.stop()
         let first = current, second = mix
-        playing = true; goal = 1; if !engine.isRunning { fade = 0 }
+        playing = true; shown = true; goal = 1; if !engine.isRunning { fade = 0 }
         DispatchQueue.global(qos: .userInitiated).async {
             let a = self.buffer(first), b = second.isEmpty ? nil : self.buffer(second)
             DispatchQueue.main.async {
@@ -103,7 +107,7 @@ final class TonePlayer: ObservableObject {
                 if !self.engine.isRunning { do { try self.engine.start() } catch { self.stop(); return } }
                 self.start(0, a, self.volume)
                 if let b { self.start(1, b, self.mixVolume) } else { self.nodes[1].stop() }
-                if self.watching { self.meter(true) }
+                self.refreshMeter()
                 self.tick(); self.info(); self.remote()
             }
         }
@@ -120,6 +124,7 @@ final class TonePlayer: ObservableObject {
         if !engine.isRunning { clock?.invalidate(); clock = nil }
     }
     func toggle() { playing ? stop() : play() }
+    func close() { shown = false; if playing { stop() } }
     func step(_ d: Int, in list: [Tone]) {
         let l = list.isEmpty ? ToneStore.all : list
         guard !l.isEmpty else { return }
@@ -160,12 +165,16 @@ final class TonePlayer: ObservableObject {
     }
 
     /// Misst die Lautstärke nur, solange der große Player zu sehen ist
-    private var watching = false
+    private var watchers = 0
+    private var watching: Bool { watchers > 0 }
     private var tapped = false
     func meter(_ on: Bool) {
-        watching = on
+        watchers = max(0, watchers + (on ? 1 : -1))
+        refreshMeter()
+    }
+    private func refreshMeter() {
         if tapped { engine.mainMixerNode.removeTap(onBus: 0); tapped = false }
-        guard on, engine.isRunning else { return }
+        guard watching, engine.isRunning else { return }
         tapped = true
         engine.mainMixerNode.installTap(onBus: 0, bufferSize: 2048, format: nil) { [weak self] b, _ in
             guard let self, let d = b.floatChannelData?[0], b.frameLength > 0 else { return }

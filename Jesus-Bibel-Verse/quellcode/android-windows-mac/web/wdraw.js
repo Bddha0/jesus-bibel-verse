@@ -11,9 +11,12 @@ const WDG = {
   kinds: {
     clock: ['Uhr mit Vers', 'Clock with verse', '🕰', 'heute'], day: ['Tagesblatt', 'Day', '📆', 'kalender'], weather: ['Wetter', 'Weather', '⛅', 'widgets'],
     verse: ['Vers des Tages', 'Verse of the day', '✝', 'heute'], calendar: ['Kalender', 'Calendar', '📅', 'kalender'], tasks: ['Aufgaben', 'Tasks', '✅', 'wachsen'], rank: ['Mein Rang', 'My rank', '⛰', 'wachsen'],
-    saying: ['Spruch des Tages', 'Quote of the day', '❝', 'sprueche'], fav: ['Lieblingsspruch', 'Favorite quote', '♥', 'sprueche'], bible: ['Weiterlesen', 'Keep reading', '📖', 'bibel'], picture: ['Bild', 'Picture', '🖼', 'wallpaper']
+    saying: ['Spruch des Tages', 'Quote of the day', '❝', 'sprueche'], fav: ['Lieblingsspruch', 'Favorite quote', '♥', 'sprueche'], bible: ['Weiterlesen', 'Keep reading', '📖', 'bibel'], picture: ['Bild', 'Picture', '🖼', 'wallpaper'],
+    candle: ['Licht der Welt', 'Light of the world', '🕯', 'spiele']
   },
   esc: s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
+  /** Tage in Folge – reißt die Serie ab, zeigt das Widget das auch ohne die App */
+  streak(p, now) { const l = p.rank.sl, y = new Date(now); y.setDate(y.getDate() - 1); return l === undefined || l === this.key(now) || l === this.key(y) ? p.rank.s : 0; },
   key: d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'),
   day(p, d = new Date()) {
     const k = this.key(d), hit = p.days.find(x => x.d === k); if (hit) return hit;
@@ -73,7 +76,8 @@ const WDG = {
     else if (kind === 'fav') b = p.fav ? text(p.fav[0], p.fav[1]) : text(en ? 'Tap the heart on a quote – it will appear here.' : 'Tippe bei einem Spruch auf das Herz – dann steht er hier.', '');
     else if (kind === 'bible') b = `${title(e(name))}<div class="wg-big">${e(p.bible[0])}</div><div class="wg-read">${e(p.bible[1])}</div>`;
     else if (kind === 'rank') b = `${title(e((en ? 'Rank ' : 'Rang ') + p.rank.l + (en ? ' of ' : ' von ') + p.rank.of))}<div class="wg-big">${e(p.rank.n)}</div>${h >= 150 ? `<div class="wg-sub">${e(p.rank.d)}</div>` : ''}
-      <div style="flex:1"></div><div class="wg-bar"><i style="width:${p.rank.p}%"></i></div><div class="wg-row"><span>🌱 ${p.rank.xp}</span><span>🔥 ${p.rank.s}</span></div>`;
+      <div style="flex:1"></div><div class="wg-bar"><i style="width:${p.rank.p}%"></i></div><div class="wg-row"><span>🌱 ${p.rank.xp}</span><span>🔥 ${this.streak(p, now)}</span></div>`;
+    else if (kind === 'candle') { const n = p.candles || 0, k = n % 10; cls = w >= h * 1.7 ? 'side' : ''; b = `${title(e(name))}<div class="wg-cd"><button class="wg-fl" data-flame style="--f:${p.flame || '#F2C14E'};--s:${Math.max(34, Math.min(150, cls ? h * .5 : h * (h < 210 ? .27 : .4), w * .42)).toFixed(0)}px" aria-label="${en ? 'Light a candle' : 'Kerze anzünden'}"><svg viewBox="0 0 100 130"><path d="M50 4C62 26 84 42 84 72a34 34 0 0 1-68 0C16 52 32 46 36 28c8 6 10 12 10 20C54 38 54 20 50 4z" fill="var(--f)"/><path d="M50 58c8 12 18 18 18 32a18 18 0 0 1-36 0c0-14 12-18 18-32z" fill="#fff" opacity=".55"/></svg></button><div class="wg-cn"><b>${n.toLocaleString(lo)}</b><small>${en ? 'candles lit' : 'Kerzen angezündet'}</small><div class="wg-dots">${Array.from({ length: 10 }, (_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</div></div></div>`; }
     else if (kind === 'tasks') { const done = (p.done && p.done[this.key(now)]) || []; b = `<div class="wg-row wg-top">${title(en ? 'Today’s tasks' : w < 230 ? 'Aufgaben' : 'Aufgaben für heute')}<b class="wg-a">${done.length}/3</b></div><div class="wg-tasks">${D.t.map((t, i) => `<div class="${done.includes(i) ? 'ok' : ''}"><span>${done.includes(i) ? '✓' : ''}</span><em>${e(t)}</em></div>`).join('')}</div>`; }
     else if (kind === 'picture') b = `<div class="wg-pic"><div class="wg-ptx">${e(D.v[0])}</div><div class="wg-ref wg-a">${e(D.v[1])}</div></div>`;
     else if (kind === 'weather') {

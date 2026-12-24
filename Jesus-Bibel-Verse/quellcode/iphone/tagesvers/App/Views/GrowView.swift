@@ -164,8 +164,8 @@ struct GrowView: View {
                     tool("Gebetstagebuch", "Prayer journal", "heart.text.square", Theme.rose) { PrayerJournalView() }
                     tool("Leseplan", "Reading plan", "calendar", Theme.lav) { ReadingPlanView() }
                     tool("Quiz des Tages", "Daily quiz", "questionmark.bubble", Theme.lav) { DailyQuizView() }
-                    tool("Großes Quiz", "Big quiz", "flame", Theme.rose) { BigQuizView() }
                     tool("Propheten-Quiz", "Prophet quiz", "scroll", Theme.gold) { ProphetQuizView() }
+                    tool("Bibel-Quiz", "Bible quiz", "flame", Theme.rose) { BigQuizView() }
                     tool("Spiele", "Games", "gamecontroller", Theme.gold) { GamesView() }
                     tool("Alle 40 Stufen", "All 40 ranks", "stairs", Theme.gold) { RanksView() }
                     tool("Belohnungen", "Rewards", "gift", Theme.gold) { RewardsView() }

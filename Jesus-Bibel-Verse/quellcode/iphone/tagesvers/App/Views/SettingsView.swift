@@ -13,7 +13,6 @@ struct SettingsView: View {
     @State private var askPassword = false
     @State private var password = ""
     @EnvironmentObject private var state: AppState
-    @AppStorage("ki.icon") private var kiIcon = true
     @State private var wrongPassword = false
     @AppStorage("faith") private var faith = "christ"
     private var islam: Bool { false }
@@ -89,7 +88,6 @@ struct SettingsView: View {
 
                 section(t("Glaube im Alltag", "Faith every day"))
                 VStack(spacing: 8) {
-                    if !kiIcon { moreLink("waveform.path", t("Töne & Wecker", "Sounds & alarm"), t("Regen, Feuer, Meer, Schlaf-Timer", "Rain, fire, sea, sleep timer"), Theme.sage, .tones) }
                     moreLink("clock.arrow.2.circlepath", t("Wie oft neue Verse?", "How often new verses?"),
                              t("Alle 30 Min., stündlich, 3× am Tag …", "Every 30 min, hourly, 3× a day …"), Theme.lav, .frequency)
                     moreLink("quote.opening", t("Sprüche", "Sayings"), t("\(Sayings.all.count) Worte mit Quelle", "\(Sayings.all.count) words with source"), Theme.sage, .sayings)
@@ -118,8 +116,8 @@ struct SettingsView: View {
 
                 section("App")
                 segmented(t("Sprache", "Language"), AppLang.options, $lang)
-                Text(t("Töne: auf Grundlage von Aufnahmen von alex36917, Digifish music, Luftrum, SDLx (freesound.org, CC BY), kvgarlic, Falcet, gluckose, felix.blume (freesound.org, CC0), ezwa und Lisa Redfern (soundbible.com, gemeinfrei). Bearbeitet und gemischt.",
-                       "Sounds: based on recordings by alex36917, Digifish music, Luftrum, SDLx (freesound.org, CC BY), kvgarlic, Falcet, gluckose, felix.blume (freesound.org, CC0), ezwa and Lisa Redfern (soundbible.com, public domain). Edited and mixed."))
+                Text(t("Töne: echte Aufnahmen von alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) und Lisa Redfern (soundbible.com, gemeinfrei). Bearbeitet und gemischt; Autobahn in der Ferne und Tiefes Rauschen sind selbst gemacht.",
+                       "Sounds: real recordings by alex36917, Garuda1982, Luftrum, juskiddink, matucha, Benboncan, caquet, straget, csengeri, dobroide, Leandros.Ntounis, Bosk1 (freesound.org, CC BY), j1987, bsyapril88, jakobhandersen, Sam80, gynation, Borys_Kozielski, kvgarlic, Falcet, gluckose, felix.blume, Polmantz, chrscrwfrd18, daveincamas, klangfabrik, toiletrolltube (freesound.org, CC0) and Lisa Redfern (soundbible.com, public domain). Edited and mixed; Distant motorway and Deep noise are our own."))
                     .font(.app(size: 11)).foregroundStyle(Theme.muted)
                     .padding(.horizontal, 4)
                 Text(t("Bibeltexte offline: Luther 1912, Elberfelder 1905, Schlachter 1951, King James, World English Bible, American Standard 1901, Darby 1889 (gemeinfrei). Luther 2017 und Schlachter 2000 werden online über bibleserver.com angezeigt. Alle Daten bleiben auf deinem iPhone.",
@@ -240,7 +238,6 @@ struct SettingsView: View {
             case .frequency: FrequencyView()
             case .sayings: SayingsView()
             case .keys: AISettingsView()
-            case .tones: TonesView()
             }
         }
         .alert(t("Passwort", "Password"), isPresented: $askPassword) {

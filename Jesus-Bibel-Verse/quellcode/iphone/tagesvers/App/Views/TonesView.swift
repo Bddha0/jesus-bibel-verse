@@ -46,7 +46,7 @@ struct TonesView: View {
         .sheet(isPresented: $showMix) { MixSheet().presentationDetents([.medium, .large]) }
         .onAppear {
             p.meter(true)
-            if UserDefaults.standard.bool(forKey: "probe.tone") { p.play("feuer_regen") }
+            if UserDefaults.standard.bool(forKey: "probe.tone") { p.play("feuer_regen"); if UserDefaults.standard.bool(forKey: "probe.big") { p.big = true } }
             // Ein einmaliger Wecker, der schon geklingelt hat, steht danach auf „Aus“
             let at = UserDefaults.standard.double(forKey: "wecker.at")
             if alarmOn, at > 0, at < Date().timeIntervalSince1970 { alarmOn = false }
@@ -75,6 +75,8 @@ struct TonesView: View {
             .padding(12)
         }
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .contentShape(Rectangle())
+        .onTapGesture { p.big = true }
     }
 
     private func controls(_ now: Tone) -> some View {
@@ -108,12 +110,7 @@ struct TonesView: View {
                 Image(systemName: "speaker.wave.3.fill").foregroundStyle(Theme.muted)
             }
             HStack(spacing: 8) {
-                Menu {
-                    ForEach([15, 30, 45, 60, 90, 120, 240], id: \.self) { m in
-                        Button(m < 60 ? "\(m) min" : m == 90 ? t("1,5 Std.", "1.5 h") : t("\(m / 60) Std.", "\(m / 60) h")) { p.sleep(m) }
-                    }
-                    if p.until != nil { Button(t("Ausschalten", "Turn off")) { p.sleep(0) } }
-                } label: {
+                Menu { SleepMenu() } label: {
                     if let u = p.until { HStack(spacing: 6) { Image(systemName: "moon.zzz.fill"); Text(u, style: .timer).monospacedDigit().lineLimit(1) }.modifier(ToolChip(on: true)) }
                     else { HStack(spacing: 6) { Image(systemName: "moon.zzz"); Text(t("Timer", "Timer")).lineLimit(1) }.modifier(ToolChip(on: false)) }
                 }
@@ -187,6 +184,103 @@ private struct ToneBars: View {
     }
 }
 
+/// Großer Player über den ganzen Bildschirm. Nach unten wischen oder Pfeil: wieder klein
+struct TonePlayerFull: View {
+    @AppStorage("lang") private var lang = "de"
+    @AppStorage("wecker.on") private var alarmOn = false
+    @AppStorage("wecker.min") private var alarmMin = 420
+    @ObservedObject private var p = TonePlayer.shared
+    @State private var showAlarm = false
+    @State private var showMix = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    var body: some View {
+        let t = Loc(lang), en = lang != "de"
+        ZStack(alignment: .bottom) {
+            Color.black.ignoresSafeArea()
+            if let now = ToneStore.find(p.current) {
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !p.playing || reduce)) { ctx in
+                    let time = ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
+                    ZStack(alignment: .bottom) {
+                        ToneScene(tone: now, time: time)
+                        if p.playing { ToneBars(level: p.level, time: time).frame(height: 130).opacity(0.2) }
+                    }
+                }
+                .ignoresSafeArea()
+                LinearGradient(colors: [Color.black.opacity(0), Color.black.opacity(0.82)], startPoint: .center, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false)
+                VStack(spacing: 0) {
+                    HStack {
+                        round("chevron.down", t("Verkleinern", "Minimize")) { dismiss() }
+                        Spacer()
+                        let on = p.favorites.contains(now.id)
+                        round(on ? "heart.fill" : "heart", t("Favorit", "Favorite")) { if on { p.favorites.removeAll { $0 == now.id } } else { p.favorites.append(now.id) } }
+                    }
+                    Spacer()
+                    VStack(spacing: 6) {
+                        Text(now.name(en)).font(.app(size: 28, weight: .bold)).multilineTextAlignment(.center)
+                        Text(now.sub(en) + (ToneStore.find(p.mix).map { " · + " + $0.name(en) } ?? "")).font(.app(size: 15)).opacity(0.82).multilineTextAlignment(.center)
+                    }
+                    HStack(spacing: 34) {
+                        Button { p.step(-1, in: []) } label: { Image(systemName: "backward.end.fill").font(.system(size: 25)).frame(width: 52, height: 52) }.accessibilityLabel(t("Zurück", "Previous"))
+                        Button { p.toggle() } label: {
+                            Image(systemName: p.playing ? "pause.fill" : "play.fill").font(.system(size: 32, weight: .bold)).foregroundStyle(Theme.onGold).frame(width: 82, height: 82).background(Theme.gold, in: Circle())
+                        }
+                        .accessibilityLabel(p.playing ? "Pause" : t("Abspielen", "Play"))
+                        Button { p.step(1, in: []) } label: { Image(systemName: "forward.end.fill").font(.system(size: 25)).frame(width: 52, height: 52) }.accessibilityLabel(t("Weiter", "Next"))
+                    }
+                    .padding(.vertical, 24)
+                    HStack(spacing: 12) {
+                        Image(systemName: "speaker.fill")
+                        Slider(value: $p.volume, in: 0...1).tint(Theme.gold).accessibilityLabel(t("Lautstärke", "Volume"))
+                        Image(systemName: "speaker.wave.3.fill")
+                    }
+                    .opacity(0.9)
+                    HStack(spacing: 8) {
+                        Menu { SleepMenu() } label: {
+                            if let u = p.until { HStack(spacing: 6) { Image(systemName: "moon.zzz.fill"); Text(u, style: .timer).monospacedDigit().lineLimit(1) }.modifier(GlassChip()) }
+                            else { HStack(spacing: 6) { Image(systemName: "moon.zzz"); Text("Timer").lineLimit(1) }.modifier(GlassChip()) }
+                        }
+                        Button { showMix = true } label: { HStack(spacing: 6) { Image(systemName: "slider.vertical.3"); Text(t("Mischen", "Mix")).lineLimit(1) }.modifier(GlassChip()) }
+                        Button { showAlarm = true } label: { HStack(spacing: 6) { Image(systemName: "alarm"); Text(alarmOn ? String(format: "%02d:%02d", alarmMin / 60, alarmMin % 60) : t("Wecker", "Alarm")).lineLimit(1) }.modifier(GlassChip()) }
+                    }
+                    .padding(.top, 20)
+                }
+                .foregroundStyle(Color.white)
+                .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 22)
+            }
+        }
+        .contentShape(Rectangle())
+        .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in if v.translation.height > 120 && abs(v.translation.width) < 80 { dismiss() } })
+        .sheet(isPresented: $showAlarm) { AlarmSheet().presentationDetents([.large]) }
+        .sheet(isPresented: $showMix) { MixSheet().presentationDetents([.medium, .large]) }
+        .onAppear { p.meter(true) }
+        .onDisappear { p.meter(false) }
+    }
+    private func round(_ icon: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Image(systemName: icon).font(.system(size: 19, weight: .semibold)).frame(width: 48, height: 48).background(Color.black.opacity(0.38), in: Circle()) }.accessibilityLabel(label)
+    }
+}
+
+private struct GlassChip: ViewModifier {
+    func body(content: Content) -> some View {
+        content.font(.app(size: 14, weight: .semibold)).minimumScaleFactor(0.75).foregroundStyle(Color.white).padding(.horizontal, 8).frame(maxWidth: .infinity).frame(height: 46).background(Color.white.opacity(0.15), in: Capsule())
+    }
+}
+
+/// Auswahl für den Schlaf-Timer
+private struct SleepMenu: View {
+    @AppStorage("lang") private var lang = "de"
+    @ObservedObject private var p = TonePlayer.shared
+    var body: some View {
+        let t = Loc(lang)
+        ForEach([15, 30, 45, 60, 90, 120, 240], id: \.self) { m in
+            Button(m < 60 ? "\(m) min" : m == 90 ? t("1,5 Std.", "1.5 h") : t("\(m / 60) Std.", "\(m / 60) h")) { p.sleep(m) }
+        }
+        if p.until != nil { Button(t("Ausschalten", "Turn off")) { p.sleep(0) } }
+    }
+}
+
 /// Kleiner Player über der Leiste, während man woanders in der App ist
 struct MiniTonePlayer: View {
     @AppStorage("lang") private var lang = "de"
@@ -200,15 +294,18 @@ struct MiniTonePlayer: View {
                         ToneScene(tone: s).frame(width: 42, height: 42).clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
                         VStack(alignment: .leading, spacing: 1) {
                             Text(s.name(lang != "de")).font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
-                            if let u = p.until { Text(u, style: .timer).font(.app(size: 11.5)).foregroundStyle(Theme.muted) }
+                            if !p.playing { Text(lang == "de" ? "Pausiert" : "Paused").font(.app(size: 11.5)).foregroundStyle(Theme.muted) }
+                            else if let u = p.until { Text(u, style: .timer).font(.app(size: 11.5)).foregroundStyle(Theme.muted) }
                             else { Text(lang == "de" ? "Endlosschleife" : "Endless loop").font(.app(size: 11.5)).foregroundStyle(Theme.muted) }
                         }
                         Spacer(minLength: 0)
                     }
                 }
                 .buttonStyle(.plain)
-                Button { p.stop() } label: { Image(systemName: "pause.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.onGold).frame(width: 42, height: 42).background(Theme.gold, in: Circle()) }
-                    .accessibilityLabel(lang == "de" ? "Pause" : "Pause")
+                Button { p.toggle() } label: { Image(systemName: p.playing ? "pause.fill" : "play.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.onGold).frame(width: 42, height: 42).background(Theme.gold, in: Circle()) }
+                    .accessibilityLabel(p.playing ? "Pause" : (lang == "de" ? "Abspielen" : "Play"))
+                Button { withAnimation { p.close() } } label: { Image(systemName: "xmark").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.muted).frame(width: 34, height: 42) }
+                    .accessibilityLabel(lang == "de" ? "Schließen" : "Close")
             }
             .padding(7).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.08)))

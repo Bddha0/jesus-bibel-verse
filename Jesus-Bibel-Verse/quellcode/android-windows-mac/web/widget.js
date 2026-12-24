@@ -7,21 +7,28 @@ const weatherNow = () => { const c = get('wcity', null), d = get('wdata', null);
 function draw() {
   const p = get('wpay', null), w = document.getElementById('w');
   if (!p) { w.innerHTML = ''; return; }
-  p.pic = get('wpic', null) || p.pic; if (kind === 'weather') p.w = weatherNow();
+  p.pic = get('wpic', null) || p.pic; if (kind === 'weather') p.w = weatherNow(); if (kind === 'candle') p.candles = get('candles', p.candles || 0);
   WDG.mount(w, kind, p, styles()[kind] || get('wstyleAll', 'nacht')); lastDay = WDG.key(new Date());
   document.title = WDG.kinds[kind][p.lang === 'en' ? 1 : 0];
-  const T = p.lang === 'en' ? ['Color', 'Always on top', 'Open the app', 'Remove widget'] : ['Farbe', 'Immer im Vordergrund', 'App öffnen', 'Widget entfernen'];
+  const T = p.lang === 'en' ? ['Color', 'Pin: always stays in front', 'Open the app', 'Remove widget'] : ['Farbe', 'Anheften: bleibt immer im Vordergrund', 'App öffnen', 'Widget entfernen'];
   document.querySelectorAll('#b button').forEach((b, i) => { b.title = T[i]; b.setAttribute('aria-label', T[i]); });
 }
 document.getElementById('b').onclick = e => {
   const a = e.target.dataset.a; if (!a) return;
   if (a === 'style') { const ks = Object.keys(WDG.styles), s = styles(), cur = s[kind] || get('wstyleAll', 'nacht'); s[kind] = ks[(ks.indexOf(cur) + 1) % ks.length]; localStorage.setItem('jbv.wstyle', JSON.stringify(s)); draw(); }
-  else if (a === 'pin') window.desktop.wdg('pin', id).then(on => { e.target.style.background = on ? '#B8862F' : ''; });
+  else if (a === 'pin') window.desktop.wdg('pin', id).then(showPin);
   else if (a === 'open') window.desktop.wdg('open', WDG.kinds[kind][3]);
   else if (a === 'close') window.desktop.wdg('close', id);
 };
-document.getElementById('w').ondblclick = () => window.desktop.wdg('open', WDG.kinds[kind][3]);
+// Stecknadel: golden und immer sichtbar, solange das Widget vorne bleibt
+function showPin(on) { document.querySelector('[data-a="pin"]').classList.toggle('on', !!on); document.body.classList.toggle('pinned', !!on); }
+window.desktop.wdg('pinned', id).then(showPin);
+// Licht der Welt: jede Berührung zündet eine Kerze an, der Zähler gilt auch in der App
+document.getElementById('w').addEventListener('click', e => { const f = e.target.closest('[data-flame]'); if (!f) return; localStorage.setItem('jbv.candles', JSON.stringify(get('candles', 0) + 1)); draw(); const n = document.querySelector('[data-flame]'); if (n && n.animate) n.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 220 }); });
+document.getElementById('w').ondblclick = e => e.target.closest('[data-flame]') ? 0 : window.desktop.wdg('open', WDG.kinds[kind][3]);
 window.addEventListener('storage', draw);
+// Sicherheitsnetz: nach dem Aufwachen des PCs und alle fünf Minuten neu lesen
+window.addEventListener('focus', draw); document.addEventListener('visibilitychange', draw); setInterval(draw, 5 * 60000);
 setInterval(() => { if (WDG.key(new Date()) !== lastDay) draw(); }, 60000);
 // Wetter holt sich das Widget selbst – so stimmt es auch, wenn das große Fenster zu ist
 if (kind === 'weather') { const load = async () => { const c = get('wcity', null); if (!c) return; try { const o = get('wdata', null), n = await WDG.loadWeather(c, o); if (n && (!o || n.at !== o.at)) localStorage.setItem('jbv.wdata', JSON.stringify(n)); draw(); } catch { } }; load(); setInterval(load, 10 * 60000); window.addEventListener('online', load); window.addEventListener('storage', e => { if (e.key === 'jbv.wcity') load(); }); }

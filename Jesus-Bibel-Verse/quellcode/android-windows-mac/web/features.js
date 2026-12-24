@@ -8,6 +8,10 @@ const Game = window.Game = {
   save() { store.set('game', this.d); },
   // v2.8: aus 20 Rängen wurden 40 – der erreichte Rang bleibt gleich, nur die Nummer ändert sich
   migrate() { if (this.d.r40) return; const m = Math.max(this.d.maxLvl || 1, [0, 80, 180, 320, 500, 720, 980, 1280, 1620, 2000, 2500, 3100, 3800, 4600, 5500, 6600, 7900, 9400, 11200, 13500].filter(x => this.d.xp >= x).length); this.d.maxLvl = m >= 20 ? 40 : 2 * m - 1; this.d.r40 = 1; this.save(); },
+  // v3.4: Vom 39. zum 40. Rang führt der Abschlusstest. Wer schon Prophet war, bleibt es.
+  migrateFinal() { if (this.d.fin34) return; this.d.fin34 = 1; if ((this.d.maxLvl || 1) >= 40) this.d.final = 1; this.save(); },
+  FINAL: { n: 15, pass: 12, wait: 10 * 60000 },
+  finalReady() { return !this.d.final && Math.max(this.d.maxLvl || 1, ...RANKS().filter(r => this.d.xp >= r.xp).map(r => r.l)) >= 40; },
   touch() {
     const t = this.today(), y = this.today(new Date(Date.now() - 864e5));
     if (this.d.last === t) return;
@@ -40,7 +44,7 @@ const Game = window.Game = {
     toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Well done! You already have all ${this.DAY_LIMIT} seeds for today – come back tomorrow.` : `Stark! Deine ${this.DAY_LIMIT} Senfkörner für heute hast du schon – morgen geht es weiter.`) : `${n > 0 ? '+' : ''}${n} Senfkörner`);
     return true;
   },
-  level() { let l = 1; for (const r of RANKS()) if (this.d.xp >= r.xp) l = r.l; if (l > (this.d.maxLvl || 1)) { this.d.maxLvl = l; } return Math.max(l, this.d.maxLvl || 1); },
+  level() { let l = 1; for (const r of RANKS()) if (this.d.xp >= r.xp) l = r.l; if (l > (this.d.maxLvl || 1)) { this.d.maxLvl = l; } l = Math.max(l, this.d.maxLvl || 1); return l >= 40 && !this.d.final ? 39 : l; },
   streakNow() { const t = this.today(), y = this.today(new Date(Date.now() - 864e5)); return (this.d.last === t || this.d.last === y) ? this.d.streak : 0; },
   c(k) { return this.d.counts[k] || 0; },
   // Spiele: 1–2 Senfkörner je gewonnenem Spiel (je nach Schwierigkeit), höchstens 10 am Tag
@@ -51,7 +55,7 @@ const Game = window.Game = {
     return this.award(pts, 'gwin.' + t + '.' + (keys.length + 1) + '.' + pts, 'game');
   }
 };
-Game.migrate();
+Game.migrate(); Game.migrateFinal();
 let CONTENT = null;
 // Antworten mischen: die richtige Antwort steht nicht mehr immer an erster Stelle (fest je Frage, damit Auflösung passt)
 function shuffleOptions(q, salt) {
@@ -250,8 +254,8 @@ PAGES.wachsen = async () => {
       <div style="font-family:var(--serif);font-size:1.6em;margin:6px 0 2px">${esc(r.n)}</div>
       <div class="muted" style="font-size:.88em">${esc(r.d)}</div>
       <div class="bar"><i style="width:${Math.round(prog * 100)}%"></i></div>
-      <div class="row rank-line"><span class="gold">${Game.d.xp} Senfkörner</span><span class="muted">${EN_MODE ? 'today' : 'heute'} ${Game.todaySeeds()}/${Game.DAY_LIMIT}</span><span class="muted">${next ? `noch ${next.xp - Game.d.xp} bis ${esc(next.n)}` : 'Höchster Rang erreicht'}</span></div>
-    </div>
+      <div class="row rank-line"><span class="gold">${Game.d.xp} Senfkörner</span><span class="muted">${EN_MODE ? 'today' : 'heute'} ${Game.todaySeeds()}/${Game.DAY_LIMIT}</span><span class="muted">${next && Game.d.xp < next.xp ? `noch ${next.xp - Game.d.xp} bis ${esc(next.n)}` : next ? '' : 'Höchster Rang erreicht'}</span></div>
+    </div>${finalCard()}
     <h2>Aufgaben für heute</h2>
     <div class="card">${tasks.map((t, i) => `<button class="list-item task ${done.includes(t.id) ? 'done' : ''}" data-t="${i}">
         <span class="tick">${done.includes(t.id) ? '✓' : ''}</span><div class="grow"><b>${esc(t.t)}</b><small>${esc(t.s)} · +60</small></div><span class="chev">›</span></button>`).join('')}
@@ -270,7 +274,7 @@ PAGES.wachsen = async () => {
     <div class="card"><div style="font-family:var(--serif);font-size:1.1em;line-height:1.6">${EN_MODE ? "“And let us not be weary in well doing: for in due season we shall reap, if we faint not.”" : "„Lasset uns aber Gutes tun und nicht müde werden; denn zu seiner Zeit werden wir auch ernten ohne Aufhören.“"}</div><div class="muted" style="font-size:.82em;margin-top:6px">Galater 6,9 (Luther 1912)</div></div>`);
   $('#rankCard').onclick = () => rankInfo(r);
   document.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => rankInfo(ranks[+b.dataset.rk - 1]));
-  $('#ranksBtn').onclick = showRanks;
+  $('#ranksBtn').onclick = showRanks; const fb = $('#finalBtn'); if (fb) fb.onclick = finalTest;
   $('#quizBtn').onclick = () => go('quiz');
   $('#gamesBtn').onclick = () => go('spiele');
   $('#rewardsBtn').onclick = () => go('belohnungen');
@@ -281,10 +285,55 @@ function rankInfo(r) {
     ${i.meaning ? `<div class="card"><b>Was bedeutet das?</b><p style="line-height:1.6">${esc(i.meaning)}</p></div>
     <div class="card"><div class="eyebrow">Biblisches Vorbild</div><div style="font-family:var(--serif);font-size:1.25em;margin:6px 0">${esc(i.person)}</div><p style="line-height:1.6">${esc(i.story)}</p>${readButton(i.ref)}</div>` : ''}`);
 }
+// ---------- Abschlusstest: Rang 39 → 40 ----------
+function finalCard(all) {
+  const F = Game.FINAL, lvl = Game.level(), top = CONTENT.ranks[39], left = Math.max(0, top.xp - Game.d.xp).toLocaleString(EN_MODE ? 'en' : 'de');
+  if (Game.d.final || (lvl < 30 && !all)) return '';
+  return `<div class="card" style="border-color:color-mix(in srgb,var(--gold) 45%,transparent)"><b>${Game.finalReady() ? '🎓' : '🔒'} ${EN_MODE ? 'Final test · from rank 39 to 40' : 'Abschlusstest · von Rang 39 zu 40'}</b>
+    <p class="muted" style="font-size:.88em;line-height:1.5;margin:6px 0">${Game.finalReady() ? (EN_MODE ? `You have enough seeds! Answer ${F.pass} of ${F.n} questions from the prophet quiz correctly and you become “${top.n}”. Reward: +300 seeds.` : `Du hast genug Senfkörner! Beantworte ${F.pass} von ${F.n} Fragen aus dem Propheten-Quiz richtig, dann wirst du „${top.n}“. Belohnung: +300 Senfkörner.`) : (EN_MODE ? `Opens at the end of rank 39, at ${top.xp.toLocaleString('en')} seeds. ${left} to go.` : `Öffnet sich am Ende von Rang 39, bei ${top.xp.toLocaleString('de')} Senfkörnern. Noch ${left}.`)}</p>
+    ${Game.finalReady() ? `<button class="btn full" id="finalBtn">${EN_MODE ? 'Start the test' : 'Test starten'}</button>` : ''}</div>`;
+}
+async function finalTest() {
+  const F = Game.FINAL, wait = store.get('finalLast', 0) + F.wait - Date.now(), back = `<button class="btn small ghost" id="back">‹ Wachsen</button>`;
+  if (!Game.finalReady()) return PAGES.wachsen();
+  if (wait > 0) return toast(EN_MODE ? `Next attempt in ${Math.ceil(wait / 60000)} min.` : `Nächster Versuch in ${Math.ceil(wait / 60000)} Min.`);
+  const pool = await prophetPool(), qs = shuf(pool).slice(0, F.n).map(q => { const o0 = EN_MODE ? q.o_en : q.o, o = shuf(o0); return { q: EN_MODE ? q.q_en : q.q, w: EN_MODE ? q.r_en : q.r, o, c: o.indexOf(o0[0]) }; }); let i = 0, ok = 0;
+  const step = () => {
+    if (i >= qs.length) {
+      const pass = ok >= F.pass; store.set('finalLast', Date.now());
+      if (pass) { Game.d.final = 1; Game.d.maxLvl = 40; Game.d.xp += 300; Game.count('final'); }
+      $('#main').innerHTML = `<div class="page" style="text-align:center"><div style="font-size:3.4em;margin-top:30px">${pass ? '👑' : '📖'}</div><h1>${EN_MODE ? `${ok} of ${qs.length} correct` : `${ok} von ${qs.length} richtig`}</h1>
+        <p class="sub">${pass ? (EN_MODE ? 'Passed! You have reached rank 40: Prophet.' : 'Bestanden! Du hast Rang 40 erreicht: Prophet.') : (EN_MODE ? `You need ${F.pass}. Practise in the prophet quiz and try again in 10 minutes.` : `Du brauchst ${F.pass}. Übe im Propheten-Quiz und versuch es in 10 Minuten noch einmal.`)}</p><button class="btn full" id="back">${EN_MODE ? 'Back to Grow' : 'Zurück zu Wachsen'}</button></div>`;
+      $('#back').onclick = () => go('wachsen'); return;
+    }
+    const q = qs[i];
+    $('#main').innerHTML = `<div class="page">${back}<div class="row" style="justify-content:space-between;margin-top:12px"><span class="eyebrow">${EN_MODE ? 'Final test' : 'Abschlusstest'} · ${i + 1}/${qs.length}</span><b class="gold">${ok} ✓</b></div>
+      <div class="bar" style="margin:8px 0 16px"><i style="width:${i / qs.length * 100}%"></i></div><div class="card"><div style="font-size:1.25em;font-weight:600;margin:4px 0 16px">${esc(q.q)}</div>${q.o.map((o, n) => `<button class="btn ghost full" style="justify-content:flex-start;text-align:left;margin-top:8px" data-a="${n}">${esc(o)}</button>`).join('')}<div id="qa"></div></div></div>`;
+    $('#back').onclick = () => { if (confirm(EN_MODE ? 'Stop the test? It starts over next time.' : 'Test abbrechen? Beim nächsten Mal beginnt er von vorn.')) go('wachsen'); };
+    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+      const a = +b.dataset.a, right = a === q.c; if (right) ok++;
+      document.querySelectorAll('[data-a]').forEach(x => { x.disabled = true; const n = +x.dataset.a; if (n === q.c) x.classList.add('right'); else if (n === a) x.classList.add('wrong'); });
+      $('#qa').innerHTML = `<p style="margin:16px 0 0;font-weight:700" class="${right ? 'ok' : 'no'}">${right ? (EN_MODE ? 'Correct!' : 'Richtig!') : (EN_MODE ? 'Not quite.' : 'Leider falsch.')} <span class="muted">${esc(q.w)}</span></p><button class="btn full" style="margin-top:10px" id="qn">${i + 1 < qs.length ? (EN_MODE ? 'Next' : 'Weiter') : (EN_MODE ? 'See result' : 'Auswerten')}</button>`;
+      $('#qn').onclick = () => { i++; step(); }; $('#qn').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  };
+  step();
+}
+/** Alle Fragen über Jesus und die Propheten – das größte Quiz der App */
+async function prophetPool() { const [a, b, c] = await Promise.all(['prophet_quiz', 'daily_quiz', 'quiz_hard'].map(load)); return [...a.map(q => ({ ...q, key: 'p' + q.id })), ...b.filter(q => q.p).map(q => ({ ...q, key: 'd' + q.id })), ...c.filter(q => q.p).map(q => ({ ...q, key: 'q' + q.id }))]; }
+// ---------- Licht der Welt: ein Zähler für App und Widgets ----------
+const Candle = {
+  n: () => store.get('candles', 0),
+  add(k = 1) { store.set('candles', this.n() + k); this.settle(); },
+  /** Je 50 Kerzen ein Spielgewinn – auch wenn im Widget getippt wurde */
+  settle() { const b = Math.floor(this.n() / 50); let p = store.get('candlePaid', null); if (p === null) p = Math.max(0, b - (this.n() % 50 ? 0 : 1)); let g = 0; while (p < b) { p++; if (g++ < 10) Game.win(); } store.set('candlePaid', p); }
+};
+window.addEventListener('storage', e => { if (e.key !== 'jbv.candles') return; Candle.settle(); if ($('#flameBtn')) PAGES.spiele({ g: 'candle' }); });
 function showRanks() {
   const lvl = Game.level();
-  sheet(`<h1 style="margin-top:0">Alle 40 Ränge</h1><p class="sub">Antippen für Bedeutung und biblisches Vorbild</p><p class="muted" style="font-size:.85em">${EN_MODE ? 'Prophet takes 40,000 seeds – about 6 to 7 months with the three daily tasks.' : 'Bis zum Propheten sind es 40.000 Senfkörner – mit den drei Tagesaufgaben etwa 6 bis 7 Monate.'}</p>
+  sheet(`<h1 style="margin-top:0">Alle 40 Ränge</h1><p class="sub">Antippen für Bedeutung und biblisches Vorbild</p><p class="muted" style="font-size:.85em">${EN_MODE ? 'Prophet takes 40,000 seeds – about 6 to 7 months with the three daily tasks.' : 'Bis zum Propheten sind es 40.000 Senfkörner – mit den drei Tagesaufgaben etwa 6 bis 7 Monate.'}</p>${finalCard(true).replace('id="finalBtn"', 'id="finalBtn2"')}
     <div class="card">${CONTENT.ranks.map(r => `<button class="list-item" data-r="${r.l}"><b style="width:28px" class="${r.l <= lvl ? 'gold' : 'muted'}">${r.l}</b><div class="grow"><b>${esc(r.n)}</b><small>${esc(r.d)}</small></div><span class="muted" style="font-size:.8em">${r.l <= lvl ? '✓' : r.xp}</span></button>`).join('')}</div>`);
+  const f2 = $('#finalBtn2'); if (f2) f2.onclick = () => { closeSheet(); go('wachsen'); setTimeout(finalTest, 300); };
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rankInfo(CONTENT.ranks[+b.dataset.r - 1]));
 }
 async function openTask(t) {
@@ -402,7 +451,7 @@ PAGES.spiele = async (opts = {}) => {
         <div style="font-size:1.4em;letter-spacing:4px;margin:10px 0">${Array.from({ length: 10 }, (_, i) => i < n % 10 ? '🔥' : '·').join('')}</div>
         ${n >= 10 ? `<div class="card"><div style="font-family:var(--serif);font-size:1.15em">„${esc(v.t)}“</div><div class="gold" style="font-size:.85em;margin-top:6px">${esc(v.r)}</div></div>` : ''}</div>`;
       bindBack();
-      $('#flameBtn').onclick = () => { store.set('candles', n + 1); if ((n + 1) % 50 === 0) Game.win(); draw(); };
+      $('#flameBtn').onclick = () => { Candle.add(); draw(); };
     };
     return draw();
   }
@@ -743,18 +792,24 @@ PAGES.mehr = async () => {
 // ---------- MINI-WIDGET je nach Seite (PC/Mac) ----------
 const W_SIZE = { heute: [400, 440], bibel: [400, 540], kalender: [360, 470], beten: [360, 480], wachsen: [400, 560] };
 document.addEventListener('click', e => {
-  if (e.target.closest('#titlebar [data-win="widget"]')) store.set('wkind', W_SIZE[tab] ? tab : 'vers');
+  if (e.target.closest('#titlebar [data-win="widget"]')) store.set('wkind', tab);
   if (e.target.closest('#toWidget')) store.set('wkind', 'heute');
 }, true);
 const wFull = (t, o) => { DESK.win('full'); setTimeout(() => go(t, o), 250); };
+// Stecknadel im kleinen Fenster: zeigt klar, ob es immer vorne bleibt
+const wPin = on => `<button data-w="pin" class="w-pin ${on ? 'on' : ''}" aria-pressed="${!!on}" title="${on ? L('Bleibt immer vorne. Antippen zum Lösen', 'Always stays in front. Click to release') : L('Anheften: Fenster bleibt immer im Vordergrund', 'Pin: window always stays in front')}">📌 ${on ? L('Vorne', 'On top') : L('Anheften', 'Pin')}</button>`;
+// Seiten ohne eigene Kleinansicht (Spiele, Quiz, Töne …) laufen im kleinen Fenster einfach weiter
+const wLive = k => !W_SIZE[k] && k !== 'vers';
 renderWidget = async function (offset = 0) {
   const kind = store.get('wkind', 'heute'), W = $('#widget');
-  const sz = W_SIZE[kind] || [380, 230]; if (DESK && DESK.size) DESK.size(sz[0], sz[1]);
+  const live = wLive(kind), top0 = (await DESK.state()).top; document.documentElement.classList.toggle('live', live);
+  const sz = W_SIZE[kind] || (live ? [420, 640] : [380, 230]); if (DESK && DESK.size) DESK.size(sz[0], sz[1]);
   const titles = { heute: '✝ Heute', bibel: '📖 Bibel', kalender: '📅 Kalender', beten: '🙏 Beten', wachsen: '🌱 Näher zu Jesus', vers: '✝ Vers des Tages' };
-  const head = `<div class="w-top"><span class="eyebrow">${titles[kind] || titles.vers}</span>
-    <div class="w-btns">${kind === 'vers' ? '<button data-w="next" title="Nächster Vers">↻</button>' : ''}<button data-w="full" class="w-big" title="Zurück zur ganzen App (Esc)">⤢ Groß</button><button data-w="close" title="Schließen">✕</button></div></div>`;
+  const head = `<div class="w-top"><span class="eyebrow">${titles[kind] || (live ? '✝ Jesus' : titles.vers)}</span>
+    <div class="w-btns">${kind === 'vers' ? '<button data-w="next" title="Nächster Vers">↻</button>' : ''}${wPin(top0)}<button data-w="full" class="w-big" title="Zurück zur ganzen App (Esc)">⤢ Groß</button><button data-w="close" title="Schließen">✕</button></div></div>`;
   let body = '';
-  if (kind === 'heute') {
+  if (live) { W.innerHTML = head; if (tab !== kind) go(kind); }
+  else if (kind === 'heute') {
     const now = new Date(), h = now.getHours();
     const [v, prayers] = await Promise.all([dailyVerse(), load('prayers')]);
     const cat = h < 11 ? 'morgen' : h < 15 ? 'mittag' : 'abend', pl = prayers.filter(p => p.cat === cat), p = pl[dayIndex() % pl.length], f = nextFeast();
@@ -828,5 +883,6 @@ renderWidget = async function (offset = 0) {
   W.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
     if (b.dataset.w === 'next') renderWidget(offset + 1); else if (b.dataset.w === 'full') DESK.win('full'); else DESK.win('close');
   });
+  const bindPin = () => { const x = W.querySelector('[data-w="pin"]'); if (x) x.onclick = () => { DESK.win('pin'); setTimeout(async () => { x.outerHTML = wPin((await DESK.state()).top); bindPin(); syncTitlebar(); }, 120); }; }; bindPin();
   const top = W.querySelector('.w-top'); if (top) top.ondblclick = () => DESK.win('full');
 };

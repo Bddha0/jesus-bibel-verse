@@ -66,6 +66,7 @@ struct WordSearchView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if grid.isEmpty { build() } }
@@ -172,6 +173,7 @@ struct WhoSaidView: View {
                 }
             }
             .padding(20)
+            .tabBarSpace()
         }
         .background(AppBackground())
         .onAppear { if round.isEmpty { reset() } }

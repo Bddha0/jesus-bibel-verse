@@ -44,18 +44,18 @@ PAGES.sprueche = async (opts = {}) => {
   run();
 };
 
-// ---------- GROSSES QUIZ ----------
-const QUIZ_SETS = { leicht: [L('Bibel-Grundwissen', 'Bible basics'), 'daily_quiz', '🌱', '#9CC5A1'], jesus: [L('Jesus & die Propheten', 'Jesus & the prophets'), 'prophet_quiz', '📜', '#E6BE85'], schwer: [L('Für Bibelkenner – schwer', 'For experts – hard'), 'quiz_hard', '🔥', '#F0A070'], mix: [L('Alles gemischt', 'Everything mixed'), null, '🎲', '#B8A8F0'] };
+// ---------- BIBEL-QUIZ (alles außer den Propheten – die haben ihr eigenes, größtes Quiz) ----------
+const QUIZ_SETS = { leicht: [L('Bibel-Grundwissen', 'Bible basics'), 'daily_quiz', '🌱', '#9CC5A1'], schwer: [L('Für Bibelkenner – schwer', 'For experts – hard'), 'quiz_hard', '🔥', '#F0A070'], mix: [L('Alles gemischt', 'Everything mixed'), null, '🎲', '#B8A8F0'] };
 async function quizPool(k) {
-  const one = async f => (await load(f)).map(q => ({ key: f[0] + q.id, q: EN_MODE ? q.q_en : q.q, o: EN_MODE ? q.o_en : q.o, w: EN_MODE ? q.r_en : q.r }));
-  return QUIZ_SETS[k][1] ? one(QUIZ_SETS[k][1]) : (await Promise.all(['daily_quiz', 'prophet_quiz', 'quiz_hard'].map(one))).flat();
+  const one = async f => (await load(f)).filter(q => !q.p).map(q => ({ key: f[0] + q.id, q: EN_MODE ? q.q_en : q.q, o: EN_MODE ? q.o_en : q.o, w: EN_MODE ? q.r_en : q.r }));
+  return QUIZ_SETS[k][1] ? one(QUIZ_SETS[k][1]) : (await Promise.all(['daily_quiz', 'quiz_hard'].map(one))).flat();
 }
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 PAGES.quizwahl = async () => {
   const st = store.get('bigquiz', {}), cards = [];
   for (const [k, [n, , ic, col]] of Object.entries(QUIZ_SETS)) { const pool = await quizPool(k), known = pool.filter(q => st[q.key]).length; cards.push(`<button class="tile" style="--tint:${col}" data-qs="${k}"><span class="dot">${ic}</span><div><b>${n}</b><br><small>${L(`${pool.length} Fragen · ${known} schon gewusst`, `${pool.length} questions · ${known} known`)}</small><div class="bar" style="margin:8px 0 0"><i style="width:${Math.round(known / pool.length * 100)}%"></i></div></div></button>`); }
-  $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ ${L('Wachsen', 'Grow')}</button><h1>${L('Großes Quiz', 'Big quiz')}</h1>
-    <p class="sub">${L('Alle Fragen der App – mit Bibelstelle zum Nachlesen. Fragen, die du noch nicht wusstest, kommen zuerst.', 'All questions in the app – each with a Bible passage to look up. Questions you have not known yet come first.')}</p>
+  $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ ${L('Wachsen', 'Grow')}</button><h1>${L('Bibel-Quiz', 'Bible quiz')}</h1>
+    <p class="sub">${L('Fragen quer durch die ganze Bibel – mit Bibelstelle zum Nachlesen. Fragen, die du noch nicht wusstest, kommen zuerst.', 'Questions from the whole Bible – each with a Bible passage to look up. Questions you have not known yet come first.')}</p>
     <div class="grid2">${cards.join('')}</div>
     <p class="fine">${L('10 Fragen pro Runde · 1 Senfkorn je richtige Antwort, höchstens 20 am Tag', '10 questions per round · 1 seed per right answer, 20 a day at most')}</p></div>`;
   $('#back').onclick = () => go('wachsen');
@@ -75,7 +75,7 @@ async function bigQuiz(k) {
       $('#again').onclick = () => bigQuiz(k); $('#back').onclick = () => PAGES.quizwahl(); return;
     }
     const q = qs[i];
-    $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ ${L('Großes Quiz', 'Big quiz')}</button><div class="row" style="justify-content:space-between;margin-top:12px"><span class="eyebrow">${QUIZ_SETS[k][0]} · ${i + 1}/${qs.length}</span><b class="gold">${ok} ✓</b></div>
+    $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ ${L('Bibel-Quiz', 'Bible quiz')}</button><div class="row" style="justify-content:space-between;margin-top:12px"><span class="eyebrow">${QUIZ_SETS[k][0]} · ${i + 1}/${qs.length}</span><b class="gold">${ok} ✓</b></div>
       <div class="bar" style="margin:8px 0 16px"><i style="width:${i / qs.length * 100}%"></i></div>
       <div class="card"><div style="font-size:1.25em;font-weight:600;margin:4px 0 16px">${esc(q.q)}</div>${q.o.map((o, n) => `<button class="btn ghost full" style="justify-content:flex-start;text-align:left;margin-top:8px" data-a="${n}">${esc(o)}</button>`).join('')}<div id="qa"></div></div></div>`;
     $('#back').onclick = () => PAGES.quizwahl();
@@ -93,7 +93,7 @@ const _wachsen28 = PAGES.wachsen;
 PAGES.wachsen = async (...a) => {
   await _wachsen28(...a); const g = $('#gamesBtn'); if (!g || $('#bigQ')) return;
   const n = (await quizPool('mix')).length, b = document.createElement('button'); b.className = 'tile'; b.id = 'bigQ'; b.style.setProperty('--tint', '#F0A070');
-  b.innerHTML = `<span class="dot">🔥</span><div><b>${L('Großes Quiz', 'Big quiz')}</b><br><small>${L(`${n} Fragen – leicht bis schwer`, `${n} questions – easy to hard`)}</small></div>`;
+  b.innerHTML = `<span class="dot">🔥</span><div><b>${L('Bibel-Quiz', 'Bible quiz')}</b><br><small>${L(`${n} Fragen – leicht bis schwer`, `${n} questions – easy to hard`)}</small></div>`;
   b.onclick = () => go('quizwahl'); g.before(b); syncWidgets();
 };
 
@@ -295,8 +295,8 @@ async function widgetPayload() {
   const lvl = Game.level(), ranks = CONTENT.ranks, r = ranks[lvl - 1], nx = ranks[lvl], f = favs.list()[0], fs = f && says.find(x => x.id === f), done = {}, tk = tasksToday();
   done[Game.today()] = (Game.d.done[Game.today()] || []).map(id => tk.findIndex(t => t.id === id)).filter(i => i >= 0);
   const bk = await bible(S.tr), ch = ((bk[S.pos.b - 1] || [])[S.pos.c - 1] || []);
-  return { v: 1, lang: EN_MODE ? 'en' : 'de', days, cal, ci, done, fav: fs ? [nice(fs.de), fs.src] : null, w: weatherNow(), bible: [`${BOOKS[S.pos.b - 1]} ${S.pos.c}`, nice(cleanPsalm(ch.slice(0, 8).map(cleanBibleText).join(' '))).slice(0, 420)],
-    rank: { l: lvl, of: ranks.length, n: r.n, d: r.d, xp: Game.d.xp, p: nx ? Math.max(3, Math.min(100, Math.round((Game.d.xp - r.xp) / (nx.xp - r.xp) * 100))) : 100, s: Game.streakNow() } };
+  return { v: 1, lang: EN_MODE ? 'en' : 'de', days, cal, ci, done, candles: Candle.n(), flame: candleColor(), fav: fs ? [nice(fs.de), fs.src] : null, w: weatherNow(), bible: [`${BOOKS[S.pos.b - 1]} ${S.pos.c}`, nice(cleanPsalm(ch.slice(0, 8).map(cleanBibleText).join(' '))).slice(0, 420)],
+    rank: { l: lvl, of: ranks.length, n: r.n, d: r.d, xp: Game.d.xp, p: nx ? Math.max(3, Math.min(100, Math.round((Game.d.xp - r.xp) / (nx.xp - r.xp) * 100))) : 100, s: Game.streakNow(), sl: Game.d.last || '' } };
 }
 let _wsT = null;
 // ---------- Wetter ----------
@@ -316,11 +316,18 @@ function chooseCity(done) {
   $('#wcGo').onclick = find; $('#wcQ').onkeydown = e => { if (e.key === 'Enter') find(); };
   const x = $('#wcX'); if (x) x.onclick = () => { store.set('wcity', null); store.set('wdata', null); syncWidgets(); closeSheet(); if (done) done(); };
 }
-function syncWidgets() { clearTimeout(_wsT); _wsT = setTimeout(async () => { try { const p = await widgetPayload(); store.set('wpay', p); const N = NATIVE(); if (N) await N.update({ json: JSON.stringify({ ...p, style: store.get('wstyle', {}), styleAll: store.get('wstyleAll', 'nacht'), styles: WDG.styles }) }); } catch (e) { console.warn('widgets', e); } }, 700); }
+function syncWidgets() { clearTimeout(_wsT); _wsT = setTimeout(pushWidgets, 700); }
+async function pushWidgets() { try { const p = await widgetPayload(); store.set('wpay', p); const N = NATIVE(); if (N) await N.update({ json: JSON.stringify({ ...p, style: store.get('wstyle', {}), styleAll: store.get('wstyleAll', 'nacht'), styles: WDG.styles }) }); } catch (e) { console.warn('widgets', e); } }
 async function setWidgetPicture(cv) {
   const k = Math.min(1, 1400 / Math.max(cv.width, cv.height)), c = document.createElement('canvas'); c.width = cv.width * k; c.height = cv.height * k; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
   const d = c.toDataURL('image/jpeg', .86); store.set('wpic', d); const N = NATIVE(); if (N) await N.setPicture({ data: d.split(',')[1] }); syncWidgets();
 }
+// Alles, was in Widgets steht, wird beim Ändern sofort weitergegeben
+const W_KEYS = new Set(['pos', 'tr', 'lang', 'candles', 'candle', 'wcity', 'wdata', 'wstyle', 'wstyleAll', 'game']);
+const _set28 = store.set; store.set = function (k, v) { _set28.call(store, k, v); if (W_KEYS.has(k)) syncWidgets(); };
+/** Sofort statt nach kurzer Pause – z. B. wenn die App gerade verlassen wird */
+async function flushWidgets() { clearTimeout(_wsT); await pushWidgets(); }
+async function pullCandles() { const N = NATIVE(); if (!N || !N.takeCandles) return; try { const r = await N.takeCandles(); if (r && r.n > 0) { Candle.add(r.n); if ($('#flameBtn')) PAGES.spiele({ g: 'candle' }); } } catch { } }
 const _save28 = Game.save; Game.save = function () { _save28.call(this); syncWidgets(); };
 PAGES.widgets = async () => {
   const p = await widgetPayload(); store.set('wpay', p); p.pic = store.get('wpic', null); const st = store.get('wstyle', {}), all = store.get('wstyleAll', 'nacht'), open = DESK && DESK.wdg ? await DESK.wdg('list') : [];
@@ -358,22 +365,22 @@ PAGES.symbole = () => {
 const _mehr28 = PAGES.mehr;
 PAGES.mehr = async opts => {
   await _mehr28(opts); const c = [...document.querySelectorAll('#main .page .card')].find(x => x.querySelector('[data-tab="sprueche"]')); if (!c || $('#toWid')) return;
-  if (!wide() && !MOBILE_TABS.includes('toene')) c.insertAdjacentHTML('afterbegin', `<button class="list-item" data-tab="toene"><span class="gold">🌧</span><div class="grow"><b>${L('Töne', 'Sounds')}</b><small>${L('Regen, Feuer, Meer, Wecker', 'Rain, fire, sea, alarm')}</small></div><span class="chev">›</span></button>`);
+document.querySelector('#main h1').insertAdjacentHTML('afterend', `<button class="card more-ki" id="moreKi"><span class="mk-ic">✨</span><span class="grow"><b>${L('Bibel-KI', 'Bible AI')}</b><small>${L('Frag alles zur Bibel, mit Stellen zum Nachlesen', 'Ask anything about the Bible, with verses to look up')}</small></span><span class="chev">›</span></button>`); $('#moreKi').onclick = () => go('ki', { page: true });
   c.insertAdjacentHTML('beforeend', `<button class="list-item" id="toStu"><span class="gold">🎨</span><div class="grow"><b>${L('Wallpaper-Studio', 'Wallpaper studio')}</b><small>${L('Eigene Bilder mit Versen, Schriften und Emojis', 'Your own pictures with verses, fonts and emojis')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toWid"><span class="gold">◱</span><div class="grow"><b>Widgets</b><small>${L('Uhr, Wetter, Vers, Kalender, Aufgaben, Rang, Bild', 'Clock, weather, verse, calendar, tasks, rank, picture')}</small></div><span class="chev">›</span></button>
-    <button class="list-item" id="toQz"><span class="gold">🔥</span><div class="grow"><b>${L('Großes Quiz', 'Big quiz')}</b><small>${L('Über 700 Fragen – leicht bis schwer', 'More than 700 questions – easy to hard')}</small></div><span class="chev">›</span></button>
+    <button class="list-item" id="toQz"><span class="gold">🔥</span><div class="grow"><b>${L('Bibel-Quiz', 'Bible quiz')}</b><small>${L('Fast 400 Fragen – leicht bis schwer', 'Almost 400 questions – easy to hard')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toIc"><span class="gold">✝</span><div class="grow"><b>${L('App-Symbol', 'App icon')}</b><small>${L('24 Symbole zur Auswahl', '24 icons to choose from')}</small></div><span class="chev">›</span></button>`);
   $('#toStu').onclick = () => go('studio'); $('#toWid').onclick = () => go('widgets'); $('#toQz').onclick = () => go('quizwahl'); $('#toIc').onclick = () => go('symbole');
 };
 
 // ---------- Start ----------
 // Jesus-Knopf verdeckt im Studio nichts
-const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole', 'toene'].includes(t)); return _go28(t, ...a); };
+const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole', 'toene', 'ki'].includes(t)); return _go28(t, ...a); };
 const W_PAGES = ['toene', 'heute', 'kalender', 'wachsen', 'sprueche', 'bibel', 'wallpaper', 'widgets'];
 const openFrom = p => { if (W_PAGES.includes(p)) go(p); };
 if (DESK && DESK.onOpen) DESK.onOpen(openFrom);
 document.addEventListener('DOMContentLoaded', () => {
-  setTimeout(syncWidgets, 1500);
+  setTimeout(syncWidgets, 1500); setInterval(syncWidgets, 10 * 60000); window.addEventListener('focus', syncWidgets); window.addEventListener('pagehide', flushWidgets);
   if (DESK && DESK.icon && store.get('appIcon', 'standard') !== 'standard') DESK.icon(store.get('appIcon'));
-  const N = NATIVE(); if (N) { N.getOpen().then(r => openFrom(r.page)).catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncWeather(); N.getOpen().then(r => openFrom(r.page)).catch(() => {}); syncWidgets(); } }); }
+  const N = NATIVE(); if (N) { N.getOpen().then(r => openFrom(r.page)).catch(() => {}); pullCandles(); document.addEventListener('visibilitychange', () => { if (document.hidden) flushWidgets(); else { pullCandles(); syncWeather(); N.getOpen().then(r => openFrom(r.page)).catch(() => {}); syncWidgets(); } }); }
 });
