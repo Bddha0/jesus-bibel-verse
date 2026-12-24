@@ -419,6 +419,7 @@ struct ProphetQuizView: View {
     @State private var index = 0
     @State private var score = 0
     @State private var picked: Int? = nil
+    @State private var sel: Int? = nil
     @State private var optOrder: [Int] = [0, 1, 2, 3]
     @State private var running = false
     @State private var finished = false
@@ -501,7 +502,7 @@ struct ProphetQuizView: View {
             ForEach(optOrder, id: \.self) { k in
                 Button {
                     guard picked == nil else { return }
-                    picked = k; if k == 0 { score += 1 }
+                    sel = k
                 } label: {
                     HStack {
                         Text(opts[k]).font(.app(size: 16, weight: .semibold)).multilineTextAlignment(.leading)
@@ -512,8 +513,12 @@ struct ProphetQuizView: View {
                     .foregroundStyle(Theme.text).padding(14)
                     .background(picked != nil && k == 0 ? Theme.sage.opacity(0.18) : picked == k ? Theme.rose.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 16))
                     .card(radius: 16)
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(sel == k ? Theme.lav : .clear, lineWidth: 2))
                 }
                 .buttonStyle(.plain)
+            }
+            if let s = sel, picked == nil {
+                ConfirmButton { picked = s; sel = nil; if s == 0 { score += 1 } }
             }
             if picked != nil {
                 Button { passage = BiblePassage.find(in: q.r, en: false) } label: {
@@ -544,6 +549,7 @@ struct ProphetQuizView: View {
     }
 
     private func start() {
+        sel = nil
         order = Array(Array(ProphetQuiz.all.indices).shuffled().prefix(100))
         index = 0; score = 0; picked = nil; optOrder = [0, 1, 2, 3].shuffled()
         finished = false; running = !order.isEmpty

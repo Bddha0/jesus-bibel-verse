@@ -1,3 +1,10 @@
+# ✨ Version 3.7 – Mehr Senfkörner am Tag
+
+- 🌱 Am Tag sind jetzt bis zu 2.500 Senfkörner möglich
+- 📊 Angezeigt wird nur noch, wie viele du heute gesammelt hast
+- ✅ Quizfragen: erst Antwort antippen, dann „Bestätigen“ – erst danach wird aufgedeckt
+- 📅 Feste und Gedenktage lassen sich im eigenen Kalender abonnieren (Kalender → „In meinen Kalender“)
+
 # ✨ Version 3.6 – Englisch vollständiger
 
 - 🇺🇸 **iPhone:** Die Bibel-KI antwortet auf Englisch, zitiert die King James Bible und verlinkt englische Bibelstellen

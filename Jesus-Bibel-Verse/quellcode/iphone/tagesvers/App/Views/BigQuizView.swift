@@ -42,6 +42,7 @@ struct BigQuizView: View {
     @State private var index = 0
     @State private var right = 0
     @State private var picked: Int? = nil
+    @State private var sel: Int? = nil
     @State private var order: [Int] = [0, 1, 2, 3]
     @State private var known = BigQuiz.known
     private var en: Bool { lang != "de" }
@@ -60,7 +61,7 @@ struct BigQuizView: View {
         .scrollIndicators(.hidden)
         .background(AppBackground())
         .navigationBarTitleDisplayMode(.inline)
-        .sensoryFeedback(.selection, trigger: picked)
+        .sensoryFeedback(.selection, trigger: sel)
     }
 
     @ViewBuilder private func menu(_ t: Loc) -> some View {
@@ -101,7 +102,7 @@ struct BigQuizView: View {
         ForEach(order, id: \.self) { i in
             let ok = picked != nil && i == q.correct
             let bad = picked == i && i != q.correct
-            Button { answer(q, i) } label: {
+            Button { if picked == nil { sel = i } } label: {
                 HStack {
                     Text(q.options(en)[i]).font(.app(size: 16, weight: .medium)).multilineTextAlignment(.leading)
                     Spacer()
@@ -110,10 +111,13 @@ struct BigQuizView: View {
                 }
                 .foregroundStyle(Theme.text)
                 .padding(14).frame(minHeight: 54)
-                .card(ok ? Theme.sage.opacity(0.18) : (bad ? Theme.rose.opacity(0.15) : Theme.card), stroke: ok ? Theme.sage : Theme.line, radius: 16)
+                .card(ok ? Theme.sage.opacity(0.18) : (bad ? Theme.rose.opacity(0.15) : Theme.card), stroke: ok ? Theme.sage : (sel == i ? Theme.lav : Theme.line), radius: 16)
             }
             .buttonStyle(.plain)
             .disabled(picked != nil)
+        }
+        if let s = sel, picked == nil {
+            ConfirmButton { sel = nil; answer(q, s) }
         }
         if picked != nil {
             ReadPassageButton(source: q.source(en))
@@ -139,7 +143,7 @@ struct BigQuizView: View {
     }
 
     private func start(_ s: BigQuiz) {
-        mode = s; questions = s.round(); index = 0; right = 0; picked = nil; order = [0, 1, 2, 3].shuffled()
+        mode = s; questions = s.round(); index = 0; right = 0; picked = nil; sel = nil; order = [0, 1, 2, 3].shuffled()
     }
     private func answer(_ q: QuizQuestion, _ i: Int) {
         guard picked == nil else { return }

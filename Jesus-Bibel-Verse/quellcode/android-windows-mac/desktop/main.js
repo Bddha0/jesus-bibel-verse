@@ -224,7 +224,7 @@ app.whenReady().then(() => {
     }
     bibleWin.loadURL(u).catch(() => {}); bibleWin.show(); bibleWin.focus();
   });
-  ipcMain.on('open', (_e, u) => { if (/^https?:\/\//.test(u)) shell.openExternal(u); });
+  ipcMain.on('open', (_e, u) => { if (/^(https?|webcal):\/\//.test(u)) shell.openExternal(u); });
   // Autostart nur mit Widgets: das große Fenster gar nicht erst laden
   if (!(HIDDEN && Object.keys(S.widgets || {}).some(k => WK[k]))) create();
   Object.keys(S.widgets || {}).forEach(k => WK[k] ? openWidget(k) : delete S.widgets[k]);

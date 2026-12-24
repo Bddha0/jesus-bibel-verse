@@ -157,7 +157,7 @@ private func G(_ de: String) -> String { gEn ? (gameEN[de] ?? de) : de }
 /// Eine Antwortzeile (grün = richtig, rot = falsch gewählt).
 private struct AnswerRow: View {
     let text: String
-    let state: Int   // 0 neutral, 1 richtig, 2 falsch
+    let state: Int   // 0 neutral, 1 richtig, 2 falsch, 3 ausgewählt
     let action: () -> Void
     var body: some View {
         Button(action: action) {
@@ -172,6 +172,7 @@ private struct AnswerRow: View {
             .background(state == 1 ? Theme.sage.opacity(0.18) : state == 2 ? Theme.rose.opacity(0.18) : .clear,
                         in: RoundedRectangle(cornerRadius: 16))
             .card(radius: 16)
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(state == 3 ? Theme.lav : .clear, lineWidth: 2))
         }
         .buttonStyle(.plain)
     }
@@ -291,6 +292,7 @@ struct WhoAmIView: View {
     @State private var hints = 1
     @State private var score = 0
     @State private var picked: String? = nil
+    @State private var sel: String? = nil
     @State private var choices: [String] = []
 
     var body: some View {
@@ -320,11 +322,13 @@ struct WhoAmIView: View {
                     }
                     .padding(16).frame(maxWidth: .infinity, alignment: .leading).card(radius: 18)
                     ForEach(choices, id: \.self) { c in
-                        AnswerRow(text: G(c), state: picked == nil ? 0 : c == p.name ? 1 : c == picked ? 2 : 0) {
+                        AnswerRow(text: G(c), state: picked == nil ? (c == sel ? 3 : 0) : c == p.name ? 1 : c == picked ? 2 : 0) {
                             guard picked == nil else { return }
-                            picked = c
-                            if c == p.name { score += 4 - hints }
+                            sel = c
                         }
+                    }
+                    if let s = sel, picked == nil {
+                        ConfirmButton { picked = s; sel = nil; if s == p.name { score += 4 - hints } }
                     }
                     if picked != nil {
                         ReadPassageButton(source: G(p.ref))
@@ -346,7 +350,7 @@ struct WhoAmIView: View {
         choices = ([name] + others).sorted()
     }
     private func reset() {
-        order = Array(Self.people.indices.shuffled().prefix(5)); q = 0; hints = 1; score = 0; picked = nil; makeChoices()
+        order = Array(Self.people.indices.shuffled().prefix(5)); q = 0; hints = 1; score = 0; picked = nil; sel = nil; makeChoices()
     }
     private func next() {
         q += 1; hints = 1; picked = nil; makeChoices()
@@ -366,6 +370,7 @@ struct GapTextView: View {
     @State private var answer = ""
     @State private var options: [String] = []
     @State private var picked: String? = nil
+    @State private var sel: String? = nil
 
     private static func clean(_ w: String) -> String { w.trimmingCharacters(in: CharacterSet(charactersIn: ".,;:!?„“\"()")) }
 
@@ -387,10 +392,13 @@ struct GapTextView: View {
                     }
                     .padding(16).frame(maxWidth: .infinity, alignment: .leading).card(radius: 18)
                     ForEach(options, id: \.self) { o in
-                        AnswerRow(text: o, state: picked == nil ? 0 : o == answer ? 1 : o == picked ? 2 : 0) {
+                        AnswerRow(text: o, state: picked == nil ? (o == sel ? 3 : 0) : o == answer ? 1 : o == picked ? 2 : 0) {
                             guard picked == nil else { return }
-                            picked = o; if o == answer { score += 1 }
+                            sel = o
                         }
+                    }
+                    if let s = sel, picked == nil {
+                        ConfirmButton { picked = s; sel = nil; if s == answer { score += 1 } }
                     }
                     if picked != nil {
                         Button(G("Weiter")) {
@@ -423,7 +431,7 @@ struct GapTextView: View {
         return out
     }
 
-    private func reset() { verses = Array(GameVerses.all.shuffled().prefix(5)); q = 0; score = 0; picked = nil; prepare() }
+    private func reset() { verses = Array(GameVerses.all.shuffled().prefix(5)); q = 0; score = 0; picked = nil; sel = nil; prepare() }
     private func prepare() {
         words = (gEn ? verses[q].en : verses[q].de).split(separator: " ").map(String.init)
         let cand = words.indices.filter { Self.clean(words[$0]).count >= 4 }
@@ -460,6 +468,7 @@ struct TrueFalseView: View {
     @State private var q = 0
     @State private var score = 0
     @State private var answer: Bool? = nil
+    @State private var sel: Bool? = nil
 
     var body: some View {
         ScrollView {
@@ -493,14 +502,18 @@ struct TrueFalseView: View {
                         .buttonStyle(PrimaryButtonStyle())
                     } else {
                         HStack(spacing: 10) {
-                            Button { pick(true, s.value) } label: { Label(G("Stimmt"), systemImage: "checkmark").frame(maxWidth: .infinity) }
-                                .buttonStyle(PrimaryButtonStyle())
-                            Button { pick(false, s.value) } label: {
-                                Label(G("Stimmt nicht"), systemImage: "xmark").frame(maxWidth: .infinity)
-                                    .font(.app(size: 16, weight: .semibold)).foregroundStyle(Theme.text)
-                                    .padding(.vertical, 14).card(radius: 16)
+                            ForEach([true, false], id: \.self) { v in
+                                Button { sel = v } label: {
+                                    Label(G(v ? "Stimmt" : "Stimmt nicht"), systemImage: v ? "checkmark" : "xmark").frame(maxWidth: .infinity)
+                                        .font(.app(size: 16, weight: .semibold)).foregroundStyle(Theme.text)
+                                        .padding(.vertical, 14).card(radius: 16)
+                                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(sel == v ? Theme.lav : .clear, lineWidth: 2))
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
+                        }
+                        if let a = sel {
+                            ConfirmButton { sel = nil; pick(a, s.value) }
                         }
                     }
                 }
@@ -513,5 +526,7 @@ struct TrueFalseView: View {
     }
 
     private func pick(_ a: Bool, _ v: Bool) { answer = a; if a == v { score += 1 } }
-    private func reset() { order = Array(Self.all.indices.shuffled().prefix(8)); q = 0; score = 0; answer = nil }
+    private func reset() {
+        sel = nil
+        order = Array(Self.all.indices.shuffled().prefix(8)); q = 0; score = 0; answer = nil }
 }

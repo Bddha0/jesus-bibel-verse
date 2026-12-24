@@ -225,6 +225,7 @@ struct QuizRunner: View {
     @AppStorage("lang") private var lang = "de"
     @State private var index = 0
     @State private var picked: Int? = nil
+    @State private var sel: Int? = nil
     @State private var score = 0
     @State private var answers: [Int: Int] = [:]
 
@@ -250,9 +251,7 @@ struct QuizRunner: View {
                         let isPicked = picked == i
                         Button {
                             guard picked == nil else { return }
-                            picked = i
-                            answers[q.id] = i
-                            if isRight { score += 1 }
+                            sel = i
                         } label: {
                             HStack {
                                 Text(q.options(en)[i]).font(.app(size: 16, weight: .medium)).multilineTextAlignment(.leading)
@@ -264,9 +263,16 @@ struct QuizRunner: View {
                             .padding(14)
                             .frame(minHeight: 54)
                             .card(picked != nil && isRight ? Theme.sage.opacity(0.18) : (isPicked ? Theme.rose.opacity(0.15) : Theme.card),
-                                  stroke: picked != nil && isRight ? Theme.sage : Theme.line, radius: 16)
+                                  stroke: picked != nil && isRight ? Theme.sage : (sel == i ? Theme.lav : Theme.line), radius: 16)
                         }
                         .buttonStyle(.plain)
+                    }
+                }
+                if let s = sel, picked == nil {
+                    ConfirmButton {
+                        picked = s; sel = nil
+                        answers[q.id] = s
+                        if s == q.correct { score += 1 }
                     }
                 }
                 if picked != nil {
@@ -286,7 +292,7 @@ struct QuizRunner: View {
                 }
             }
         }
-        .sensoryFeedback(.selection, trigger: picked)
+        .sensoryFeedback(.selection, trigger: sel)
     }
 
     private func shuffledOrder(_ q: QuizQuestion) -> [Int] {

@@ -220,9 +220,7 @@ struct GrowView: View {
                 } else if let next {
                     Text(t("Noch \(Self.number(next.xp - game.xp, en)) bis „\(next.name(false))“", "\(Self.number(next.xp - game.xp, en)) to go until \"\(next.name(true))\""))
                         .font(.app(size: 12)).foregroundStyle(Theme.muted)
-                    Text(game.todaySeeds >= GameStore.dayLimit
-                         ? t("Heute alle \(GameStore.dayLimit) Senfkörner geschafft – morgen geht es weiter.", "All \(GameStore.dayLimit) seeds for today collected – come back tomorrow.")
-                         : t("Heute \(game.todaySeeds) von \(GameStore.dayLimit) Senfkörnern", "Today \(game.todaySeeds) of \(GameStore.dayLimit) seeds"))
+                    Text(t("Heute: \(game.todaySeeds) Senfkörner", "Today: \(game.todaySeeds) mustard seeds"))
                         .font(.app(size: 12, weight: .medium)).foregroundStyle(Theme.gold)
                 } else {
                     Text(t("Höchste Stufe erreicht – Prophet!", "Highest rank reached – Prophet!"))

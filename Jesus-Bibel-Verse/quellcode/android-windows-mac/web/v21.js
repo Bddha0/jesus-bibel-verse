@@ -500,7 +500,7 @@ PAGES.prophet = async () => {
       ${picked !== null ? `<div class="card"><b class="${picked === 0 ? 'ok' : 'gold'}">${picked === 0 ? L('✔ Richtig!', '✔ Correct!') : L('✘ Richtig ist: ', '✘ The answer is: ') + esc(opts[0])}</b></div>
         <button class="btn ghost full" id="pqRead" style="margin-bottom:8px">📖 ${L('Nachlesen', 'Read')}: ${esc(ref)}</button><button class="btn full" id="pqNext">${s.i + 1 < 100 ? L('Weiter', 'Next') : L('Ergebnis', 'Result')}</button>` : ''}</div>`;
     $('#back').onclick = () => PAGES.prophet();
-    document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { s.pick = +b.dataset.k; if (s.pick === 0) s.score++; store.set('pq', s); play(); });
+    pickConfirm(document.querySelectorAll('[data-k]'), b => { s.pick = +b.dataset.k; if (s.pick === 0) s.score++; store.set('pq', s); play(); });
     const r = $('#pqRead'); if (r) r.onclick = () => { const p = findPassage(q.r); if (p) showPassage(p); };
     const n = $('#pqNext'); if (n) n.onclick = () => { s.i++; s.pick = null; s.ord = [0, 1, 2, 3].sort(() => Math.random() - 0.5); store.set('pq', s); play(); };
   };

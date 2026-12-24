@@ -29,7 +29,7 @@ const Game = window.Game = {
     this.d.counts[counter] = (this.d.counts[counter] || 0) + 1; this.save();
   },
   // Höchstens so viele Senfkörner am Tag; allein die drei Tagesaufgaben bringen 200
-  DAY_LIMIT: 250,
+  DAY_LIMIT: 2500,
   todaySeeds() { return this.d.day && this.d.day.d === this.today() ? this.d.day.n : 0; },
   // v3.1: Höchstens 10 Gebete am Tag zählen – beten und lesen geht weiter, nur ohne Senfkörner
   PRAYER_LIMIT: 10,
@@ -45,7 +45,7 @@ const Game = window.Game = {
     this.d.xp = Math.max(least, this.d.xp + n); if (counter) this.d.counts[counter] = (this.d.counts[counter] || 0) + 1;
     this.touch(); this.save();
     const after = this.level();
-    if (!quiet || after > before) toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Well done! You already have all ${this.DAY_LIMIT} seeds for today – come back tomorrow.` : `Stark! Deine ${this.DAY_LIMIT} Senfkörner für heute hast du schon – morgen geht es weiter.`) : `${n > 0 ? '+' : ''}${n} Senfkörner`);
+    if (!quiet || after > before) toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Today: ${had} mustard seeds` : `Heute: ${had} Senfkörner`) : `${n > 0 ? '+' : ''}${n} Senfkörner`);
     return true;
   },
   level() { let l = 1; for (const r of RANKS()) if (this.d.xp >= r.xp) l = r.l; if (l > (this.d.maxLvl || 1)) { this.d.maxLvl = l; } l = Math.max(l, this.d.maxLvl || 1); return l >= 40 && !this.d.final ? 39 : l; },
@@ -190,6 +190,25 @@ function season(d) {
   return ['Trinitatiszeit', 'Zeit zum Wachsen im Glauben.'];
 }
 let calState = { y: new Date().getFullYear(), m: new Date().getMonth(), sel: new Date() };
+// Quiz: erst antippen (auswählen), dann mit „Bestätigen“ aufdecken
+function pickConfirm(els, run, anchor) {
+  const list = [...els]; let sel = null, ok = null;
+  list.forEach(b => b.onclick = () => {
+    sel = b; list.forEach(x => x.classList.toggle('sel', x === b));
+    if (ok) return;
+    ok = document.createElement('button'); ok.className = 'btn full confirm'; ok.style.marginTop = '12px'; ok.textContent = EN_MODE ? 'Confirm' : 'Bestätigen';
+    ok.onclick = () => { ok.remove(); list.forEach(x => x.classList.remove('sel')); run(sel); };
+    (anchor || list[list.length - 1]).after(ok); ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+}
+// Kalender-Abo: Feste und Gedenktage im eigenen Kalender (Datei liegt im öffentlichen Projekt)
+const CAL_ICS = () => `raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bibelkalender-${EN_MODE ? 'en' : 'de'}.ics`;
+function calSubscribe() {
+  const u = CAL_ICS(), name = encodeURIComponent(EN_MODE ? 'Bible calendar' : 'Bibelkalender');
+  const links = [['Apple (iPhone, Mac)', 'webcal://' + u], ['Google (Android)', 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent('webcal://' + u)], ['Outlook (Windows)', `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent('https://' + u)}&name=${name}`]];
+  sheet(`<h1 style="margin-top:0">📅 ${EN_MODE ? 'Add to my calendar' : 'In meinen Kalender'}</h1><p>${EN_MODE ? 'Subscribe once and the feasts and memorial days appear in your own calendar. Which calendar do you use?' : 'Einmal abonnieren, dann stehen Feste und Gedenktage in deinem eigenen Kalender. Welchen Kalender nutzt du?'}</p>${links.map((l, i) => `<button class="btn full" style="margin-top:10px" data-cal="${i}">${l[0]}</button>`).join('')}`);
+  document.querySelectorAll('[data-cal]').forEach(b => b.onclick = () => { const url = links[+b.dataset.cal][1]; if (DESK) DESK.open(url); else window.open(url, '_system'); closeSheet(); });
+}
 PAGES.kalender = async () => {
   await content();
   const { y, m, sel } = calState, today = new Date();
@@ -228,9 +247,11 @@ PAGES.kalender = async () => {
         ${dt && dt.b ? readButton(`${BOOKS[dt.b - 1]} ${dt.c}`) : ''}
         <button class="btn full" style="margin-top:10px" data-ask="${i}">✨ Von der Bibel-KI genauer erklären lassen</button></div>`; }).join('')
       : '<div class="card muted">Kein besonderes Fest an diesem Tag. Wähle einen Tag mit Punkt oder Kreuz.</div>'}
+    <button class="btn full" id="calSub" style="margin-top:12px">📅 ${EN_MODE ? 'Add to my calendar' : 'In meinen Kalender'}</button>
     <h2>Als Nächstes</h2>
     <div class="card">${upcoming.map(x => `<button class="list-item" data-go="${+x.d}">${markHtml(markOf(x), 'lg')}<div class="grow"><b>${esc(x.t)}</b><small>${x.d.toLocaleDateString(LOCALE(), { weekday: 'short', day: 'numeric', month: 'long' })}</small></div><span class="chev">›</span></button>`).join('')}</div>
   </div>`;
+  $('#calSub').onclick = calSubscribe;
   $('#prevM').onclick = () => { calState.m--; if (calState.m < 0) { calState.m = 11; calState.y--; } PAGES.kalender(); };
   $('#nextM').onclick = () => { calState.m++; if (calState.m > 11) { calState.m = 0; calState.y++; } PAGES.kalender(); };
   document.querySelectorAll('.cal-day').forEach(b => b.onclick = () => { calState.sel = new Date(y, m, +b.dataset.d); PAGES.kalender(); });
@@ -258,7 +279,7 @@ PAGES.wachsen = async () => {
       <div style="font-family:var(--serif);font-size:1.6em;margin:6px 0 2px">${esc(r.n)}</div>
       <div class="muted" style="font-size:.88em">${esc(r.d)}</div>
       <div class="bar"><i style="width:${Math.round(prog * 100)}%"></i></div>
-      <div class="row rank-line"><span class="gold">${EN_MODE ? 'Today' : 'Heute'} ${Game.todaySeeds()} / ${Game.DAY_LIMIT}</span><span class="muted">${next && Game.d.xp < next.xp ? `noch ${Game.num(next.xp - Game.d.xp)} bis ${esc(next.n)}` : next ? '' : 'Höchster Rang erreicht'}</span></div>
+      <div class="row rank-line"><span class="gold">${EN_MODE ? 'Today' : 'Heute'}: ${Game.todaySeeds()} ${EN_MODE ? 'mustard seeds' : 'Senfkörner'}</span><span class="muted">${next && Game.d.xp < next.xp ? `noch ${Game.num(next.xp - Game.d.xp)} bis ${esc(next.n)}` : next ? '' : 'Höchster Rang erreicht'}</span></div>
     </div>${finalCard()}
     <h2>Aufgaben für heute</h2>
     <div class="card">${tasks.map((t, i) => `<button class="list-item task ${done.includes(t.id) ? 'done' : ''}" data-t="${i}">
@@ -314,7 +335,7 @@ async function finalTest() {
     $('#main').innerHTML = `<div class="page">${back}<div class="row" style="justify-content:space-between;margin-top:12px"><span class="eyebrow">${EN_MODE ? 'Final test' : 'Abschlusstest'} · ${i + 1}/${qs.length}</span><b class="gold">${ok} ✓</b></div>
       <div class="bar" style="margin:8px 0 16px"><i style="width:${i / qs.length * 100}%"></i></div><div class="card"><div style="font-size:1.25em;font-weight:600;margin:4px 0 16px">${esc(q.q)}</div>${q.o.map((o, n) => `<button class="btn ghost full" style="justify-content:flex-start;text-align:left;margin-top:8px" data-a="${n}">${esc(o)}</button>`).join('')}<div id="qa"></div></div></div>`;
     $('#back').onclick = () => { if (confirm(EN_MODE ? 'Stop the test? It starts over next time.' : 'Test abbrechen? Beim nächsten Mal beginnt er von vorn.')) go('wachsen'); };
-    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    pickConfirm(document.querySelectorAll('[data-a]'), b => {
       const a = +b.dataset.a, right = a === q.c; if (right) ok++;
       document.querySelectorAll('[data-a]').forEach(x => { x.disabled = true; const n = +x.dataset.a; if (n === q.c) x.classList.add('right'); else if (n === a) x.classList.add('wrong'); });
       $('#qa').innerHTML = `<p style="margin:16px 0 0;font-weight:700" class="${right ? 'ok' : 'no'}">${right ? (EN_MODE ? 'Correct!' : 'Richtig!') : (EN_MODE ? 'Not quite.' : 'Leider falsch.')} <span class="muted">${esc(q.w)}</span></p><button class="btn full" style="margin-top:10px" id="qn">${i + 1 < qs.length ? (EN_MODE ? 'Next' : 'Weiter') : (EN_MODE ? 'See result' : 'Auswerten')}</button>`;
@@ -390,7 +411,7 @@ PAGES.quiz = async () => {
       <div class="card"><div class="eyebrow">Frage ${idx + 1} von ${qs.length}</div><div style="font-size:1.25em;font-weight:600;margin:10px 0 16px">${esc(q.q)}</div>
       ${q.o.map((o, i) => `<button class="btn ghost full" style="justify-content:flex-start;margin-top:8px" data-a="${i}">${esc(o)}</button>`).join('')}</div></div>`;
     $('#back').onclick = () => go('wachsen');
-    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    pickConfirm(document.querySelectorAll('[data-a]'), b => {
       const a = +b.dataset.a; answers.push(a);
       document.querySelectorAll('[data-a]').forEach(x => { x.disabled = true; const k = +x.dataset.a; if (k === q.c) x.classList.add('right'); else if (k === a) x.classList.add('wrong'); });
       setTimeout(() => { if (!b.isConnected) return; idx++; step(); }, 900); // schon weitergetippt? Dann nichts überschreiben
@@ -516,7 +537,7 @@ PAGES.spiele = async (opts = {}) => {
         ${picked ? `<button class="btn ghost full" id="read" style="margin-bottom:8px">📖 Nachlesen: ${esc(ref)}</button><button class="btn full" id="nx">Weiter</button>` : ''}</div>`;
       bindBack();
       const h = $('#hint'); if (h) h.onclick = () => { hints++; draw(); };
-      document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { picked = b.dataset.c; if (picked === name) score += 4 - hints; draw(); });
+      pickConfirm(document.querySelectorAll('[data-c]'), b => { picked = b.dataset.c; if (picked === name) score += 4 - hints; draw(); });
       const r = $('#read'); if (r) r.onclick = () => { const p = findPassage(ref); if (p) showPassage(p); };
       const n = $('#nx'); if (n) n.onclick = () => { q++; hints = 1; picked = null; draw(); };
     };
@@ -545,7 +566,7 @@ PAGES.spiele = async (opts = {}) => {
         <div class="card">${opts4.map(o => `<button class="list-item ${picked ? (o === word ? 'right' : o === picked ? 'wrong' : '') : ''}" data-o="${esc(o)}" ${picked ? 'disabled' : ''}><div class="grow"><b>${esc(o)}</b></div></button>`).join('')}</div>
         ${picked ? '<button class="btn full" id="nx">Weiter</button>' : ''}</div>`;
       bindBack();
-      document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { picked = b.dataset.o; if (picked === word) score++; draw(); });
+      pickConfirm(document.querySelectorAll('[data-o]'), b => { picked = b.dataset.o; if (picked === word) score++; draw(); });
       const n = $('#nx'); if (n) n.onclick = () => { q++; picked = null; if (q < vs.length) next(); draw(); };
     };
     next(); return draw();
@@ -576,11 +597,11 @@ PAGES.spiele = async (opts = {}) => {
       const [t, val, why, ref] = S[order[q]]; const right = ans !== null && ans === val;
       $('#main').innerHTML = `<div class="page">${back}<h1>Stimmt's?</h1><p class="sub">Aussage ${q + 1} von ${order.length} · ${score} richtig</p>
         <div class="card" style="font-family:var(--serif);font-size:1.25em;line-height:1.5;text-align:center;padding:26px 18px">${esc(t)}</div>
-        ${ans === null ? `<div class="row" style="gap:10px"><button class="btn full" data-a="1">✔ Stimmt</button><button class="btn ghost full" data-a="0">✘ Stimmt nicht</button></div>`
+        ${ans === null ? `<div class="row" style="gap:10px"><button class="btn ghost full" data-a="1">✔ Stimmt</button><button class="btn ghost full" data-a="0">✘ Stimmt nicht</button></div>`
           : `<div class="card"><b class="${right ? 'ok' : 'gold'}">${right ? '✔ Richtig!' : '✘ Leider falsch.'}</b> ${val ? 'Das stimmt.' : 'Das stimmt nicht.'} ${esc(why)}</div>
              <button class="btn ghost full" id="read" style="margin-bottom:8px">📖 Nachlesen: ${esc(ref)}</button><button class="btn full" id="nx">Weiter</button>`}</div>`;
       bindBack();
-      document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { ans = b.dataset.a === '1'; if (ans === val) score++; draw(); });
+      pickConfirm(document.querySelectorAll('[data-a]'), b => { ans = b.dataset.a === '1'; if (ans === val) score++; draw(); }, document.querySelector('[data-a]')?.parentElement);
       const r = $('#read'); if (r) r.onclick = () => { const p = findPassage(ref); if (p) showPassage(p); };
       const n = $('#nx'); if (n) n.onclick = () => { q++; ans = null; draw(); };
     };
@@ -641,7 +662,7 @@ PAGES.spiele = async (opts = {}) => {
         ${ans !== null ? `<div class="card" style="margin-top:12px"><b class="${ans === right ? 'ok' : 'gold'}">${ans === right ? '✔ ' + L('Richtig!', 'Correct!') : '✘ ' + L('Es war', 'It was') + ' ' + esc(right) + '.'}</b></div>
           <button class="btn ghost full" id="read" style="margin-bottom:8px">📖 ${L('Nachlesen', 'Read')}: ${esc(EN_MODE ? it.r_en : it.r)}</button><button class="btn full" id="nx">${L('Weiter', 'Next')}</button>` : ''}</div>`;
       bindBack();
-      document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { ans = opts4[+b.dataset.o]; if (ans === right) score++; draw(); });
+      pickConfirm(document.querySelectorAll('[data-o]'), b => { ans = opts4[+b.dataset.o]; if (ans === right) score++; draw(); });
       const r = $('#read'); if (r) r.onclick = () => { const p = findPassage(it.r); if (p) showPassage(p); };
       const n = $('#nx'); if (n) n.onclick = () => { q++; ans = null; opts4 = []; draw(); };
     };
@@ -878,7 +899,7 @@ renderWidget = async function (offset = 0) {
         ${qz.a !== null ? `<div style="margin-top:6px">${qz.a === q.c ? '✔ Richtig!' : '✘ Leider falsch.'} <span class="muted">${esc(q.w || '')}</span></div><button class="w-opt" id="wNextQ" style="text-align:center">Nächste Frage</button>` : ''}</div>`;
     W.innerHTML = head + `<div class="w-body">${body}</div>`;
     W.querySelectorAll('[data-t]').forEach(x => x.onclick = () => { const t = tasks[+x.dataset.t]; DESK.win('full'); setTimeout(() => { go('wachsen'); openTask(t); }, 250); });
-    W.querySelectorAll('[data-o]').forEach(x => x.onclick = () => { qz.a = +x.dataset.o; Game.award(qz.a === q.c ? 1 : -1, 'wquiz.' + qz.i + '.' + Game.today(), qz.a === q.c ? 'quiz' : null); renderWidget(); });
+    pickConfirm(W.querySelectorAll('[data-o]'), x => { qz.a = +x.dataset.o; Game.award(qz.a === q.c ? 1 : -1, 'wquiz.' + qz.i + '.' + Game.today(), qz.a === q.c ? 'quiz' : null); renderWidget(); });
     const nq = $('#wNextQ'); if (nq) nq.onclick = () => { qz.i++; qz.a = null; renderWidget(); };
   } else {
     const v = await dailyVerse(offset), f = nextFeast();

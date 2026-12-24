@@ -79,7 +79,7 @@ async function bigQuiz(k) {
       <div class="bar" style="margin:8px 0 16px"><i style="width:${i / qs.length * 100}%"></i></div>
       <div class="card"><div style="font-size:1.25em;font-weight:600;margin:4px 0 16px">${esc(q.q)}</div>${q.o.map((o, n) => `<button class="btn ghost full" style="justify-content:flex-start;text-align:left;margin-top:8px" data-a="${n}">${esc(o)}</button>`).join('')}<div id="qa"></div></div></div>`;
     $('#back').onclick = () => PAGES.quizwahl();
-    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    pickConfirm(document.querySelectorAll('[data-a]'), b => {
       const a = +b.dataset.a, right = a === q.c; if (right) ok++;
       document.querySelectorAll('[data-a]').forEach(x => { x.disabled = true; const n = +x.dataset.a; if (n === q.c) x.classList.add('right'); else if (n === a) x.classList.add('wrong'); });
       const s = store.get('bigquiz', {}); if (right) s[q.key] = 1; else delete s[q.key]; store.set('bigquiz', s);

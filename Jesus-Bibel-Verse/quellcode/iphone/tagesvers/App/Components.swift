@@ -102,6 +102,16 @@ struct Eyebrow: View {
     }
 }
 
+/// Quiz: erst antippen, dann hiermit aufdecken
+struct ConfirmButton: View {
+    let action: () -> Void
+    @AppStorage("lang") private var lang = "de"
+    var body: some View {
+        Button(action: action) { Text(lang == "de" ? "Bestätigen" : "Confirm").frame(maxWidth: .infinity) }
+            .buttonStyle(PrimaryButtonStyle())
+    }
+}
+
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

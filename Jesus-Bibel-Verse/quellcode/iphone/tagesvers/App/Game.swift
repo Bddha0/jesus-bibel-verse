@@ -302,7 +302,7 @@ final class GameStore: ObservableObject {
     }
 
     /// Höchstens so viele Senfkörner am Tag . Allein die drei Tagesaufgaben bringen 200, damit sind 40.000 in gut einem halben Jahr zu schaffen.
-    static let dayLimit = 250
+    static let dayLimit = 2500
     var todaySeeds: Int { d.integer(forKey: p + "day.\(DayKey.of(Date()))") }
 
     /// v3.1: Höchstens so viele Gebete am Tag zählen – beten und lesen kann man weiter, nur ohne Senfkörner.

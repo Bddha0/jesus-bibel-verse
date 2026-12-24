@@ -128,6 +128,7 @@ struct WhoSaidView: View {
     @State private var score = 0
     @State private var options: [String] = []
     @State private var picked: String? = nil
+    @State private var sel: String? = nil
 
     var body: some View {
         ScrollView {
@@ -149,7 +150,7 @@ struct WhoSaidView: View {
                     ForEach(options, id: \.self) { o in
                         Button {
                             guard picked == nil else { return }
-                            picked = o; if o == right { score += 1 }
+                            sel = o
                         } label: {
                             HStack {
                                 Text(o).font(.app(size: 16, weight: .semibold))
@@ -158,8 +159,12 @@ struct WhoSaidView: View {
                                 else if picked == o { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.rose) }
                             }
                             .foregroundStyle(Theme.text).padding(14).card(radius: 16)
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(sel == o ? Theme.lav : .clear, lineWidth: 2))
                         }
                         .buttonStyle(.plain)
+                    }
+                    if let s = sel, picked == nil {
+                        ConfirmButton { picked = s; sel = nil; if s == right { score += 1 } }
                     }
                     if picked != nil {
                         ReadPassageButton(source: xEn ? it.r_en : it.r)
@@ -179,6 +184,7 @@ struct WhoSaidView: View {
     }
 
     private func reset() {
+        sel = nil
         round = Array((ExtraGameData.shared?.quotes ?? []).shuffled().prefix(8)); q = 0; score = 0; picked = nil
         if !round.isEmpty { makeOptions() }
     }
