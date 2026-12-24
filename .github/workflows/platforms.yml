@@ -34,6 +34,7 @@ jobs:
           V=plattform/web/data/videos; mkdir -p "$V"
           find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | while read -r z; do unzip -q -o -j "$z" -d "$V"; done
           cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg "$V/" 2>/dev/null || true; ls "$V" | wc -l
+          python3 Jesus-Bibel-Verse/zusatz/nachtrag.py .
           VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
           python3 - "$VER" <<'PY'
           import os, random, sys
