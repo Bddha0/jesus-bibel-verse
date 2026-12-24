@@ -53,6 +53,8 @@ jobs:
             new=$(find "$H/zip" -maxdepth 1 -name "$p*.zip" -printf '%f\n' | sort -V | tail -1)
             for f in "$H/zip/$p"*.zip; do [ "$(basename "$f")" = "$new" ] || mv -f "$f" "$H/zip/alt/"; done
           done
+          # Alte Pakete nicht aufheben (fertige Apps liegen unter Releases, ältere Stände im Git-Verlauf)
+          rm -f "$H"/zip/alt/*.zip "$H"/zip/[0-9]*.zip
           # Verweise in den beiden READMEs anpassen
           if [ -f README.en.md ]; then mv -f README.en.md "$H/README.en.md"; fi
           sed -i -E "s#(\]\(|\")docs/(screens/)?#\1$H/bilder/#g; s#(\]\(|\")(v[0-9]+-)#\1$H/bilder/\2#g; s#\]\(quellcode#]($H/quellcode#g; s#\]\(README.en.md#]($H/README.en.md#g" README.md
