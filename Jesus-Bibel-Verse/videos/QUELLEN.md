@@ -16,7 +16,6 @@ Alle Aufnahmen stammen von [Wikimedia Commons](https://commons.wikimedia.org). S
 | `blitz.mp4` | sterwing | CC BY 3.0 | [Quelle](https://commons.wikimedia.org/wiki/File:Lightning_Storm_in_Rolla.webm) |
 | `strasse.mp4` | Editor (YouTube) | CC BY 3.0 | [Quelle](https://commons.wikimedia.org/wiki/File:Cars_driving_at_night.webm) |
 | `aquarium_h.mp4` (Hochkant) | Eraevsky | CC0 | [Quelle](https://commons.wikimedia.org/wiki/File:Barcelona_Aquarium_%28video%29.webm) |
-| `riff_h.mp4` (Hochkant) | Benoît Prieur | CC0 | [Quelle](https://commons.wikimedia.org/wiki/File:VIDEO_Lion%27s_mane_jelly_Aquarium_of_the_Pacific_July_2023.webm) |
 | `meer_h.mp4` (Hochkant) | JaredMcKenzie | CC0 | [Quelle](https://commons.wikimedia.org/wiki/File:Black_Head_Beach%2C_New_South_Wales.webm) |
 | `fall_h.mp4` (Hochkant) | Mateus2019 | CC BY 3.0 DE | [Quelle](https://commons.wikimedia.org/wiki/File:GER_%E2%80%94_BY_%E2%80%93_Regierungsbezirk_Oberbayern_%E2%80%93_Landkreis_Miesbach_%E2%80%94_Gemeinde_Kreuth_%E2%80%94_Gemeindeteil_Wildbad_Kreuth_%E2%80%94_N%C3%A4he_Siebenh%C3%BCtten_%28Wasserfall_des_Hohlensteinbachs_kurz_vor_Abfluss_in_Hofbauernwei%C3%9Fach%29_2020.ogv) |
 | `bach_h.mp4` (Hochkant) | CorraleH | CC0 | [Quelle](https://commons.wikimedia.org/wiki/File:Waterfall_in_Huascar%C3%A1n_National_Park_-_Peru.webm) |
