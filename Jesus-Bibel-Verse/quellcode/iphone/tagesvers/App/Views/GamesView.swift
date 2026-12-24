@@ -19,6 +19,7 @@ enum GameVerses {
 
 struct GamesView: View {
     @AppStorage("lang") private var lang = "de"
+    @EnvironmentObject private var state: AppState
     var body: some View {
         let t = Loc(lang)
         ScrollView {
@@ -26,6 +27,10 @@ struct GamesView: View {
                 Text(t("Spiele", "Games")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
                 Text(t("Spielerisch die Bibel kennenlernen. Je gewonnenem Spiel 1–2 Senfkörner (je nach Schwierigkeit), bis zu 10 am Tag.", "Get to know the Bible playfully. 1–2 seeds per win depending on difficulty, up to 10 a day."))
                     .font(.app(size: 13)).foregroundStyle(Theme.muted)
+                Button { state.tab = .tier } label: {
+                    MenuRow(icon: "🐑", title: t("Arche-Freunde", "Ark Friends"), sub: t("Pflege dein Tier und lerne auf Spaziergängen Jesus kennen", "Care for your pet and get to know Jesus on your walks"))
+                }
+                .buttonStyle(.plain)
                 link(t("Vers-Puzzle", "Verse puzzle"), t("Setze einen Bibelvers Wort für Wort zusammen", "Put a Bible verse together word by word"), "puzzlepiece.fill") { VersePuzzleView() }
                 link(t("Bücher der Bibel ordnen", "Order the books of the Bible"), t("Tippe die Bücher in der richtigen Reihenfolge an", "Tap the books in the right order"), "books.vertical.fill") { BooksOrderView() }
                 link("Bibel-Memory", t("Finde die Paare: Person und was zu ihr gehört", "Find the pairs: person and what belongs to them"), "square.grid.3x3.fill") { MemoryGameView() }

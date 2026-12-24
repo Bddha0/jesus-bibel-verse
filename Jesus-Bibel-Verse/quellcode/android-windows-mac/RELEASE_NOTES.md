@@ -1,3 +1,43 @@
+# ✨ Version 4.0 – Arche-Freunde: 3D, Klang und der Jesus-Weg
+
+- 🦁 **Tiere in 3D:** Lamm, Esel, Taube und Löwe mit Fell, Wolle und Gefieder, vom Baby bis zum großen Tier. Seitlich über das Bild ziehen dreht dein Tier
+- ✝ **Der Jesus-Weg:** 24 Stationen aus dem Leben Jesu, von Maria bis zur Himmelfahrt. Jeder Spaziergang öffnet die nächste: kurz lesen, eine Frage beantworten, Senfkorn verdienen
+- 🌱 **Dein Garten:** Korn, Karotten und Senf säen, gießen und ernten. Die Ernte wird Futter, reifer Senf bringt ein Senfkorn
+- 🔊 **Klang:** Tierstimmen, Schritte, Fressen, Vögel, Grillen und Wellen. Mit einem Tipp auf den Lautsprecher ist es still
+- 🌅 **Lebendige Orte:** Wiese mit Arche bei Tag, Abendrot und Nacht, dazu See Genezareth, Jerusalem und der Berg Ararat
+- 🔋 **Schonend:** In Ruhe läuft das Spiel mit höchstens 30 Bildern pro Sekunde
+- 🐾 **„Tiere“ in der Leiste unten.** Die Töne findest du jetzt unter *Mehr*, die Bibelübersetzungen klappen in den Einstellungen auf und zu
+
+> [!IMPORTANT]
+> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Kopiere deinen Fortschritt vorher unter *Mehr → So funktioniert alles* und füge ihn danach wieder ein.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🦁 **Animals in 3D:** lamb, donkey, dove and lion with fur, wool and feathers, from baby to full-grown. Drag sideways to turn your pet
+- ✝ **The Way of Jesus:** 24 stations from the life of Jesus. Every walk opens the next one: read, answer a question, earn a mustard seed
+- 🌱 **Your garden:** sow, water and harvest grain, carrots and mustard. The crop becomes food, ripe mustard earns a mustard seed
+- 🔊 **Sound:** animal voices, steps, munching, birds, crickets and waves. One tap on the speaker mutes it
+- 🌅 **Living places:** meadow with the ark by day, at sunset and at night, plus the Sea of Galilee, Jerusalem and Mount Ararat
+- 🔋 **Easy on the battery:** at rest the game runs at no more than 30 frames per second
+- 🐾 **“Pets” in the bar.** The sounds are now under *More*
+
+> **Android:** uninstall the old app before you install the new APK. Copy your progress first under *More → How everything works* and paste it back afterwards.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v40-titel.jpg" width="100%" alt="Löwe, Lamm, Esel, Schaf und Taube vor der Arche">
+
+# ✨ Version 3.8 – Arche-Freunde
+
+- 🐑 **Neues Spiel „Arche-Freunde“:** Such dir Lamm, Esel, Taube oder Löwe aus. Füttern, tränken, waschen, streicheln, schlafen legen und Häufchen wegräumen – dein Tier wächst vom Baby bis zum großen Tier
+- 🥾 **Spazieren gehen** auf der grünen Aue, am See Genezareth, nach Jerusalem und zum Berg Ararat, mit Bibelversen zum Sammeln
+- 🐾 Das Tier hat ein eigenes Symbol unten in der Leiste. Die **Töne** findest du jetzt unter *Mehr*
+- 📖 Die **Bibel-Übersetzung** ist in den Einstellungen ein eigenes Menü zum Auf- und Zuklappen
+- 📱 Die Seite „Töne“ passt auf dem Handy wieder ganz auf den Bildschirm
+
 # ✨ Version 3.7 – Mehr Senfkörner am Tag
 
 - 🌱 Am Tag sind jetzt bis zu 2.500 Senfkörner möglich

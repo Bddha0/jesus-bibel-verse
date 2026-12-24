@@ -24,7 +24,7 @@ struct FloatingTabBar: View {
                 item(.kalender, "calendar", t("Kalender", "Calendar", "التقويم"))
                 item(.beten, "heart", t("Beten", "Pray", "صلاة"))
                 item(.wachsen, "leaf", t("Wachsen", "Grow", "النمو"))
-                item(.toene, "waveform", t("Töne", "Sounds", ""))
+                item(.tier, "pawprint", t("Tiere", "Pets", ""))
                 item(.mehr, "slider.horizontal.3", t("Mehr", "More", "المزيد"))
             }
         }
@@ -35,7 +35,7 @@ struct FloatingTabBar: View {
     }
 
     private func item(_ value: AppTab, _ icon: String, _ label: String) -> some View {
-        let on = tab == value || (value == .mehr && tab == .ki) // die Bibel-KI gehört zu „Mehr“
+        let on = tab == value || (value == .mehr && (tab == .ki || tab == .toene)) // Bibel-KI und Töne gehören zu „Mehr“
         return Button {
             if tab == value { again() }
             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { tab = value }

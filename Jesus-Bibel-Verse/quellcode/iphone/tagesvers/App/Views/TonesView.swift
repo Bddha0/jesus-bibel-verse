@@ -4,6 +4,7 @@ import SwiftUI
 struct TonesView: View {
     @AppStorage("lang") private var lang = "de"
     @ObservedObject private var p = TonePlayer.shared
+    @EnvironmentObject private var state: AppState
     @AppStorage("wecker.on") private var alarmOn = false
     @AppStorage("wecker.min") private var alarmMin = 420
     @State private var cat = "alle"
@@ -21,6 +22,10 @@ struct TonesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
+                    Button { state.tab = .mehr } label: {
+                        HStack(spacing: 4) { Image(systemName: "chevron.left"); Text(t("Mehr", "More")) }
+                            .font(.app(size: 15, weight: .semibold)).foregroundStyle(Theme.gold).frame(minHeight: 36)
+                    }
                     Text(t("Töne", "Sounds")).font(.app(size: 28, weight: .bold)).foregroundStyle(Theme.text)
                     Text(t("Zum Einschlafen, Beten und Ruhigwerden. Läuft endlos und offline.", "For falling asleep, praying and calming down. Plays endlessly, offline."))
                         .font(.app(size: 14)).foregroundStyle(Theme.muted)

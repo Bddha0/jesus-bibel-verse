@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-enum AppTab: Hashable, CaseIterable { case heute, bibel, kalender, beten, wachsen, ki, toene, mehr, koran, gebet, weg }
+enum AppTab: Hashable, CaseIterable { case heute, bibel, kalender, beten, wachsen, ki, toene, tier, mehr, koran, gebet, weg }
 
 /// Unterseiten der Einstellungen. Der Weg dorthin bleibt gemerkt: Ändert man Farbe oder Schrift, baut sich die App neu auf
 /// und man ist trotzdem noch auf derselben Seite. Zurück führt in die Einstellungen.
@@ -100,6 +100,7 @@ struct RootView: View {
                 }
                 case .koran, .gebet, .weg: NavigationStack { HomeView().keyboardDone() }
                 case .toene: NavigationStack { TonesView() }
+                case .tier: NavigationStack { ArcheView() }
                 case .mehr: NavigationStack(path: $state.settingsPath) { SettingsView().keyboardDone() }
                 }
             }
@@ -114,7 +115,7 @@ struct RootView: View {
                 .padding(.horizontal, 12)
                 .padding(.bottom, 6)
                 .id("tab-" + accent + faith + lang + styleKey)
-            if kiIcon && state.tab != .ki && state.tab != .toene && onboarded {
+            if kiIcon && state.tab != .ki && state.tab != .toene && state.tab != .tier && onboarded {
                 KIFab(open: $kiOpen)
                     .ignoresSafeArea(.keyboard)
                     .transition(.opacity)

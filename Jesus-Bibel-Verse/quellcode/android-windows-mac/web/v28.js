@@ -375,7 +375,7 @@ document.querySelector('#main h1').insertAdjacentHTML('afterend', `<button class
 
 // ---------- Start ----------
 // Jesus-Knopf verdeckt im Studio nichts
-const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole', 'toene', 'ki'].includes(t)); return _go28(t, ...a); };
+const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole', 'toene', 'tier', 'ki'].includes(t)); return _go28(t, ...a); };
 const W_PAGES = ['toene', 'heute', 'kalender', 'wachsen', 'sprueche', 'bibel', 'wallpaper', 'widgets'];
 const openFrom = p => { if (W_PAGES.includes(p)) go(p); };
 if (DESK && DESK.onOpen) DESK.onOpen(openFrom);

@@ -559,7 +559,7 @@ function pruneSections(keep) {
     if (keep === 'd' ? sec !== 'd' : sec === 'd') el.remove();
   }
 }
-let inVoice = false;
+let inVoice = false, trFoldOpen = false;
 const subHead = (title, sub) => {
   const h1 = document.querySelector('#main h1'); h1.textContent = title;
   const b = document.createElement('button'); b.className = 'btn small ghost back-btn'; b.id = 'back'; b.textContent = '‹ ' + L('Mehr', 'More');
@@ -627,12 +627,17 @@ PAGES.mehr = async (opts) => {
   const box = document.createElement('div');
   box.innerHTML = `<h2>${L('Einstellungen', 'Settings')}</h2><div class="card">
       <button class="list-item" id="toDarst"><span class="set-ic" style="--c:#E6BE85">🎨</span><div class="grow"><b>${L('Darstellung', 'Appearance')}</b><small>${L('Sprache, Hell/Dunkel, Farben, Schriften, Bildgröße', 'Language, light/dark, colors, fonts, picture size')}</small></div><span class="chev">›</span></button>
-      <button class="list-item" id="toVoice"><span class="set-ic" style="--c:#B8A8F0">✨</span><div class="grow"><b>${L('Bibel-KI & Stimme', 'Bible AI & voice')}</b><small>${L('Jesus-Knopf, Stimme, Lautstärke, Sprache, Mikrofon', 'Jesus button, voice, volume, language, microphone')}</small></div><span class="chev">›</span></button></div>`;
+      <button class="list-item" id="toVoice"><span class="set-ic" style="--c:#B8A8F0">✨</span><div class="grow"><b>${L('Bibel-KI & Stimme', 'Bible AI & voice')}</b><small>${L('Jesus-Knopf, Stimme, Lautstärke, Sprache, Mikrofon', 'Jesus button, voice, volume, language, microphone')}</small></div><span class="chev">›</span></button>
+      <button class="list-item" id="toToene"><span class="set-ic" style="--c:#8CC8F0">🎧</span><div class="grow"><b>${L('Töne', 'Sounds')}</b><small>${L('Regen, Feuer, Meer, Aquarium, Nachtmodus', 'Rain, fire, sea, aquarium, night mode')}</small></div><span class="chev">›</span></button></div>
+    <details class="card rank-fold" id="trFold" ${trFoldOpen ? 'open' : ''}><summary><span>📖 ${L('Bibel-Übersetzung', 'Bible translation')}</span><small>${S.trOn ? TR_ONLINE[S.trOn][0] || S.trOn : TRANSLATIONS[S.tr]}</small><i class="chev">›</i></summary><div style="padding:0 18px 8px">${Object.keys(TRANSLATIONS).map(k => [k, TRANSLATIONS[k] + ' · offline', !S.trOn && S.tr === k]).concat(Object.keys(TR_ONLINE).map(k => [k, TR_ONLINE[k][0] + ' · online', S.trOn === k])).map(x => `<button class="list-item" data-trs="${x[0]}" aria-pressed="${x[2]}"><div class="grow">${x[1]}</div><span class="gold">${x[2] ? '✓' : ''}</span></button>`).join('')}</div></details>`;
   const first = document.querySelectorAll('#main .page h2')[1] || document.querySelector('#main .page h2');
   if (first) first.before(box); else h1.after(box);
   const inh = [...document.querySelectorAll('#main .page .card')].find(c => c.querySelector('[data-tab="sprueche"]'));
   if (inh) { const pb = document.createElement('button'); pb.className = 'list-item'; pb.innerHTML = `<span class="gold">📜</span><div class="grow"><b>${L('Propheten-Quiz', 'Prophet quiz')}</b><small>${L('Jesus & die Propheten', 'Jesus & the prophets')}</small></div><span class="chev">›</span>`; pb.onclick = () => go('prophet'); inh.appendChild(pb); }
   $('#toDarst').onclick = () => { inDarst = true; PAGES.mehr(); $('#main').scrollTop = 0; };
+  $('#toToene').onclick = () => go('toene');
+  $('#trFold').ontoggle = e => { trFoldOpen = e.target.open; };
+  document.querySelectorAll('[data-trs]').forEach(b => b.onclick = () => { const k = b.dataset.trs, y = $('#main').scrollTop; S.trOn = TR_ONLINE[k] ? k : ''; store.set('trOn', S.trOn); if (!S.trOn) { S.tr = k; store.set('tr', k); store.set('trManual', true); } PAGES.mehr().then(() => { $('#main').scrollTop = y; }); });
   $('#toVoice').onclick = () => { inVoice = true; PAGES.mehr(); $('#main').scrollTop = 0; };
 };
 // Tab „Mehr“ in der Navigation öffnet immer die Übersicht

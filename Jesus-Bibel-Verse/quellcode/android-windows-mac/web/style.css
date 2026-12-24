@@ -48,7 +48,7 @@ html.desktop #shell { top: 38px; }
 
 /* Layout */
 #shell { position: fixed; inset: 0; display: flex; }
-#main { flex: 1; overflow-y: auto; overflow-x: hidden; padding: calc(18px + var(--safe-t)) 18px calc(96px + var(--safe-b)); scroll-behavior: smooth; }
+#main { flex: 1; min-width: 0; overflow-y: auto; overflow-x: hidden; padding: calc(18px + var(--safe-t)) 18px calc(96px + var(--safe-b)); scroll-behavior: smooth; }
 .page { max-width: 780px; margin: 0 auto; animation: rise .35s ease both; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 

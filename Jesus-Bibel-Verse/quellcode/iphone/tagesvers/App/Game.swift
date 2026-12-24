@@ -290,6 +290,12 @@ final class GameStore: ObservableObject {
 
     func hasAwarded(_ key: String) -> Bool { awarded.contains(key) }
 
+    /// Heute schon mit Spielen gesammelte Senfkörner (höchstens 10)
+    var gamePointsToday: Int {
+        let start = "gwin.\(DayKey.of(Date()))."
+        return awarded.filter { $0.hasPrefix(start) }.reduce(0) { $0 + (Int($1.split(separator: ".").last ?? "") ?? 2) }
+    }
+
     /// Spiele: 1–2 Senfkörner je gewonnenem Spiel (je nach Schwierigkeit), höchstens 10 am Tag.
     @discardableResult
     func win(_ points: Int = 1) -> Bool {

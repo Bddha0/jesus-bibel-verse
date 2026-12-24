@@ -7,6 +7,7 @@ struct SettingsView: View {
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = 7 * 60
     @State private var confirmReset = false
+    @State private var bibleOpen = false
     @State private var showDonate = false
     @ObservedObject private var updater = UpdateChecker.shared
     @State private var resetDone = false
@@ -55,26 +56,11 @@ struct SettingsView: View {
                 NavigationLink { ContentsView() } label: { MenuRow(icon: "🗂", title: t("Inhalte", "Contents"), sub: t("Quizze, Spiele, Töne, Sprüche, Wallpaper – alles auf einen Blick", "Quizzes, games, sounds, quotes, wallpapers – all in one place")) }.buttonStyle(.plain)
                 moreLink("waveform", t("Bibel-KI & Stimme", "Bible AI & voice"), t("KI-Icon, Stimmen, Vorlesen", "AI icon, voices, read aloud"), Theme.gold, .voice)
 
-                section(t("Bibel", "Bible"))
-                group(t("Übersetzung", "Translation")) {
-                    radio("Luther 1912 · offline", translation == "de") { translation = "de" }
-                    Divider().overlay(Theme.line)
-                    radio("Elberfelder 1905 · offline", translation == "elb") { translation = "elb" }
-                    Divider().overlay(Theme.line)
-                    radio("Schlachter 1951 · offline", translation == "sch") { translation = "sch" }
-                    Divider().overlay(Theme.line)
-                    radio("King James Version (English) · offline", translation == "en") { translation = "en" }
-                    Divider().overlay(Theme.line)
-                    radio("World English Bible (English) · offline", translation == "web") { translation = "web" }
-                    Divider().overlay(Theme.line)
-                    radio("American Standard 1901 (English) · offline", translation == "asv") { translation = "asv" }
-                    Divider().overlay(Theme.line)
-                    radio("Darby 1889 (English) · offline", translation == "dby") { translation = "dby" }
-                    Divider().overlay(Theme.line)
-                    radio(t("Luther 2017 · online", "Luther 2017 · online"), translation == "lu17") { translation = "lu17" }
-                    Divider().overlay(Theme.line)
-                    radio(t("Schlachter 2000 · online", "Schlachter 2000 · online"), translation == "slt") { translation = "slt" }
+                Button { state.tab = .toene } label: {
+                    MenuRow(icon: "🎧", title: t("Töne", "Sounds"), sub: t("Regen, Feuer, Meer, Aquarium, Nachtmodus", "Rain, fire, sea, aquarium, night mode"))
                 }
+                .buttonStyle(.plain)
+                bibleMenu
 
                 section(t("Aussehen", "Look"))
                 VStack(spacing: 8) {
@@ -253,6 +239,52 @@ struct SettingsView: View {
         }
         .alert(t("Falsches Passwort", "Wrong password"), isPresented: $wrongPassword) {
             Button("OK", role: .cancel) {}
+        }
+    }
+
+    /// Bibel-Übersetzung als eigenes Menü zum Auf- und Zuklappen
+    private var bibleMenu: some View {
+        VStack(spacing: 0) {
+            Button { withAnimation(.snappy) { bibleOpen.toggle() } } label: {
+                HStack(spacing: 12) {
+                    Text("📖").font(.system(size: 20)).frame(width: 40, height: 40).background(Theme.gold.opacity(0.15), in: RoundedRectangle(cornerRadius: 12))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(t("Bibel-Übersetzung", "Bible translation")).font(.app(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
+                        Text(Tr.name(translation)).font(.app(size: 12)).foregroundStyle(Theme.muted)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.down").font(.system(size: 13)).foregroundStyle(Theme.muted)
+                        .rotationEffect(.degrees(bibleOpen ? 180 : 0))
+                }
+                .padding(12)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(bibleOpen ? t("aufgeklappt", "expanded") : t("zugeklappt", "collapsed"))
+            if bibleOpen { bibleList.padding(.horizontal, 16).padding(.bottom, 6) }
+        }
+        .card(radius: 18)
+    }
+
+    private var bibleList: some View {
+        VStack(spacing: 0) {
+            radio("Luther 1912 · offline", translation == "de") { translation = "de" }
+            Divider().overlay(Theme.line)
+            radio("Elberfelder 1905 · offline", translation == "elb") { translation = "elb" }
+            Divider().overlay(Theme.line)
+            radio("Schlachter 1951 · offline", translation == "sch") { translation = "sch" }
+            Divider().overlay(Theme.line)
+            radio("King James Version (English) · offline", translation == "en") { translation = "en" }
+            Divider().overlay(Theme.line)
+            radio("World English Bible (English) · offline", translation == "web") { translation = "web" }
+            Divider().overlay(Theme.line)
+            radio("American Standard 1901 (English) · offline", translation == "asv") { translation = "asv" }
+            Divider().overlay(Theme.line)
+            radio("Darby 1889 (English) · offline", translation == "dby") { translation = "dby" }
+            Divider().overlay(Theme.line)
+            radio(t("Luther 2017 · online", "Luther 2017 · online"), translation == "lu17") { translation = "lu17" }
+            Divider().overlay(Theme.line)
+            radio(t("Schlachter 2000 · online", "Schlachter 2000 · online"), translation == "slt") { translation = "slt" }
         }
     }
 

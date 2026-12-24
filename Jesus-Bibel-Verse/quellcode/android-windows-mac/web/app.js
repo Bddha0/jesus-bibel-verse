@@ -101,6 +101,7 @@ const FONTS = {
 
 // ---------- Icons ----------
 const I = {
+  tier: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><ellipse cx="6" cy="11" rx="1.9" ry="2.500"/><ellipse cx="10" cy="6.500" rx="1.900" ry="2.700"/><ellipse cx="14.500" cy="6.500" rx="1.900" ry="2.700"/><ellipse cx="18.300" cy="11" rx="1.900" ry="2.500"/><path d="M12.200 11.500c-2.700 0-5.200 3.200-5.200 5.600 0 1.700 1.200 2.500 2.600 2.300 1-.1 1.700-.5 2.600-.5s1.600.4 2.600.5c1.400.2 2.600-.6 2.600-2.300 0-2.400-2.500-5.600-5.200-5.600z"/></svg>',
   toene: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 6.500v11M12 3.500v17M16 7.500v9M20 10.500v3"/></svg>',
   heute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   bibel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M12 6v8M9 9h6"/></svg>',
@@ -171,9 +172,9 @@ function shade(hex, p) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
 
 // ---------- Navigation ----------
-const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['toene', 'Töne'], ['mehr', 'Mehr']];
-const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'toene', 'mehr'];
-const MORE_TABS = ['ki', 'sprueche', 'wallpaper', 'widgets', 'studio', 'symbole'];
+const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['tier', 'Tiere'], ['mehr', 'Mehr']];
+const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'tier', 'mehr'];
+const MORE_TABS = ['ki', 'sprueche', 'wallpaper', 'widgets', 'studio', 'symbole', 'toene'];
 let tab = 'heute';
 const wide = () => window.matchMedia('(min-width: 900px)').matches;
 function renderNav() {

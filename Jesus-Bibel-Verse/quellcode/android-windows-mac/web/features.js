@@ -45,7 +45,7 @@ const Game = window.Game = {
     this.d.xp = Math.max(least, this.d.xp + n); if (counter) this.d.counts[counter] = (this.d.counts[counter] || 0) + 1;
     this.touch(); this.save();
     const after = this.level();
-    if (!quiet || after > before) toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Today: ${had} mustard seeds` : `Heute: ${had} Senfkörner`) : `${n > 0 ? '+' : ''}${n} Senfkörner`);
+    if (!quiet || after > before) toast(after > before ? `🎉 Neuer Rang: ${RANKS()[after - 1].n}!` : n === 0 && want > 0 ? (EN_MODE ? `Today: ${had} mustard seeds` : `Heute: ${had} Senfkörner`) : `${n > 0 ? '+' : ''}${n} ${EN_MODE ? (n === 1 ? 'mustard seed' : 'mustard seeds') : n === 1 ? 'Senfkorn' : 'Senfkörner'}`);
     return true;
   },
   level() { let l = 1; for (const r of RANKS()) if (this.d.xp >= r.xp) l = r.l; if (l > (this.d.maxLvl || 1)) { this.d.maxLvl = l; } l = Math.max(l, this.d.maxLvl || 1); return l >= 40 && !this.d.final ? 39 : l; },
@@ -670,6 +670,7 @@ PAGES.spiele = async (opts = {}) => {
   }
   $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ Wachsen</button><h1>Spiele</h1><p class="sub">Spielerisch die Bibel kennenlernen – je gewonnenem Spiel 1–2 Senfkörner (je nach Schwierigkeit), bis zu 10 am Tag.</p>
     <div class="card">
+      <button class="list-item" data-tab="tier"><span class="gold" style="font-size:1.4em">🐑</span><div class="grow"><b>${L('Arche-Freunde', 'Ark Friends')}</b><small>${L('Pflege dein Tier und lerne auf Spaziergängen Jesus kennen', 'Care for your pet and get to know Jesus on your walks')}</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="puzzle"><span class="gold" style="font-size:1.4em">🧩</span><div class="grow"><b>Vers-Puzzle</b><small>Setze einen Bibelvers Wort für Wort zusammen</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="books"><span class="gold" style="font-size:1.4em">📚</span><div class="grow"><b>Bücher der Bibel ordnen</b><small>Tippe die Bücher in der richtigen Reihenfolge an</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="memory"><span class="gold" style="font-size:1.4em">🧠</span><div class="grow"><b>Bibel-Memory</b><small>Finde die Paare: Person und was zu ihr gehört</small></div><span class="chev">›</span></button>
