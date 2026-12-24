@@ -49,8 +49,12 @@ for i in icons:
     add.append(f'<activity-alias android:name="{PK}.Icon_{i}" android:targetActivity=".MainActivity" android:enabled="{"true" if i == "standard" else "false"}" android:exported="true" android:label="@string/app_name" {ic}>{F}</activity-alias>')
 for cls, k, *_ in KINDS:
     add.append(f'<receiver android:name=".JesusWidget${cls}" android:exported="false" android:label="@string/jw_{k}"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/jw_{k}" /></receiver>')
+add.append('<service android:name=".TonService" android:exported="false" android:foregroundServiceType="mediaPlayback" />')
+add.append('<receiver android:name=".WeckerReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter></receiver>')
 add.append('<!-- jesus:end -->')
 m = m.replace('</application>', '    ' + '\n        '.join(add) + '\n    </application>')
 if 'SET_WALLPAPER' not in m: m = m.replace('</manifest>', '    <uses-permission android:name="android.permission.SET_WALLPAPER" />\n</manifest>')
+for pm, extra in [('FOREGROUND_SERVICE', ''), ('FOREGROUND_SERVICE_MEDIA_PLAYBACK', ''), ('POST_NOTIFICATIONS', ''), ('USE_EXACT_ALARM', ''), ('SCHEDULE_EXACT_ALARM', ' android:maxSdkVersion="32"'), ('USE_FULL_SCREEN_INTENT', ''), ('RECEIVE_BOOT_COMPLETED', ''), ('WAKE_LOCK', '')]:
+    if f'permission.{pm}"' not in m: m = m.replace('</manifest>', f'    <uses-permission android:name="android.permission.{pm}"{extra} />\n</manifest>')
 open(M, 'w', encoding='utf-8').write(m)
 print(f'Android: {len(KINDS)} Widgets und {len(icons)} Symbole eingebaut')

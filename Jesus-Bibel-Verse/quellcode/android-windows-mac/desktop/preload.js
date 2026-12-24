@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('desktop', {
   update: url => ipcRenderer.invoke('update', url),
   onUpdProgress: cb => ipcRenderer.on('upd-progress', (_e, p) => cb(p)),
   wdg: (a, k) => ipcRenderer.invoke('wdg', a, k),
+  bible: u => ipcRenderer.send('bible', u),
   icon: n => ipcRenderer.invoke('icon', n),
   wallpaper: d => ipcRenderer.invoke('wallpaper', d),
   onOpen: cb => ipcRenderer.on('open-page', (_e, p) => cb(p)),

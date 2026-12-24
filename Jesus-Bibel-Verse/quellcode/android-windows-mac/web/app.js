@@ -12,6 +12,7 @@ window.APP_LANG = store.get('lang', 'de');
 const EN_MODE = window.APP_LANG === 'en';
 const LOCALE = () => EN_MODE ? 'en-US' : 'de-DE';
 const S = {
+  trOn: store.get('trOn', ''),
   theme: store.get('theme', 'dark'), accent: store.get('accent', 'gold'), fs: store.get('fs', 1), bibleFs: store.get('bibleFs', 1),
   glass: store.get('glass', true), tr: (EN_MODE && !store.get('trManual', false) && store.get('tr', 'en') !== 'en') ? 'en' : store.get('tr', EN_MODE ? 'en' : 'de'), pos: store.get('pos', { b: 43, c: 3 }),
   font: store.get('font', 'system'), bibleFont: store.get('bibleFont', 'serif'),
@@ -37,6 +38,8 @@ if (EN_MODE) BOOKS.splice(0, 66, ...BOOKS_EN);
 const TRANSLATIONS = { de: 'Luther 1912', elb: 'Elberfelder 1905', sch: 'Schlachter 1951', en: 'King James', web: 'World English Bible', asv: 'American Standard 1901', dby: 'Darby 1889' };
 const TR_SHORT = { de: 'LU12', elb: 'ELB', sch: 'SCH', en: 'KJV', web: 'WEB', asv: 'ASV', dby: 'DBY' };
 const TR_DE = ['de', 'elb', 'sch'];
+// Urheberrechtlich geschützt: werden nicht mitgeliefert, sondern beim offiziellen Anbieter geöffnet
+const TR_ONLINE = { lu17: ['Luther 2017', 'LUT', '© Deutsche Bibelgesellschaft'], slt: ['Schlachter 2000', 'SLT', '© Genfer Bibelgesellschaft'] };
 // v2.8: Verszählung. Die deutsche Bibel zählt manche Kapitel anders als die englische (z. B. Überschriften der Psalmen als Vers 1).
 // Unsere Texte „de“ und „elb“ liegen in englischer Zählung vor, „sch“ in deutscher. Hier wird umgerechnet, damit jede Stelle stimmt.
 const SHIFT = {"1:32":1,"2:8":-4,"2:22":-1,"3:6":-7,"4:17":15,"4:30":1,"5:13":1,"5:23":1,"5:29":-1,"9:24":1,"10:19":1,"11:5":14,"12:12":1,"13:6":-15,"14:2":-1,"14:14":-1,"16:4":-6,"16:10":1,"18:41":-8,"19:3":1,"19:4":1,"19:5":1,"19:6":1,"19:7":1,"19:8":1,"19:9":1,"19:12":1,"19:18":1,"19:19":1,"19:20":1,"19:21":1,"19:22":1,"19:30":1,"19:31":1,"19:34":1,"19:36":1,"19:38":1,"19:39":1,"19:40":1,"19:41":1,"19:42":1,"19:44":1,"19:45":1,"19:46":1,"19:47":1,"19:48":1,"19:49":1,"19:51":2,"19:52":2,"19:53":1,"19:54":2,"19:55":1,"19:56":1,"19:57":1,"19:58":1,"19:59":1,"19:60":2,"19:61":1,"19:62":1,"19:63":1,"19:64":1,"19:65":1,"19:67":1,"19:68":1,"19:69":1,"19:70":1,"19:75":1,"19:76":1,"19:77":1,"19:80":1,"19:81":1,"19:83":1,"19:84":1,"19:85":1,"19:88":1,"19:89":1,"19:92":1,"19:102":1,"19:108":1,"19:140":1,"19:142":1,"21:5":-1,"22:7":1,"23:9":-1,"24:9":-1,"26:21":5,"27:4":-3,"27:6":1,"28:2":2,"28:12":1,"28:13":-1,"28:14":1,"32:2":1,"33:5":-1,"34:2":1,"38:2":4,"19:13":1};
@@ -98,6 +101,7 @@ const FONTS = {
 
 // ---------- Icons ----------
 const I = {
+  toene: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 6.500v11M12 3.500v17M16 7.500v9M20 10.500v3"/></svg>',
   heute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   bibel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M12 6v8M9 9h6"/></svg>',
   beten: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 9 12l-3 3v6M12 3l3 9 3 3v6"/><path d="M12 3v11"/></svg>',
@@ -167,8 +171,8 @@ function shade(hex, p) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
 
 // ---------- Navigation ----------
-const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['sprueche', 'Sprüche'], ['wallpaper', 'Wallpaper'], ['mehr', 'Mehr']];
-const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'mehr'];
+const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['toene', 'Töne'], ['mehr', 'Mehr']];
+const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'toene', 'mehr'];
 let tab = 'heute';
 const wide = () => window.matchMedia('(min-width: 900px)').matches;
 function renderNav() {
@@ -176,11 +180,23 @@ function renderNav() {
   $('#nav').innerHTML = `<div class="nav-head">${I.cross}<span>Bibel &amp; Verse</span></div>` +
     items.map(([k, n]) => `<button class="nav-item ${tab === k ? 'on' : ''}" data-tab="${k}">${I[k]}<span>${n}</span></button>`).join('');
 }
-const navHist = [];
-function go(t, opts, fromBack) { if (!fromBack && tab && tab !== t) { navHist.push(tab); if (navHist.length > 30) navHist.shift(); } tab = t; renderNav(); $('#main').scrollTop = 0;
+const navHist = [], navTop = {};
+let backing = false;
+function go(t, opts, fromBack) {
+  if (tab) navTop[tab] = $('#main').scrollTop;
+  if (backing && !fromBack) { const i = navHist.lastIndexOf(t); if (i >= 0) navHist.length = i; } // „Zurück“ legt keinen neuen Eintrag an
+  else if (!fromBack && tab && tab !== t) { navHist.push(tab); if (navHist.length > 30) navHist.shift(); }
+  tab = t; renderNav(); $('#main').scrollTop = 0;
   // Wer schnell weitertippt, darf nicht von einer langsameren Seite überschrieben werden
   const no = navNo = navNo + 1; navOpts = opts;
-  Promise.resolve((PAGES[t] || PAGES.heute)(opts)).then(() => { if (no !== navNo && tab !== t) (PAGES[tab] || PAGES.heute)(navOpts); }); }
+  Promise.resolve((PAGES[t] || PAGES.heute)(opts)).then(() => { if (no !== navNo && tab !== t) return (PAGES[tab] || PAGES.heute)(navOpts); if (no !== navNo) return; const b = document.querySelector('#main #back'), prev = navHist[navHist.length - 1];
+    if (b && prev && t !== 'mehr') { b.dataset.root = '1'; const n = (TABS.find(x => x[0] === prev) || MORE_NAMES.find(x => x[0] === prev) || [])[1]; if (n) b.textContent = '‹ ' + n; }
+    if (fromBack && navTop[t]) $('#main').scrollTop = navTop[t]; }); }
+const MORE_NAMES = [['sprueche', 'Sprüche'], ['wallpaper', 'Wallpaper']];
+// Zurück führt immer dorthin, woher man kam (zum Beispiel in die Einstellungen), nicht auf die Startseite
+document.addEventListener('click', e => { const b = e.target.closest('#main #back'); if (!b) return; if (b.dataset.root && navHist.length) { e.preventDefault(); e.stopImmediatePropagation(); go(navHist.pop(), undefined, true); return; } backing = true; setTimeout(() => backing = false, 0); }, true);
+// Zurück-Taste am Android-Handy (true = in der App erledigt)
+window.appBack = () => { const s = document.querySelector('#wkScreen'); if (s) return true; if (document.querySelector('#kiPanel.open')) { closeKiPanel(); return true; } if (goBack()) return true; if (tab !== 'heute') { go('heute', undefined, true); return true; } return false; };
 var navNo = 0, navOpts;
 document.addEventListener('click', e => {
   const n = e.target.closest('[data-tab]'); if (n) { go(n.dataset.tab); return; }
@@ -305,7 +321,8 @@ PAGES.bibel = async (opts = {}) => {
       <div class="row" style="margin-top:10px"><input id="q" class="field" placeholder="Suchen: „Joh 3,16“, „Psalm 23“ oder Wörter wie „Licht Welt“" enterkeyhint="search"></div>
     </div>
     <div id="bibleBody"><div class="muted">Lade …</div></div></div>`;
-  $('#tr').onchange = e => { S.tr = e.target.value; store.set('tr', S.tr); store.set('trManual', true); PAGES.bibel(); };
+  $('#tr').insertAdjacentHTML('beforeend', `<optgroup label="Online">${Object.entries(TR_ONLINE).map(([k, v]) => `<option value="${k}" ${S.trOn === k ? 'selected' : ''}>${v[0]} · online</option>`).join('')}</optgroup>`);
+  $('#tr').onchange = e => { S.trOn = TR_ONLINE[e.target.value] ? e.target.value : ''; store.set('trOn', S.trOn); if (S.trOn) return PAGES.bibel(); S.tr = e.target.value; store.set('tr', S.tr); store.set('trManual', true); PAGES.bibel(); };
   $('#pickBook').onclick = pickBook;
   $('#q').onkeydown = async e => {
     if (e.key !== 'Enter') return;
@@ -322,13 +339,20 @@ PAGES.bibel = async (opts = {}) => {
   const books = await bible(S.tr);
   const ch = books[b - 1][c - 1] || [];
   const maxC = books[b - 1].length;
+  const nav = () => { $('#prevC').onclick = () => { if (c > 1) PAGES.bibel({ b, c: c - 1 }); else if (b > 1) PAGES.bibel({ b: b - 1, c: books[b - 2].length }); };
+    $('#nextC').onclick = () => { if (c < maxC) PAGES.bibel({ b, c: c + 1 }); else if (b < 66) PAGES.bibel({ b: b + 1, c: 1 }); }; };
+  if (TR_ONLINE[S.trOn]) {
+    const [n, code, own] = TR_ONLINE[S.trOn], url = `https://www.bibleserver.com/${code}/${encodeURIComponent((BOOKS_DE[b - 1] + c).replace(/ /g, ''))}`;
+    $('#bibleBody').innerHTML = `<div class="card" style="text-align:center;padding:28px 20px"><div class="eyebrow">${n} · online</div><h1 style="margin:8px 0 6px;font-family:var(--serif)">${BOOKS[b - 1]} ${c}</h1><p class="muted" style="margin:0 0 18px">${EN_MODE ? 'This translation is protected by copyright, so it opens on bibleserver.com (internet needed).' : 'Diese Übersetzung ist urheberrechtlich geschützt. Sie öffnet sich deshalb auf bibleserver.com (Internet nötig).'}</p><button class="btn full" id="readOnline">📖 ${EN_MODE ? 'Read now' : 'Jetzt lesen'}</button><p class="fine">${own}</p></div>
+      <div class="row" style="justify-content:space-between;margin-top:18px"><button class="btn ghost" id="prevC" ${b === 1 && c === 1 ? 'disabled style="opacity:.3"' : ''}>‹ Zurück</button><button class="btn ghost" id="nextC" ${b === 66 && c === maxC ? 'disabled style="opacity:.3"' : ''}>Weiter ›</button></div>`;
+    $('#readOnline').onclick = () => { if (DESK && DESK.bible) DESK.bible(url); else if (DESK) DESK.open(url); else window.open(url, '_blank'); }; nav(); $('#main').scrollTop = 0; return;
+  }
   $('#bibleBody').innerHTML = `<div class="verses">${ch.map((t, i) => `<p id="v${i + 1}" class="${opts.v === i + 1 ? 'hl' : ''}"><sup>${verseNo(S.tr, b, c, i + 1)}</sup>${esc(cleanBibleText(t))}</p>`).join('')}</div>
     <div class="row" style="justify-content:space-between;margin-top:18px">
       <button class="btn ghost" id="prevC" ${b === 1 && c === 1 ? 'disabled style="opacity:.3"' : ''}>‹ Zurück</button>
       <span class="muted" style="font-size:.8em">${TRANSLATIONS[S.tr]}</span>
       <button class="btn ghost" id="nextC" ${b === 66 && c === maxC ? 'disabled style="opacity:.3"' : ''}>Weiter ›</button></div>`;
-  $('#prevC').onclick = () => { if (c > 1) PAGES.bibel({ b, c: c - 1 }); else if (b > 1) PAGES.bibel({ b: b - 1, c: books[b - 2].length }); };
-  $('#nextC').onclick = () => { if (c < maxC) PAGES.bibel({ b, c: c + 1 }); else if (b < 66) PAGES.bibel({ b: b + 1, c: 1 }); };
+  nav();
   if (window.Game) Game.count('read', 'read.' + b + '.' + c);
   if (opts.v) setTimeout(() => { const el = $('#v' + opts.v); if (el) el.scrollIntoView({ block: 'center' }); }, 60);
   else $('#main').scrollTop = 0;
@@ -581,7 +605,7 @@ PAGES.mehr = async () => {
     const l = b.dataset.lang; if (l === window.APP_LANG) return;
     store.set('lang', l); store.set('trManual', false);
     if (l === 'en' && S.tr !== 'en') store.set('tr', 'en'); if (l === 'de' && S.tr === 'en') store.set('tr', 'de');
-    location.reload();
+    sessionStorage.setItem('reopen', 'mehr'); location.reload();
   });
   $('#swGlass').onclick = () => { S.glass = !S.glass; store.set('glass', S.glass); applyLook(); PAGES.mehr(); };
   $('#fs').oninput = e => $('#fsv').textContent = Math.round(e.target.value * 100) + ' %';
@@ -600,6 +624,7 @@ PAGES.mehr = async () => {
   $('#about').onclick = () => sheet(`<h1 style="margin-top:0">Jesus – Bibel &amp; Verse</h1><p class="sub">Version ${window.APP_VERSION || '1.0'} ${EN_MODE ? 'for Android, Windows and Mac' : 'für Android, Windows und Mac'}</p>
     <div class="card"><b>${EN_MODE ? 'Bible texts (public domain, offline)' : 'Bibeltexte (gemeinfrei, offline)'}</b><p class="muted" style="font-size:.9em">Luther 1912 · Elberfelder 1905 · Schlachter 1951 · King James Version · World English Bible · American Standard 1901 · Darby 1889</p>
     <b>${EN_MODE ? 'Prayers' : 'Gebete'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Bible (KJV / Luther 1912), Martin Luther (Small Catechism 1529), Augustine, Teresa of Ávila, Nicholas of Flüe, Dietrich Bonhoeffer, Prayer for Peace (1912)' : 'Bibel (Luther 1912), Martin Luther (Kleiner Katechismus 1529), Augustinus, Teresa von Ávila, Niklaus von Flüe, Dietrich Bonhoeffer, Friedensgebet (1912)'}</p>
+    <b>${EN_MODE ? 'Sounds' : 'Töne'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Based on recordings from' : 'Auf Grundlage von Aufnahmen von'} alex36917 (${EN_MODE ? 'rain' : 'Regen'}), Digifish music (${EN_MODE ? 'storm' : 'Gewitter'}), Luftrum (${EN_MODE ? 'waves' : 'Wellen'}), SDLx (${EN_MODE ? 'train' : 'Zug'}) – freesound.org, CC BY; kvgarlic, Falcet, gluckose, felix.blume – freesound.org, CC0; ezwa, Lisa Redfern – soundbible.com, ${EN_MODE ? 'public domain. Edited and mixed; roof, window, car, camper and motorway sounds are our own additions.' : 'gemeinfrei. Bearbeitet und gemischt; Dach, Fenster, Auto, Wohnwagen und Autobahn sind eigene Ergänzungen.'}</p>
     <b>${EN_MODE ? 'Bible AI & voice' : 'Bibel-KI & Stimme'}</b><p class="muted" style="font-size:.9em">${EN_MODE ? 'Google Gemini (answers) · Microsoft Azure Speech (voice) – answers can contain mistakes. Please check the Bible references.' : 'Google Gemini (Antworten) · Microsoft Azure Speech (Stimme) – Antworten können Fehler enthalten. Bitte Bibelstellen nachlesen.'}</p></div>
     <p class="fine">${EN_MODE ? 'Made with ❤️ and prayer' : 'Mit ❤️ und Gebet gemacht'} · github.com/Bddha0/jesus-bibel-verse</p>`);
   $('#adv').onclick = () => {
@@ -673,7 +698,8 @@ document.addEventListener('DOMContentLoaded', function start() {
   }
   renderNav();
   const start = (location.hash || '').replace('#', '');
-  go(TABS.some(t => t[0] === start) ? start : 'heute');
+  const re = sessionStorage.getItem('reopen'); sessionStorage.removeItem('reopen');
+  if (re) { tab = 'heute'; go('mehr', { darst: true }); } else go(TABS.some(t => t[0] === start) ? start : 'heute');
 });
 
 // ---------- Updates direkt aus der App (GitHub-Releases) ----------

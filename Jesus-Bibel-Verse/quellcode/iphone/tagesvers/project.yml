@@ -9,7 +9,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "3.3"
-    CURRENT_PROJECT_VERSION: "26"
+    CURRENT_PROJECT_VERSION: "28"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Manual
 targets:
@@ -42,8 +42,10 @@ targets:
           - UIInterfaceOrientationPortrait
         NSPhotoLibraryAddUsageDescription: "Damit du Wallpaper in deinen Fotos speichern kannst."
         NSMicrophoneUsageDescription: "Damit du der Bibel-KI deine Frage sagen kannst, statt sie zu tippen."
+        NSAlarmKitUsageDescription: "Damit dein Wecker klingelt, auch wenn die App geschlossen ist."
         UIBackgroundModes:
           - fetch
+          - audio
         BGTaskSchedulerPermittedIdentifiers:
           - jbv.update-check
         CFBundleURLTypes:

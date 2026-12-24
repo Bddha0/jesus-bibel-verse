@@ -358,6 +358,7 @@ PAGES.symbole = () => {
 const _mehr28 = PAGES.mehr;
 PAGES.mehr = async opts => {
   await _mehr28(opts); const c = [...document.querySelectorAll('#main .page .card')].find(x => x.querySelector('[data-tab="sprueche"]')); if (!c || $('#toWid')) return;
+  if (!wide() && !MOBILE_TABS.includes('toene')) c.insertAdjacentHTML('afterbegin', `<button class="list-item" data-tab="toene"><span class="gold">🌧</span><div class="grow"><b>${L('Töne', 'Sounds')}</b><small>${L('Regen, Feuer, Meer, Wecker', 'Rain, fire, sea, alarm')}</small></div><span class="chev">›</span></button>`);
   c.insertAdjacentHTML('beforeend', `<button class="list-item" id="toStu"><span class="gold">🎨</span><div class="grow"><b>${L('Wallpaper-Studio', 'Wallpaper studio')}</b><small>${L('Eigene Bilder mit Versen, Schriften und Emojis', 'Your own pictures with verses, fonts and emojis')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toWid"><span class="gold">◱</span><div class="grow"><b>Widgets</b><small>${L('Uhr, Wetter, Vers, Kalender, Aufgaben, Rang, Bild', 'Clock, weather, verse, calendar, tasks, rank, picture')}</small></div><span class="chev">›</span></button>
     <button class="list-item" id="toQz"><span class="gold">🔥</span><div class="grow"><b>${L('Großes Quiz', 'Big quiz')}</b><small>${L('Über 700 Fragen – leicht bis schwer', 'More than 700 questions – easy to hard')}</small></div><span class="chev">›</span></button>
@@ -367,8 +368,8 @@ PAGES.mehr = async opts => {
 
 // ---------- Start ----------
 // Jesus-Knopf verdeckt im Studio nichts
-const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole'].includes(t)); return _go28(t, ...a); };
-const W_PAGES = ['heute', 'kalender', 'wachsen', 'sprueche', 'bibel', 'wallpaper', 'widgets'];
+const _go28 = go; go = function (t, ...a) { document.documentElement.classList.toggle('no-fab', ['studio', 'widgets', 'quizwahl', 'symbole', 'toene'].includes(t)); return _go28(t, ...a); };
+const W_PAGES = ['toene', 'heute', 'kalender', 'wachsen', 'sprueche', 'bibel', 'wallpaper', 'widgets'];
 const openFrom = p => { if (W_PAGES.includes(p)) go(p); };
 if (DESK && DESK.onOpen) DESK.onOpen(openFrom);
 document.addEventListener('DOMContentLoaded', () => {

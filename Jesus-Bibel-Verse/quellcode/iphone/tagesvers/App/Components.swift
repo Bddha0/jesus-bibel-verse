@@ -5,6 +5,7 @@ import UIKit
 
 struct FloatingTabBar: View {
     @Binding var tab: AppTab
+    var again: () -> Void = {}
     @AppStorage("lang") private var lang = "de"
     @AppStorage("faith") private var faith = "christ"
     @AppStorage("ki.icon") private var kiIcon = true
@@ -24,7 +25,7 @@ struct FloatingTabBar: View {
                 item(.kalender, "calendar", t("Kalender", "Calendar", "التقويم"))
                 item(.beten, "heart", t("Beten", "Pray", "صلاة"))
                 item(.wachsen, "leaf", t("Wachsen", "Grow", "النمو"))
-                if !kiIcon { item(.ki, "sparkles", "KI") }
+                if kiIcon { item(.toene, "waveform", t("Töne", "Sounds", "")) } else { item(.ki, "sparkles", "KI") }
                 item(.mehr, "slider.horizontal.3", t("Mehr", "More", "المزيد"))
             }
         }
@@ -37,6 +38,7 @@ struct FloatingTabBar: View {
     private func item(_ value: AppTab, _ icon: String, _ label: String) -> some View {
         let on = tab == value
         return Button {
+            if tab == value { again() }
             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { tab = value }
         } label: {
             VStack(spacing: 3) {

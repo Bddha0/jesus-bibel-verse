@@ -3,7 +3,7 @@
   if (window.APP_LANG !== 'en') return;
   const EN = {
     // Navigation & allgemeine Texte
-    'Heute': 'Today', 'Bibel': 'Bible', 'Kalender': 'Calendar', 'Beten': 'Pray', 'Wachsen': 'Grow', 'Bibel-KI': 'Bible AI', 'Sprüche': 'Quotes',
+    'Heute': 'Today', 'Bibel': 'Bible', 'Kalender': 'Calendar', 'Beten': 'Pray', 'Wachsen': 'Grow', 'Bibel-KI': 'Bible AI', 'Sprüche': 'Quotes', 'Töne': 'Sounds', '‹ Mehr': '‹ More', '‹ Heute': '‹ Today', '‹ Bibel': '‹ Bible', '‹ Kalender': '‹ Calendar', '‹ Töne': '‹ Sounds', '‹ Sprüche': '‹ Quotes', '‹ Wallpaper': '‹ Wallpapers',
     'Wallpaper': 'Wallpapers', 'Mehr': 'More', 'Spiele': 'Games', 'Belohnungen': 'Rewards', 'Bibel & Verse': 'Bible & Verses', 'Jesus – Bibel & Verse': 'Jesus – Bible & Verses',
     'Guten Morgen': 'Good morning', 'Schönen Tag': 'Have a good day', 'Guten Abend': 'Good evening',
     'Vers des Tages': 'Verse of the day', '✝ Vers des Tages': '✝ Verse of the day', 'Im Kontext lesen': 'Read in context', 'Nächstes Fest': 'Next feast',

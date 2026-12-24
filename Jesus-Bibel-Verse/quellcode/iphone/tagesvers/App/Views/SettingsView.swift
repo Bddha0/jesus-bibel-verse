@@ -10,10 +10,10 @@ struct SettingsView: View {
     @State private var showDonate = false
     @ObservedObject private var updater = UpdateChecker.shared
     @State private var resetDone = false
-    @State private var showAppearance = false
     @State private var askPassword = false
     @State private var password = ""
-    @State private var showKeySettings = false
+    @EnvironmentObject private var state: AppState
+    @AppStorage("ki.icon") private var kiIcon = true
     @State private var wrongPassword = false
     @AppStorage("faith") private var faith = "christ"
     private var islam: Bool { false }
@@ -53,7 +53,7 @@ struct SettingsView: View {
                     .padding(.top, 12)
 
                 BibleAICard()
-                moreLink("waveform", t("Bibel-KI & Stimme", "Bible AI & voice"), t("KI-Icon, Stimmen, Vorlesen", "AI icon, voices, read aloud"), Theme.gold) { VoiceSettingsView() }
+                moreLink("waveform", t("Bibel-KI & Stimme", "Bible AI & voice"), t("KI-Icon, Stimmen, Vorlesen", "AI icon, voices, read aloud"), Theme.gold, .voice)
 
                 section(t("Bibel", "Bible"))
                 group(t("Übersetzung", "Translation")) {
@@ -78,20 +78,21 @@ struct SettingsView: View {
 
                 section(t("Aussehen", "Look"))
                 VStack(spacing: 8) {
-                    moreLink("textformat", t("Darstellung", "Appearance"), t("\(AccentTheme.allCases.count) Farben, \(AppFont.allCases.count) Schriften, Größe, Glas", "\(AccentTheme.allCases.count) colors, \(AppFont.allCases.count) fonts, size, glass"), Theme.gold) { AppearanceView() }
-                    moreLink("gift", t("Belohnungen", "Rewards"), t("App-Icons, Abzeichen, Kerzen, Freischalt-Code", "App icons, badges, candles, unlock code"), Theme.lav) { RewardsView() }
-                    moreLink("square.grid.2x2", "Widgets", t("Vers, Kalender, Aufgaben, Rang, Sprüche, Bild", "Verse, calendar, tasks, rank, quotes, picture"), Theme.sage) { WidgetInfoView() }
-                    moreLink("paintpalette", t("Wallpaper-Studio", "Wallpaper studio"), t("Eigene Bilder mit Versen, Schriften, Emojis", "Your own pictures with verses, fonts, emojis"), Theme.gold) { StudioView() }
-                    moreLink("photo.on.rectangle", "Wallpaper", t("Über 70 Motive", "More than 70 designs"), Theme.rose) { WallpaperView() }
+                    moreLink("textformat", t("Darstellung", "Appearance"), t("\(AccentTheme.allCases.count) Farben, \(AppFont.allCases.count) Schriften, Größe, Glas", "\(AccentTheme.allCases.count) colors, \(AppFont.allCases.count) fonts, size, glass"), Theme.gold, .appearance)
+                    moreLink("gift", t("Belohnungen", "Rewards"), t("App-Icons, Abzeichen, Kerzen, Freischalt-Code", "App icons, badges, candles, unlock code"), Theme.lav, .rewards)
+                    moreLink("square.grid.2x2", "Widgets", t("Vers, Kalender, Aufgaben, Rang, Sprüche, Bild", "Verse, calendar, tasks, rank, quotes, picture"), Theme.sage, .widgets)
+                    moreLink("paintpalette", t("Wallpaper-Studio", "Wallpaper studio"), t("Eigene Bilder mit Versen, Schriften, Emojis", "Your own pictures with verses, fonts, emojis"), Theme.gold, .studio)
+                    moreLink("photo.on.rectangle", "Wallpaper", t("Über 70 Motive", "More than 70 designs"), Theme.rose, .wallpaper)
                 }
                 segmented(t("Modus", "Mode"),
                           [("light", t("Hell", "Light")), ("dark", t("Dunkel", "Dark")), ("system", "System")], $appearance)
 
                 section(t("Glaube im Alltag", "Faith every day"))
                 VStack(spacing: 8) {
+                    if !kiIcon { moreLink("waveform.path", t("Töne & Wecker", "Sounds & alarm"), t("Regen, Feuer, Meer, Schlaf-Timer", "Rain, fire, sea, sleep timer"), Theme.sage, .tones) }
                     moreLink("clock.arrow.2.circlepath", t("Wie oft neue Verse?", "How often new verses?"),
-                             t("Alle 30 Min., stündlich, 3× am Tag …", "Every 30 min, hourly, 3× a day …"), Theme.lav) { FrequencyView() }
-                    moreLink("quote.opening", t("Sprüche", "Sayings"), t("\(Sayings.all.count) Worte mit Quelle", "\(Sayings.all.count) words with source"), Theme.sage) { SayingsView() }
+                             t("Alle 30 Min., stündlich, 3× am Tag …", "Every 30 min, hourly, 3× a day …"), Theme.lav, .frequency)
+                    moreLink("quote.opening", t("Sprüche", "Sayings"), t("\(Sayings.all.count) Worte mit Quelle", "\(Sayings.all.count) words with source"), Theme.sage, .sayings)
                 }
                 group(t("Erinnerung", "Reminder")) {
                     Toggle(isOn: $reminderOn) {
@@ -117,6 +118,10 @@ struct SettingsView: View {
 
                 section("App")
                 segmented(t("Sprache", "Language"), AppLang.options, $lang)
+                Text(t("Töne: auf Grundlage von Aufnahmen von alex36917, Digifish music, Luftrum, SDLx (freesound.org, CC BY), kvgarlic, Falcet, gluckose, felix.blume (freesound.org, CC0), ezwa und Lisa Redfern (soundbible.com, gemeinfrei). Bearbeitet und gemischt.",
+                       "Sounds: based on recordings by alex36917, Digifish music, Luftrum, SDLx (freesound.org, CC BY), kvgarlic, Falcet, gluckose, felix.blume (freesound.org, CC0), ezwa and Lisa Redfern (soundbible.com, public domain). Edited and mixed."))
+                    .font(.app(size: 11)).foregroundStyle(Theme.muted)
+                    .padding(.horizontal, 4)
                 Text(t("Bibeltexte offline: Luther 1912, Elberfelder 1905, Schlachter 1951, King James, World English Bible, American Standard 1901, Darby 1889 (gemeinfrei). Luther 2017 und Schlachter 2000 werden online über bibleserver.com angezeigt. Alle Daten bleiben auf deinem iPhone.",
                        "Offline Bible texts: Luther 1912, Elberfelder 1905, Schlachter 1951, King James, World English Bible, American Standard 1901, Darby 1889 (public domain). Luther 2017 and Schlachter 2000 are shown online via bibleserver.com. All data stays on your iPhone."))
                     .font(.app(size: 12)).foregroundStyle(Theme.muted)
@@ -224,18 +229,24 @@ struct SettingsView: View {
         .scrollIndicators(.hidden)
         .background(AppBackground())
         .toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(isPresented: $showAppearance) { AppearanceView() }
-        .navigationDestination(isPresented: $showKeySettings) { AISettingsView() }
-        .onAppear {
-            if AppearanceReopen.take() {
-                var tr = Transaction(); tr.disablesAnimations = true
-                withTransaction(tr) { showAppearance = true }
+        .navigationDestination(for: SettingsRoute.self) { r in
+            switch r {
+            case .voice: VoiceSettingsView()
+            case .appearance: AppearanceView()
+            case .rewards: RewardsView()
+            case .widgets: WidgetInfoView()
+            case .studio: StudioView()
+            case .wallpaper: WallpaperView()
+            case .frequency: FrequencyView()
+            case .sayings: SayingsView()
+            case .keys: AISettingsView()
+            case .tones: TonesView()
             }
         }
         .alert(t("Passwort", "Password"), isPresented: $askPassword) {
             SecureField(t("Passwort", "Password"), text: $password)
             Button(t("Öffnen", "Open")) {
-                if password == "Jesus2026" { showKeySettings = true } else { wrongPassword = true }
+                if password == "Jesus2026" { state.settingsPath.append(.keys) } else { wrongPassword = true }
             }
             Button(t("Abbrechen", "Cancel"), role: .cancel) {}
         } message: {
@@ -293,8 +304,8 @@ struct SettingsView: View {
         }
     }
 
-    private func moreLink<D: View>(_ icon: String, _ title: String, _ sub: String, _ color: Color, @ViewBuilder dest: @escaping () -> D) -> some View {
-        NavigationLink { dest() } label: {
+    private func moreLink(_ icon: String, _ title: String, _ sub: String, _ color: Color, _ route: SettingsRoute) -> some View {
+        NavigationLink(value: route) {
             HStack(spacing: 14) {
                 Image(systemName: icon)
                     .font(.app(size: 18)).foregroundStyle(color)

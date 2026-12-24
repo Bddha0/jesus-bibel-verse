@@ -90,7 +90,7 @@ struct SilenceView: View {
                     Circle().fill(Theme.sage.opacity(0.22))
                         .frame(width: 230, height: 230)
                         .scaleEffect(running && !reduce ? (breatheIn ? 1.0 : 0.62) : 0.8)
-                        .animation(running && !reduce ? .easeInOut(duration: 5).repeatForever(autoreverses: true) : .default, value: breatheIn)
+                        .animation(running && !reduce ? .easeInOut(duration: 5) : .default, value: breatheIn)
                     VStack(spacing: 6) {
                         Text(running ? timeString(remaining) : "\(minutes):00")
                             .font(.app(size: 44, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text)

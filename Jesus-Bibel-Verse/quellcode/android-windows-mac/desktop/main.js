@@ -1,5 +1,5 @@
 // Jesus – Bibel & Verse · Windows
-const { app, BrowserWindow, ipcMain, shell, protocol, net, screen, session, systemPreferences, Tray, Menu, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, protocol, net, screen, session, systemPreferences, Tray, Menu, nativeImage, powerSaveBlocker } = require('electron');
 const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -14,9 +14,10 @@ function saveState() { try { fs.writeFileSync(stateFile(), JSON.stringify(S)); }
 
 // Arbeitsspeicher sparen: Hauptfenster und alle Widgets teilen sich einen Prozess statt je einem eigenen
 app.commandLine.appendSwitch('process-per-site');
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required'); // damit der Wecker klingeln darf
 app.commandLine.appendSwitch('disable-features', 'SpareRendererForSitePerProcess');
 
-let win, tray, quitting = false;
+let win, tray, bibleWin, blocker = null, quitting = false;
 const HIDDEN = process.argv.includes('--widgets');
 const iconFile = n => path.join(__dirname, 'web', 'data', 'icons', (/^[a-z]+$/.test(n || '') ? n : 'standard') + '.png');
 
@@ -50,7 +51,7 @@ function showMain(page) {
 }
 // Symbol neben der Uhr, solange Widgets offen sind
 function syncTray() {
-  const need = Object.keys(S.widgets).length > 0;
+  const need = Object.keys(S.widgets).length > 0 || !!S.alarm;
   if (need && !tray) {
     try {
       tray = new Tray(nativeImage.createFromPath(path.join(__dirname, 'web', 'icon.png')).resize({ width: 18, height: 18 }));
@@ -60,24 +61,39 @@ function syncTray() {
     } catch { tray = null; }
   } else if (!need && tray) { tray.destroy(); tray = null; }
 }
+// ---------- Fenstergröße: bleibt immer auf einem Bildschirm und behält ihre Größe ----------
+let busy = 0;
+const FULL = { width: 1180, height: 780 };
+function fit(b, minW, minH) {
+  if (!b || !(b.width > 0) || !(b.height > 0)) b = { ...FULL };
+  const p = screen.getPrimaryDisplay(), a = (Number.isFinite(b.x) && Number.isFinite(b.y) ? screen.getDisplayMatching(b) : p).workArea;
+  const width = Math.round(Math.min(Math.max(b.width, minW), a.width)), height = Math.round(Math.min(Math.max(b.height, minH), a.height));
+  const x = Number.isFinite(b.x) ? b.x : a.x + (a.width - width) / 2, y = Number.isFinite(b.y) ? b.y : a.y + (a.height - height) / 2;
+  return { width, height, x: Math.round(Math.max(a.x, Math.min(x, a.x + a.width - width))), y: Math.round(Math.max(a.y, Math.min(y, a.y + a.height - height))) };
+}
+// Während die App selbst das Fenster verschiebt, wird nichts gemerkt. Bei Monitoren mit verschiedener
+// Skalierung rechnet Windows die Größe beim Wechsel um, deshalb wird danach noch einmal nachgesetzt.
+function place(b) {
+  if (!win) return; busy++; win.setBounds(b);
+  const again = () => { if (!win || win.isDestroyed()) return; const c = win.getBounds(); if (['x', 'y', 'width', 'height'].some(k => Math.abs(c[k] - b[k]) > 2)) win.setBounds(b); };
+  setTimeout(again, 60); setTimeout(again, 220); setTimeout(() => { busy--; }, 500);
+}
+function toggleMax() { if (!win) return; if (S.max) { S.max = false; place(fit(S.full, 600, 450)); } else { S.full = win.getBounds(); S.max = true; place({ ...screen.getDisplayMatching(S.full).workArea }); } saveState(); }
 function widgetBounds() {
-  if (S.widget) return S.widget;
+  if (S.widget && S.widget.width <= 760 && S.widget.height <= 760) return fit(S.widget, 280, 160);
   const wa = screen.getPrimaryDisplay().workArea;
   return { width: 380, height: 230, x: wa.x + wa.width - 400, y: wa.y + 20 };
 }
 function setMode(mode) {
   if (!win) return;
   if (mode === 'widget') {
-    if (S.mode === 'full' && !win.isMaximized()) S.full = win.getBounds();
-    if (win.isMaximized()) win.unmaximize();
-    win.setMinimumSize(280, 160);
-    win.setBounds(widgetBounds());
+    if (S.mode === 'full' && !S.max && !busy) S.full = win.getBounds();
+    S.mode = mode; S.max = false; win.setMinimumSize(280, 160); place(widgetBounds());
   } else {
-    if (S.mode === 'widget') S.widget = win.getBounds();
-    win.setMinimumSize(420, 520);
-    win.setBounds(S.full);
+    if (S.mode === 'widget' && !busy) S.widget = win.getBounds();
+    S.mode = mode; S.max = false; win.setMinimumSize(420, 520); S.full = fit(S.full, 600, 520); place(S.full);
   }
-  S.mode = mode; saveState();
+  saveState();
   win.webContents.send('mode', mode);
 }
 
@@ -86,13 +102,16 @@ function create() {
   session.defaultSession.setPermissionRequestHandler((_wc, perm, cb) => cb(perm === 'media' || perm === 'audioCapture'));
   session.defaultSession.setPermissionCheckHandler((_wc, perm) => perm === 'media' || perm === 'audioCapture');
   if (process.platform === 'darwin' && systemPreferences.askForMediaAccess) systemPreferences.askForMediaAccess('microphone').catch(() => {});
-  if (!S.full || S.full.width < 600 || S.full.height < 450) S.full = { width: 1180, height: 780 };
+  // Aus älteren Versionen kann eine Größe über mehrere Monitore gespeichert sein: dann neu anfangen
+  const big = screen.getAllDisplays().every(d => !S.full || S.full.width > d.workArea.width + 8 || S.full.height > d.workArea.height + 8);
+  if (big || S.full.width < 600 || S.full.height < 450) S.full = { ...FULL };
+  S.full = fit(S.full, 600, 450); S.max = false;
   const startWidget = !!S.widgetStart; // sonst immer groß starten
   win = new BrowserWindow({
     ...(startWidget ? widgetBounds() : S.full),
-    minWidth: 280, minHeight: 160, frame: false, transparent: true, backgroundColor: '#00000000',
+    minWidth: 280, minHeight: 160, maximizable: false, frame: false, transparent: true, backgroundColor: '#00000000',
     alwaysOnTop: S.top, show: false, icon: path.join(__dirname, 'web', 'icon.png'), title: 'Jesus – Bibel & Verse',
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: !S.alarm }
   });
   if (S.top) win.setAlwaysOnTop(true, 'floating');
   win.setOpacity(S.opacity || 1);
@@ -100,8 +119,10 @@ function create() {
   win.loadURL('app://bundle/index.html');
   win.once('ready-to-show', () => { win.show(); if (S.mode === 'widget') win.webContents.send('mode', 'widget'); });
   // Fenster schließen: Widgets bleiben auf dem Desktop, das große Fenster gibt seinen Speicher ganz frei (Öffnen über das Symbol neben der Uhr)
+  // Mit gestelltem Wecker bleibt die App unsichtbar im Hintergrund, sonst könnte er nicht klingeln
+  win.on('close', e => { if (S.alarm && !quitting) { e.preventDefault(); win.hide(); syncTray(); } });
   win.on('closed', () => { win = null; });
-  const remember = () => { if (!win || win.isMaximized() || win.isMinimized()) return; if (S.mode === 'widget') S.widget = win.getBounds(); else S.full = win.getBounds(); saveState(); };
+  const remember = () => { if (!win || busy || S.max || win.isMinimized()) return; if (S.mode === 'widget') S.widget = win.getBounds(); else S.full = win.getBounds(); saveState(); };
   win.on('resized', remember); win.on('moved', remember);
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
 }
@@ -126,6 +147,8 @@ app.whenReady().then(() => {
     if (k === 'opacity') { S.opacity = Math.min(1, Math.max(0.4, +v)); win.setOpacity(S.opacity); }
     if (k === 'autostart') { const args = Object.keys(S.widgets).length ? ['--widgets'] : []; if (process.platform === 'win32') app.setLoginItemSettings({ openAtLogin: false, args: S.autoArgs || [] }); S.autoArgs = args; app.setLoginItemSettings({ openAtLogin: !!v, args }); }
     if (k === 'widgetStart') { S.widgetStart = !!v; }
+    if (k === 'alarm') { S.alarm = !!v; if (win) win.webContents.setBackgroundThrottling(!S.alarm); syncTray(); }
+    if (k === 'awake') { if (v && blocker === null) blocker = powerSaveBlocker.start('prevent-app-suspension'); else if (!v && blocker !== null) { powerSaveBlocker.stop(blocker); blocker = null; } return true; }
     saveState(); return true;
   });
   ipcMain.handle('wdg', (_e, a, k) => {
@@ -150,7 +173,8 @@ app.whenReady().then(() => {
   ipcMain.on('win', (_e, a) => {
     if (!win) return;
     if (a === 'min') win.minimize();
-    else if (a === 'max') { if (win.isMaximized()) win.unmaximize(); else win.maximize(); }
+    else if (a === 'max') { if (S.mode === 'full') toggleMax(); }
+    else if (a === 'front') { win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
     else if (a === 'close') win.close();
     else if (a === 'pin') { S.top = !S.top; win.setAlwaysOnTop(S.top, 'floating'); saveState(); }
     else if (a === 'widget') setMode('widget');
@@ -160,7 +184,7 @@ app.whenReady().then(() => {
     if (!win || S.mode !== 'widget') return;
     const b = win.getBounds(), wa = screen.getDisplayMatching(b).workArea;
     const nb = { width: w, height: h, x: Math.min(b.x, wa.x + wa.width - w), y: Math.min(b.y, wa.y + wa.height - h) };
-    win.setBounds(nb); S.widget = nb; saveState();
+    place(nb); S.widget = nb; saveState();
   });
   ipcMain.handle('update', async (_e, url) => {
     if (!/^https:\/\/(github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)\//.test(url)) return 'nein';
@@ -177,6 +201,17 @@ app.whenReady().then(() => {
     if (err) return err;
     if (process.platform === 'win32') setTimeout(() => app.quit(), 1500);
     return 'ok';
+  });
+  // Luther 2017 und Schlachter 2000: eigenes kleines Lesefenster mit der offiziellen Seite
+  ipcMain.on('bible', (_e, u) => {
+    if (!/^https:\/\/www\.bibleserver\.com\//.test(u)) return;
+    if (!bibleWin || bibleWin.isDestroyed()) {
+      const a = win ? screen.getDisplayMatching(win.getBounds()).workArea : screen.getPrimaryDisplay().workArea, w = Math.min(760, a.width - 40), h = Math.min(860, a.height - 40);
+      bibleWin = new BrowserWindow({ width: w, height: h, x: Math.round(a.x + (a.width - w) / 2), y: Math.round(a.y + (a.height - h) / 2), autoHideMenuBar: true, title: 'Bibel', icon: path.join(__dirname, 'web', 'icon.png'), webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, partition: 'persist:bibel' } });
+      bibleWin.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+      bibleWin.on('closed', () => { bibleWin = null; });
+    }
+    bibleWin.loadURL(u).catch(() => {}); bibleWin.show(); bibleWin.focus();
   });
   ipcMain.on('open', (_e, u) => { if (/^https?:\/\//.test(u)) shell.openExternal(u); });
   // Autostart nur mit Widgets: das große Fenster gar nicht erst laden

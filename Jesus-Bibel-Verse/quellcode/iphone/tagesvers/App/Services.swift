@@ -294,7 +294,7 @@ enum Reminder {
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted else { return }
-            center.removeAllPendingNotificationRequests()
+            center.removePendingNotificationRequests(withIdentifiers: (0..<30).map { "vers-\($0)" })
             let cal = Calendar.current
             for offset in 0..<30 {
                 guard let day = cal.date(byAdding: .day, value: offset, to: Date()) else { continue }
@@ -314,6 +314,6 @@ enum Reminder {
     }
 
     static func cancel() {
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: (0..<30).map { "vers-\($0)" })
     }
 }

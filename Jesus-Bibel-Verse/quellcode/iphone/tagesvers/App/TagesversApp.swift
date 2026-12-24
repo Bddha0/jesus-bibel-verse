@@ -1,11 +1,16 @@
 import SwiftUI
 import UIKit
 
-enum AppTab: Hashable { case heute, bibel, kalender, beten, wachsen, ki, mehr, koran, gebet, weg }
+enum AppTab: Hashable, CaseIterable { case heute, bibel, kalender, beten, wachsen, ki, toene, mehr, koran, gebet, weg }
+
+/// Unterseiten der Einstellungen. Der Weg dorthin bleibt gemerkt: Ändert man Farbe oder Schrift, baut sich die App neu auf
+/// und man ist trotzdem noch auf derselben Seite. Zurück führt in die Einstellungen.
+enum SettingsRoute: Hashable { case voice, appearance, rewards, widgets, studio, wallpaper, frequency, sayings, keys, tones }
 
 /// Gemeinsamer Zustand: welcher Tab offen ist und wo die Bibel aufgeschlagen ist.
 final class AppState: ObservableObject {
-    @Published var tab: AppTab = .heute
+    @Published var tab: AppTab = AppTab.allCases.first { "\($0)" == UserDefaults.standard.string(forKey: "probe.tab") } ?? .heute
+    @Published var settingsPath: [SettingsRoute] = UserDefaults.standard.bool(forKey: "probe.look") ? [.appearance] : []
     @Published var book: Int = 19
     @Published var chapter: Int = 23
     @Published var highlight: Int? = 1
@@ -64,6 +69,8 @@ struct RootView: View {
     @AppStorage("ui.glass") private var uiGlass = true
     @AppStorage("ki.icon") private var kiIcon = true
     @State private var kiOpen = false
+    @ObservedObject private var tones = TonePlayer.shared
+    private var mini: Bool { tones.playing && state.tab != .toene && state.tab != .ki }
     private var styleKey: String { "\(uiFont)\(uiSize)\(uiBold)\(uiItalic)\(uiGlass)" }
     @Environment(\.scenePhase) private var phase
 
@@ -81,17 +88,21 @@ struct RootView: View {
                     ChatView(model: ChatModel.shared, inTab: true)
                 }
                 case .koran, .gebet, .weg: NavigationStack { HomeView().keyboardDone() }
-                case .mehr: NavigationStack { SettingsView().keyboardDone() }
+                case .toene: NavigationStack { TonesView() }
+                case .mehr: NavigationStack(path: $state.settingsPath) { SettingsView().keyboardDone() }
                 }
             }
             // Platz für die schwebende Leiste unten – damit Knöpfe (z. B. Quiz-Auflösung) nie verdeckt sind
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: state.tab == .ki ? 0 : 76) }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: state.tab == .ki ? 0 : mini ? 142 : 76) }
             .id(accent + faith + lang + styleKey)
-            FloatingTabBar(tab: $state.tab)
-                .padding(.horizontal, 14)
+            VStack(spacing: 8) {
+                if mini { MiniTonePlayer { state.tab = .toene }.transition(.move(edge: .bottom).combined(with: .opacity)) }
+                FloatingTabBar(tab: $state.tab) { if state.tab == .mehr { state.settingsPath = [] } }
+            }
+                .padding(.horizontal, 12)
                 .padding(.bottom, 6)
                 .id("tab-" + accent + faith + lang + styleKey)
-            if kiIcon && state.tab != .ki && onboarded {
+            if kiIcon && state.tab != .ki && state.tab != .toene && onboarded {
                 KIFab(open: $kiOpen)
                     .ignoresSafeArea(.keyboard)
                     .transition(.opacity)
@@ -116,6 +127,7 @@ struct RootView: View {
             case "kalender": state.tab = .kalender
             case "wachsen": state.tab = .wachsen
             case "bibel": state.tab = .bibel
+            case "toene": state.tab = .toene
             default: state.tab = .heute
             }
         }

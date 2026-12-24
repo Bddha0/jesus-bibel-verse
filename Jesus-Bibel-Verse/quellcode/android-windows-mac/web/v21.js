@@ -69,6 +69,8 @@ function syncKiTab() {
   const m = MOBILE_TABS.indexOf('ki');
   if (S.kiIcon && m >= 0) MOBILE_TABS.splice(m, 1);
   if (!S.kiIcon && m < 0) MOBILE_TABS.splice(4, 0, 'ki');
+  // Mit eigener KI-Seite wäre die Leiste am Handy zu voll: Töne stehen dann unter „Mehr“
+  const tn = MOBILE_TABS.indexOf('toene'); if (!S.kiIcon && tn >= 0) MOBILE_TABS.splice(tn, 1); if (S.kiIcon && tn < 0) MOBILE_TABS.splice(MOBILE_TABS.length - 1, 0, 'toene');
   renderNav();
 }
 

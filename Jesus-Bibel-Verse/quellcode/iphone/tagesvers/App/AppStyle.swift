@@ -134,40 +134,23 @@ extension Font {
     }
 }
 
-/// Hintergrund der App – bei Glas-Optik mit weichen Farbflächen, damit das Glas wirkt.
+/// Hintergrund der App: ruhiger, gleichmäßiger Verlauf über die ganze Seite.
+/// Bewusst ohne Formen mit eigener Größe – die dürfen nie breiter als der Bildschirm werden.
 struct AppBackground: View {
     @AppStorage("ui.glass") private var glass = true
     var body: some View {
-        ZStack {
-            Theme.bg
-            if glass {
-                glow(Theme.gold.opacity(0.22), 530).offset(x: -140, y: -300)
-                glow(Theme.lav.opacity(0.20), 490).offset(x: 150, y: 80)
-                glow(Theme.sage.opacity(0.16), 470).offset(x: -100, y: 380)
+        Theme.bg
+            .overlay {
+                if glass {
+                    LinearGradient(colors: [Theme.gold.opacity(0.07), Theme.lav.opacity(0.05), Color.clear, Theme.lav.opacity(0.06)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
             }
-        }
-        .ignoresSafeArea()
-    }
-
-    /// Weicher Farbfleck als Verlauf – ohne Weichzeichner, der bei jedem Bild Rechenzeit kostet
-    private func glow(_ c: Color, _ size: CGFloat) -> some View {
-        Circle().fill(RadialGradient(colors: [c, c.opacity(0.6), c.opacity(0.18), c.opacity(0)], center: .center, startRadius: 0, endRadius: size / 2))
-            .frame(width: size, height: size)
+            .ignoresSafeArea()
     }
 }
 
 // MARK: - Einstellungen „Darstellung“
-
-/// Merkt sich, dass nach einer Änderung die Seite „Darstellung“ wieder geöffnet werden soll
-/// (die App baut sich bei Schrift-/Farbwechsel neu auf).
-enum AppearanceReopen {
-    static func mark() { UserDefaults.standard.set(true, forKey: "ui.reopenAppearance") }
-    static func take() -> Bool {
-        let v = UserDefaults.standard.bool(forKey: "ui.reopenAppearance")
-        if v { UserDefaults.standard.set(false, forKey: "ui.reopenAppearance") }
-        return v
-    }
-}
 
 struct AppearanceView: View {
     @AppStorage("lang") private var lang = "de"
@@ -182,7 +165,6 @@ struct AppearanceView: View {
     @State private var draft: Double? = nil
 
     private func commit(_ change: () -> Void) {
-        AppearanceReopen.mark()
         change()
     }
 
