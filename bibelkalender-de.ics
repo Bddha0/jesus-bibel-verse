@@ -1,0 +1,4634 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jesus Bibel und Verse//Kalender//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bibelkalender
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:20261206-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261213-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261220-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270321-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270325-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270326-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270328-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270329-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270506-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270516-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270517-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270523-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270929
+DTEND;VALUE=DATE:20270930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271003-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271117-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271121-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271128-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271205-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271212-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271219-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271222
+DTEND;VALUE=DATE:20271223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280106
+DTEND;VALUE=DATE:20280107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280202
+DTEND;VALUE=DATE:20280203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280301-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280325
+DTEND;VALUE=DATE:20280326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280409-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280409
+DTEND;VALUE=DATE:20280410
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280413-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280413
+DTEND;VALUE=DATE:20280414
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280414-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280416-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280416
+DTEND;VALUE=DATE:20280417
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280417-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280525-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280604-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280604
+DTEND;VALUE=DATE:20280605
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280605-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280611-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280611
+DTEND;VALUE=DATE:20280612
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280624
+DTEND;VALUE=DATE:20280625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20280929
+DTEND;VALUE=DATE:20280930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281001-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281001
+DTEND;VALUE=DATE:20281002
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281111
+DTEND;VALUE=DATE:20281112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281122-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281122
+DTEND;VALUE=DATE:20281123
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281126-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281126
+DTEND;VALUE=DATE:20281127
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281203-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281203
+DTEND;VALUE=DATE:20281204
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281206
+DTEND;VALUE=DATE:20281207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281210-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281210
+DTEND;VALUE=DATE:20281211
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281213
+DTEND;VALUE=DATE:20281214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281217-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281217
+DTEND;VALUE=DATE:20281218
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281217
+DTEND;VALUE=DATE:20281218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281218
+DTEND;VALUE=DATE:20281219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281219
+DTEND;VALUE=DATE:20281220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281220
+DTEND;VALUE=DATE:20281221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281221
+DTEND;VALUE=DATE:20281222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281222
+DTEND;VALUE=DATE:20281223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281223
+DTEND;VALUE=DATE:20281224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281224-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281224
+DTEND;VALUE=DATE:20281225
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281224
+DTEND;VALUE=DATE:20281225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281227
+DTEND;VALUE=DATE:20281228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281228
+DTEND;VALUE=DATE:20281229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290101
+DTEND;VALUE=DATE:20290102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290106
+DTEND;VALUE=DATE:20290107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290202
+DTEND;VALUE=DATE:20290203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290214-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290214
+DTEND;VALUE=DATE:20290215
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290325-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290325
+DTEND;VALUE=DATE:20290326
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290325
+DTEND;VALUE=DATE:20290326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290329-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290329
+DTEND;VALUE=DATE:20290330
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290330-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290330
+DTEND;VALUE=DATE:20290331
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290401-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290401
+DTEND;VALUE=DATE:20290402
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290402-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290402
+DTEND;VALUE=DATE:20290403
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290510-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290510
+DTEND;VALUE=DATE:20290511
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290520-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290520
+DTEND;VALUE=DATE:20290521
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290521-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290521
+DTEND;VALUE=DATE:20290522
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290527-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290527
+DTEND;VALUE=DATE:20290528
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290624
+DTEND;VALUE=DATE:20290625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20290929
+DTEND;VALUE=DATE:20290930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291007-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291007
+DTEND;VALUE=DATE:20291008
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291031
+DTEND;VALUE=DATE:20291101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291111
+DTEND;VALUE=DATE:20291112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291121-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291121
+DTEND;VALUE=DATE:20291122
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291125-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291125
+DTEND;VALUE=DATE:20291126
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291202-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291202
+DTEND;VALUE=DATE:20291203
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291206
+DTEND;VALUE=DATE:20291207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291209-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291209
+DTEND;VALUE=DATE:20291210
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291213
+DTEND;VALUE=DATE:20291214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291216-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291216
+DTEND;VALUE=DATE:20291217
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291217
+DTEND;VALUE=DATE:20291218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291218
+DTEND;VALUE=DATE:20291219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291219
+DTEND;VALUE=DATE:20291220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291220
+DTEND;VALUE=DATE:20291221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291221
+DTEND;VALUE=DATE:20291222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291222
+DTEND;VALUE=DATE:20291223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291223-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291223
+DTEND;VALUE=DATE:20291224
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291223
+DTEND;VALUE=DATE:20291224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291224
+DTEND;VALUE=DATE:20291225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291225
+DTEND;VALUE=DATE:20291226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291226
+DTEND;VALUE=DATE:20291227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291227
+DTEND;VALUE=DATE:20291228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291228
+DTEND;VALUE=DATE:20291229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20291231
+DTEND;VALUE=DATE:20300101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300101
+DTEND;VALUE=DATE:20300102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300106
+DTEND;VALUE=DATE:20300107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300202
+DTEND;VALUE=DATE:20300203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300306-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300306
+DTEND;VALUE=DATE:20300307
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300325
+DTEND;VALUE=DATE:20300326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300414-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300414
+DTEND;VALUE=DATE:20300415
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300418-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300418
+DTEND;VALUE=DATE:20300419
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300419-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300419
+DTEND;VALUE=DATE:20300420
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300421-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300421
+DTEND;VALUE=DATE:20300422
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300422-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300422
+DTEND;VALUE=DATE:20300423
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300530-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300530
+DTEND;VALUE=DATE:20300531
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300609-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300609
+DTEND;VALUE=DATE:20300610
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300610-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300610
+DTEND;VALUE=DATE:20300611
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300616-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300616
+DTEND;VALUE=DATE:20300617
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300624
+DTEND;VALUE=DATE:20300625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20300929
+DTEND;VALUE=DATE:20300930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301006-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301006
+DTEND;VALUE=DATE:20301007
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301031
+DTEND;VALUE=DATE:20301101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301111
+DTEND;VALUE=DATE:20301112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301120-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301120
+DTEND;VALUE=DATE:20301121
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301124-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301124
+DTEND;VALUE=DATE:20301125
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301201-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301201
+DTEND;VALUE=DATE:20301202
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301206
+DTEND;VALUE=DATE:20301207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301208-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301208
+DTEND;VALUE=DATE:20301209
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301213
+DTEND;VALUE=DATE:20301214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301215-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301215
+DTEND;VALUE=DATE:20301216
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301217
+DTEND;VALUE=DATE:20301218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301218
+DTEND;VALUE=DATE:20301219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301219
+DTEND;VALUE=DATE:20301220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301220
+DTEND;VALUE=DATE:20301221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301221
+DTEND;VALUE=DATE:20301222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301222-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301222
+DTEND;VALUE=DATE:20301223
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301222
+DTEND;VALUE=DATE:20301223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301223
+DTEND;VALUE=DATE:20301224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301224
+DTEND;VALUE=DATE:20301225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301225
+DTEND;VALUE=DATE:20301226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301226
+DTEND;VALUE=DATE:20301227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301227
+DTEND;VALUE=DATE:20301228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301228
+DTEND;VALUE=DATE:20301229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20301231
+DTEND;VALUE=DATE:20310101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310101
+DTEND;VALUE=DATE:20310102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310106
+DTEND;VALUE=DATE:20310107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310202
+DTEND;VALUE=DATE:20310203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310226-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310226
+DTEND;VALUE=DATE:20310227
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310325
+DTEND;VALUE=DATE:20310326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310406-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310406
+DTEND;VALUE=DATE:20310407
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310410-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310410
+DTEND;VALUE=DATE:20310411
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310411-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310411
+DTEND;VALUE=DATE:20310412
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310413-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310413
+DTEND;VALUE=DATE:20310414
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310414-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310414
+DTEND;VALUE=DATE:20310415
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310522-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310522
+DTEND;VALUE=DATE:20310523
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310601-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310601
+DTEND;VALUE=DATE:20310602
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310602-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310602
+DTEND;VALUE=DATE:20310603
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310608-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310608
+DTEND;VALUE=DATE:20310609
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310624
+DTEND;VALUE=DATE:20310625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20310929
+DTEND;VALUE=DATE:20310930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311005-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311005
+DTEND;VALUE=DATE:20311006
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311031
+DTEND;VALUE=DATE:20311101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311111
+DTEND;VALUE=DATE:20311112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311119-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311119
+DTEND;VALUE=DATE:20311120
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311123-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311123
+DTEND;VALUE=DATE:20311124
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311130-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311130
+DTEND;VALUE=DATE:20311201
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311206
+DTEND;VALUE=DATE:20311207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311207-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311207
+DTEND;VALUE=DATE:20311208
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311213
+DTEND;VALUE=DATE:20311214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311214-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311214
+DTEND;VALUE=DATE:20311215
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311217
+DTEND;VALUE=DATE:20311218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311218
+DTEND;VALUE=DATE:20311219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311219
+DTEND;VALUE=DATE:20311220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311220
+DTEND;VALUE=DATE:20311221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311221-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311221
+DTEND;VALUE=DATE:20311222
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311221
+DTEND;VALUE=DATE:20311222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311222
+DTEND;VALUE=DATE:20311223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311223
+DTEND;VALUE=DATE:20311224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311224
+DTEND;VALUE=DATE:20311225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311225
+DTEND;VALUE=DATE:20311226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311226
+DTEND;VALUE=DATE:20311227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311227
+DTEND;VALUE=DATE:20311228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311228
+DTEND;VALUE=DATE:20311229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20311231
+DTEND;VALUE=DATE:20320101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320101
+DTEND;VALUE=DATE:20320102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320106
+DTEND;VALUE=DATE:20320107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320202
+DTEND;VALUE=DATE:20320203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320211-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320211
+DTEND;VALUE=DATE:20320212
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320321-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320321
+DTEND;VALUE=DATE:20320322
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320325-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320325
+DTEND;VALUE=DATE:20320326
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320325
+DTEND;VALUE=DATE:20320326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320326-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320326
+DTEND;VALUE=DATE:20320327
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320328-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320328
+DTEND;VALUE=DATE:20320329
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320329-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320329
+DTEND;VALUE=DATE:20320330
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320506-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320506
+DTEND;VALUE=DATE:20320507
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320516-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320516
+DTEND;VALUE=DATE:20320517
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320517-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320517
+DTEND;VALUE=DATE:20320518
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320523-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320523
+DTEND;VALUE=DATE:20320524
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320624
+DTEND;VALUE=DATE:20320625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20320929
+DTEND;VALUE=DATE:20320930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321003-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321003
+DTEND;VALUE=DATE:20321004
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321031
+DTEND;VALUE=DATE:20321101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321111
+DTEND;VALUE=DATE:20321112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321117-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321117
+DTEND;VALUE=DATE:20321118
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321121-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321121
+DTEND;VALUE=DATE:20321122
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321128-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321128
+DTEND;VALUE=DATE:20321129
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321205-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321205
+DTEND;VALUE=DATE:20321206
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321206
+DTEND;VALUE=DATE:20321207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321212-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321212
+DTEND;VALUE=DATE:20321213
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321213
+DTEND;VALUE=DATE:20321214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321217
+DTEND;VALUE=DATE:20321218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321218
+DTEND;VALUE=DATE:20321219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321219-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321219
+DTEND;VALUE=DATE:20321220
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321219
+DTEND;VALUE=DATE:20321220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321220
+DTEND;VALUE=DATE:20321221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321221
+DTEND;VALUE=DATE:20321222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321222
+DTEND;VALUE=DATE:20321223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321223
+DTEND;VALUE=DATE:20321224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321224
+DTEND;VALUE=DATE:20321225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321225
+DTEND;VALUE=DATE:20321226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321226
+DTEND;VALUE=DATE:20321227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321227
+DTEND;VALUE=DATE:20321228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321228
+DTEND;VALUE=DATE:20321229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20321231
+DTEND;VALUE=DATE:20330101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330101
+DTEND;VALUE=DATE:20330102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330106
+DTEND;VALUE=DATE:20330107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330202
+DTEND;VALUE=DATE:20330203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330302-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330302
+DTEND;VALUE=DATE:20330303
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330325
+DTEND;VALUE=DATE:20330326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330410-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330410
+DTEND;VALUE=DATE:20330411
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330414-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330414
+DTEND;VALUE=DATE:20330415
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330415-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330415
+DTEND;VALUE=DATE:20330416
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330417-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330417
+DTEND;VALUE=DATE:20330418
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330418-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330418
+DTEND;VALUE=DATE:20330419
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330526-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330526
+DTEND;VALUE=DATE:20330527
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330605-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330605
+DTEND;VALUE=DATE:20330606
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330606-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330606
+DTEND;VALUE=DATE:20330607
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330612-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330612
+DTEND;VALUE=DATE:20330613
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330624
+DTEND;VALUE=DATE:20330625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20330929
+DTEND;VALUE=DATE:20330930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331002-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331002
+DTEND;VALUE=DATE:20331003
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331031
+DTEND;VALUE=DATE:20331101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331111
+DTEND;VALUE=DATE:20331112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331116-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331116
+DTEND;VALUE=DATE:20331117
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331120-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331120
+DTEND;VALUE=DATE:20331121
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331127-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331127
+DTEND;VALUE=DATE:20331128
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331204-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331204
+DTEND;VALUE=DATE:20331205
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331206
+DTEND;VALUE=DATE:20331207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331211-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331211
+DTEND;VALUE=DATE:20331212
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331213
+DTEND;VALUE=DATE:20331214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331217
+DTEND;VALUE=DATE:20331218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331218-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331218
+DTEND;VALUE=DATE:20331219
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331218
+DTEND;VALUE=DATE:20331219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331219
+DTEND;VALUE=DATE:20331220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331220
+DTEND;VALUE=DATE:20331221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331221
+DTEND;VALUE=DATE:20331222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331222
+DTEND;VALUE=DATE:20331223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331223
+DTEND;VALUE=DATE:20331224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331224
+DTEND;VALUE=DATE:20331225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331225
+DTEND;VALUE=DATE:20331226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331226
+DTEND;VALUE=DATE:20331227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331227
+DTEND;VALUE=DATE:20331228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331228
+DTEND;VALUE=DATE:20331229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20331231
+DTEND;VALUE=DATE:20340101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340101
+DTEND;VALUE=DATE:20340102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340106
+DTEND;VALUE=DATE:20340107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340202
+DTEND;VALUE=DATE:20340203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340222-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340222
+DTEND;VALUE=DATE:20340223
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340325
+DTEND;VALUE=DATE:20340326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340402-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340402
+DTEND;VALUE=DATE:20340403
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340406-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340406
+DTEND;VALUE=DATE:20340407
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340407-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340407
+DTEND;VALUE=DATE:20340408
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340409-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340409
+DTEND;VALUE=DATE:20340410
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340410-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340410
+DTEND;VALUE=DATE:20340411
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340518-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340518
+DTEND;VALUE=DATE:20340519
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340528-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340528
+DTEND;VALUE=DATE:20340529
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340529-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340529
+DTEND;VALUE=DATE:20340530
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340604-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340604
+DTEND;VALUE=DATE:20340605
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340624
+DTEND;VALUE=DATE:20340625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20340929
+DTEND;VALUE=DATE:20340930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341001-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341001
+DTEND;VALUE=DATE:20341002
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341031
+DTEND;VALUE=DATE:20341101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341111
+DTEND;VALUE=DATE:20341112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341122-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341122
+DTEND;VALUE=DATE:20341123
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341126-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341126
+DTEND;VALUE=DATE:20341127
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341203-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341203
+DTEND;VALUE=DATE:20341204
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341206
+DTEND;VALUE=DATE:20341207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341210-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341210
+DTEND;VALUE=DATE:20341211
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341213
+DTEND;VALUE=DATE:20341214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341217-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341217
+DTEND;VALUE=DATE:20341218
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341217
+DTEND;VALUE=DATE:20341218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341218
+DTEND;VALUE=DATE:20341219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341219
+DTEND;VALUE=DATE:20341220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341220
+DTEND;VALUE=DATE:20341221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341221
+DTEND;VALUE=DATE:20341222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341222
+DTEND;VALUE=DATE:20341223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341223
+DTEND;VALUE=DATE:20341224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341224-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341224
+DTEND;VALUE=DATE:20341225
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341224
+DTEND;VALUE=DATE:20341225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341225
+DTEND;VALUE=DATE:20341226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341226
+DTEND;VALUE=DATE:20341227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341227
+DTEND;VALUE=DATE:20341228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341228
+DTEND;VALUE=DATE:20341229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20341231
+DTEND;VALUE=DATE:20350101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350101
+DTEND;VALUE=DATE:20350102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350106
+DTEND;VALUE=DATE:20350107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350202
+DTEND;VALUE=DATE:20350203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350207-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350207
+DTEND;VALUE=DATE:20350208
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350318-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350318
+DTEND;VALUE=DATE:20350319
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350322-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350322
+DTEND;VALUE=DATE:20350323
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350323-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350323
+DTEND;VALUE=DATE:20350324
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350325-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350325
+DTEND;VALUE=DATE:20350326
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350325
+DTEND;VALUE=DATE:20350326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350326-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350326
+DTEND;VALUE=DATE:20350327
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350503-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350503
+DTEND;VALUE=DATE:20350504
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350513-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350513
+DTEND;VALUE=DATE:20350514
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350514-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350514
+DTEND;VALUE=DATE:20350515
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350520-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350520
+DTEND;VALUE=DATE:20350521
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350624
+DTEND;VALUE=DATE:20350625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20350929
+DTEND;VALUE=DATE:20350930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351007-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351007
+DTEND;VALUE=DATE:20351008
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351031
+DTEND;VALUE=DATE:20351101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351111
+DTEND;VALUE=DATE:20351112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351121-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351121
+DTEND;VALUE=DATE:20351122
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351125-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351125
+DTEND;VALUE=DATE:20351126
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351202-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351202
+DTEND;VALUE=DATE:20351203
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351206
+DTEND;VALUE=DATE:20351207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351209-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351209
+DTEND;VALUE=DATE:20351210
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351213
+DTEND;VALUE=DATE:20351214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351216-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351216
+DTEND;VALUE=DATE:20351217
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351217
+DTEND;VALUE=DATE:20351218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351218
+DTEND;VALUE=DATE:20351219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351219
+DTEND;VALUE=DATE:20351220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351220
+DTEND;VALUE=DATE:20351221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351221
+DTEND;VALUE=DATE:20351222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351222
+DTEND;VALUE=DATE:20351223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351223-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351223
+DTEND;VALUE=DATE:20351224
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351223
+DTEND;VALUE=DATE:20351224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351224
+DTEND;VALUE=DATE:20351225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351225
+DTEND;VALUE=DATE:20351226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351226
+DTEND;VALUE=DATE:20351227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351227
+DTEND;VALUE=DATE:20351228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351228
+DTEND;VALUE=DATE:20351229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20351231
+DTEND;VALUE=DATE:20360101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360101-1aozxnc-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360101
+DTEND;VALUE=DATE:20360102
+SUMMARY:✝ Neujahr
+DESCRIPTION:Im Namen Jesu beginnt das neue Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360106-hi3lb3-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360106
+DTEND;VALUE=DATE:20360107
+SUMMARY:✝ Epiphanias
+DESCRIPTION:Sterndeuter aus dem Osten folgen einem Stern bis nach Bethleh
+ em. Sie finden das Kind und schenken Gold\, Weihrauch und Myrrhe.
+LOCATION:Jerusalem und Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360202-4y2k2j-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360202
+DTEND;VALUE=DATE:20360203
+SUMMARY:✝ Darstellung des Herrn
+DESCRIPTION:Maria und Josef bringen das Baby in den Tempel. Der alte Sime
+ on nimmt Jesus in die Arme und erkennt: Das ist das Licht für alle Völk
+ er.
+LOCATION:Tempel in Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360227-12l9ydg-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360227
+DTEND;VALUE=DATE:20360228
+SUMMARY:✝ Aschermittwoch
+DESCRIPTION:Die Passionszeit beginnt: 40 Tage auf dem Weg zum Kreuz.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360325-13zdya8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360325
+DTEND;VALUE=DATE:20360326
+SUMMARY:✝ Ankündigung der Geburt des Herrn
+DESCRIPTION:Der Engel Gabriel besucht die junge Maria und sagt ihr\, dass
+  sie den Sohn Gottes zur Welt bringen wird. Maria antwortet: „Mir gesch
+ ehe\, wie du gesagt hast.“
+LOCATION:Nazareth in Galiläa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360406-17a6nlx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360406
+DTEND;VALUE=DATE:20360407
+SUMMARY:✝ Palmsonntag
+DESCRIPTION:Jesus reitet auf einem Esel in Jerusalem ein. Die Menschen le
+ gen Kleider und Palmzweige auf den Weg und rufen „Hosianna!“.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360410-19gwxab-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360410
+DTEND;VALUE=DATE:20360411
+SUMMARY:✝ Gründonnerstag
+DESCRIPTION:Jesus feiert mit seinen Jüngern das letzte Abendmahl und wä
+ scht ihnen die Füße. In der Nacht betet er im Garten Gethsemane und wir
+ d gefangen genommen.
+LOCATION:Obergemach in Jerusalem\, Garten Gethsemane
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360411-1ul7lf9-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360411
+DTEND;VALUE=DATE:20360412
+SUMMARY:✝ Karfreitag
+DESCRIPTION:Jesus wird verurteilt\, trägt sein Kreuz und wird auf dem H
+ ügel Golgatha gekreuzigt. Er stirbt für uns – mit den Worten „Es is
+ t vollbracht“.
+LOCATION:Golgatha vor Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360413-1hrnvwo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360413
+DTEND;VALUE=DATE:20360414
+SUMMARY:✝ Ostersonntag
+DESCRIPTION:Frühmorgens gehen Frauen zum Grab. Der Stein ist weggerollt\
+ , das Grab ist leer. Ein Engel sagt: „Er ist auferstanden.“
+LOCATION:Garten mit dem Grab bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360414-qe0uis-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360414
+DTEND;VALUE=DATE:20360415
+SUMMARY:✝ Ostermontag
+DESCRIPTION:Zwei traurige Jünger gehen nach Emmaus. Ein Fremder geht mit
+  ihnen – beim Brotbrechen erkennen sie: Es ist Jesus.
+LOCATION:Weg nach Emmaus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360522-1f6x8-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360522
+DTEND;VALUE=DATE:20360523
+SUMMARY:✝ Christi Himmelfahrt
+DESCRIPTION:Vierzig Tage nach Ostern segnet Jesus seine Jünger und wird 
+ in den Himmel aufgenommen. Er verspricht: Ich bin bei euch alle Tage.
+LOCATION:Ölberg bei Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360601-1demjlk-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360601
+DTEND;VALUE=DATE:20360602
+SUMMARY:✝ Pfingstsonntag
+DESCRIPTION:Die Jünger sind versammelt\, als der Heilige Geist wie Feuer
+  über sie kommt. Petrus predigt mutig – an diesem Tag lassen sich rund
+  3000 Menschen taufen.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360602-1om9qfo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360602
+DTEND;VALUE=DATE:20360603
+SUMMARY:✝ Pfingstmontag
+DESCRIPTION:Die neue Gemeinde trifft sich\, teilt Brot und betet zusammen
+  – die Kirche beginnt.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360608-mfl8k2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360608
+DTEND;VALUE=DATE:20360609
+SUMMARY:✝ Trinitatis
+DESCRIPTION:Fest der Dreieinigkeit: Vater\, Sohn und Heiliger Geist.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360624-hwu8mj-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360624
+DTEND;VALUE=DATE:20360625
+SUMMARY:✝ Johannistag
+DESCRIPTION:Elisabeth und Zacharias bekommen im Alter einen Sohn: Johanne
+ s. Er wird später am Jordan taufen und den Weg für Jesus bereiten.
+LOCATION:Bergland von Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20360929-3vm8ui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20360929
+DTEND;VALUE=DATE:20360930
+SUMMARY:✝ Michaelis
+DESCRIPTION:Der Erzengel Michael steht in der Bibel für Gottes Sieg übe
+ r das Böse. Heute denkt die Kirche an alle Engel\, die uns behüten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361005-usvx9h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361005
+DTEND;VALUE=DATE:20361006
+SUMMARY:✝ Erntedankfest
+DESCRIPTION:Wir danken Gott für die Ernte\, für unser tägliches Brot u
+ nd für alles\, was wachsen durfte.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361031-wikjz2-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361031
+DTEND;VALUE=DATE:20361101
+SUMMARY:✝ Reformationstag
+DESCRIPTION:Am 31. Oktober 1517 veröffentlicht Martin Luther in Wittenbe
+ rg 95 Thesen gegen den Ablasshandel. Daraus entsteht die Reformation und 
+ die evangelische Kirche.
+LOCATION:Wittenberg
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361111-1cd5ep5-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361111
+DTEND;VALUE=DATE:20361112
+SUMMARY:✝ Martinstag
+DESCRIPTION:Martin war ein römischer Soldat. An einem kalten Abend teilt
+ e er seinen Mantel mit einem frierenden Bettler. Später wurde er Bischof
+  von Tours.
+LOCATION:Tours (Frankreich)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361119-lcvrpy-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361119
+DTEND;VALUE=DATE:20361120
+SUMMARY:✝ Buß- und Bettag
+DESCRIPTION:Ein Tag zum Innehalten\, Umkehren und Beten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361123-1sicujr-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361123
+DTEND;VALUE=DATE:20361124
+SUMMARY:✝ Ewigkeitssonntag
+DESCRIPTION:Am letzten Sonntag des Kirchenjahres denken wir an die Versto
+ rbenen – und an Gottes Versprechen\, alle Tränen abzuwischen.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361130-1kbk6us-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361130
+DTEND;VALUE=DATE:20361201
+SUMMARY:✝ 1. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361206-9xnlcp-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361206
+DTEND;VALUE=DATE:20361207
+SUMMARY:✝ Nikolaus
+DESCRIPTION:Nikolaus war im 4. Jahrhundert Bischof von Myra. Er half Arme
+ n und Kindern – oft heimlich. Eine Legende erzählt\, wie er nachts Gol
+ dstücke durchs Fenster warf\, um drei Mädchen zu helfen.
+LOCATION:Myra (heutige Türkei)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361207-qfg62d-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361207
+DTEND;VALUE=DATE:20361208
+SUMMARY:✝ 2. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361213-4j8jbf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361213
+DTEND;VALUE=DATE:20361214
+SUMMARY:✝ Lucia
+DESCRIPTION:Lucia lebte um 300 auf Sizilien und brachte verfolgten Christ
+ en heimlich Essen – mit einem Lichterkranz auf dem Kopf\, um die Hände
+  frei zu haben. Ihr Name bedeutet „Licht“.
+LOCATION:Syrakus (Sizilien)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361214-1vkg792-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361214
+DTEND;VALUE=DATE:20361215
+SUMMARY:✝ 3. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361217-1wy8fxw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361217
+DTEND;VALUE=DATE:20361218
+SUMMARY:✝ „O Weisheit“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361218-1wv1egw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361218
+DTEND;VALUE=DATE:20361219
+SUMMARY:✝ „O Adonai“ – Herr
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361219-155703h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361219
+DTEND;VALUE=DATE:20361220
+SUMMARY:✝ „O Wurzel Jesse“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361220-1dm7144-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361220
+DTEND;VALUE=DATE:20361221
+SUMMARY:✝ „O Schlüssel Davids“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361221-11oc6gn-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361221
+DTEND;VALUE=DATE:20361222
+SUMMARY:✝ 4. Advent
+DESCRIPTION:Advent heißt „Ankunft“. Vier Sonntage lang bereiten wir 
+ uns auf Weihnachten vor – jede Woche brennt eine Kerze mehr.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361221-witj44-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361221
+DTEND;VALUE=DATE:20361222
+SUMMARY:✝ „O Morgenstern“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361222-lxq4be-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361222
+DTEND;VALUE=DATE:20361223
+SUMMARY:✝ „O König der Völker“
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361223-qymx6h-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361223
+DTEND;VALUE=DATE:20361224
+SUMMARY:✝ „O Immanuel“ – Gott mit uns
+DESCRIPTION:Die O‑Antiphonen sind uralte Gebetsrufe aus dem Abendgebet 
+ der Kirche. Vom 17. bis 23. Dezember rufen sie Christus mit Namen aus dem
+  Propheten Jesaja an.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361224-101uedx-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361224
+DTEND;VALUE=DATE:20361225
+SUMMARY:✝ Heiligabend
+DESCRIPTION:Maria und Josef mussten wegen einer Volkszählung des Kaisers
+  Augustus nach Bethlehem\, in die Stadt Davids. Dort fanden sie „keinen
+  Raum in der Herberge“. Deshalb legte Maria das Neugeborene in eine Kri
+ ppe – einen Futtertrog für Tiere. Die Bibel nennt keinen Stall: Dass J
+ esus in einem Stall geboren wurde\, ist eine spätere Vorstellung\, weil 
+ eine Krippe dort steht\, wo Tiere untergebracht sind. Damals waren das of
+ t Höhlen oder der untere Raum eines Hauses. In derselben Nacht erschiene
+ n Engel den Hirten auf dem Feld: „Euch ist heute der Heiland geboren.
+ “ (Lukas 2\,1-14)
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361225-1y52ghw-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361225
+DTEND;VALUE=DATE:20361226
+SUMMARY:✝ Christfest
+DESCRIPTION:Gott kommt als kleines Kind in die Welt. Die Hirten eilen zum
+  Stall\, finden das Kind und erzählen allen\, was sie gehört haben.
+LOCATION:Bethlehem in Judäa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361226-writeo-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361226
+DTEND;VALUE=DATE:20361227
+SUMMARY:✝ Stephanus
+DESCRIPTION:Stephanus war einer der ersten Diakone der Gemeinde. Weil er 
+ mutig von Jesus sprach\, wurde er vor der Stadt gesteinigt – und betete
+  noch für seine Mörder.
+LOCATION:Jerusalem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361227-qbtfjf-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361227
+DTEND;VALUE=DATE:20361228
+SUMMARY:✝ Apostel Johannes
+DESCRIPTION:Johannes war Fischer am See Genezareth\, wurde Jünger und 
+ „der Jünger\, den Jesus lieb hatte“. Er stand unter dem Kreuz und sc
+ hrieb später sein Evangelium.
+LOCATION:Galiläa\, später Ephesus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361228-lxofww-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361228
+DTEND;VALUE=DATE:20361229
+SUMMARY:✝ Tag der unschuldigen Kinder
+DESCRIPTION:König Herodes hatte Angst vor dem neugeborenen König und li
+ eß die kleinen Jungen in Bethlehem töten. Josef floh mit Maria und Jesu
+ s nach Ägypten.
+LOCATION:Bethlehem
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20361231-n14qui-de@jesusbibelverse
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20361231
+DTEND;VALUE=DATE:20370101
+SUMMARY:✝ Altjahrsabend
+DESCRIPTION:Dank für das vergangene Jahr.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
