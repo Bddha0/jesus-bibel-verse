@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.1 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.2 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%205.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 5.1 ist da!
-> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.1 in Kürze, bis dahin gibt es dort 5.0.
+> ### 🎉 OUT NOW – Version 5.2 ist da!
+> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.2 in Kürze, bis dahin gibt es dort 4.0.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.1/Jesus-Bibel-Verse-v5.1.apk) | [⬇️ 5.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.1/Jesus-Bibel-Verse-Windows-Setup-v5.1.exe) | [⬇️ 5.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.2/Jesus-Bibel-Verse-v5.2.apk) | [⬇️ 5.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.2/Jesus-Bibel-Verse-Windows-Setup-v5.2.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in 5.2](#-neu-in-52): Räume, Deko, Pflanzen, Klima, Automatik
 - [Neu in 5.1](#-neu-in-51): Lichter, Töpfe, Dünger, Samen
 - [Neu in 5.0](#-neu-in-50): [der Senfkorn-Garten](#-der-senfkorn-garten) · [verschenken oder verkaufen](#-verschenken-oder-verkaufen)
 - [Ein Rundgang durch die App](#-ein-rundgang-durch-die-app)
@@ -60,6 +61,35 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## 🖼️ Neu in 5.2
+
+<img src="Jesus-Bibel-Verse/bilder/v52-de-garten.jpg" width="100%" alt="Sechs Räume im Senfkorn-Garten, die Weihnachtsstube am PC und der Laden">
+
+Richte den Garten ein, wie er dir gefällt. Alles kostet Münzen aus dem Spiel, nie echtes Geld.
+
+| | Neu | Zum Beispiel |
+|---|:---:|---|
+| 🖼️ Räume und Tapeten | 18 | Stall von Bethlehem, Alte Kirche, Gebetszimmer, Gaming, Reggae, Vintage, Weihnachten, Ostermorgen |
+| 🪟 Fenster | 12 | Kirchenrosette, Taubenfenster, Winterfenster, Bullauge der Arche |
+| ✝️ Deko | 44 | Holzkreuz, guter Hirte, Löwe von Juda, Krippe, Weihnachtsbaum, leeres Grab |
+| 🥕 Pflanzen | 11 | Karotten, Tomaten, Erdbeeren, Sonnenblumen, Rosen, Äpfel |
+| 💡 Lichter | 11 | LED-Panel, RGB-LED, Natriumdampflampe, Lavalampe, Feuersäule |
+| 🪴 Töpfe | 14 | Moses’ Körbchen, Buntglas, Regenbogen, Kristall |
+
+### 🌡️ Wärme und Luft
+Jede Pflanze hat eine Lieblingstemperatur. Stimmt sie, wächst die Pflanze 1,25-mal so schnell. Natriumdampflampen wärmen stark, LED fast gar nicht. Eine Heizmatte wärmt, ein Lüfter kühlt und bringt frische Luft.
+
+### 🚿 Automatik
+
+| | Das macht sie |
+|---|---|
+| Bewässerung | gießt 2, 8 oder 24 Stunden von allein, die höchste Stufe für immer |
+| Lampenlift | die Lampen fahren beim Wachsen mit |
+| Klima-Automatik | stellt Heizmatte und Lüfter ein |
+| Erntekorb | erntet reife Pflanzen |
 
 ---
 
@@ -369,12 +399,12 @@ Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich?
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v5.1.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v5.2.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v5.1.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v5.2.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -415,6 +445,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**5.2** – Räume, Fenster und Deko · 11 Pflanzen · Lichter und Töpfe · Wärme und Luft · Automatik · flüssiger
 
 **5.1** – sieben Lichter · fünf Töpfe · Dünger · drei Sorten Samen · Markt
 

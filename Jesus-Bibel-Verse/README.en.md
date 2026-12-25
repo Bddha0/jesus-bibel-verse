@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.1 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.2 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%205.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 5.1 is here!
-> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.1 shortly; until then 5.0 is available there.
+> ### 🎉 OUT NOW – version 5.2 is here!
+> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.2 shortly; until then 4.0 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.1/Jesus-Bibel-Verse-v5.1.apk) | [⬇️ 5.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.1/Jesus-Bibel-Verse-Windows-Setup-v5.1.exe) | [⬇️ 5.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.2/Jesus-Bibel-Verse-v5.2.apk) | [⬇️ 5.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.2/Jesus-Bibel-Verse-Windows-Setup-v5.2.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Contents
 
+- [What's new in 5.2](#-whats-new-in-52): rooms, decorations, plants, climate, automation
 - [What's new in 5.1](#-whats-new-in-51): lights, pots, fertiliser, seeds
 - [What's new in 5.0](#-whats-new-in-50): [the garden](#-the-mustard-seed-garden) · [give or sell](#-give-or-sell)
 - [A tour of the app](#-a-tour-of-the-app)
@@ -60,6 +61,35 @@
 - [Privacy & sources](#-privacy--sources)
 - [Source code](#-source-code)
 - [Version history](#-version-history)
+
+---
+
+## 🖼️ What's new in 5.2
+
+<img src="bilder/v52-en-garten.jpg" width="100%" alt="Six rooms in the Mustard Seed Garden, the Christmas room on a PC and the shop">
+
+Make the garden your own. Everything costs coins from the game, never real money.
+
+| | New | Examples |
+|---|:---:|---|
+| 🖼️ Rooms and wallpapers | 18 | Stable of Bethlehem, Old church, Prayer room, Gaming, Reggae, Vintage, Christmas, Easter morning |
+| 🪟 Windows | 12 | rose window, dove window, winter window, porthole of the ark |
+| ✝️ Decorations | 44 | cross, Good Shepherd, Lion of Judah, manger, Christmas tree, empty tomb |
+| 🥕 Plants | 11 | carrots, tomatoes, strawberries, sunflowers, roses, apples |
+| 💡 Lights | 11 | LED panel, RGB LED, sodium vapour lamp, lava lamp, pillar of fire |
+| 🪴 Pots | 14 | Moses’ basket, stained glass, rainbow, crystal |
+
+### 🌡️ Heat and air
+Every plant has a favourite temperature. In the right range it grows 1.25 times as fast. Sodium vapour lamps give off a lot of heat, LEDs hardly any. A heat mat warms, a fan cools and brings fresh air.
+
+### 🚿 Automation
+
+| | What it does |
+|---|---|
+| Watering | waters by itself for 2, 8 or 24 hours, the highest level forever |
+| Lamp lift | the lamps move up as plants grow |
+| Automatic climate | sets heat mat and fan |
+| Harvest basket | harvests ripe plants |
 
 ---
 
@@ -369,12 +399,12 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v5.1.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v5.2.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.1.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.2.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -415,6 +445,8 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**5.2** – rooms, windows and decorations · 11 plants · lights and pots · heat and air · automation · smoother
 
 **5.1** – seven lights · five pots · fertiliser · three kinds of seed · market
 
