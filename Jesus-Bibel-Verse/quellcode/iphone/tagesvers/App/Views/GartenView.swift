@@ -8,6 +8,9 @@ import WebKit
 struct GartenView: View {
     @AppStorage("lang") private var lang = "de"
     @ObservedObject private var tones = TonePlayer.shared
+    @Environment(\.verticalSizeClass) private var hoch
+    /// Handy quer gehalten: Der Garten füllt den Bildschirm, die Leiste unten ist weg
+    private var quer: Bool { hoch == .compact }
 
     var body: some View {
         GeometryReader { geo in
@@ -17,12 +20,14 @@ struct GartenView: View {
                 .padding(.horizontal, 8)
                 .padding(.top, 4)
                 // Platz für die schwebende Leiste, falls er nicht schon frei ist
-                .padding(.bottom, max(6, (tones.shown ? 180 : 114) - geo.safeAreaInsets.bottom))
+                .padding(.bottom, quer ? 2 : max(6, (tones.shown ? 180 : 114) - geo.safeAreaInsets.bottom))
         }
         .background(AppBackground())
         // Beim Schreiben schiebt die Webansicht das Feld selbst über die Tastatur
         .ignoresSafeArea(.keyboard)
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear { Turn.base = .allButUpsideDown; Turn.set(.allButUpsideDown) }
+        .onDisappear { Turn.base = .portrait; Turn.set(.portrait, force: true) }
     }
 }
 

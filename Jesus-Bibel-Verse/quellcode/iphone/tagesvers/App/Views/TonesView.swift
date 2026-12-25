@@ -277,7 +277,7 @@ struct TonePlayerFull: View {
         }
         .overlay { if night { NightClock { night = false } } }
         .onAppear { Turn.set(.allButUpsideDown); if UserDefaults.standard.bool(forKey: "probe.night") { night = true } }
-        .onDisappear { Turn.set(.portrait, force: true) }
+        .onDisappear { Turn.set(Turn.base, force: true) }
         .sheet(isPresented: $showAlarm) { AlarmSheet().presentationDetents([.large]) }
         .sheet(isPresented: $showMix) { MixSheet().presentationDetents([.medium, .large]) }
         .onAppear { p.meter(true) }

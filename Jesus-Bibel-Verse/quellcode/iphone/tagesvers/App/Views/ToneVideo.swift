@@ -92,9 +92,11 @@ final class LoopVideoView: UIView {
 
 // MARK: - Nachtmodus: dunkle Uhr fürs iPhone neben dem Bett
 
-/// Querformat ist nur im großen Player und im Nachtmodus erlaubt
+/// Querformat ist nur im großen Player, im Nachtmodus und im Garten erlaubt
 final class Turn: NSObject, UIApplicationDelegate {
     static var allowed: UIInterfaceOrientationMask = .portrait
+    /// Gilt wieder, wenn der große Player zugeht: im Garten auch quer, sonst hochkant
+    static var base: UIInterfaceOrientationMask = .portrait
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { Turn.allowed }
     static func set(_ m: UIInterfaceOrientationMask, force: Bool = false) {
         allowed = m

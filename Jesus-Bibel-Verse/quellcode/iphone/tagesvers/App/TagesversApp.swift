@@ -74,6 +74,9 @@ struct RootView: View {
     @AppStorage("ki.icon") private var kiIcon = true
     @State private var kiOpen = false
     @ObservedObject private var tones = TonePlayer.shared
+    @Environment(\.verticalSizeClass) private var hoch
+    /// Garten im Querformat: ohne Leiste, damit das Spiel den Bildschirm füllt
+    private var gartenQuer: Bool { state.tab == .tier && hoch == .compact }
     private var mini: Bool { tones.shown && state.tab != .toene && state.tab != .ki }
     private var styleKey: String { "\(uiFont)\(uiSize)\(uiBold)\(uiItalic)\(uiGlass)" }
     @Environment(\.scenePhase) private var phase
@@ -105,7 +108,7 @@ struct RootView: View {
                 }
             }
             // Platz für die schwebende Leiste unten – damit Knöpfe (z. B. Quiz-Auflösung) nie verdeckt sind
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: state.tab == .ki ? 0 : mini ? 142 : 76) }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: state.tab == .ki || gartenQuer ? 0 : mini ? 142 : 76) }
             .id(accent + faith + lang + styleKey)
             VStack(spacing: 8) {
                 if mini { MiniTonePlayer { tones.big = true }.transition(.move(edge: .bottom).combined(with: .opacity)) }
@@ -114,6 +117,9 @@ struct RootView: View {
                 .fullScreenCover(isPresented: $tones.big) { TonePlayerFull() }
                 .padding(.horizontal, 12)
                 .padding(.bottom, 6)
+                .opacity(gartenQuer ? 0 : 1)
+                .allowsHitTesting(!gartenQuer)
+                .accessibilityHidden(gartenQuer)
                 .id("tab-" + accent + faith + lang + styleKey)
             if kiIcon && state.tab != .ki && state.tab != .toene && state.tab != .tier && onboarded {
                 KIFab(open: $kiOpen)

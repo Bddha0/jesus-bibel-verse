@@ -1,11 +1,15 @@
 package de.bddha0.jesusbibel;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Display;
 import android.view.WindowManager;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -14,7 +18,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SoundPlugin.class);
         remember(getIntent());
         super.onCreate(state);
-        smooth(); wake(getIntent());
+        smooth(); wake(getIntent()); quer(getResources().getConfiguration());
         // Zurück-Taste: erst in der App zurückgehen, nicht gleich die App verlassen
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
@@ -22,6 +26,15 @@ public class MainActivity extends BridgeActivity {
                 getBridge().getWebView().evaluateJavascript("window.appBack ? appBack() : false", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
             }
         });
+    }
+    @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); quer(c); }
+    /** Handy quer: Status- und Tastenleiste ausblenden, ein Wischen vom Rand holt sie kurz zurück. */
+    private void quer(Configuration c) {
+        try {
+            WindowInsetsControllerCompat w = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            w.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            if (c.orientation == Configuration.ORIENTATION_LANDSCAPE && c.smallestScreenWidthDp < 600) w.hide(WindowInsetsCompat.Type.systemBars()); else w.show(WindowInsetsCompat.Type.systemBars());
+        } catch (Exception e) { /* dann bleiben die Leisten stehen */ }
     }
     /** Klingelt der Wecker, darf die App über dem Sperrbildschirm erscheinen. */
     private void wake(Intent i) { boolean on = i != null && i.getBooleanExtra("jesus_ring", false) && TonService.ringing; if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(on); setTurnScreenOn(on); } }

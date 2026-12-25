@@ -578,3 +578,12 @@ html.android #main:has(> .garten-page) { padding-top: calc(34px + var(--safe-t))
 html.mini-on #main:has(> .garten-page) { padding-bottom: calc(150px + var(--safe-b)); }
 html.kb #main:has(> .garten-page) { padding-bottom: 8px; }
 @media (min-width: 900px) { #main:has(> .garten-page), html.mini-on #main:has(> .garten-page) { padding: 14px; } }
+/* Handy quer: Der Garten füllt den Bildschirm, die Leiste wird links zu schmalen Symbolen */
+@media (orientation: landscape) and (max-height: 520px) {
+  html:not(.widget) #main:has(> .garten-page) { padding: calc(5px + var(--safe-t)) calc(6px + env(safe-area-inset-right, 0px)) calc(5px + var(--safe-b)) 6px; }
+  html:not(.widget) #shell:has(.garten-page) #nav { position: static; flex: none; flex-direction: column; justify-content: space-evenly; width: 50px; height: auto; margin: calc(5px + var(--safe-t)) 0 calc(5px + var(--safe-b)) calc(6px + env(safe-area-inset-left, 0px)); padding: 4px; gap: 0; border-radius: 20px; }
+  #shell:has(.garten-page) #nav .nav-head, #shell:has(.garten-page) #nav .nav-item span, #shell:has(.garten-page) ~ #tnMini, #shell:has(.garten-page) #tnMini { display: none; }
+  #shell:has(.garten-page) #nav .nav-item { flex: 1; width: 100%; padding: 0; gap: 0; justify-content: center; align-items: center; font-size: 0; border-radius: 14px; }
+  #shell:has(.garten-page) #nav .nav-item svg { width: 22px; height: 22px; }
+  .garten-page #garten { border-radius: 18px; }
+}

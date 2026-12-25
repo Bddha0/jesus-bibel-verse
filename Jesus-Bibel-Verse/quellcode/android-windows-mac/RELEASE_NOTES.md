@@ -1,3 +1,58 @@
+# ✨ Version 5.9 – Querformat und neue Besucher
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v59-de-neu.jpg" width="100%" alt="Senfkorn-Garten im Querformat mit Speisepilzen, Nutzhanf und Rosen, dazu neue Besucher und der Vorrat">
+
+| | Das ist neu |
+|---|---|
+| 📱 **Querformat** | Halte das Handy seitwärts, dann füllt der Garten den ganzen Bildschirm und mehr Töpfe passen nebeneinander |
+| 🙋 **27 neue Besucher** | Martin Luther, Bach, Oma Gerda, Pfarrer Klaus und sogar die Kirchenmaus. Jeder hat sein eigenes Gesicht und einen Spruch |
+| 🤝 **Etwas anderes anbieten** | Hast du nicht, was jemand möchte? Biete etwas aus deinem Vorrat an. Nicht jeder sagt Ja |
+| 🍄 **Speisepilze** | In Braun, Gelb und Violett |
+| 🌿 **Nutzhanf** | Für Seile und Fischernetze. Andreas wartet schon darauf |
+| 🧺 **Vorrat** | Zeigt jetzt auch, was dir fehlt, grau und mit einer 0 |
+| 🕯️ **Altarkerzen** | Neue Lampe mit goldenem Kreuz, statt des siebenarmigen Leuchters |
+
+Dein Garten bleibt erhalten.
+
+## 📥 Welche Datei brauche ich?
+
+| Gerät | Datei |
+|---|---|
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.9.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.9.exe` |
+| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
+| 🍏 **Mac** | die Datei mit `.dmg` |
+
+> Fehlt eine Datei noch oder steht dort eine ältere Nummer, wird die neue gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
+
+<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+| | What's new |
+|---|---|
+| 📱 **Landscape** | Turn your phone sideways and the garden fills the whole screen, with more pots side by side |
+| 🙋 **27 new visitors** | Martin Luther, Bach, Grandma Gerda, Pastor Klaus and even the church mouse. Each has their own face and a line to say |
+| 🤝 **Offer something else** | You don't have what someone wants? Offer something from your stock. Not everyone says yes |
+| 🍄 **Mushrooms** | In brown, yellow and purple |
+| 🌿 **Fibre hemp** | For ropes and fishing nets. Andrew is already waiting for it |
+| 🧺 **Stock** | Now also shows what you are missing, greyed out with a 0 |
+| 🕯️ **Altar candles** | A new lamp with a golden cross, instead of the seven-branched lampstand |
+
+Your garden stays as it is.
+
+**Which file?** Android: `.apk` · Windows: `Setup .exe` · iPhone: `.ipa` with Sideloadly · Mac: `.dmg`. [How to install](https://github.com/Bddha0/jesus-bibel-verse/blob/main/Jesus-Bibel-Verse/README.en.md#-install)
+
+</details>
+
+<details>
+<summary>🗂 <b>Frühere Versionen · Earlier versions</b></summary>
+
+<br>
+
 # ✨ Version 5.8 – Kreuzen, Sammeln und Feste
 
 <img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v58-de-neu.jpg" width="100%" alt="Senfkorn-Garten: Christrosen und goldene Trauben, Pflanzen kreuzen, Sammelalbum und große Bestellung">
@@ -20,50 +75,6 @@
 <img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v58-de-laden.jpg" width="100%" alt="Senfkorn-Garten am PC mit dem Laden an der Seite">
 
 Dein Garten bleibt erhalten.
-
-## 📥 Welche Datei brauche ich?
-
-| Gerät | Datei |
-|---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.8.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.8.exe` |
-| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
-| 🍏 **Mac** | die Datei mit `.dmg` |
-
-> Fehlt eine Datei noch oder steht dort eine ältere Nummer, wird die neue gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
-
-<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
-
-<details>
-<summary>🇬🇧 <b>English</b></summary>
-
-<br>
-
-| | What's new |
-|---|---|
-| 🐝 **Crossing plants** | Two kinds make a rare one, such as golden grapes or blue roses. There are 12 rare kinds |
-| 📖 **Album** | Every kind and colour goes into your album, with a Bible verse. Full pages bring coins and hearts |
-| 🍇 **Big orders** | For example 20 grapes for the wedding at Cana, within two days. The reward is decor you cannot buy |
-| 🎄 **Feasts in the garden** | Christmas, Easter, Pentecost and harvest festival bring their own flowers and visitors |
-| 🌡️ **Tech shows its effect** | Every level of the heat mat and fan shows whether it makes the plant faster or slower. The best level is set when you buy |
-| 🧺 **Stock at a glance** | Its own button right in the garden, no longer in the shop. Tap it to see what you have |
-| 🍓 **Whole plants** | Strawberries, vines and tomatoes are no longer cut off at the top |
-| ▶️ **The garden keeps going** | Everything keeps growing and moving while you buy, sell or sow. The time left counts down too |
-| 👆 **Scrolling on the phone** | In rooms and decor you can now scroll with your finger on a picture. Swiping works from anywhere, even on the visitor bar |
-| 🖱️ **Mouse wheel** | On PC and Mac you flip through your pots with the mouse wheel |
-| 🖥️ **Shop at the side** | On large screens the shop no longer covers the middle |
-| 🪴 **Changing pots** | You can change a pot when it is empty, so after the harvest |
-
-Your garden stays as it is.
-
-**Which file?** Android: `.apk` · Windows: `Setup .exe` · iPhone: `.ipa` with Sideloadly · Mac: `.dmg`. [How to install](https://github.com/Bddha0/jesus-bibel-verse/blob/main/Jesus-Bibel-Verse/README.en.md#-install)
-
-</details>
-
-<details>
-<summary>🗂 <b>Frühere Versionen · Earlier versions</b></summary>
-
-<br>
 
 # ✨ Version 5.7 – Bis zu 10 Töpfe, eigene Räume und Regen
 
