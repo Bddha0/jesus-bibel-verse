@@ -12,44 +12,82 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.7 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-GitHub-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases)
-![iPhone](https://img.shields.io/badge/iPhone-3.7_%7C_5.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3.7_%7C_5.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-3.7_%7C_5.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-3.7_%7C_5.7-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-5.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-5.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-5.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-5.7-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v35-de-handy.jpg" width="100%" alt="Startseite zu Weihnachten, Lagerfeuer und Aquarium im ganzen Bildschirm, Nachtmodus und Rang">
+<img src="Jesus-Bibel-Verse/bilder/v57-de-pc.jpg" width="100%" alt="Senfkorn-Garten in einer Kathedrale mit Lilien, Rosen, Sonnenblumen, Wein und Erdbeeren">
 
-**📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  ✨ Bibel-KI  ·  🎧 29 Töne  ·  📌 Widgets**
+**🪴 Senfkorn-Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  ✨ Bibel-KI  ·  🎧 29 Töne  ·  📌 Widgets**
 
 </div>
 
 > **Kostenlos, privat und offline nutzbar.** Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts und lässt sich unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### ⬇️ Herunterladen – such dir deine Ausgabe aus
+> ### 🎉 Version 5.7 ist da – und 5.8 kommt gleich!
 >
 > | Ausgabe | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |---|:---:|:---:|:---:|:---:|
-> | 🪴 **5.7** mit Garten-Spiel | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.7.dmg) |
-> | 📖 **3.7** ohne Garten-Spiel | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
+> | 🎉 **5.7** · neueste | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.7.dmg) |
+> | 3.7 · älter, ohne Garten | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
-> 🔜 **Version 3.8 ist in Arbeit.** Welche Datei wohin gehört, steht unter [Installieren](#-installieren).
+> Welche Datei wohin gehört, steht unter [Installieren](#-installieren).
 
 ---
 
 ## 📋 Inhalt
 
-[Das steckt drin](#-das-steckt-drin) · [Was die App kann](#-was-die-app-kann) · [Bilder](#-bilder) · [Senfkorn-Garten](#-senfkorn-garten-in-57) · [Installieren](#-installieren) · [Datenschutz](#-datenschutz--quellen) · [Quellcode](#-quellcode) · [Versionen](#-alle-versionen)
+[Neu in 5.7](#-neu-in-57) · [So geht der Garten](#-so-geht-der-senfkorn-garten) · [Das steckt drin](#-das-steckt-außerdem-drin) · [Was die App kann](#-was-die-app-kann) · [Bilder](#-bilder) · [Installieren](#-installieren) · [Datenschutz](#-datenschutz--quellen) · [Quellcode](#-quellcode) · [Versionen](#-alle-versionen)
 
 ---
 
-## ⚡ Das steckt drin
+## 🪴 Neu in 5.7
+
+<img src="Jesus-Bibel-Verse/bilder/v57-de-raeume.jpg" width="100%" alt="Drei Räume im Senfkorn-Garten: Kathedrale, Stall von Bethlehem mit Regen und See Genezareth">
+
+| | Das ist neu |
+|---|---|
+| 🪴 **10 Töpfe** | Immer 2 je Seite. Wischen blättert einzeln, die Pfeile springen ganz nach links oder rechts |
+| 🖼️ **Eigene Räume** | Jede Seite hat ihren eigenen Hintergrund, ihr eigenes Fenster und ihre eigene Deko |
+| ⚙️ **Alles pro Topf** | Am Zahnrad kaufst du Licht, Topf, Dünger und Technik für genau diesen Topf |
+| 🌧️ **Regen** | Regnet nur auf deinen Topf, gießt ihn und lässt ihn ein halbes Stück wachsen |
+| 🌱 **6 Dünger** | Weniger Auswahl, dafür zählt jeder. Am Topf siehst du, was drin ist |
+| 🔒 **Freischalten** | Mit Herzen kommt Stufe für Stufe Neues dazu. Tippe oben auf ♥ |
+| 🙋 **Besucher** | Jeder möchte etwas anderes, meist aus deinem Vorrat |
+| 👆 **Kaufen** | Erst antippen, dann bestätigen. Kein Kauf aus Versehen |
+
+<img src="Jesus-Bibel-Verse/bilder/v57-de-laden.jpg" width="100%" alt="Töpfe mit Dünger, Dünger für einen Topf kaufen und Herzstufen">
+
+> Dein Garten bleibt beim Update erhalten.
+
+---
+
+## 🌾 So geht der Senfkorn-Garten
+
+Säen, Licht einstellen, gießen, ernten und verschenken. Eine Runde dauert nur eine Minute.
+
+| | |
+|---|---|
+| 🌱 **Säen** | 17 Pflanzen, die meisten aus der Bibel, in drei Samenstufen |
+| 💡 **Licht** | Zieh die Lampe so nah, bis der Ring grün wird |
+| 💧 **Gießen** | Ohne Wasser macht die Pflanze Pause. Sie geht nie ein |
+| 📖 **Ernten** | Jede Ernte zeigt einen Vers und bringt 1 Senfkorn, bis zu 30 am Tag |
+| 🎁 **Verschenken** | Bringt viele Herzen, und 3 Minuten lang wächst alles schneller |
+| 🪙 **Verkaufen** | Bringt Münzen für Lampen, Räume und Deko. **Echtes Geld kostet hier nichts** |
+
+---
+
+## ⚡ Das steckt außerdem drin
+
+<img src="Jesus-Bibel-Verse/bilder/v35-de-handy.jpg" width="100%" alt="Startseite, Videos zu den Tönen, Nachtmodus und Rang">
 
 <img src="Jesus-Bibel-Verse/bilder/v35-ios.jpg" width="100%" alt="Auf dem iPhone: Startseite, Kalender, Sperrbildschirm und Widgets">
 
@@ -79,7 +117,8 @@
 | 〰 | **Gespräch** | Freihändiges Gespräch mit der Bibel-KI, wie ein Anruf |
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
 | 📅 | **Kalender** | Kalenderwochen, Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
-| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, 9 Spiele, Belohnungen |
+| 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, 10 Spiele, Belohnungen |
+| 🪴 | **Garten** | Senfkorn-Garten: Pflanzen aus der Bibel säen, Licht einstellen, gießen, ernten und verschenken |
 | 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
 | 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
@@ -99,11 +138,9 @@
 | Darby 1889 | Englisch | ✅ |
 | Schlachter 2000 · Luther 2017 | Deutsch | 🌐 online |
 
-### 🎮 9 Spiele
+### 🎮 10 Spiele
 
-Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
-
-*In Version 5.7 kommt der Senfkorn-Garten als zehntes Spiel dazu.*
+Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
 
 ---
 
@@ -139,16 +176,6 @@ Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · 
 </details>
 
 <sub>Bilder aus der Windows- und iPhone-Version. Wetterwerte und Orte sind Beispiele.</sub>
-
----
-
-## 🪴 Senfkorn-Garten in 5.7
-
-Pflanzen aus der Bibel säen, Licht einstellen, gießen, ernten und verschenken. Bis zu 10 Töpfe, jede Seite mit eigenem Raum. **Echtes Geld kostet hier nichts.**
-
-<img src="Jesus-Bibel-Verse/bilder/v57-de-raeume.jpg" width="100%" alt="Drei Räume im Senfkorn-Garten">
-
-<img src="Jesus-Bibel-Verse/bilder/v57-de-laden.jpg" width="100%" alt="Töpfe, Dünger und Herzstufen">
 
 ---
 
