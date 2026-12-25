@@ -1,0 +1,32 @@
+# Bauanleitung für Codemagic. Baut nur Plüschbande, nicht die Bibel-App.
+# Diese Datei muss ganz oben im Repository liegen. Daneben reicht Plueschbande.zip oder der entpackte Inhalt.
+workflows:
+  plueschbande-sofort:
+    name: Plüschbande sofort (IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    environment:
+      xcode: latest
+    scripts:
+      - name: App bauen (ohne Signatur, das macht Sideloadly)
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd "$CM_BUILD_DIR"
+          suche() { find . -path '*/ios-sofort/Main.swift' -not -path './.git/*' | head -1; }
+          M=$(suche)
+          if [ -z "$M" ]; then
+            Z=$(find . -iname 'Plueschbande*.zip' -not -path './.git/*' | head -1)
+            [ -n "$Z" ] || { echo "Plueschbande.zip fehlt im Repository."; exit 1; }
+            echo "Entpacke $Z"; unzip -q -o "$Z" -d entpackt; M=$(suche)
+          fi
+          [ -n "$M" ] || { echo "Ordner ios-sofort nicht gefunden."; exit 1; }
+          Q=$(dirname "$M"); APP=Payload/Plueschbande.app
+          rm -rf Payload; mkdir -p "$APP"
+          xcrun -sdk iphoneos swiftc -parse-as-library -O -target arm64-apple-ios15.0 "$Q/Main.swift" -o "$APP/Plueschbande"
+          cp "$Q/Info.plist" "$Q/index.html" "$Q/Icon@2x.png" "$Q/Icon@3x.png" "$APP/"
+          plutil -lint "$APP/Info.plist"
+          zip -qry Plueschbande-Sofort.ipa Payload
+          ls -lh Plueschbande-Sofort.ipa
+    artifacts:
+      - Plueschbande-Sofort.ipa
