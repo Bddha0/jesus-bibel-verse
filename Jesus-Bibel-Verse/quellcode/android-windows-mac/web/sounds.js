@@ -36,14 +36,14 @@ const Tones = {
   },
   async play(id) {
     await tones(); if (typeof Speech !== 'undefined' && Speech.audio && !Speech.audio.paused) { try { stopSpeak(); } catch {} }
-    if (id) { TN.id = id; store.set('toneLast', id); } TN.on = true; if (archeGame && archeGame.calm) archeGame.calm(true); TN.shown = true; this.audio(); const n = TN.ctx.currentTime;
+    if (id) { TN.id = id; store.set('toneLast', id); } TN.on = true; TN.shown = true; this.audio(); const n = TN.ctx.currentTime;
     if (!TN.until) { TN.fade.gain.cancelScheduledValues(n); TN.fade.gain.setValueAtTime(1, n); }
     toneUI();
     try { await this.slot('main', TN.id, TN.vol); if (TN.mixId && (!TN.mix || TN.mix.id !== TN.mixId)) await this.slot('mix', TN.mixId, TN.mixVol); }
     catch { TN.on = false; toast(L('Ton konnte nicht geladen werden', 'Sound could not be loaded')); }
     this.keep(); toneUI();
   },
-  stop() { TN.on = false; if (archeGame && archeGame.calm) archeGame.calm(false); TN.until = 0; clearTimeout(TN.tm); this.stopSlot('main'); this.stopSlot('mix'); this.keep(); toneUI(); clearTimeout(TN.sus); TN.sus = setTimeout(() => { if (!TN.on && TN.ctx) TN.ctx.suspend(); }, 1500); },
+  stop() { TN.on = false; TN.until = 0; clearTimeout(TN.tm); this.stopSlot('main'); this.stopSlot('mix'); this.keep(); toneUI(); clearTimeout(TN.sus); TN.sus = setTimeout(() => { if (!TN.on && TN.ctx) TN.ctx.suspend(); }, 1500); },
   toggle() { TN.on ? this.stop() : this.play(); },
   step(d) { const l = TN.list.sounds.filter(s => TN.cat === 'alle' || (TN.cat === 'fav' ? TN.fav.includes(s.id) : s.cat === TN.cat)); const a = l.length ? l : TN.list.sounds, i = a.findIndex(s => s.id === TN.id); this.play(a[(i + d + a.length) % a.length].id); },
   setMix(id) { TN.mixId = id; store.set('toneMix', id); if (!id) { TN.mixTk = (TN.mixTk || 0) + 1; this.stopSlot('mix'); } else if (TN.on) this.slot('mix', id, TN.mixVol); toneUI(); },
@@ -65,12 +65,12 @@ const WD = () => EN_MODE ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : [
 function wkNext(from = new Date()) { for (let i = 0; i < 8; i++) { const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i, WKR.h, WKR.m); if (d > from && (!WKR.days.length || WKR.days.includes((d.getDay() + 6) % 7))) return d; } return null; }
 function wkText() { if (!WKR.on) return L('Aus', 'Off'); const n = wkNext(), h = n ? (n - Date.now()) / 36e5 : 0; return L(`Klingelt in ${Math.floor(h)} Std. ${Math.round(h % 1 * 60)} Min.`, `Rings in ${Math.floor(h)} h ${Math.round(h % 1 * 60)} min`); }
 
-// Pflegespiel „Arche-Freunde“ (arche.js, dieselbe Datei wie auf dem iPhone)
-let archeGame = null;
+// Pflanzspiel „Senfkorn-Garten“ (garten.js, dieselbe Datei wie auf dem iPhone). Der Stand des früheren Tierspiels bleibt unter „arche“ liegen.
+let gartenSpiel = null;
 PAGES.tier = async () => {
-  if (archeGame) { archeGame.destroy(); archeGame = null; }
-  $('#main').innerHTML = '<div class="arche-page"><div id="arche"></div></div>';
-  archeGame = Arche.mount($('#arche'), { lang: EN_MODE ? 'en' : 'de', light: S.theme === 'light', fill: true, load: () => store.get('arche', null), save: s => store.set('arche', s), win: n => Game.win(n), calm: TN.on, haptic: () => { if (navigator.vibrate && window.Capacitor) navigator.vibrate(12); } });
+  if (gartenSpiel) { gartenSpiel.destroy(); gartenSpiel = null; }
+  $('#main').innerHTML = '<div class="garten-page"><div id="garten"></div></div>';
+  gartenSpiel = Garten.mount($('#garten'), { lang: EN_MODE ? 'en' : 'de', load: () => store.get('garten', null), save: s => store.set('garten', s), win: () => Game.garden(), haptic: () => { if (navigator.vibrate && window.Capacitor) navigator.vibrate(12); } });
 };
 
 PAGES.toene = async () => {

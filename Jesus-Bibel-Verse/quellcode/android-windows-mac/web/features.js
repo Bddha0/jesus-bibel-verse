@@ -57,6 +57,12 @@ const Game = window.Game = {
     const sum = keys.reduce((a, k) => a + (+k.split('.').pop() || 2), 0), pts = Math.min(Math.max(points, 1), 2, 10 - sum);
     if (pts <= 0) { this.count('game'); toast(EN_MODE ? 'Well played! Today\'s 10 game seeds are already yours.' : 'Gut gespielt! Die 10 Spiel-Senfkörner für heute hast du schon.'); return false; }
     return this.award(pts, 'gwin.' + t + '.' + (keys.length + 1) + '.' + pts, 'game');
+  },
+  // Senfkorn-Garten: 1 Senfkorn je Ernte, eigener Topf mit höchstens 30 am Tag
+  garden() {
+    const t = this.today(), n = Object.keys(this.d.once).filter(k => k.startsWith('gart.' + t + '.')).length;
+    if (n >= 30) { this.count('game'); return false; }
+    return this.award(1, 'gart.' + t + '.' + (n + 1), 'game');
   }
 };
 Game.migrate(); Game.migrateFinal();
@@ -670,7 +676,7 @@ PAGES.spiele = async (opts = {}) => {
   }
   $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ Wachsen</button><h1>Spiele</h1><p class="sub">Spielerisch die Bibel kennenlernen – je gewonnenem Spiel 1–2 Senfkörner (je nach Schwierigkeit), bis zu 10 am Tag.</p>
     <div class="card">
-      <button class="list-item" data-tab="tier"><span class="gold" style="font-size:1.4em">🐑</span><div class="grow"><b>${L('Arche-Freunde', 'Ark Friends')}</b><small>${L('50 Freunde pflegen, anziehen und Jesus kennenlernen', 'Care for 50 friends, dress them up and get to know Jesus')}</small></div><span class="chev">›</span></button>
+      <button class="list-item" data-tab="tier"><span class="gold" style="font-size:1.4em">🪴</span><div class="grow"><b>${L('Senfkorn-Garten', 'Mustard Seed Garden')}</b><small>${L('Säen, Licht einstellen, ernten und verschenken', 'Sow, set the light, harvest and give')}</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="puzzle"><span class="gold" style="font-size:1.4em">🧩</span><div class="grow"><b>Vers-Puzzle</b><small>Setze einen Bibelvers Wort für Wort zusammen</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="books"><span class="gold" style="font-size:1.4em">📚</span><div class="grow"><b>Bücher der Bibel ordnen</b><small>Tippe die Bücher in der richtigen Reihenfolge an</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="memory"><span class="gold" style="font-size:1.4em">🧠</span><div class="grow"><b>Bibel-Memory</b><small>Finde die Paare: Person und was zu ihr gehört</small></div><span class="chev">›</span></button>

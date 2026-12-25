@@ -1,17 +1,12 @@
-# ✨ Version 4.2 – 50 Freunde, Kleiderschrank und eigene Zimmer
+# ✨ Version 5.0 – Der Senfkorn-Garten
 
-- 🌱 **Neu: Senfi**, ein lebendiges Senfkorn, das zum Baum heranwächst (Matthäus 13,31)
-- 🐾 **50 Freunde:** zu den 30 Tieren kommen 20 Figuren, etwa Flämmchen, Robo, Einhorn, Axolotl, Zottel, Engelchen, David und Ester. Manche schaltest du mit Groschen frei
-- 👕 **Kleiderschrank:** 97 Teile für jede Figur. Hüte, Irokese, Afro und Anime-Frisur in neun Farben, Augenfarben, Brillen, Ketten, Diamanten, Uhren, Tattoos und Shirts. Anprobieren ist gratis
-- 🏠 **Fünf Zimmer:** Küche, Bad, Spielzimmer, Schlafzimmer und draußen. Wischen oder unten antippen
-- 🕹️ **Deko und Tapeten:** Neonkreuz, JESUS-Schriftzug, Spielautomat, Gaming-Tisch, Discokugel, Lichterkette und zwölf Tapeten, für jedes Zimmer einzeln
-- 🍎 **Mit dem Finger:** Futter zum Mund ziehen, einseifen, abduschen, Licht ausmachen. Dein Freund schwankt, hüpft und schaut deinem Finger nach
-- 🍞 **Neues Spiel:** Manna fangen, Brot vom Himmel (2. Mose 16)
-- ● **Groschen:** gibt es fürs Pflegen, Spielen und richtige Antworten. Echtes Geld kostet hier nichts
-- ✨ **Schönere Grafik:** weicheres Fell mit Glanz, lebendigere Augen, Licht vom Fenster
-- ⚡ **Schneller:** Figuren mit kurzem oder ohne Fell brauchen deutlich weniger Rechenleistung
-
-Dein bisheriges Tier und dein Garten bleiben erhalten. Alles aus 4.1 ist enthalten.
+- 🪴 **Neues Spiel:** Zieh Pflanzen aus der Bibel groß, von Weizen und Senf bis zu Feige und Ölbaum. Es löst das frühere Tierspiel ab
+- 💡 **Das Licht macht’s:** Zieh die Lampe herunter, bis der Ring grün wird, und höher, wenn die Pflanze wächst. Gutes Licht bringt mehr Ernte
+- 🚪 **Besuch an der Tür:** Rut, Petrus, Marta, Zachäus oder Noah bitten um etwas. Verschenken bringt Herzen und neue Pflanzen, Verkaufen bringt Münzen für Lampen und Töpfe
+- ✨ **Goldene Pflanzen** sind selten und bringen die doppelte Ernte
+- 🌱 **Senfkörner:** 1 je Ernte, bis zu 30 am Tag, zusätzlich zu den anderen Spielen
+- ⚡ **Viel leichter:** weniger Rechenleistung und weniger Speicher
+- 🌙 Der Garten wächst weiter, auch wenn die App zu ist. Echtes Geld kostet hier nichts
 
 > [!IMPORTANT]
 > **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Kopiere deinen Fortschritt vorher unter *Mehr → So funktioniert alles* und füge ihn danach wieder ein.
@@ -21,111 +16,19 @@ Dein bisheriges Tier und dein Garten bleiben erhalten. Alles aus 4.1 ist enthalt
 
 <br>
 
-- 🌱 **New: Sprout**, a living mustard seed that grows into a tree (Matthew 13:31)
-- 🐾 **50 friends:** 20 figures join the 30 animals, such as Blaze, Robo, Unicorn, Axolotl, Shaggy, Little angel, David and Esther. Some are unlocked with coins
-- 👕 **Wardrobe:** 97 items for every figure. Hats, mohawk, afro and anime hair in nine colours, eye colours, glasses, necklaces, diamonds, watches, tattoos and shirts. Trying on is free
-- 🏠 **Five rooms:** kitchen, bathroom, playroom, bedroom and outside. Swipe or tap below
-- 🕹️ **Decor and wallpaper:** neon cross, JESUS sign, arcade machine, gaming desk, disco ball, fairy lights and twelve wallpapers, separately for each room
-- 🍎 **Hands on:** drag food to the mouth, soap up, rinse off, turn out the light. Your friend sways, hops and watches your finger
-- 🍞 **New game:** Catch the manna, bread from heaven (Exodus 16)
-- ● **Coins:** earned by caring, playing and answering correctly. Nothing here costs real money
-- ✨ **Nicer graphics:** softer fur with a sheen, livelier eyes, light from the window
-- ⚡ **Faster:** figures with short or no fur need much less computing power
-
-Your current pet and your garden stay as they are. Everything from 4.1 is included.
+- 🪴 **New game:** raise plants from the Bible, from wheat and mustard to fig and olive tree. It replaces the former pet game
+- 💡 **It’s all about light:** drag the lamp down until the ring turns green, and raise it as the plant grows. Good light means a bigger harvest
+- 🚪 **Visitors at the door:** Ruth, Peter, Martha, Zacchaeus or Noah ask for something. Giving earns hearts and new plants, selling earns coins for lamps and pots
+- ✨ **Golden plants** are rare and give a double harvest
+- 🌱 **Mustard seeds:** 1 per harvest, up to 30 a day, on top of the other games
+- ⚡ **Much lighter:** less computing power and less storage
+- 🌙 The garden keeps growing while the app is closed. Nothing here costs real money
 
 > **Android:** uninstall the old app before you install the new APK. Copy your progress first under *More → How everything works* and paste it back afterwards.
 
 </details>
 
-<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v42-titel.jpg" width="100%" alt="Löwe, Zottel, Katze, Senfi, Robo, Einhorn und Panda, verkleidet vor der Arche">
-
-# ✨ Version 4.1 – 30 Tiere, zum Anfassen und Reden
-
-- 🐼 **30 Tiere in 3D:** neu dabei sind Panda, Dackel, Jack Russell, Katze, Fuchs, Elefant, Giraffe, Pinguin, Drache, das Fantasiewesen Funkel und viele mehr, dazu lustige wie Faultier, Mops, Alpaka und Flamingo
-- 👆 **Zum Anfassen:** Tippe auf Kopf, Nase, Bauch, Pfote oder Schwanz, dein Tier reagiert überall anders. Streicheln mag es besonders, zu viel Antippen nicht
-- 💬 **Reden:** Schreib deinem Tier oder tippe eine Frage an. Es antwortet, erzählt Witze und sagt auch mal „Nee, keine Lust“. Alles ohne Internet
-- 🎮 **Zwei neue Spiele:** Wolkenflug durch die Tore und Hüpflauf mit Doppelsprung, beide mit Rekord
-- 🍎 **Mehr mitmachen:** Futter aussuchen und Bissen für Bissen antippen, Ball werfen, Häufchen wegtippen, sieben Kunststücke beibringen
-- 🌱 **Mehr Zeit miteinander:** Dein Tier wächst jetzt über Wochen statt Tage. Dazu kommen Freundschaft bis Stufe 50 und jeden Tag drei Wünsche
-- 🖼 **Großes Bild:** Das Tier füllt den Bildschirm, die Knöpfe sitzen klein darin. Am PC wächst das Spiel mit dem Fenster
-- 🔊 **Neue Klänge:** echte Aufnahmen statt Computertöne
-- 📅 **Kalender-Sync** steht jetzt direkt in den Einstellungen
-
-Dein bisheriges Tier bleibt so groß, wie es ist.
-
-> [!IMPORTANT]
-> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Kopiere deinen Fortschritt vorher unter *Mehr → So funktioniert alles* und füge ihn danach wieder ein.
-
-<details>
-<summary>🇬🇧 <b>English</b></summary>
-
-<br>
-
-- 🐼 **30 animals in 3D:** new are panda, dachshund, Jack Russell, cat, fox, elephant, giraffe, penguin, dragon, the fantasy creature Glimmer and many more, plus funny ones like sloth, pug, alpaca and flamingo
-- 👆 **Hands on:** tap the head, nose, tummy, paw or tail and your pet reacts differently each time. It loves being stroked, but not being poked too often
-- 💬 **Talk:** write to your pet or tap a question. It answers, tells jokes and sometimes says “nope, not in the mood”. All offline
-- 🎮 **Two new games:** Cloud flight through the gates and Jump & run with a double jump, both with a best score
-- 🍎 **More to do:** pick the food and tap it bite by bite, throw the ball, tap the droppings away, teach seven tricks
-- 🌱 **More time together:** your pet now grows over weeks instead of days, with friendship up to level 50 and three wishes every day
-- 🖼 **Big picture:** the pet fills the screen and the buttons sit small inside it. On a PC the game grows with the window
-- 🔊 **New sounds:** real recordings instead of computer tones
-- 📅 **Calendar sync** is now right in the settings
-
-Your current pet stays as big as it is.
-
-> **Android:** uninstall the old app before you install the new APK. Copy your progress first under *More → How everything works* and paste it back afterwards.
-
-</details>
-
-<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v41-titel.jpg" width="100%" alt="Panda, Drache, Funkel, Dackel, Löwe und Lamm auf der Wiese">
-
-# ✨ Version 4.0 – Arche-Freunde: 3D, Klang und der Jesus-Weg
-
-- 🦁 **Tiere in 3D:** Lamm, Esel, Taube und Löwe mit Fell, Wolle und Gefieder, vom Baby bis zum großen Tier. Seitlich über das Bild ziehen dreht dein Tier
-- ✝ **Der Jesus-Weg:** 24 Stationen aus dem Leben Jesu, von Maria bis zur Himmelfahrt. Jeder Spaziergang öffnet die nächste: kurz lesen, eine Frage beantworten, Senfkorn verdienen
-- 🌱 **Dein Garten:** Korn, Karotten und Senf säen, gießen und ernten. Die Ernte wird Futter, reifer Senf bringt ein Senfkorn
-- 🔊 **Klang:** Tierstimmen, Schritte, Fressen, Vögel, Grillen und Wellen. Mit einem Tipp auf den Lautsprecher ist es still
-- 🌅 **Lebendige Orte:** Wiese mit Arche bei Tag, Abendrot und Nacht, dazu See Genezareth, Jerusalem und der Berg Ararat
-- 🔋 **Schonend:** In Ruhe läuft das Spiel mit höchstens 30 Bildern pro Sekunde
-- 🐾 **„Tiere“ in der Leiste unten.** Die Töne findest du jetzt unter *Mehr*, die Bibelübersetzungen klappen in den Einstellungen auf und zu
-
-> [!IMPORTANT]
-> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Kopiere deinen Fortschritt vorher unter *Mehr → So funktioniert alles* und füge ihn danach wieder ein.
-
-<details>
-<summary>🇬🇧 <b>English</b></summary>
-
-<br>
-
-- 🦁 **Animals in 3D:** lamb, donkey, dove and lion with fur, wool and feathers, from baby to full-grown. Drag sideways to turn your pet
-- ✝ **The Way of Jesus:** 24 stations from the life of Jesus. Every walk opens the next one: read, answer a question, earn a mustard seed
-- 🌱 **Your garden:** sow, water and harvest grain, carrots and mustard. The crop becomes food, ripe mustard earns a mustard seed
-- 🔊 **Sound:** animal voices, steps, munching, birds, crickets and waves. One tap on the speaker mutes it
-- 🌅 **Living places:** meadow with the ark by day, at sunset and at night, plus the Sea of Galilee, Jerusalem and Mount Ararat
-- 🔋 **Easy on the battery:** at rest the game runs at no more than 30 frames per second
-- 🐾 **“Pets” in the bar.** The sounds are now under *More*
-
-> **Android:** uninstall the old app before you install the new APK. Copy your progress first under *More → How everything works* and paste it back afterwards.
-
-</details>
-
-<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v40-titel.jpg" width="100%" alt="Löwe, Lamm, Esel, Schaf und Taube vor der Arche">
-
-# ✨ Version 3.8 – Arche-Freunde
-
-- 🐑 **Neues Spiel „Arche-Freunde“:** Such dir Lamm, Esel, Taube oder Löwe aus. Füttern, tränken, waschen, streicheln, schlafen legen und Häufchen wegräumen – dein Tier wächst vom Baby bis zum großen Tier
-- 🥾 **Spazieren gehen** auf der grünen Aue, am See Genezareth, nach Jerusalem und zum Berg Ararat, mit Bibelversen zum Sammeln
-- 🐾 Das Tier hat ein eigenes Symbol unten in der Leiste. Die **Töne** findest du jetzt unter *Mehr*
-- 📖 Die **Bibel-Übersetzung** ist in den Einstellungen ein eigenes Menü zum Auf- und Zuklappen
-- 📱 Die Seite „Töne“ passt auf dem Handy wieder ganz auf den Bildschirm
-
-# ✨ Version 3.7 – Mehr Senfkörner am Tag
-
-- 🌱 Am Tag sind jetzt bis zu 2.500 Senfkörner möglich
-- 📊 Angezeigt wird nur noch, wie viele du heute gesammelt hast
-- ✅ Quizfragen: erst Antwort antippen, dann „Bestätigen“ – erst danach wird aufgedeckt
-- 📅 Feste und Gedenktage lassen sich im eigenen Kalender abonnieren (Kalender → „In meinen Kalender“)
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v50-de-garten.jpg" width="100%" alt="Lampe einstellen, vier Töpfe unter Pflanzenlicht, ein Besucher und der Laden">
 
 # ✨ Version 3.6 – Englisch vollständiger
 
@@ -180,11 +83,11 @@ Your current pet stays as big as it is.
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v3.5.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v3.5.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.0.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.0.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 
-> Steht bei iPhone oder Mac noch **3.2** im Namen, wird 3.5 dafür gerade noch gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
+> Fehlt die Datei für iPhone oder Mac noch, wird sie gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
 
 <sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
