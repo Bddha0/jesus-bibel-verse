@@ -97,10 +97,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-          BUNDLE_PREFIX: ${{ secrets.BUNDLE_PREFIX }}
         run: |
-          # Eigene App-Kennung aus dem Secret einsetzen (Fortschritt auf dem iPhone bleibt erhalten)
-          if [ -n "$BUNDLE_PREFIX" ]; then grep -rlF 'org.jesusbibelverse' project.yml App Widget Shared 2>/dev/null | while read -r x; do perl -pi -e 's/org\.jesusbibelverse/$ENV{BUNDLE_PREFIX}/g' "$x"; done; fi
           perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
           grep -c "BuiltInKey" App/AIChat.swift
           python3 - <<'PY'
@@ -190,6 +187,9 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
           ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
+          # Die Kennung muss immer dieselbe neutrale sein, sonst landet jede Version als zweite App auf dem iPhone
+          ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' Payload/Tagesvers.app/Info.plist)
+          [ "$ID" = "org.jesusbibelverse.tagesvers" ] || { echo "::error::Falsche App-Kennung, die IPA wird nicht veröffentlicht"; exit 1; }
           # Gemeinsame Ablage für App und Widgets anmelden – Sideloadly übernimmt das beim Signieren
           G="group.$(grep -m1 'static let base' Shared/Bridge.swift | sed -E 's/.*"([^"]+)".*/\1/')"
           printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>com.apple.security.application-groups</key><array><string>%s</string></array></dict></plist>' "$G" > /tmp/gruppe.plist

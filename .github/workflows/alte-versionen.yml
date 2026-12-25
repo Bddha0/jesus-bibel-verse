@@ -1,0 +1,62 @@
+name: Alte Versionen löschen
+
+# Startet einmal von selbst, sobald diese Datei hochgeladen wird, oder von Hand unter Actions.
+# 1. entfernt iPhone-Dateien mit falscher App-Kennung   2. löscht alle Releases außer den unten genannten
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/alte-versionen.yml' ]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  loeschen:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BEHALTEN: '5.7 3.7'
+    steps:
+      - name: iPhone-Dateien mit falscher Kennung entfernen
+        run: |
+          for v in $BEHALTEN; do
+            gh release view "v$v" --json assets -q '.assets[].name' | { grep '[.]ipa$' || true; } > /tmp/ipas
+            while read -r a; do
+              rm -rf /tmp/i; mkdir /tmp/i
+              gh release download "v$v" -p "$a" -D /tmp/i < /dev/null
+              if python3 - "/tmp/i/$a" <<'PY'
+          import plistlib, sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1])
+          p = plistlib.loads(z.read("Payload/Tagesvers.app/Info.plist"))
+          sys.exit(0 if p["CFBundleIdentifier"] == "org.jesusbibelverse.tagesvers" else 9)
+          PY
+              then echo "In Ordnung: $a"
+              else c=$?; if [ "$c" = 9 ]; then gh release delete-asset "v$v" "$a" --yes < /dev/null; echo "Entfernt: $a"; else echo "::error::$a ist nicht lesbar"; exit 1; fi
+              fi
+            done < /tmp/ipas
+          done
+
+      - name: Zwischenablagen früherer iPhone-Läufe entfernen
+        run: |
+          T=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" -q .run_started_at)
+          gh api --paginate "repos/$GH_REPO/actions/artifacts?per_page=100" -q ".artifacts[] | select((.name | startswith(\"Jesus-Bibel-Verse-v\")) and .created_at < \"$T\") | .id" > /tmp/ids
+          while read -r i; do gh api -X DELETE "repos/$GH_REPO/actions/artifacts/$i" < /dev/null; done < /tmp/ids
+          echo "$(wc -l < /tmp/ids) entfernt"
+
+      - name: Alte Versionen löschen
+        run: |
+          NEU=$(echo "$BEHALTEN" | tr ' ' '\n' | sort -V | tail -1)
+          # Erst sicherstellen, dass alles da ist, was bleiben soll
+          for v in $BEHALTEN; do
+            A=$(gh release view "v$v" --json assets -q '.assets[].name') || { echo "::error::Version $v fehlt, es wurde keine Version gelöscht"; exit 1; }
+            for e in apk exe dmg; do echo "$A" | grep -q "[.]$e$" || { echo "::error::In Version $v fehlt die Datei .$e, es wurde keine Version gelöscht"; exit 1; }; done
+          done
+          gh release edit "v$NEU" --latest
+          gh release list --limit 200 --json tagName -q '.[].tagName' > /tmp/alle
+          while read -r t; do
+            case " $BEHALTEN " in *" ${t#v} "*) echo "Bleibt: $t"; continue ;; esac
+            gh release delete "$t" --yes --cleanup-tag < /dev/null && echo "Gelöscht: $t"
+          done < /tmp/alle

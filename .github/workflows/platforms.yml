@@ -87,6 +87,9 @@ jobs:
           [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: APK bauen
         working-directory: plattform/android
+        env:
+          # Ohne diese Angabe sucht Android den Schlüssel woanders und erfindet bei jedem Bau einen neuen
+          ANDROID_USER_HOME: /home/runner/.android
         run: |
           VER=$(cat ../VERSION)
           npm install --no-audit --no-fund
