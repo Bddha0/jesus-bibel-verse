@@ -12,32 +12,32 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 4.2 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.0 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%204.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%204.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%204.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%204.2-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v42-titel.jpg" width="100%" alt="Löwe, Zottel, Katze, Senfi, Robo, Einhorn und Panda, verkleidet vor der Arche">
+<img src="Jesus-Bibel-Verse/bilder/v50-de-pc.jpg" width="100%" alt="Vier Töpfe unter Pflanzenlicht im Senfkorn-Garten">
 
-**🐾 50 Freunde in 3D  ·  👕 Kleiderschrank  ·  ✝ Jesus-Weg  ·  🌱 Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
+**🪴 Senfkorn-Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
 
 </div>
 
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 4.2 ist da!
-> **50 Freunde, ein Kleiderschrank mit 97 Teilen und fünf Zimmer zum Einrichten.**
+> ### 🎉 OUT NOW – Version 5.0 ist da!
+> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.0 in Kürze, bis dahin gibt es dort 4.0.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.apk) | [⬇️ 4.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-Windows-Setup-v4.2.exe) | [⬇️ 4.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.ipa) | [⬇️ 4.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-macOS-v4.2.dmg) |
+> | [⬇️ 5.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.apk) | [⬇️ 5.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-Windows-Setup-v5.0.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,11 +45,9 @@
 
 ## 📋 Inhalt
 
-- [Neu in 4.2](#-neu-in-42): [50 Freunde](#-50-freunde) · [Kleiderschrank](#-der-kleiderschrank) · [Zimmer](#-fünf-zimmer) · [Deko](#-deko-und-tapeten) · [Groschen](#-groschen)
-- [Neu in 4.1](#-neu-in-41): [30 Tiere](#-30-tiere) · [Anfassen und reden](#-anfassen-reden-quatsch-machen) · [Spiele](#-spiele-mit-deinem-tier) · [Wachsen](#-wachsen-mit-zeit)
-- [Neu in 4.0](#-neu-in-40): [die Tiere](#-vier-tiere-in-3d) · [der Jesus-Weg](#-der-jesus-weg) · [der Garten](#-dein-garten) · [die Orte](#-vier-orte-zum-spazieren) · [Senfkörner](#-so-bekommst-du-senfkörner)
+- [Neu in 5.0](#-neu-in-50): [der Senfkorn-Garten](#-der-senfkorn-garten) · [verschenken oder verkaufen](#-verschenken-oder-verkaufen)
 - [Ein Rundgang durch die App](#-ein-rundgang-durch-die-app)
-- [Neu in 3.6 und 3.7](#-neu-in-36-und-37)
+- [Neu in 3.6](#-neu-in-36)
 - [Neu in 3.5](#-neu-in-35)
 - [Neu in 3.4](#-neu-in-34)
 - [Neu in 3.3](#-neu-in-33)
@@ -64,194 +62,39 @@
 
 ---
 
-## 🌱 Neu in 4.2
+## 🪴 Neu in 5.0
 
-### 🐾 50 Freunde
+### 🌾 Der Senfkorn-Garten
 
-Neu ist **Senfi**, ein lebendiges Senfkorn, das bei guter Pflege zum Baum heranwächst. Dazu ziehen 19 weitere Figuren zu den 30 Tieren. Alle sind selbst ausgedacht.
+Ein kleines, neues Spiel, das das frühere Tierspiel ablöst: Du ziehst Pflanzen aus der Bibel groß. Es dauert eine Minute, macht Lust auf die nächste Ernte und läuft leicht auf jedem Gerät.
 
-<img src="Jesus-Bibel-Verse/bilder/v42-freunde.jpg" width="100%" alt="Alle 50 Freunde in 3D">
+<img src="Jesus-Bibel-Verse/bilder/v50-de-garten.jpg" width="100%" alt="Lampe einstellen, vier Töpfe unter Pflanzenlicht, ein Besucher und der Laden">
 
-| Gruppe | Freunde |
+| | So geht’s |
 |---|---|
-| ✝ **Bibelhelden** | David, Ester, Engelchen |
-| 🔥 **Naturkräfte** | Wölkchen, Flämmchen, Tröpfchen, Sternchen, Mondi, Zapp, Kristallo |
-| 😄 **Zum Lachen** | Brotli, Pilzkopf, Kaktus, Schneemann, Robo |
-| ✨ **Wesen** | Senfi, Zottel, Axolotl, Dino, Einhorn |
-| 🐑 **Tiere der Arche** | die 30 Tiere aus 4.1 |
+| 🌱 **Säen** | Weizen, Senf, Lilien, Trauben, Feigen und Oliven, von 2 Minuten bis 8 Stunden |
+| 💡 **Licht** | Zieh die Lampe herunter, bis der Ring grün wird, und höher, wenn die Pflanze wächst |
+| 💧 **Gießen** | Ohne Wasser macht die Pflanze Pause. Sie stirbt nie |
+| 🐛 **Raupe** | Kommt manchmal zu Besuch, einfach wegtippen |
+| ✨ **Goldene Pflanze** | Selten, bringt die doppelte Ernte |
+| 📖 **Ernten** | Jede Ernte zeigt einen Vers zur Pflanze und bringt 1 Senfkorn, bis zu 30 am Tag |
 
-### 👕 Der Kleiderschrank
+### 🚪 Verschenken oder verkaufen?
 
-Jedes Teil passt jedem, vom Elefanten bis zum Igel. Antippen heißt anprobieren, und Anprobieren ist gratis.
+Rut, Petrus, Marta, Zachäus, Noah und andere klopfen an und bitten um etwas aus deinem Garten.
 
-<img src="Jesus-Bibel-Verse/bilder/v42-de-schrank.jpg" width="100%" alt="Kleiderschrank mit Brillen, Frisuren und Deko">
+- **Verschenken** bringt viele Herzen, schaltet neue Pflanzen frei und segnet deinen Garten: 3 Minuten lang wächst alles schneller. *„Geben ist seliger denn Nehmen!“ – Apostelgeschichte 20,35*
+- **Verkaufen** bringt Münzen für bessere Lampen, mehr Töpfe, eine größere Gießkanne und Marienkäfer. Echtes Geld kostet hier nichts
 
-| Rubrik | Zum Beispiel |
-|---|---|
-| 🎩 **Hüte** (15) | Strohhut, Cowboyhut, Wikingerhelm, Krone, Heiligenschein |
-| 💇 **Haare** (8) | Irokese, Regenbogen-Iro, Afro, Anime, Locken, Rockstar-Tolle, in 9 Farben |
-| 👁️ **Augenfarben** (11) | Blau, Bernstein, Violett, Rubinrot, Gold |
-| 🕶️ **Brillen** (10) | Sonnenbrille, Herzbrille, Pixelbrille, Monokel, Diamantbrille |
-| 📿 **Ketten** (10) | Holzkreuz (geschenkt), Schal, Krawatte, dicke Goldkette, Diamanten |
-| 💍 **Ohrringe und Uhren** (8) | Goldringe, Perlen, Sportuhr, Diamantuhr |
-| 👄 **Mund** (7) | Lutscher, Strohhalm, Rose, Seifenblasenpfeife, Schnurrbart |
-| ⚓ **Tattoos** (16) | Kreuz, Fisch, Anker, Taube, AMEN |
-| 👕 **Kleidung** (12) | JESUS-Shirt, Trikot, Smoking, Holzfällerhemd, Pailletten |
+<img src="Jesus-Bibel-Verse/bilder/v50-de-pc.jpg" width="100%" alt="Der Garten am PC mit Himmelslicht, Ölbaum, Feigenbaum, Weinstock und Lilien">
 
-### 🏠 Fünf Zimmer
+### ⚡ Und sonst
 
-<img src="Jesus-Bibel-Verse/bilder/v42-de-zimmer.jpg" width="100%" alt="Füttern, baden, schlafen und Manna fangen">
-
-| Zimmer | Was du dort machst |
-|---|---|
-| 🍎 **Küche** | Futter und Wasser zum Mund ziehen |
-| 🛁 **Bad** | erst einseifen, dann abduschen, und aufräumen |
-| 🎮 **Spielzimmer** | Wolkenflug, Hüpflauf, Ball, Kunststücke und neu: **Manna fangen** (2. Mose 16) |
-| 🌙 **Schlafzimmer** | Licht aus, gute Nacht |
-| 🌿 **Draußen** | Garten, Spaziergang, Jesus-Weg und Freunde aussuchen |
-
-### 🕹️ Deko und Tapeten
-
-Jedes Zimmer richtest du einzeln ein: 20 Stücke wie Neonkreuz, JESUS-Schriftzug, Spielautomat, Gaming-Tisch, Discokugel, Lichterkette, Davids Harfe und Christbaum, dazu 12 Tapeten von Sandgelb bis Neon-Gitter.
-
-<img src="Jesus-Bibel-Verse/bilder/v42-de-pc.jpg" width="100%" alt="Spielzimmer am PC mit Neon-Tapete, Spielautomat und Discokugel">
-
-### 🪙 Groschen
-
-**Groschen** verdienst du beim Pflegen, Spielen, mit erfüllten Wünschen und richtigen Antworten. Es gibt sie nur im Spiel, **mit echtem Geld kaufen kann man sie nicht**. Senfkörner für deinen Rang laufen weiter wie bisher.
-
-### ✨ Grafik und Tempo
-
-- Weicheres Fell mit Glanz, lebendigere Augen, weiche Schatten und Sonnenlicht vom Fenster
-- Figuren mit kurzem oder ohne Fell brauchen deutlich weniger Rechenleistung
-
----
-
-## 🐼 Neu in 4.1
-
-### 🐾 30 Tiere
-
-Aus vier Tieren sind dreißig geworden. Du suchst dir eines aus, gibst ihm einen Namen und kümmerst dich darum. Wechseln geht jederzeit, die anderen ruhen sich so lange in der Arche aus.
-
-<img src="Jesus-Bibel-Verse/bilder/v41-tiere.jpg" width="100%" alt="Alle 30 Tiere in 3D">
-
-| Gruppe | Tiere |
-|---|---|
-| ✝ **Aus der Bibel** | Lamm, Esel, Taube, Löwe |
-| 🐶 **Ganz nah** | Dackel, Jack Russell, Mops, Katze, Hase |
-| 🌍 **Aus aller Welt** | Panda, Bär, Fuchs, Igel, Elefant, Kamel, Giraffe, Schildkröte, Pinguin, Eule |
-| 😄 **Zum Lachen** | Faultier, Alpaka, Schwein, Nilpferd, Waschbär, Frosch, Ente, Huhn, Flamingo |
-| ✨ **Fantasie** | Drache und Funkel |
-
-Taube, Pinguin, Eule, Schildkröte, Drache, Ente, Huhn und Flamingo schlüpfen aus dem Ei.
-
-### 👆 Anfassen, reden, Quatsch machen
-
-<img src="Jesus-Bibel-Verse/bilder/v41-de-tier.jpg" width="100%" alt="Streicheln, füttern, reden und Freundschaft">
-
-| Was du tust | Was passiert |
-|---|---|
-| 👆 **Antippen** | Kopf, Nase, Bauch, Pfote und Schwanz: überall reagiert dein Tier anders. Zu oft getippt? „Nee, jetzt reicht's!“ |
-| 💛 **Streicheln** | Mit dem Finger übers Fell fahren, dann gibt es Herzen |
-| 💬 **Reden** | Frage antippen oder selbst schreiben. Es antwortet, erzählt Witze und hat manchmal einfach keine Lust. Das läuft ganz ohne Internet, nichts wird verschickt |
-| 🍎 **Füttern** | Futter aussuchen und Bissen für Bissen antippen |
-| 💩 **Aufräumen** | Häufchen antippen, weg sind sie |
-| 🎪 **Kunststücke** | Dreh dich, Spring, Sitz, High five, Tanzen, Hinlegen, Singen |
-
-### 🎮 Spiele mit deinem Tier
-
-<img src="Jesus-Bibel-Verse/bilder/v41-de-spiele.jpg" width="100%" alt="Tiere aussuchen, Wolkenflug, Hüpflauf und Kalender-Sync">
-
-- ☁️ **Wolkenflug:** tippen, flattern und durch die Tore fliegen. Jedes Tier kann fliegen, auch der Elefant
-- 🏃 **Hüpflauf:** über Steine und auf Plattformen springen, auch doppelt, mit drei Herzen
-- 🎾 **Ball werfen** und wie bisher **spazieren gehen** auf dem Jesus-Weg
-
-### 🌱 Wachsen mit Zeit
-
-- Groß ist dein Tier frühestens nach gut **drei Wochen**. Am Tag zählt nur eine begrenzte Menge Pflege, spielen kannst du so viel du willst
-- Danach wächst eure **Freundschaft** weiter bis Stufe 50, und jeden Tag hat dein Tier drei neue Wünsche
-- Dein Tier aus 4.0 bleibt so groß, wie es ist
-
-### 🖼 Großes Bild, neue Klänge, Kalender-Sync
-
-- 🖼 Das Tier füllt den Bildschirm, die Knöpfe sitzen klein im Bild. Am PC wächst alles mit dem Fenster
-- 🔊 Echte Aufnahmen statt Computertöne, alle frei nutzbar
-- 📅 *Mehr → Kalender-Sync* holt Feste und Gedenktage in deinen eigenen Kalender
-
-<img src="Jesus-Bibel-Verse/bilder/v41-de-pc.jpg" width="100%" alt="Arche-Freunde am PC mit Funkel">
-
----
-
-## 🦁 Neu in 4.0
-
-### 🐑 Vier Tiere in 3D
-
-In **Arche-Freunde** suchst du dir ein Tier aus, gibst ihm einen Namen und kümmerst dich darum: füttern, tränken, waschen, streicheln, aufräumen, schlafen legen. Seitlich über das Bild ziehen dreht dein Tier.
-
-<img src="Jesus-Bibel-Verse/bilder/v40-de-tiere.jpg" width="100%" alt="Lamm, Esel, Taube und Löwe in der App">
-
-Es wächst vom Baby bis zum großen Tier. Die Taube schlüpft sogar aus dem Ei:
-
-<img src="Jesus-Bibel-Verse/bilder/v40-wachsen.jpg" width="100%" alt="Lamm, Esel, Taube und Löwe in vier Größen">
-
-| Tier | Warum gerade dieses? |
-|---|---|
-| 🐑 **Lamm** | Jesus ist der gute Hirte und das Lamm Gottes |
-| 🫏 **Esel** | Auf einem Esel zog Jesus in Jerusalem ein |
-| 🕊 **Taube** | Bei der Taufe kam der Geist Gottes wie eine Taube herab |
-| 🦁 **Löwe** | Jesus wird der Löwe aus dem Stamm Juda genannt |
-
-### ✝ Der Jesus-Weg
-
-Beim Spielen lernst du Jesus kennen. Jeder Spaziergang öffnet die nächste von **24 Stationen**: kurz lesen, was geschah, den Bibelvers dazu, dann eine Frage. Erst tippen, dann bestätigen, dann kommt die Auflösung mit Erklärung. Falsch geraten? Einfach nochmal versuchen.
-
-<img src="Jesus-Bibel-Verse/bilder/v40-de-weg.jpg" width="100%" alt="Die Stationen, eine Geschichte, die Frage und die Auflösung">
-
-| Abschnitt | Stationen |
-|---|---|
-| ⭐ **Kindheit** | Der Engel kommt zu Maria · Geboren in Bethlehem · Die Hirten auf dem Feld · Der Stern und die Weisen · Jesus mit zwölf im Tempel |
-| 🌊 **Unterwegs** | Die Taufe im Jordan · Vierzig Tage in der Wüste · Fischer werden Freunde · Die Hochzeit in Kana · Die Bergpredigt · Das Vaterunser · Der Sturm auf dem See |
-| ❤️ **Jesus hilft** | Das kleine Mädchen lebt · Fünf Brote und zwei Fische · Jesus geht auf dem Wasser · Der barmherzige Samariter · Das verlorene Schaf · Jesus und die Kinder · Zachäus auf dem Baum |
-| ✝ **Kreuz und Auferstehung** | Einzug in Jerusalem · Das letzte Abendmahl · Am Kreuz · Er lebt! · Ich bin bei euch |
-
-### 🌱 Dein Garten
-
-Du kannst das Futter für dein Tier selbst anbauen: drei Beete, säen, gießen, ernten. Die Pflanzen wachsen in echter Zeit weiter, auch wenn die App zu ist. Vergisst du das Gießen, machen sie nur Pause, sie gehen nicht ein.
-
-<img src="Jesus-Bibel-Verse/bilder/v40-de-garten.jpg" width="100%" alt="Der Garten, säen, ernten und füttern">
-
-| Pflanze | Reif nach | Ernte | Vers dazu |
-|---|:---:|:---:|---|
-| 🌾 **Korn** | 4 Std. | 3 | Markus 4,28 |
-| 🥕 **Karotten** | 6 Std. | 3 | 1. Mose 8,22 |
-| 🌿 **Senf** | 12 Std. | 2 und 1 Senfkorn | Matthäus 13,32 |
-
-### 🥾 Vier Orte zum Spazieren
-
-Grüne Aue, See Genezareth, Jerusalem und der Berg Ararat. Unterwegs springst du über Steine und sammelst Leckereien. Zu Hause steht die Arche auf der Wiese, bei Tag, im Abendrot und unter Sternen.
-
-<img src="Jesus-Bibel-Verse/bilder/v40-de-orte.jpg" width="100%" alt="Spaziergang auf der grünen Aue, am See Genezareth, nach Jerusalem und am Ararat">
-
-### 🌾 So bekommst du Senfkörner
-
-| Was du tust | Senfkörner |
-|---|:---:|
-| 🥾 Spaziergang beendet | +1 |
-| ✝ Frage auf dem Jesus-Weg richtig | +1, bei der letzten Station +2 |
-| 🌿 Senf im Garten geerntet | +1 |
-| 🐣 Dein Tier wird größer | +2 |
-
-Alle Spiele zusammen bringen höchstens 10 Senfkörner am Tag. Füttern und Pflegen gibt keine, lässt dein Tier aber wachsen.
-
-### 🔊 Klang und sonst noch
-
-- 🔊 **Klang:** Tierstimmen, Schritte, Fressen, Vögel, Grillen und Wellen. Der Lautsprecher im Bild macht alles still
-- 🐾 **Leiste:** „Tiere“ steht jetzt unten, die Töne findest du unter *Mehr*
-- 📖 **Einstellungen:** Die Bibelübersetzungen klappen auf und zu
-- 🔋 **Schonend:** In Ruhe läuft das Spiel mit höchstens 30 Bildern pro Sekunde
-- 📴 **Offline:** Das ganze Spiel läuft ohne Internet
-
-<img src="Jesus-Bibel-Verse/bilder/v40-de-pc.jpg" width="100%" alt="Arche-Freunde am PC">
+- ⚡ **Leichter:** Das Spiel ist viel kleiner als das alte und passt Bildrate und Schärfe dem Gerät an
+- 🌙 **Wächst weiter,** auch wenn die App zu ist
+- 📱 Hochkant, quer und im großen Fenster am PC
+- 🌱 Bis zu 2.500 Senfkörner am Tag, Quizfragen erst antippen, dann bestätigen
+- 📅 Feste und Gedenktage im eigenen Kalender: *Mehr → Kalender-Sync*
 
 ---
 
@@ -259,22 +102,19 @@ Alle Spiele zusammen bringen höchstens 10 Senfkörner am Tag. Füttern und Pfle
 
 **Heute · Bibel · Kalender · Beten**
 
-<img src="Jesus-Bibel-Verse/bilder/v40-de-app1.jpg" width="100%" alt="Heute, Bibel, Kalender und Beten">
+<img src="Jesus-Bibel-Verse/bilder/v50-de-app1.jpg" width="100%" alt="Heute, Bibel, Kalender und Beten">
 
 **Wachsen · Spiele · Töne · Mehr**
 
-<img src="Jesus-Bibel-Verse/bilder/v40-de-app2.jpg" width="100%" alt="Wachsen, Spiele, Töne und Mehr">
+<img src="Jesus-Bibel-Verse/bilder/v50-de-app2.jpg" width="100%" alt="Wachsen, Spiele, Töne und Mehr">
 
-<sub>Die Bilder zu 4.0 stammen aus der gemeinsamen App für Android, Windows und Mac. Auf dem iPhone ist das Spiel dasselbe, die übrigen Seiten sehen sehr ähnlich aus.</sub>
+<sub>Die Bilder stammen aus der gemeinsamen App für Android, Windows und Mac. Auf dem iPhone ist das Spiel dasselbe, die übrigen Seiten sehen sehr ähnlich aus.</sub>
 
 ---
 
-## 📅 Neu in 3.6 und 3.7
+## 🇺🇸 Neu in 3.6
 
-- 🌱 **Mehr Senfkörner:** bis zu 2.500 am Tag
-- ✅ **Quiz:** erst Antwort antippen, dann bestätigen, erst danach wird aufgedeckt
-- 📅 **Kalender abonnieren:** Feste und Gedenktage im eigenen Kalender auf Handy, PC oder Mac (*Kalender → In meinen Kalender*)
-- 🇺🇸 **Englisch vollständiger:** Bibel-KI, Widgets, Farben und Stimmen auf dem iPhone, restliche Meldungen auf Android, Windows und Mac
+- **Englisch vollständiger:** Bibel-KI, Widgets, Farben und Stimmen auf dem iPhone, restliche Meldungen auf Android, Windows und Mac
 
 ---
 
@@ -457,7 +297,7 @@ Das ist seit Version 2.4 dazugekommen:
 | 🙏 | **Beten** | 88 echte Gebete mit Quelle, nach Tageszeit und Anliegen – mit *Amen 🙏* abschließen, 10 am Tag bringen Senfkörner |
 | 📅 | **Kalender** | Kalenderwochen, Feste, Gedenktage, Kirchenjahr und 55 Tage Kirchengeschichte – jeweils mit eigener Farbe |
 | 🌱 | **Wachsen** | 40 Ränge, 3 Aufgaben am Tag, Tagesquiz (jeden Tag 5 neue Fragen), Propheten-Quiz mit 462 Fragen, Bibel-Quiz mit 398 Fragen, 10 Spiele, Belohnungen |
-| 🐾 | **Tiere** | Arche-Freunde: dein Tier in 3D pflegen, Garten bestellen, spazieren gehen und auf 24 Stationen Jesus kennenlernen |
+| 🪴 | **Garten** | Senfkorn-Garten: Pflanzen aus der Bibel säen, Licht einstellen, gießen, ernten und verschenken |
 | 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
 | 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
@@ -479,7 +319,7 @@ Das ist seit Version 2.4 dazugekommen:
 
 ### 🎮 10 Spiele
 
-Arche-Freunde · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
+Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? · Lückentext · Stimmt’s? · Licht der Welt · Bibel-Wortsuche · Wer sagte das?
 
 ---
 
@@ -497,12 +337,12 @@ Arche-Freunde · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? �
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v4.2.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v5.0.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v4.2.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v5.0.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -544,13 +384,7 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 
 ## 🗂 Versionen
 
-**4.2** – 50 Freunde mit Senfi, David und Ester · Kleiderschrank mit 97 Teilen · fünf Zimmer mit Deko und Tapeten · Manna fangen · Groschen · weicheres Fell, schneller (enthält 4.1)
-
-**4.1** – 30 Tiere in 3D · antippen, streicheln, reden und Kunststücke · Wolkenflug und Hüpflauf · Freundschaft und Wünsche · großes Bild · neue Klänge · Kalender-Sync in den Einstellungen
-
-**4.0** – Arche-Freunde: Lamm, Esel, Taube und Löwe in 3D · Jesus-Weg mit 24 Stationen · Garten · vier Orte zum Spazieren · Klang im Spiel · Tiere in der Leiste, Töne unter *Mehr* (enthält 3.8 und 3.9)
-
-**3.7** – bis zu 2.500 Senfkörner am Tag · Quiz mit Bestätigen · Kalender zum Abonnieren
+**5.0** – Senfkorn-Garten: säen, Licht einstellen, gießen, ernten und verschenken · leichtere App · bis zu 2.500 Senfkörner am Tag · Quiz mit Bestätigen · Kalender-Sync
 
 **3.6** – Englisch vollständiger, vor allem auf dem iPhone
 

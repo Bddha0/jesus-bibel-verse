@@ -12,32 +12,32 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 4.2 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.0 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%204.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%204.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%204.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%204.2-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v42-titel.jpg" width="100%" alt="Lion, Shaggy, cat, Sprout, Robo, unicorn and panda dressed up in front of the ark">
+<img src="bilder/v50-en-pc.jpg" width="100%" alt="Four pots under grow lights in the Mustard Seed Garden">
 
-**🐾 50 friends in 3D  ·  👕 Wardrobe  ·  ✝ Way of Jesus  ·  🌱 Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
+**🪴 Mustard Seed Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
 
 </div>
 
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 4.2 is here!
-> **50 friends, a wardrobe with 97 items and five rooms to decorate.**
+> ### 🎉 OUT NOW – version 5.0 is here!
+> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.0 shortly; until then 4.0 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.apk) | [⬇️ 4.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-Windows-Setup-v4.2.exe) | [⬇️ 4.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.ipa) | [⬇️ 4.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-macOS-v4.2.dmg) |
+> | [⬇️ 5.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.apk) | [⬇️ 5.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-Windows-Setup-v5.0.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
@@ -45,11 +45,9 @@
 
 ## 📋 Contents
 
-- [What's new in 4.2](#-whats-new-in-42): [50 friends](#-50-friends) · [wardrobe](#-the-wardrobe) · [rooms](#-five-rooms) · [decor](#-decor-and-wallpaper) · [coins](#-coins)
-- [What's new in 4.1](#-whats-new-in-41): [30 animals](#-30-animals) · [touch and talk](#-touch-talk-and-fool-around) · [games](#-games-with-your-pet) · [growing](#-growing-takes-time)
-- [What's new in 4.0](#-whats-new-in-40): [the animals](#-four-animals-in-3d) · [the Way of Jesus](#-the-way-of-jesus) · [the garden](#-your-garden) · [the places](#-four-places-for-a-walk) · [mustard seeds](#-how-to-earn-mustard-seeds)
+- [What's new in 5.0](#-whats-new-in-50): [the garden](#-the-mustard-seed-garden) · [give or sell](#-give-or-sell)
 - [A tour of the app](#-a-tour-of-the-app)
-- [What's new in 3.6 and 3.7](#-whats-new-in-36-and-37)
+- [What's new in 3.6](#-whats-new-in-36)
 - [What's new in 3.5](#-whats-new-in-35)
 - [What's new in 3.4](#-whats-new-in-34)
 - [What's new in 3.3](#-whats-new-in-33)
@@ -64,194 +62,39 @@
 
 ---
 
-## 🌱 What's new in 4.2
+## 🪴 What's new in 5.0
 
-### 🐾 50 friends
+### 🌾 The Mustard Seed Garden
 
-**Sprout** is new, a living mustard seed that grows into a tree with good care. 19 more figures move in next to the 30 animals. All of them are our own creations.
+A small new game that replaces the former pet game: you raise plants from the Bible. A round takes a minute, makes you look forward to the next harvest and runs lightly on any device.
 
-<img src="bilder/v42-freunde.jpg" width="100%" alt="All 50 friends in 3D">
+<img src="bilder/v50-en-garten.jpg" width="100%" alt="Setting the lamp, four pots under grow lights, a visitor and the shop">
 
-| Group | Friends |
+| | How it works |
 |---|---|
-| ✝ **Bible heroes** | David, Esther, Little angel |
-| 🔥 **Forces of nature** | Cloudy, Blaze, Drippy, Starry, Moony, Zapp, Crystalia |
-| 😄 **Funny ones** | Loafy, Shroomy, Cactus, Snowman, Robo |
-| ✨ **Creatures** | Sprout, Shaggy, Axolotl, Dino, Unicorn |
-| 🐑 **Animals of the ark** | the 30 animals from 4.1 |
+| 🌱 **Sow** | Wheat, mustard, lilies, grapes, figs and olives, from 2 minutes to 8 hours |
+| 💡 **Light** | Drag the lamp down until the ring turns green, and raise it as the plant grows |
+| 💧 **Water** | Without water the plant pauses. It never dies |
+| 🐛 **Caterpillar** | Drops by now and then, just tap it away |
+| ✨ **Golden plant** | Rare, gives a double harvest |
+| 📖 **Harvest** | Every harvest shows a verse about the plant and earns 1 mustard seed, up to 30 a day |
 
-### 👕 The wardrobe
+### 🚪 Give or sell?
 
-Every item fits every friend, from the elephant to the hedgehog. Tapping means trying on, and trying on is free.
+Ruth, Peter, Martha, Zacchaeus, Noah and others knock and ask for something from your garden.
 
-<img src="bilder/v42-en-schrank.jpg" width="100%" alt="Wardrobe with glasses, hairstyles and decor">
+- **Giving** earns many hearts, unlocks new plants and blesses your garden: everything grows faster for 3 minutes. *“It is more blessed to give than to receive.” – Acts 20:35*
+- **Selling** earns coins for better lamps, more pots, a bigger watering can and ladybirds. Nothing here costs real money
 
-| Category | For example |
-|---|---|
-| 🎩 **Hats** (15) | straw hat, cowboy hat, Viking helmet, crown, halo |
-| 💇 **Hair** (8) | mohawk, rainbow mohawk, afro, anime, curls, rockabilly, in 9 colours |
-| 👁️ **Eye colours** (11) | blue, amber, violet, ruby, gold |
-| 🕶️ **Glasses** (10) | sunglasses, heart glasses, pixel shades, monocle, diamond shades |
-| 📿 **Necklaces** (10) | wooden cross (free), scarf, tie, chunky gold chain, diamonds |
-| 💍 **Earrings and watches** (8) | hoops, pearls, sports watch, diamond watch |
-| 👄 **Mouth** (7) | lollipop, straw, rose, bubble pipe, moustache |
-| ⚓ **Tattoos** (16) | cross, fish, anchor, dove, AMEN |
-| 👕 **Clothes** (12) | JESUS shirt, jersey, tuxedo, lumberjack shirt, sequins |
+<img src="bilder/v50-en-pc.jpg" width="100%" alt="The garden on a PC with heaven light, olive tree, fig tree, vine and lilies">
 
-### 🏠 Five rooms
+### ⚡ And more
 
-<img src="bilder/v42-en-zimmer.jpg" width="100%" alt="Feeding, bathing, sleeping and catching manna">
-
-| Room | What you do there |
-|---|---|
-| 🍎 **Kitchen** | drag food and water to the mouth |
-| 🛁 **Bathroom** | soap first, then rinse, and tidy up |
-| 🎮 **Playroom** | Cloud flight, Jump & run, ball, tricks and new: **Catch the manna** (Exodus 16) |
-| 🌙 **Bedroom** | lights out, good night |
-| 🌿 **Outside** | garden, walks, way of Jesus and choosing friends |
-
-### 🕹️ Decor and wallpaper
-
-Every room can be decorated on its own: 20 items such as neon cross, JESUS sign, arcade machine, gaming desk, disco ball, fairy lights, David's harp and Christmas tree, plus 12 wallpapers from sand to neon grid.
-
-<img src="bilder/v42-en-pc.jpg" width="100%" alt="Playroom on a PC with neon wallpaper, arcade machine and disco ball">
-
-### 🪙 Coins
-
-You earn **coins** by caring, playing, fulfilling wishes and answering correctly. They only exist in the game and **cannot be bought with real money**. Mustard seeds for your rank work as before.
-
-### ✨ Graphics and speed
-
-- Softer fur with a sheen, livelier eyes, soft shadows and sunlight from the window
-- Figures with short or no fur need much less computing power
-
----
-
-## 🐼 What's new in 4.1
-
-### 🐾 30 animals
-
-Four animals have become thirty. Pick one, give it a name and look after it. You can switch at any time; the others rest in the ark meanwhile.
-
-<img src="bilder/v41-tiere.jpg" width="100%" alt="All 30 animals in 3D">
-
-| Group | Animals |
-|---|---|
-| ✝ **From the Bible** | lamb, donkey, dove, lion |
-| 🐶 **Close to home** | dachshund, Jack Russell, pug, cat, rabbit |
-| 🌍 **From all over the world** | panda, bear, fox, hedgehog, elephant, camel, giraffe, tortoise, penguin, owl |
-| 😄 **For a laugh** | sloth, alpaca, pig, hippo, raccoon, frog, duck, chicken, flamingo |
-| ✨ **Fantasy** | dragon and Glimmer |
-
-Dove, penguin, owl, tortoise, dragon, duck, chicken and flamingo hatch from an egg.
-
-### 👆 Touch, talk and fool around
-
-<img src="bilder/v41-en-tier.jpg" width="100%" alt="Stroking, feeding, talking and friendship">
-
-| What you do | What happens |
-|---|---|
-| 👆 **Tap** | Head, nose, tummy, paw and tail: your pet reacts differently everywhere. Too many taps? It has had enough! |
-| 💛 **Stroke** | Run your finger over the fur and hearts appear |
-| 💬 **Talk** | Tap a question or write your own. It answers, tells jokes and sometimes simply is not in the mood. All offline, nothing is sent |
-| 🍎 **Feed** | Choose the food and tap it bite by bite |
-| 💩 **Tidy up** | Tap the droppings and they are gone |
-| 🎪 **Tricks** | Spin, jump, sit, high five, dance, lie down, sing |
-
-### 🎮 Games with your pet
-
-<img src="bilder/v41-en-spiele.jpg" width="100%" alt="Choosing animals, Cloud flight, Jump and run and calendar sync">
-
-- ☁️ **Cloud flight:** tap, flap and fly through the gates. Every animal can fly, even the elephant
-- 🏃 **Jump & run:** jump over stones and onto platforms, even twice in the air, with three hearts
-- 🎾 **Throw the ball** and, as before, **go for a walk** on the Way of Jesus
-
-### 🌱 Growing takes time
-
-- Your pet is fully grown after about **three weeks** at the earliest. Only a limited amount of care counts per day, but you can play as much as you like
-- After that your **friendship** keeps growing up to level 50, and every day your pet has three new wishes
-- Your pet from 4.0 stays as big as it is
-
-### 🖼 Big picture, new sounds, calendar sync
-
-- 🖼 The pet fills the screen and the buttons sit small inside it. On a PC everything grows with the window
-- 🔊 Real recordings instead of computer tones, all free to use
-- 📅 *More → Calendar sync* brings feasts and memorial days into your own calendar
-
-<img src="bilder/v41-en-pc.jpg" width="100%" alt="Ark Friends on a PC with Glimmer">
-
----
-
-## 🦁 What's new in 4.0
-
-### 🐑 Four animals in 3D
-
-In **Ark Friends** you choose an animal, give it a name and look after it: feed, water, wash, stroke, tidy up, put it to bed. Drag sideways across the picture to turn your pet.
-
-<img src="bilder/v40-en-tiere.jpg" width="100%" alt="Lamb, donkey, dove and lion in the app">
-
-It grows from a baby to a full-grown animal. The dove even hatches from an egg:
-
-<img src="bilder/v40-wachsen.jpg" width="100%" alt="Lamb, donkey, dove and lion in four sizes">
-
-| Animal | Why this one? |
-|---|---|
-| 🐑 **Lamb** | Jesus is the good shepherd and the Lamb of God |
-| 🫏 **Donkey** | Jesus rode into Jerusalem on a donkey |
-| 🕊 **Dove** | At his baptism the Spirit of God came down like a dove |
-| 🦁 **Lion** | Jesus is called the Lion of the tribe of Judah |
-
-### ✝ The Way of Jesus
-
-You get to know Jesus while you play. Every walk opens the next of **24 stations**: a short story, the Bible verse, then a question. Tap first, then confirm, then see the answer with an explanation. Wrong guess? Just try again.
-
-<img src="bilder/v40-en-weg.jpg" width="100%" alt="The stations, a story, the question and the answer">
-
-| Part | Stations |
-|---|---|
-| ⭐ **Childhood** | The angel visits Mary · Born in Bethlehem · The shepherds in the field · The star and the wise men · Jesus at twelve in the temple |
-| 🌊 **On the road** | Baptised in the Jordan · Forty days in the desert · Fishermen become friends · The wedding at Cana · The Sermon on the Mount · The Lord's Prayer · The storm on the lake |
-| ❤️ **Jesus helps** | The little girl lives · Five loaves and two fish · Jesus walks on the water · The good Samaritan · The lost sheep · Jesus and the children · Zacchaeus in the tree |
-| ✝ **Cross and resurrection** | Entering Jerusalem · The Last Supper · On the cross · He is alive! · I am with you |
-
-### 🌱 Your garden
-
-You can grow the food for your pet yourself: three beds, sow, water, harvest. The plants keep growing in real time even when the app is closed. If you forget to water them they only pause, they never die.
-
-<img src="bilder/v40-en-garten.jpg" width="100%" alt="The garden, sowing, harvesting and feeding">
-
-| Plant | Ripe after | Harvest | Its verse |
-|---|:---:|:---:|---|
-| 🌾 **Grain** | 4 h | 3 | Mark 4:28 |
-| 🥕 **Carrots** | 6 h | 3 | Genesis 8:22 |
-| 🌿 **Mustard** | 12 h | 2 and 1 mustard seed | Matthew 13:32 |
-
-### 🥾 Four places for a walk
-
-Green pastures, the Sea of Galilee, Jerusalem and Mount Ararat. Jump over stones and collect treats on the way. At home the ark stands in the meadow, by day, at sunset and under the stars.
-
-<img src="bilder/v40-en-orte.jpg" width="100%" alt="Walks in green pastures, at the Sea of Galilee, to Jerusalem and on Ararat">
-
-### 🌾 How to earn mustard seeds
-
-| What you do | Mustard seeds |
-|---|:---:|
-| 🥾 Finish a walk | +1 |
-| ✝ Correct answer on the Way of Jesus | +1, last station +2 |
-| 🌿 Harvest mustard in the garden | +1 |
-| 🐣 Your pet grows bigger | +2 |
-
-All games together earn at most 10 mustard seeds a day. Feeding and caring earn none, but they make your pet grow.
-
-### 🔊 Sound and more
-
-- 🔊 **Sound:** animal voices, steps, munching, birds, crickets and waves. The speaker in the picture mutes everything
-- 🐾 **Bar:** “Pets” is now at the bottom, the sounds have moved to *More*
-- 📖 **Settings:** the Bible translations fold open and closed
-- 🔋 **Easy on the battery:** at rest the game runs at no more than 30 frames per second
-- 📴 **Offline:** the whole game works without internet
-
-<img src="bilder/v40-en-pc.jpg" width="100%" alt="Ark Friends on a PC">
+- ⚡ **Lighter:** the game is much smaller than the old one and adapts frame rate and sharpness to your device
+- 🌙 **Keeps growing** while the app is closed
+- 📱 Upright, sideways and in a large window on a PC
+- 🌱 Up to 2,500 mustard seeds a day; quiz answers are tapped first, then confirmed
+- 📅 Feasts and memorial days in your own calendar: *More → Calendar sync*
 
 ---
 
@@ -259,22 +102,19 @@ All games together earn at most 10 mustard seeds a day. Feeding and caring earn 
 
 **Today · Bible · Calendar · Pray**
 
-<img src="bilder/v40-en-app1.jpg" width="100%" alt="Today, Bible, calendar and pray">
+<img src="bilder/v50-en-app1.jpg" width="100%" alt="Today, Bible, calendar and pray">
 
 **Grow · Games · Sounds · More**
 
-<img src="bilder/v40-en-app2.jpg" width="100%" alt="Grow, games, sounds and more">
+<img src="bilder/v50-en-app2.jpg" width="100%" alt="Grow, games, sounds and more">
 
-<sub>The 4.0 pictures come from the shared app for Android, Windows and Mac. On the iPhone the game is the same, the other pages look very similar.</sub>
+<sub>The pictures come from the shared app for Android, Windows and Mac. On the iPhone the game is the same, the other pages look very similar.</sub>
 
 ---
 
-## 📅 What's new in 3.6 and 3.7
+## 🇺🇸 What's new in 3.6
 
-- 🌱 **More mustard seeds:** up to 2,500 a day
-- ✅ **Quiz:** tap an answer, then confirm, only then is it revealed
-- 📅 **Subscribe to the calendar:** feasts and memorial days in your own calendar on phone, PC or Mac (*Calendar → Add to my calendar*)
-- 🇺🇸 **More complete English:** Bible AI, widgets, colors and voices on the iPhone, remaining messages on Android, Windows and Mac
+- **More complete English:** Bible AI, widgets, colors and voices on the iPhone, remaining messages on Android, Windows and Mac
 
 ---
 
@@ -457,7 +297,7 @@ This is what has been added since version 2.4:
 | 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏*, 10 a day earn mustard seeds |
 | 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history – each with its own color |
 | 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 10 games, rewards |
-| 🐾 | **Pets** | Ark Friends: care for your 3D pet, tend the garden, go for walks and get to know Jesus at 24 stations |
+| 🪴 | **Garden** | Mustard Seed Garden: sow plants from the Bible, set the light, water, harvest and give |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
 | 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
@@ -479,7 +319,7 @@ This is what has been added since version 2.4:
 
 ### 🎮 10 games
 
-Ark Friends · Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
+Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
 
 ---
 
@@ -497,12 +337,12 @@ Ark Friends · Verse puzzle · Order the books · Bible memory · Who am I? · F
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v4.2.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v5.0.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v4.2.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.0.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -544,13 +384,7 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 
 ## 🗂 Version history
 
-**4.2** – 50 friends including Sprout, David and Esther · wardrobe with 97 items · five rooms with decor and wallpaper · Catch the manna · coins · softer fur, faster (includes 4.1)
-
-**4.1** – 30 animals in 3D · tap, stroke, talk and tricks · Cloud flight and Jump & run · friendship and wishes · big picture · new sounds · calendar sync in the settings
-
-**4.0** – Ark Friends: lamb, donkey, dove and lion in 3D · Way of Jesus with 24 stations · garden · four places for a walk · sound in the game · pets in the bar, sounds under *More* (includes 3.8 and 3.9)
-
-**3.7** – up to 2,500 mustard seeds a day · quiz with confirm · calendar subscription
+**5.0** – Mustard Seed Garden: sow, set the light, water, harvest and give · lighter app · up to 2,500 mustard seeds a day · quiz with confirm · calendar sync
 
 **3.6** – more complete English, above all on the iPhone
 
