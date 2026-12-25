@@ -670,7 +670,7 @@ PAGES.spiele = async (opts = {}) => {
   }
   $('#main').innerHTML = `<div class="page"><button class="btn small ghost" id="back">‹ Wachsen</button><h1>Spiele</h1><p class="sub">Spielerisch die Bibel kennenlernen – je gewonnenem Spiel 1–2 Senfkörner (je nach Schwierigkeit), bis zu 10 am Tag.</p>
     <div class="card">
-      <button class="list-item" data-tab="tier"><span class="gold" style="font-size:1.4em">🐑</span><div class="grow"><b>${L('Arche-Freunde', 'Ark Friends')}</b><small>${L('Pflege dein Tier und lerne auf Spaziergängen Jesus kennen', 'Care for your pet and get to know Jesus on your walks')}</small></div><span class="chev">›</span></button>
+      <button class="list-item" data-tab="tier"><span class="gold" style="font-size:1.4em">🐑</span><div class="grow"><b>${L('Arche-Freunde', 'Ark Friends')}</b><small>${L('50 Freunde pflegen, anziehen und Jesus kennenlernen', 'Care for 50 friends, dress them up and get to know Jesus')}</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="puzzle"><span class="gold" style="font-size:1.4em">🧩</span><div class="grow"><b>Vers-Puzzle</b><small>Setze einen Bibelvers Wort für Wort zusammen</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="books"><span class="gold" style="font-size:1.4em">📚</span><div class="grow"><b>Bücher der Bibel ordnen</b><small>Tippe die Bücher in der richtigen Reihenfolge an</small></div><span class="chev">›</span></button>
       <button class="list-item" data-g="memory"><span class="gold" style="font-size:1.4em">🧠</span><div class="grow"><b>Bibel-Memory</b><small>Finde die Paare: Person und was zu ihr gehört</small></div><span class="chev">›</span></button>

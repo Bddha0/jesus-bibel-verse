@@ -570,3 +570,11 @@ html.widget.live #main { padding: 6px 16px 18px; }
 /* Quiz-Auswahl vor dem Bestätigen */
 .btn.sel, .list-item.sel, #widget .w-opt.sel { box-shadow: inset 0 0 0 2px var(--lav); background: color-mix(in srgb, var(--lav) 24%, transparent) !important; border-radius: 12px; }
 .list-item.sel { padding-left: 12px; padding-right: 12px; }
+
+/* Arche-Freunde füllt das ganze Fenster und wächst mit, wenn man es größer zieht */
+#main:has(> .arche-page) { overflow: hidden; padding: calc(10px + var(--safe-t)) 10px calc(84px + var(--safe-b)); }
+.arche-page { height: 100%; } .arche-page #arche { height: 100%; }
+html.android #main:has(> .arche-page) { padding-top: calc(34px + var(--safe-t)); }
+html.mini-on #main:has(> .arche-page) { padding-bottom: calc(150px + var(--safe-b)); }
+html.kb #main:has(> .arche-page) { padding-bottom: 8px; }
+@media (min-width: 900px) { #main:has(> .arche-page), html.mini-on #main:has(> .arche-page) { padding: 14px; } }

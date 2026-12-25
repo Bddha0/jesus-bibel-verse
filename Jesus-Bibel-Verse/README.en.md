@@ -12,32 +12,32 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 4.1 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 4.2 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%204.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%204.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%204.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%204.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v41-titel.jpg" width="100%" alt="Panda, elephant, giraffe, dachshund, Glimmer, dragon, lion and lamb in front of the ark">
+<img src="bilder/v42-titel.jpg" width="100%" alt="Lion, Shaggy, cat, Sprout, Robo, unicorn and panda dressed up in front of the ark">
 
-**🐼 30 animals in 3D  ·  ✝ Way of Jesus  ·  🌱 Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
+**🐾 50 friends in 3D  ·  👕 Wardrobe  ·  ✝ Way of Jesus  ·  🌱 Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
 
 </div>
 
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 4.1 is here!
-> **30 animals to touch and talk to, two new games and new sounds.**
+> ### 🎉 OUT NOW – version 4.2 is here!
+> **50 friends, a wardrobe with 97 items and five rooms to decorate.** iPhone and Mac get 4.2 shortly; until then 4.0 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-v4.1.apk) | [⬇️ 4.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-Windows-Setup-v4.1.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
+> | [⬇️ 4.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.apk) | [⬇️ 4.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-Windows-Setup-v4.2.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Contents
 
+- [What's new in 4.2](#-whats-new-in-42): [50 friends](#-50-friends) · [wardrobe](#-the-wardrobe) · [rooms](#-five-rooms) · [decor](#-decor-and-wallpaper) · [coins](#-coins)
 - [What's new in 4.1](#-whats-new-in-41): [30 animals](#-30-animals) · [touch and talk](#-touch-talk-and-fool-around) · [games](#-games-with-your-pet) · [growing](#-growing-takes-time)
 - [What's new in 4.0](#-whats-new-in-40): [the animals](#-four-animals-in-3d) · [the Way of Jesus](#-the-way-of-jesus) · [the garden](#-your-garden) · [the places](#-four-places-for-a-walk) · [mustard seeds](#-how-to-earn-mustard-seeds)
 - [A tour of the app](#-a-tour-of-the-app)
@@ -60,6 +61,69 @@
 - [Privacy & sources](#-privacy--sources)
 - [Source code](#-source-code)
 - [Version history](#-version-history)
+
+---
+
+## 🌱 What's new in 4.2
+
+### 🐾 50 friends
+
+**Sprout** is new, a living mustard seed that grows into a tree with good care. 19 more figures move in next to the 30 animals. All of them are our own creations.
+
+<img src="bilder/v42-freunde.jpg" width="100%" alt="All 50 friends in 3D">
+
+| Group | Friends |
+|---|---|
+| ✝ **Bible heroes** | David, Esther, Little angel |
+| 🔥 **Forces of nature** | Cloudy, Blaze, Drippy, Starry, Moony, Zapp, Crystalia |
+| 😄 **Funny ones** | Loafy, Shroomy, Cactus, Snowman, Robo |
+| ✨ **Creatures** | Sprout, Shaggy, Axolotl, Dino, Unicorn |
+| 🐑 **Animals of the ark** | the 30 animals from 4.1 |
+
+### 👕 The wardrobe
+
+Every item fits every friend, from the elephant to the hedgehog. Tapping means trying on, and trying on is free.
+
+<img src="bilder/v42-en-schrank.jpg" width="100%" alt="Wardrobe with glasses, hairstyles and decor">
+
+| Category | For example |
+|---|---|
+| 🎩 **Hats** (15) | straw hat, cowboy hat, Viking helmet, crown, halo |
+| 💇 **Hair** (8) | mohawk, rainbow mohawk, afro, anime, curls, rockabilly, in 9 colours |
+| 👁️ **Eye colours** (11) | blue, amber, violet, ruby, gold |
+| 🕶️ **Glasses** (10) | sunglasses, heart glasses, pixel shades, monocle, diamond shades |
+| 📿 **Necklaces** (10) | wooden cross (free), scarf, tie, chunky gold chain, diamonds |
+| 💍 **Earrings and watches** (8) | hoops, pearls, sports watch, diamond watch |
+| 👄 **Mouth** (7) | lollipop, straw, rose, bubble pipe, moustache |
+| ⚓ **Tattoos** (16) | cross, fish, anchor, dove, AMEN |
+| 👕 **Clothes** (12) | JESUS shirt, jersey, tuxedo, lumberjack shirt, sequins |
+
+### 🏠 Five rooms
+
+<img src="bilder/v42-en-zimmer.jpg" width="100%" alt="Feeding, bathing, sleeping and catching manna">
+
+| Room | What you do there |
+|---|---|
+| 🍎 **Kitchen** | drag food and water to the mouth |
+| 🛁 **Bathroom** | soap first, then rinse, and tidy up |
+| 🎮 **Playroom** | Cloud flight, Jump & run, ball, tricks and new: **Catch the manna** (Exodus 16) |
+| 🌙 **Bedroom** | lights out, good night |
+| 🌿 **Outside** | garden, walks, way of Jesus and choosing friends |
+
+### 🕹️ Decor and wallpaper
+
+Every room can be decorated on its own: 20 items such as neon cross, JESUS sign, arcade machine, gaming desk, disco ball, fairy lights, David's harp and Christmas tree, plus 12 wallpapers from sand to neon grid.
+
+<img src="bilder/v42-en-pc.jpg" width="100%" alt="Playroom on a PC with neon wallpaper, arcade machine and disco ball">
+
+### 🪙 Coins
+
+You earn **coins** by caring, playing, fulfilling wishes and answering correctly. They only exist in the game and **cannot be bought with real money**. Mustard seeds for your rank work as before.
+
+### ✨ Graphics and speed
+
+- Softer fur with a sheen, livelier eyes, soft shadows and sunlight from the window
+- Figures with short or no fur need much less computing power
 
 ---
 
@@ -433,12 +497,12 @@ Ark Friends · Verse puzzle · Order the books · Bible memory · Who am I? · F
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v4.1.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v4.2.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v4.1.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v4.2.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -479,6 +543,8 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**4.2** – 50 friends including Sprout, David and Esther · wardrobe with 97 items · five rooms with decor and wallpaper · Catch the manna · coins · softer fur, faster (includes 4.1)
 
 **4.1** – 30 animals in 3D · tap, stroke, talk and tricks · Cloud flight and Jump & run · friendship and wishes · big picture · new sounds · calendar sync in the settings
 

@@ -69,8 +69,8 @@ function wkText() { if (!WKR.on) return L('Aus', 'Off'); const n = wkNext(), h =
 let archeGame = null;
 PAGES.tier = async () => {
   if (archeGame) { archeGame.destroy(); archeGame = null; }
-  $('#main').innerHTML = '<div class="page" style="animation:none"><div id="arche"></div></div>';
-  archeGame = Arche.mount($('#arche'), { lang: EN_MODE ? 'en' : 'de', light: S.theme === 'light', load: () => store.get('arche', null), save: s => store.set('arche', s), win: n => Game.win(n), calm: TN.on, haptic: () => { if (navigator.vibrate && window.Capacitor) navigator.vibrate(12); } });
+  $('#main').innerHTML = '<div class="arche-page"><div id="arche"></div></div>';
+  archeGame = Arche.mount($('#arche'), { lang: EN_MODE ? 'en' : 'de', light: S.theme === 'light', fill: true, load: () => store.get('arche', null), save: s => store.set('arche', s), win: n => Game.win(n), calm: TN.on, haptic: () => { if (navigator.vibrate && window.Capacitor) navigator.vibrate(12); } });
 };
 
 PAGES.toene = async () => {

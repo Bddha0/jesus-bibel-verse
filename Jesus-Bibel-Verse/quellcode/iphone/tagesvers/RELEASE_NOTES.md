@@ -1,3 +1,45 @@
+# ✨ Version 4.2 – 50 Freunde, Kleiderschrank und eigene Zimmer
+
+- 🌱 **Neu: Senfi**, ein lebendiges Senfkorn, das zum Baum heranwächst (Matthäus 13,31)
+- 🐾 **50 Freunde:** zu den 30 Tieren kommen 20 Figuren, etwa Flämmchen, Robo, Einhorn, Axolotl, Zottel, Engelchen, David und Ester. Manche schaltest du mit Groschen frei
+- 👕 **Kleiderschrank:** 97 Teile für jede Figur. Hüte, Irokese, Afro und Anime-Frisur in neun Farben, Augenfarben, Brillen, Ketten, Diamanten, Uhren, Tattoos und Shirts. Anprobieren ist gratis
+- 🏠 **Fünf Zimmer:** Küche, Bad, Spielzimmer, Schlafzimmer und draußen. Wischen oder unten antippen
+- 🕹️ **Deko und Tapeten:** Neonkreuz, JESUS-Schriftzug, Spielautomat, Gaming-Tisch, Discokugel, Lichterkette und zwölf Tapeten, für jedes Zimmer einzeln
+- 🍎 **Mit dem Finger:** Futter zum Mund ziehen, einseifen, abduschen, Licht ausmachen. Dein Freund schwankt, hüpft und schaut deinem Finger nach
+- 🍞 **Neues Spiel:** Manna fangen, Brot vom Himmel (2. Mose 16)
+- ● **Groschen:** gibt es fürs Pflegen, Spielen und richtige Antworten. Echtes Geld kostet hier nichts
+- ✨ **Schönere Grafik:** weicheres Fell mit Glanz, lebendigere Augen, Licht vom Fenster
+- ⚡ **Schneller:** Figuren mit kurzem oder ohne Fell brauchen deutlich weniger Rechenleistung
+
+Dein bisheriges Tier und dein Garten bleiben erhalten. Alles aus 4.1 ist enthalten.
+
+> [!IMPORTANT]
+> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Kopiere deinen Fortschritt vorher unter *Mehr → So funktioniert alles* und füge ihn danach wieder ein.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🌱 **New: Sprout**, a living mustard seed that grows into a tree (Matthew 13:31)
+- 🐾 **50 friends:** 20 figures join the 30 animals, such as Blaze, Robo, Unicorn, Axolotl, Shaggy, Little angel, David and Esther. Some are unlocked with coins
+- 👕 **Wardrobe:** 97 items for every figure. Hats, mohawk, afro and anime hair in nine colours, eye colours, glasses, necklaces, diamonds, watches, tattoos and shirts. Trying on is free
+- 🏠 **Five rooms:** kitchen, bathroom, playroom, bedroom and outside. Swipe or tap below
+- 🕹️ **Decor and wallpaper:** neon cross, JESUS sign, arcade machine, gaming desk, disco ball, fairy lights and twelve wallpapers, separately for each room
+- 🍎 **Hands on:** drag food to the mouth, soap up, rinse off, turn out the light. Your friend sways, hops and watches your finger
+- 🍞 **New game:** Catch the manna, bread from heaven (Exodus 16)
+- ● **Coins:** earned by caring, playing and answering correctly. Nothing here costs real money
+- ✨ **Nicer graphics:** softer fur with a sheen, livelier eyes, light from the window
+- ⚡ **Faster:** figures with short or no fur need much less computing power
+
+Your current pet and your garden stay as they are. Everything from 4.1 is included.
+
+> **Android:** uninstall the old app before you install the new APK. Copy your progress first under *More → How everything works* and paste it back afterwards.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v42-titel.jpg" width="100%" alt="Löwe, Zottel, Katze, Senfi, Robo, Einhorn und Panda, verkleidet vor der Arche">
+
 # ✨ Version 4.1 – 30 Tiere, zum Anfassen und Reden
 
 - 🐼 **30 Tiere in 3D:** neu dabei sind Panda, Dackel, Jack Russell, Katze, Fuchs, Elefant, Giraffe, Pinguin, Drache, das Fantasiewesen Funkel und viele mehr, dazu lustige wie Faultier, Mops, Alpaka und Flamingo

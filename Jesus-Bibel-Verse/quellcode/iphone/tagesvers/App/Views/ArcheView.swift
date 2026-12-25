@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import WebKit
 
-// MARK: - Arche-Freunde: Pflegespiel mit 30 Tieren
+// MARK: - Arche-Freunde: Pflegespiel mit 50 Freunden
 // Das Spiel steckt in Resources/arche.js, Tierstimmen und Vorschaubilder in arche-daten.js. Beides ist auf allen Geräten dasselbe. Der Stand liegt nur auf dem iPhone.
 
 struct ArcheView: View {

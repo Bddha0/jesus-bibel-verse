@@ -12,32 +12,32 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 4.1 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 4.2 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%204.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%204.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%204.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%204.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v41-titel.jpg" width="100%" alt="Panda, Elefant, Giraffe, Dackel, Funkel, Drache, Löwe und Lamm vor der Arche">
+<img src="Jesus-Bibel-Verse/bilder/v42-titel.jpg" width="100%" alt="Löwe, Zottel, Katze, Senfi, Robo, Einhorn und Panda, verkleidet vor der Arche">
 
-**🐼 30 Tiere in 3D  ·  ✝ Jesus-Weg  ·  🌱 Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
+**🐾 50 Freunde in 3D  ·  👕 Kleiderschrank  ·  ✝ Jesus-Weg  ·  🌱 Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
 
 </div>
 
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 4.1 ist da!
-> **30 Tiere zum Anfassen und Reden, zwei neue Spiele und neue Klänge.**
+> ### 🎉 OUT NOW – Version 4.2 ist da!
+> **50 Freunde, ein Kleiderschrank mit 97 Teilen und fünf Zimmer zum Einrichten.** iPhone und Mac bekommen 4.2 in Kürze, bis dahin gibt es dort 4.0.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-v4.1.apk) | [⬇️ 4.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-Windows-Setup-v4.1.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
+> | [⬇️ 4.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.apk) | [⬇️ 4.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-Windows-Setup-v4.2.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in 4.2](#-neu-in-42): [50 Freunde](#-50-freunde) · [Kleiderschrank](#-der-kleiderschrank) · [Zimmer](#-fünf-zimmer) · [Deko](#-deko-und-tapeten) · [Groschen](#-groschen)
 - [Neu in 4.1](#-neu-in-41): [30 Tiere](#-30-tiere) · [Anfassen und reden](#-anfassen-reden-quatsch-machen) · [Spiele](#-spiele-mit-deinem-tier) · [Wachsen](#-wachsen-mit-zeit)
 - [Neu in 4.0](#-neu-in-40): [die Tiere](#-vier-tiere-in-3d) · [der Jesus-Weg](#-der-jesus-weg) · [der Garten](#-dein-garten) · [die Orte](#-vier-orte-zum-spazieren) · [Senfkörner](#-so-bekommst-du-senfkörner)
 - [Ein Rundgang durch die App](#-ein-rundgang-durch-die-app)
@@ -60,6 +61,69 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## 🌱 Neu in 4.2
+
+### 🐾 50 Freunde
+
+Neu ist **Senfi**, ein lebendiges Senfkorn, das bei guter Pflege zum Baum heranwächst. Dazu ziehen 19 weitere Figuren zu den 30 Tieren. Alle sind selbst ausgedacht.
+
+<img src="Jesus-Bibel-Verse/bilder/v42-freunde.jpg" width="100%" alt="Alle 50 Freunde in 3D">
+
+| Gruppe | Freunde |
+|---|---|
+| ✝ **Bibelhelden** | David, Ester, Engelchen |
+| 🔥 **Naturkräfte** | Wölkchen, Flämmchen, Tröpfchen, Sternchen, Mondi, Zapp, Kristallo |
+| 😄 **Zum Lachen** | Brotli, Pilzkopf, Kaktus, Schneemann, Robo |
+| ✨ **Wesen** | Senfi, Zottel, Axolotl, Dino, Einhorn |
+| 🐑 **Tiere der Arche** | die 30 Tiere aus 4.1 |
+
+### 👕 Der Kleiderschrank
+
+Jedes Teil passt jedem, vom Elefanten bis zum Igel. Antippen heißt anprobieren, und Anprobieren ist gratis.
+
+<img src="Jesus-Bibel-Verse/bilder/v42-de-schrank.jpg" width="100%" alt="Kleiderschrank mit Brillen, Frisuren und Deko">
+
+| Rubrik | Zum Beispiel |
+|---|---|
+| 🎩 **Hüte** (15) | Strohhut, Cowboyhut, Wikingerhelm, Krone, Heiligenschein |
+| 💇 **Haare** (8) | Irokese, Regenbogen-Iro, Afro, Anime, Locken, Rockstar-Tolle, in 9 Farben |
+| 👁️ **Augenfarben** (11) | Blau, Bernstein, Violett, Rubinrot, Gold |
+| 🕶️ **Brillen** (10) | Sonnenbrille, Herzbrille, Pixelbrille, Monokel, Diamantbrille |
+| 📿 **Ketten** (10) | Holzkreuz (geschenkt), Schal, Krawatte, dicke Goldkette, Diamanten |
+| 💍 **Ohrringe und Uhren** (8) | Goldringe, Perlen, Sportuhr, Diamantuhr |
+| 👄 **Mund** (7) | Lutscher, Strohhalm, Rose, Seifenblasenpfeife, Schnurrbart |
+| ⚓ **Tattoos** (16) | Kreuz, Fisch, Anker, Taube, AMEN |
+| 👕 **Kleidung** (12) | JESUS-Shirt, Trikot, Smoking, Holzfällerhemd, Pailletten |
+
+### 🏠 Fünf Zimmer
+
+<img src="Jesus-Bibel-Verse/bilder/v42-de-zimmer.jpg" width="100%" alt="Füttern, baden, schlafen und Manna fangen">
+
+| Zimmer | Was du dort machst |
+|---|---|
+| 🍎 **Küche** | Futter und Wasser zum Mund ziehen |
+| 🛁 **Bad** | erst einseifen, dann abduschen, und aufräumen |
+| 🎮 **Spielzimmer** | Wolkenflug, Hüpflauf, Ball, Kunststücke und neu: **Manna fangen** (2. Mose 16) |
+| 🌙 **Schlafzimmer** | Licht aus, gute Nacht |
+| 🌿 **Draußen** | Garten, Spaziergang, Jesus-Weg und Freunde aussuchen |
+
+### 🕹️ Deko und Tapeten
+
+Jedes Zimmer richtest du einzeln ein: 20 Stücke wie Neonkreuz, JESUS-Schriftzug, Spielautomat, Gaming-Tisch, Discokugel, Lichterkette, Davids Harfe und Christbaum, dazu 12 Tapeten von Sandgelb bis Neon-Gitter.
+
+<img src="Jesus-Bibel-Verse/bilder/v42-de-pc.jpg" width="100%" alt="Spielzimmer am PC mit Neon-Tapete, Spielautomat und Discokugel">
+
+### 🪙 Groschen
+
+**Groschen** verdienst du beim Pflegen, Spielen, mit erfüllten Wünschen und richtigen Antworten. Es gibt sie nur im Spiel, **mit echtem Geld kaufen kann man sie nicht**. Senfkörner für deinen Rang laufen weiter wie bisher.
+
+### ✨ Grafik und Tempo
+
+- Weicheres Fell mit Glanz, lebendigere Augen, weiche Schatten und Sonnenlicht vom Fenster
+- Figuren mit kurzem oder ohne Fell brauchen deutlich weniger Rechenleistung
 
 ---
 
@@ -433,12 +497,12 @@ Arche-Freunde · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? �
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v4.1.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v4.2.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v4.1.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v4.2.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -479,6 +543,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**4.2** – 50 Freunde mit Senfi, David und Ester · Kleiderschrank mit 97 Teilen · fünf Zimmer mit Deko und Tapeten · Manna fangen · Groschen · weicheres Fell, schneller (enthält 4.1)
 
 **4.1** – 30 Tiere in 3D · antippen, streicheln, reden und Kunststücke · Wolkenflug und Hüpflauf · Freundschaft und Wünsche · großes Bild · neue Klänge · Kalender-Sync in den Einstellungen
 
