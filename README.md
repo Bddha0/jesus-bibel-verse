@@ -12,32 +12,32 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 4.0 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 4.1 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%204.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%204.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%204.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%204.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v40-titel.jpg" width="100%" alt="Löwe, Lamm, Esel, Schaf und Taube vor der Arche">
+<img src="Jesus-Bibel-Verse/bilder/v41-titel.jpg" width="100%" alt="Panda, Elefant, Giraffe, Dackel, Funkel, Drache, Löwe und Lamm vor der Arche">
 
-**🦁 3D-Tiere  ·  ✝ Jesus-Weg  ·  🌱 Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
+**🐼 30 Tiere in 3D  ·  ✝ Jesus-Weg  ·  🌱 Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
 
 </div>
 
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 4.0 ist da!
-> **Arche-Freunde: dein eigenes Tier in 3D, ein Garten und 24 Stationen aus dem Leben Jesu.**
+> ### 🎉 OUT NOW – Version 4.1 ist da!
+> **30 Tiere zum Anfassen und Reden, zwei neue Spiele und neue Klänge.**
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.apk) | [⬇️ 4.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-Windows-Setup-v4.0.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
+> | [⬇️ 4.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-v4.1.apk) | [⬇️ 4.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-Windows-Setup-v4.1.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in 4.1](#-neu-in-41): [30 Tiere](#-30-tiere) · [Anfassen und reden](#-anfassen-reden-quatsch-machen) · [Spiele](#-spiele-mit-deinem-tier) · [Wachsen](#-wachsen-mit-zeit)
 - [Neu in 4.0](#-neu-in-40): [die Tiere](#-vier-tiere-in-3d) · [der Jesus-Weg](#-der-jesus-weg) · [der Garten](#-dein-garten) · [die Orte](#-vier-orte-zum-spazieren) · [Senfkörner](#-so-bekommst-du-senfkörner)
 - [Ein Rundgang durch die App](#-ein-rundgang-durch-die-app)
 - [Neu in 3.6 und 3.7](#-neu-in-36-und-37)
@@ -59,6 +60,61 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## 🐼 Neu in 4.1
+
+### 🐾 30 Tiere
+
+Aus vier Tieren sind dreißig geworden. Du suchst dir eines aus, gibst ihm einen Namen und kümmerst dich darum. Wechseln geht jederzeit, die anderen ruhen sich so lange in der Arche aus.
+
+<img src="Jesus-Bibel-Verse/bilder/v41-tiere.jpg" width="100%" alt="Alle 30 Tiere in 3D">
+
+| Gruppe | Tiere |
+|---|---|
+| ✝ **Aus der Bibel** | Lamm, Esel, Taube, Löwe |
+| 🐶 **Ganz nah** | Dackel, Jack Russell, Mops, Katze, Hase |
+| 🌍 **Aus aller Welt** | Panda, Bär, Fuchs, Igel, Elefant, Kamel, Giraffe, Schildkröte, Pinguin, Eule |
+| 😄 **Zum Lachen** | Faultier, Alpaka, Schwein, Nilpferd, Waschbär, Frosch, Ente, Huhn, Flamingo |
+| ✨ **Fantasie** | Drache und Funkel |
+
+Taube, Pinguin, Eule, Schildkröte, Drache, Ente, Huhn und Flamingo schlüpfen aus dem Ei.
+
+### 👆 Anfassen, reden, Quatsch machen
+
+<img src="Jesus-Bibel-Verse/bilder/v41-de-tier.jpg" width="100%" alt="Streicheln, füttern, reden und Freundschaft">
+
+| Was du tust | Was passiert |
+|---|---|
+| 👆 **Antippen** | Kopf, Nase, Bauch, Pfote und Schwanz: überall reagiert dein Tier anders. Zu oft getippt? „Nee, jetzt reicht's!“ |
+| 💛 **Streicheln** | Mit dem Finger übers Fell fahren, dann gibt es Herzen |
+| 💬 **Reden** | Frage antippen oder selbst schreiben. Es antwortet, erzählt Witze und hat manchmal einfach keine Lust. Das läuft ganz ohne Internet, nichts wird verschickt |
+| 🍎 **Füttern** | Futter aussuchen und Bissen für Bissen antippen |
+| 💩 **Aufräumen** | Häufchen antippen, weg sind sie |
+| 🎪 **Kunststücke** | Dreh dich, Spring, Sitz, High five, Tanzen, Hinlegen, Singen |
+
+### 🎮 Spiele mit deinem Tier
+
+<img src="Jesus-Bibel-Verse/bilder/v41-de-spiele.jpg" width="100%" alt="Tiere aussuchen, Wolkenflug, Hüpflauf und Kalender-Sync">
+
+- ☁️ **Wolkenflug:** tippen, flattern und durch die Tore fliegen. Jedes Tier kann fliegen, auch der Elefant
+- 🏃 **Hüpflauf:** über Steine und auf Plattformen springen, auch doppelt, mit drei Herzen
+- 🎾 **Ball werfen** und wie bisher **spazieren gehen** auf dem Jesus-Weg
+
+### 🌱 Wachsen mit Zeit
+
+- Groß ist dein Tier frühestens nach gut **drei Wochen**. Am Tag zählt nur eine begrenzte Menge Pflege, spielen kannst du so viel du willst
+- Danach wächst eure **Freundschaft** weiter bis Stufe 50, und jeden Tag hat dein Tier drei neue Wünsche
+- Dein Tier aus 4.0 bleibt so groß, wie es ist
+
+### 🖼 Großes Bild, neue Klänge, Kalender-Sync
+
+- 🖼 Das Tier füllt den Bildschirm, die Knöpfe sitzen klein im Bild. Am PC wächst alles mit dem Fenster
+- 🔊 Echte Aufnahmen statt Computertöne, alle frei nutzbar
+- 📅 *Mehr → Kalender-Sync* holt Feste und Gedenktage in deinen eigenen Kalender
+
+<img src="Jesus-Bibel-Verse/bilder/v41-de-pc.jpg" width="100%" alt="Arche-Freunde am PC mit Funkel">
 
 ---
 
@@ -377,12 +433,12 @@ Arche-Freunde · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich? �
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v4.0.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v4.1.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v4.0.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v4.1.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -423,6 +479,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**4.1** – 30 Tiere in 3D · antippen, streicheln, reden und Kunststücke · Wolkenflug und Hüpflauf · Freundschaft und Wünsche · großes Bild · neue Klänge · Kalender-Sync in den Einstellungen
 
 **4.0** – Arche-Freunde: Lamm, Esel, Taube und Löwe in 3D · Jesus-Weg mit 24 Stationen · Garten · vier Orte zum Spazieren · Klang im Spiel · Tiere in der Leiste, Töne unter *Mehr* (enthält 3.8 und 3.9)
 

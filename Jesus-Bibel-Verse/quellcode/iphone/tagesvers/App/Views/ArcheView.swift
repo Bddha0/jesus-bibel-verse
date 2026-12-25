@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 import WebKit
 
-// MARK: - Arche-Freunde: Pflegespiel mit Lamm, Esel, Taube und Löwe
-// Das Spiel steckt in Resources/arche.js und ist auf allen Geräten dasselbe. Der Stand liegt nur auf dem iPhone.
+// MARK: - Arche-Freunde: Pflegespiel mit 30 Tieren
+// Das Spiel steckt in Resources/arche.js, Tierstimmen und Vorschaubilder in arche-daten.js. Beides ist auf allen Geräten dasselbe. Der Stand liegt nur auf dem iPhone.
 
 struct ArcheView: View {
     @AppStorage("lang") private var lang = "de"
@@ -14,12 +14,14 @@ struct ArcheView: View {
         GeometryReader { geo in
             ArcheWeb(lang: lang == "de" ? "de" : "en", light: scheme == .light, calm: tones.playing)
                 .id(lang + (scheme == .light ? "l" : "d"))
-                .padding(.horizontal, 14)
-                .padding(.top, 8)
+                .padding(.horizontal, 8)
+                .padding(.top, 4)
                 // Platz für die schwebende Leiste, falls er nicht schon frei ist
                 .padding(.bottom, max(6, (tones.shown ? 180 : 114) - geo.safeAreaInsets.bottom))
         }
         .background(AppBackground())
+        // Beim Schreiben schiebt die Webansicht das Feld selbst über die Tastatur
+        .ignoresSafeArea(.keyboard)
         .toolbar(.hidden, for: .navigationBar)
     }
 }
@@ -87,13 +89,19 @@ struct ArcheWeb: UIViewRepresentable {
     }
 
     private var page: String {
-        guard let url = Bundle.main.url(forResource: "arche", withExtension: "js"), let js = try? String(contentsOf: url, encoding: .utf8) else { return "" }
+        func script(_ name: String) -> String {
+            guard let url = Bundle.main.url(forResource: name, withExtension: "js") else { return "" }
+            return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        }
+        let js = script("arche"), daten = script("arche-daten")
+        guard !js.isEmpty else { return "" }
         let saved = UserDefaults.standard.string(forKey: Self.key).map { Self.quoted($0) } ?? "null"
         // Senfkörner für Spiele: höchstens 10 am Tag, wie bei allen anderen Spielen
         let used = GameStore.shared.gamePointsToday
         return """
         <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
         <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}#a{height:100%}</style></head><body><div id="a"></div>
+        <script>\(daten)</script>
         <script>\(js)</script>
         <script>
         var used = \(used);

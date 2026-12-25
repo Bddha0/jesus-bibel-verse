@@ -12,32 +12,32 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 4.0 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 4.1 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%204.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%204.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%204.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%204.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v40-titel.jpg" width="100%" alt="Lion, lamb, donkey, sheep and dove in front of the ark">
+<img src="bilder/v41-titel.jpg" width="100%" alt="Panda, elephant, giraffe, dachshund, Glimmer, dragon, lion and lamb in front of the ark">
 
-**🦁 3D animals  ·  ✝ Way of Jesus  ·  🌱 Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
+**🐼 30 animals in 3D  ·  ✝ Way of Jesus  ·  🌱 Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  🎧 29 sounds  ·  📌 Widgets**
 
 </div>
 
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 4.0 is here!
-> **Ark Friends: your own pet in 3D, a garden and 24 stations from the life of Jesus.**
+> ### 🎉 OUT NOW – version 4.1 is here!
+> **30 animals to touch and talk to, two new games and new sounds.**
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.apk) | [⬇️ 4.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-Windows-Setup-v4.0.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
+> | [⬇️ 4.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-v4.1.apk) | [⬇️ 4.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.1/Jesus-Bibel-Verse-Windows-Setup-v4.1.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Contents
 
+- [What's new in 4.1](#-whats-new-in-41): [30 animals](#-30-animals) · [touch and talk](#-touch-talk-and-fool-around) · [games](#-games-with-your-pet) · [growing](#-growing-takes-time)
 - [What's new in 4.0](#-whats-new-in-40): [the animals](#-four-animals-in-3d) · [the Way of Jesus](#-the-way-of-jesus) · [the garden](#-your-garden) · [the places](#-four-places-for-a-walk) · [mustard seeds](#-how-to-earn-mustard-seeds)
 - [A tour of the app](#-a-tour-of-the-app)
 - [What's new in 3.6 and 3.7](#-whats-new-in-36-and-37)
@@ -59,6 +60,61 @@
 - [Privacy & sources](#-privacy--sources)
 - [Source code](#-source-code)
 - [Version history](#-version-history)
+
+---
+
+## 🐼 What's new in 4.1
+
+### 🐾 30 animals
+
+Four animals have become thirty. Pick one, give it a name and look after it. You can switch at any time; the others rest in the ark meanwhile.
+
+<img src="bilder/v41-tiere.jpg" width="100%" alt="All 30 animals in 3D">
+
+| Group | Animals |
+|---|---|
+| ✝ **From the Bible** | lamb, donkey, dove, lion |
+| 🐶 **Close to home** | dachshund, Jack Russell, pug, cat, rabbit |
+| 🌍 **From all over the world** | panda, bear, fox, hedgehog, elephant, camel, giraffe, tortoise, penguin, owl |
+| 😄 **For a laugh** | sloth, alpaca, pig, hippo, raccoon, frog, duck, chicken, flamingo |
+| ✨ **Fantasy** | dragon and Glimmer |
+
+Dove, penguin, owl, tortoise, dragon, duck, chicken and flamingo hatch from an egg.
+
+### 👆 Touch, talk and fool around
+
+<img src="bilder/v41-en-tier.jpg" width="100%" alt="Stroking, feeding, talking and friendship">
+
+| What you do | What happens |
+|---|---|
+| 👆 **Tap** | Head, nose, tummy, paw and tail: your pet reacts differently everywhere. Too many taps? It has had enough! |
+| 💛 **Stroke** | Run your finger over the fur and hearts appear |
+| 💬 **Talk** | Tap a question or write your own. It answers, tells jokes and sometimes simply is not in the mood. All offline, nothing is sent |
+| 🍎 **Feed** | Choose the food and tap it bite by bite |
+| 💩 **Tidy up** | Tap the droppings and they are gone |
+| 🎪 **Tricks** | Spin, jump, sit, high five, dance, lie down, sing |
+
+### 🎮 Games with your pet
+
+<img src="bilder/v41-en-spiele.jpg" width="100%" alt="Choosing animals, Cloud flight, Jump and run and calendar sync">
+
+- ☁️ **Cloud flight:** tap, flap and fly through the gates. Every animal can fly, even the elephant
+- 🏃 **Jump & run:** jump over stones and onto platforms, even twice in the air, with three hearts
+- 🎾 **Throw the ball** and, as before, **go for a walk** on the Way of Jesus
+
+### 🌱 Growing takes time
+
+- Your pet is fully grown after about **three weeks** at the earliest. Only a limited amount of care counts per day, but you can play as much as you like
+- After that your **friendship** keeps growing up to level 50, and every day your pet has three new wishes
+- Your pet from 4.0 stays as big as it is
+
+### 🖼 Big picture, new sounds, calendar sync
+
+- 🖼 The pet fills the screen and the buttons sit small inside it. On a PC everything grows with the window
+- 🔊 Real recordings instead of computer tones, all free to use
+- 📅 *More → Calendar sync* brings feasts and memorial days into your own calendar
+
+<img src="bilder/v41-en-pc.jpg" width="100%" alt="Ark Friends on a PC with Glimmer">
 
 ---
 
@@ -377,12 +433,12 @@ Ark Friends · Verse puzzle · Order the books · Bible memory · Who am I? · F
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v4.0.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v4.1.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v4.0.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v4.1.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -423,6 +479,8 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**4.1** – 30 animals in 3D · tap, stroke, talk and tricks · Cloud flight and Jump & run · friendship and wishes · big picture · new sounds · calendar sync in the settings
 
 **4.0** – Ark Friends: lamb, donkey, dove and lion in 3D · Way of Jesus with 24 stations · garden · four places for a walk · sound in the game · pets in the bar, sounds under *More* (includes 3.8 and 3.9)
 

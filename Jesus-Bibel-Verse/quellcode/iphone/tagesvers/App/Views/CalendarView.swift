@@ -141,7 +141,7 @@ struct CalendarView: View {
                 .riseIn(0)
 
                 // Feste und Gedenktage im Apple-Kalender abonnieren
-                if let url = URL(string: "webcal://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bibelkalender-\(en ? "en" : "de").ics") {
+                if let url = CalendarSync.url(en: en) {
                     Link(destination: url) {
                         Label(t("In meinen Kalender", "Add to my calendar"), systemImage: "calendar.badge.plus")
                             .font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.gold)
@@ -394,5 +394,12 @@ struct EventDetailView: View {
         }
         .background(AppBackground())
         .presentationDragIndicator(.visible)
+    }
+}
+
+/// Bibelkalender zum Abonnieren: iOS fragt nach und hält ihn danach selbst aktuell
+enum CalendarSync {
+    static func url(en: Bool) -> URL? {
+        URL(string: "webcal://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bibelkalender-\(en ? "en" : "de").ics")
     }
 }

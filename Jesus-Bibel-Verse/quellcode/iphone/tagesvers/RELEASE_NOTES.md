@@ -1,3 +1,43 @@
+# ✨ Version 4.1 – 30 Tiere, zum Anfassen und Reden
+
+- 🐼 **30 Tiere in 3D:** neu dabei sind Panda, Dackel, Jack Russell, Katze, Fuchs, Elefant, Giraffe, Pinguin, Drache, das Fantasiewesen Funkel und viele mehr, dazu lustige wie Faultier, Mops, Alpaka und Flamingo
+- 👆 **Zum Anfassen:** Tippe auf Kopf, Nase, Bauch, Pfote oder Schwanz, dein Tier reagiert überall anders. Streicheln mag es besonders, zu viel Antippen nicht
+- 💬 **Reden:** Schreib deinem Tier oder tippe eine Frage an. Es antwortet, erzählt Witze und sagt auch mal „Nee, keine Lust“. Alles ohne Internet
+- 🎮 **Zwei neue Spiele:** Wolkenflug durch die Tore und Hüpflauf mit Doppelsprung, beide mit Rekord
+- 🍎 **Mehr mitmachen:** Futter aussuchen und Bissen für Bissen antippen, Ball werfen, Häufchen wegtippen, sieben Kunststücke beibringen
+- 🌱 **Mehr Zeit miteinander:** Dein Tier wächst jetzt über Wochen statt Tage. Dazu kommen Freundschaft bis Stufe 50 und jeden Tag drei Wünsche
+- 🖼 **Großes Bild:** Das Tier füllt den Bildschirm, die Knöpfe sitzen klein darin. Am PC wächst das Spiel mit dem Fenster
+- 🔊 **Neue Klänge:** echte Aufnahmen statt Computertöne
+- 📅 **Kalender-Sync** steht jetzt direkt in den Einstellungen
+
+Dein bisheriges Tier bleibt so groß, wie es ist.
+
+> [!IMPORTANT]
+> **Android:** Lösche die alte App, bevor du die neue APK installierst. Sonst meldet Android „App nicht installiert“. Kopiere deinen Fortschritt vorher unter *Mehr → So funktioniert alles* und füge ihn danach wieder ein.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🐼 **30 animals in 3D:** new are panda, dachshund, Jack Russell, cat, fox, elephant, giraffe, penguin, dragon, the fantasy creature Glimmer and many more, plus funny ones like sloth, pug, alpaca and flamingo
+- 👆 **Hands on:** tap the head, nose, tummy, paw or tail and your pet reacts differently each time. It loves being stroked, but not being poked too often
+- 💬 **Talk:** write to your pet or tap a question. It answers, tells jokes and sometimes says “nope, not in the mood”. All offline
+- 🎮 **Two new games:** Cloud flight through the gates and Jump & run with a double jump, both with a best score
+- 🍎 **More to do:** pick the food and tap it bite by bite, throw the ball, tap the droppings away, teach seven tricks
+- 🌱 **More time together:** your pet now grows over weeks instead of days, with friendship up to level 50 and three wishes every day
+- 🖼 **Big picture:** the pet fills the screen and the buttons sit small inside it. On a PC the game grows with the window
+- 🔊 **New sounds:** real recordings instead of computer tones
+- 📅 **Calendar sync** is now right in the settings
+
+Your current pet stays as big as it is.
+
+> **Android:** uninstall the old app before you install the new APK. Copy your progress first under *More → How everything works* and paste it back afterwards.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v41-titel.jpg" width="100%" alt="Panda, Drache, Funkel, Dackel, Löwe und Lamm auf der Wiese">
+
 # ✨ Version 4.0 – Arche-Freunde: 3D, Klang und der Jesus-Weg
 
 - 🦁 **Tiere in 3D:** Lamm, Esel, Taube und Löwe mit Fell, Wolle und Gefieder, vom Baby bis zum großen Tier. Seitlich über das Bild ziehen dreht dein Tier
