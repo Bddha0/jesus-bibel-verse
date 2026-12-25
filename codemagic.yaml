@@ -1,0 +1,217 @@
+# Bauanleitung für Codemagic (codemagic.io) – zweiter Weg, wenn GitHub keinen freien Mac hat.
+# Schlüssel stehen nie hier, sondern nur als geheime Werte bei Codemagic in der Gruppe "schluessel":
+# GEMINI_API_KEY, AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, BUNDLE_PREFIX (ELEVENLABS_API_KEY ist freiwillig)
+# Gestartet wird nur von Hand, damit die Freiminuten reichen.
+workflows:
+  iphone:
+    name: iPhone-App (IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      groups:
+        - schluessel
+      xcode: latest
+    scripts:
+      - name: Projekt entpacken
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd "$CM_BUILD_DIR"
+          # Dieser Zweig enthält nur die Bauanleitung – die neuesten Pakete kommen vom Zweig main
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- .
+          # Neueste Version nach Versionsnummer (Jesus - Bibel & Verse vX.Y.zip)
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'iPhone*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Apple*v[0-9]*.zip')
+          echo "Verwende: $f"
+          unzip -q -o "$f"
+          python3 Jesus-Bibel-Verse/zusatz/nachtrag.py .
+          # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
+          mkdir -p /tmp/vid; find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | while read -r z; do unzip -q -o -j "$z" -d /tmp/vid; done
+          cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg /tmp/vid/ 2>/dev/null || true
+          for x in /tmp/vid/*.mp4 /tmp/vid/*.jpg; do if [ -f "$x" ]; then cp "$x" "tagesvers/App/Resources/video_$(basename "$x")"; fi; done
+          # Große Bibeltexte liegen nur einmal auf GitHub, im Mac-Paket (hält das iPhone-Paket unter 25 MB)
+          m=$(neu 'Mac*v[0-9]*.zip')
+          if [ -n "$m" ]; then
+            mkdir -p /tmp/bibel && unzip -q -o -j "$m" 'plattform/web/data/bible_*.json' -d /tmp/bibel || true
+            for b in /tmp/bibel/bible_*.json; do n="tagesvers/App/Resources/$(basename "$b")"; [ -f "$n" ] || { cp "$b" "$n"; echo "aus dem Mac-Paket: $(basename "$b")"; }; done
+          fi
+      - name: Schlüssel einbauen
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd tagesvers
+          # Eigene App-Kennung aus dem Secret einsetzen (Fortschritt auf dem iPhone bleibt erhalten)
+          if [ -n "$BUNDLE_PREFIX" ]; then grep -rlF 'org.jesusbibelverse' project.yml App Widget Shared 2>/dev/null | while read -r x; do perl -pi -e 's/org\.jesusbibelverse/$ENV{BUNDLE_PREFIX}/g' "$x"; done; fi
+          perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
+          grep -c "BuiltInKey" App/AIChat.swift
+          python3 - <<'PY'
+          import os, random
+          k = os.environ.get("GEMINI_API_KEY", "").strip()
+          if k:
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              src = ("import Foundation\n\nenum BuiltInKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n}\n")
+              open("App/BuiltInKey.swift", "w").write(src)
+              print("KI-Schluessel eingebaut")
+          else:
+              print("Kein GEMINI_API_KEY gesetzt - Schluessel muss in der App eingetragen werden")
+          e = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          if e:
+              mask = [random.randrange(1, 255) for _ in e]
+              enc = [ord(c) ^ m for c, m in zip(e, mask)]
+              src = ("import Foundation\n\nenum ElevenKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n}\n")
+              open("App/ElevenKey.swift", "w").write(src)
+              print("Stimmen-Schluessel eingebaut")
+          else:
+              print("Kein ELEVENLABS_API_KEY gesetzt - iPhone-Stimme wird benutzt")
+          z = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+          zr = os.environ.get("AZURE_SPEECH_REGION", "").strip() or "germanywestcentral"
+          if z and os.path.exists("App/Azure.swift"):
+              mask = [random.randrange(1, 255) for _ in z]
+              enc = [ord(c) ^ m for c, m in zip(z, mask)]
+              old = "enum AzureKey {\n    static var value: String? { nil }\n    static var region: String? { nil }\n}"
+              new = ("enum AzureKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n"
+                     f"    static var region: String? {{ \"{zr}\" }}\n}}")
+              src = open("App/Azure.swift").read()
+              assert old in src, "AzureKey-Block nicht gefunden"
+              open("App/Azure.swift", "w").write(src.replace(old, new))
+              print("Azure-Schluessel eingebaut")
+          else:
+              print("Kein AZURE_SPEECH_KEY gesetzt")
+          PY
+      - name: Bibeltexte laden und Xcode-Projekt erzeugen
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd tagesvers
+          curl -sL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen
+          python3 -u scripts/fetch_bible.py
+          /tmp/xcodegen/xcodegen/bin/xcodegen generate
+      - name: App bauen (ohne Signatur)
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd tagesvers
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -project Tagesvers.xcodeproj -scheme Tagesvers -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | grep -E "error:|warning: unre|BUILD" | tail -n 60
+      - name: IPA packen
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd tagesvers
+          VER=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
+          ls Payload/Tagesvers.app/PlugIns
+          # Gemeinsame Ablage für App und Widgets anmelden – Sideloadly übernimmt das beim Signieren
+          G="group.$(grep -m1 'static let base' Shared/Bridge.swift | sed -E 's/.*"([^"]+)".*/\1/')"
+          printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>com.apple.security.application-groups</key><array><string>%s</string></array></dict></plist>' "$G" > /tmp/gruppe.plist
+          for x in Payload/Tagesvers.app/PlugIns/*.appex Payload/Tagesvers.app; do codesign -f -s - --entitlements /tmp/gruppe.plist "$x"; done
+          codesign -d --entitlements - Payload/Tagesvers.app/PlugIns/*.appex 2>&1 | grep -o 'group\.[a-z.]*' | head -1 || true
+          zip -qry "$CM_BUILD_DIR/Jesus-Bibel-Verse-v$VER.ipa" Payload
+          ls -lh "$CM_BUILD_DIR"/*.ipa
+      - name: Probe im iPhone-Simulator (Bilder im Protokoll)
+        ignore_failure: true
+        script: |
+          #!/usr/bin/env bash
+          cd tagesvers
+          xcodebuild -project Tagesvers.xcodeproj -scheme Tagesvers -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath buildsim \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD" | tail -n 20
+          APP=$(ls -d buildsim/Build/Products/Release-iphonesimulator/Tagesvers.app) || exit 1
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone .*Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}")
+          [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b >/dev/null
+          xcrun simctl install "$DEV" "$APP"
+          for t in heute beten wachsen ki toene mehr player stimme; do
+            tab=$t; more=""
+            [ $t = player ] && tab=toene && more="-probe.big YES"
+            [ $t = stimme ] && tab=mehr && more="-probe.voice YES"
+            xcrun simctl terminate "$DEV" org.jesusbibelverse.tagesvers 2>/dev/null
+            xcrun simctl launch "$DEV" org.jesusbibelverse.tagesvers -onboarded YES -lang de -probe.tab $tab -probe.tone YES $more >/dev/null
+            sleep 9
+            xcrun simctl io "$DEV" screenshot /tmp/p.png >/dev/null 2>&1
+            sips -Z 640 -s format jpeg -s formatOptions 45 /tmp/p.png --out /tmp/p.jpg >/dev/null
+            echo "BILD-$t:"; base64 -i /tmp/p.jpg | tr -d '\n' | fold -w 2000; echo; echo "ENDE-$t"
+          done
+    artifacts:
+      - '*.ipa'
+  mac:
+    name: Mac-App (DMG)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      groups:
+        - schluessel
+      node: 22
+    scripts:
+      - name: Projekt entpacken und Schlüssel einbauen
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd "$CM_BUILD_DIR"
+          # Dieser Zweig enthält nur die Bauanleitung – die neuesten Pakete kommen vom Zweig main
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- .
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'Mac*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
+          echo "Verwende: $f"
+          unzip -q -o "$f"
+          python3 Jesus-Bibel-Verse/zusatz/nachtrag.py .
+          # Videos zu den Tönen: eigene Szenen aus dem Paket, echte Aufnahmen aus dem Ordner videos
+          mkdir -p /tmp/vid; find . -name 'Videos*.zip' -not -path '*/alt/*' | sort -V | while read -r z; do unzip -q -o -j "$z" -d /tmp/vid; done
+          cp Jesus-Bibel-Verse/videos/*.mp4 Jesus-Bibel-Verse/videos/*.jpg /tmp/vid/ 2>/dev/null || true
+          mkdir -p plattform/web/data/videos; cp /tmp/vid/* plattform/web/data/videos/ 2>/dev/null || true
+          VER=$(echo "$f" | sed -E 's/.*v([0-9.]+)\.zip$/\1/')
+          python3 - "$VER" <<'PY'
+          import os, random, sys
+          ver = sys.argv[1]
+          k = os.environ.get("GEMINI_API_KEY", "").strip()
+          if k:
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              key_js = f"(function(a,b){{return String.fromCharCode.apply(null,a.map(function(x,i){{return x^b[i]}}))}})({enc},{mask})"
+              print("KI-Schluessel eingebaut")
+          else:
+              key_js = "''"
+              print("Kein GEMINI_API_KEY gesetzt")
+          def obf(k):
+              if not k: return "''"
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              return f"(function(a,b){{return String.fromCharCode.apply(null,a.map(function(x,i){{return x^b[i]}}))}})({enc},{mask})"
+          el = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          print("Stimmen-Schluessel eingebaut" if el else "Kein ELEVENLABS_API_KEY gesetzt")
+          az = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+          azr = os.environ.get("AZURE_SPEECH_REGION", "").strip() or "germanywestcentral"
+          print("Azure-Schluessel eingebaut" if az else "Kein AZURE_SPEECH_KEY gesetzt")
+          open("plattform/web/config.js", "w").write(f"window.APP_VERSION='{ver}';window.BUILT_IN_KEY={key_js};window.ELEVEN_KEY={obf(el)};window.AZ_KEY={obf(az)};window.AZ_REGION='{azr}';\n")
+          PY
+          echo "$VER" > plattform/VERSION
+          python3 plattform/tools/fetch_images.py plattform/web/data/img || echo "Hinweis: Gemälde nicht geladen"
+      - name: Mac-App bauen
+        script: |
+          #!/usr/bin/env bash
+          set -e -o pipefail
+          cd plattform/desktop
+          VER=$(cat ../VERSION)
+          npm version "$VER.0" --no-git-tag-version --allow-same-version || npm version "$VER" --no-git-tag-version --allow-same-version
+          npm install --no-audit --no-fund
+          rm -rf web && cp -r ../web web
+          npx electron-builder --mac dmg --universal --publish never -c.mac.identity=- -c.mac.category=public.app-category.lifestyle -c.mac.icon=build/icon.png -c.mac.hardenedRuntime=false -c.mac.extendInfo.NSMicrophoneUsageDescription="Damit du der Bibel-KI deine Frage sagen kannst."
+          cp dist/*.dmg "$CM_BUILD_DIR/Jesus-Bibel-Verse-macOS-v$VER.dmg"
+          ls -lh "$CM_BUILD_DIR"/*.dmg
+    artifacts:
+      - '*.dmg'
