@@ -1,43 +1,86 @@
-# ✨ Version 5.7 – Aufgeräumt, freischalten und alles geprüft
+# ✨ Version 5.8 – Kreuzen, Sammeln und Feste
 
-- 🌱 **Weniger Dünger, und jeder zählt:** Kompost, Kraftdünger, Regen, Goldstaub, Turbo-Dünger und Wunderdünger. Regen siehst du auch fallen. Ein stärkerer löst den schwächeren ab, du zahlst nur den Unterschied
-- 🏷️ **Am Topf steht, was drin ist:** Dünger und Sterne stehen klein über der Zeit
-- ⏱️ **Zeiten immer mit Minuten,** auch bei Samen mit 3 Sternen: 1 h 40 min statt 1,7 h
-- 🔒 **Freischalten mit Herzen:** Dünger, Lampen, Töpfe, Räume, Fenster und Deko kommen Stufe für Stufe dazu. Tippe oben auf ♥, dann siehst du alles
-- 🪴 **Bis zu 10 Töpfe:** Topf 7 bis 10 sind neu
-- ⚙️ **Jeder Topf hat seine eigene Ausstattung:** Über das Zahnrad kaufst du Licht, Topf, Dünger und Technik für genau diesen Topf, auch Bewässerung, Lampenlift und Erntekorb. Im Laden gibt es Räume, Deko und Extras. Was schon an deinen Töpfen hängt, bleibt dort
-- 🖼️ **Jede Seite ist ein eigener Raum:** Hintergrund, Fenster und Deko änderst du im Laden für den Raum, in dem du gerade bist. Einmal gekauft, überall nutzbar
-- 🙋 **Besucher wünschen sich Verschiedenes:** meist etwas aus deinem Vorrat, und nie zweimal nacheinander dasselbe
-- ⏩ **Pfeile springen ganz nach links oder rechts,** Wischen blättert einzeln
-- 👆 **Kein Kauf aus Versehen:** antippen, dann unten bestätigen
-- ✂️ **Viel weniger Text:** mehr spielen, weniger lesen
-- 🔊 **Töne überarbeitet:** Sie kommen nach einer Pause sicher wieder
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v58-de-neu.jpg" width="100%" alt="Senfkorn-Garten: Christrosen und goldene Trauben, Pflanzen kreuzen, Sammelalbum und große Bestellung">
 
-Dein Garten bleibt erhalten. Gekaufte Lampen und Töpfe, die gerade nirgends hängen, gehören jetzt zu Topf 1.
+| | Das ist neu |
+|---|---|
+| 🐝 **Pflanzen kreuzen** | Aus zwei Sorten wird eine seltene, zum Beispiel goldene Trauben oder blaue Rosen. 12 seltene Sorten gibt es |
+| 📖 **Sammelalbum** | Jede Sorte und Farbe kommt ins Album, mit Bibelvers. Volle Seiten bringen Münzen und Herzen |
+| 🍇 **Große Bestellungen** | Zum Beispiel 20 Trauben für die Hochzeit zu Kana, in zwei Tagen. Als Lohn gibt es Deko, die man nicht kaufen kann |
+| 🎄 **Feste im Garten** | Zu Weihnachten, Ostern, Pfingsten und Erntedank kommen eigene Blumen und Besucher |
+| 🌡️ **Technik zeigt ihre Wirkung** | An Heizmatte und Lüfter steht bei jeder Stufe, ob es schneller oder langsamer wird. Beim Kauf ist gleich die beste Stufe eingestellt |
+| 🧺 **Vorrat auf einen Blick** | Eigener Knopf direkt im Garten, nicht mehr im Laden. Antippen zeigt, was du hast |
+| 🍓 **Ganze Pflanzen** | Erdbeeren, Wein und Tomaten sind oben nicht mehr abgeschnitten |
+| ▶️ **Der Garten läuft weiter** | Beim Kaufen, Verkaufen und Säen wächst und bewegt sich alles weiter. Auch die Restzeit zählt mit |
+| 👆 **Scrollen am Handy** | Bei Räumen und Deko scrollst du jetzt auch mit dem Finger auf einem Bild. Wischen geht von überall, auch auf der Besucherleiste |
+| 🖱️ **Mausrad** | Am PC und Mac blätterst du mit dem Mausrad durch deine Töpfe |
+| 🖥️ **Laden an der Seite** | Auf großen Bildschirmen verdeckt der Laden nicht mehr die Mitte |
+| 🪴 **Umtopfen** | Einen anderen Topf nimmst du, wenn der alte leer ist, also nach der Ernte |
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v58-de-laden.jpg" width="100%" alt="Senfkorn-Garten am PC mit dem Laden an der Seite">
+
+Dein Garten bleibt erhalten.
+
+## 📥 Welche Datei brauche ich?
+
+| Gerät | Datei |
+|---|---|
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.8.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.8.exe` |
+| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
+| 🍏 **Mac** | die Datei mit `.dmg` |
+
+> Fehlt eine Datei noch oder steht dort eine ältere Nummer, wird die neue gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
+
+<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
 
 <details>
 <summary>🇬🇧 <b>English</b></summary>
 
 <br>
 
-- 🌱 **Fewer feeds, and each one matters:** compost, power fertiliser, rain, gold dust, turbo feed and miracle feed. You can see the rain fall. A stronger feed replaces the weaker one, you only pay the difference
-- 🏷️ **The pot shows what is in it:** feed and stars in small above the time
-- ⏱️ **Times always with minutes,** also for 3-star seeds: 1 h 40 min instead of 1.7 h
-- 🔒 **Unlock with hearts:** feed, lamps, pots, rooms, windows and decor arrive level by level. Tap ♥ at the top to see everything
-- 🪴 **Up to 10 pots:** pots 7 to 10 are new
-- ⚙️ **Every pot has its own equipment:** the gear sells light, pot, feed and tech for that pot only, including watering, lamp lift and harvest basket. The shop has rooms, decor and extras. What already hangs at your pots stays there
-- 🖼️ **Every page is its own room:** in the shop you change background, window and decor for the room you are in. Buy once, use in every room
-- 🙋 **Visitors ask for different things:** mostly from your stock, and never the same twice in a row
-- ⏩ **Arrows jump all the way left or right,** swiping moves one page
-- 👆 **No accidental purchases:** tap, then confirm below
-- ✂️ **Much less text:** play more, read less
-- 🔊 **Sounds reworked:** they reliably come back after a break
+| | What's new |
+|---|---|
+| 🐝 **Crossing plants** | Two kinds make a rare one, such as golden grapes or blue roses. There are 12 rare kinds |
+| 📖 **Album** | Every kind and colour goes into your album, with a Bible verse. Full pages bring coins and hearts |
+| 🍇 **Big orders** | For example 20 grapes for the wedding at Cana, within two days. The reward is decor you cannot buy |
+| 🎄 **Feasts in the garden** | Christmas, Easter, Pentecost and harvest festival bring their own flowers and visitors |
+| 🌡️ **Tech shows its effect** | Every level of the heat mat and fan shows whether it makes the plant faster or slower. The best level is set when you buy |
+| 🧺 **Stock at a glance** | Its own button right in the garden, no longer in the shop. Tap it to see what you have |
+| 🍓 **Whole plants** | Strawberries, vines and tomatoes are no longer cut off at the top |
+| ▶️ **The garden keeps going** | Everything keeps growing and moving while you buy, sell or sow. The time left counts down too |
+| 👆 **Scrolling on the phone** | In rooms and decor you can now scroll with your finger on a picture. Swiping works from anywhere, even on the visitor bar |
+| 🖱️ **Mouse wheel** | On PC and Mac you flip through your pots with the mouse wheel |
+| 🖥️ **Shop at the side** | On large screens the shop no longer covers the middle |
+| 🪴 **Changing pots** | You can change a pot when it is empty, so after the harvest |
 
-Your garden stays as it is. Lamps and pots you bought that are not in use now belong to pot 1.
+Your garden stays as it is.
+
+**Which file?** Android: `.apk` · Windows: `Setup .exe` · iPhone: `.ipa` with Sideloadly · Mac: `.dmg`. [How to install](https://github.com/Bddha0/jesus-bibel-verse/blob/main/Jesus-Bibel-Verse/README.en.md#-install)
 
 </details>
 
-<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v57-de-laden.jpg" width="100%" alt="Der Senfkorn-Garten mit Dünger am Topf, Laden und Herzstufen">
+<details>
+<summary>🗂 <b>Frühere Versionen · Earlier versions</b></summary>
+
+<br>
+
+# ✨ Version 5.7 – Bis zu 10 Töpfe, eigene Räume und Regen
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v57-de-raeume.jpg" width="100%" alt="Drei Räume im Senfkorn-Garten">
+
+| | Das ist neu |
+|---|---|
+| 🪴 **10 Töpfe** | Immer 2 je Seite. Wischen blättert einzeln, die Pfeile springen ganz nach links oder rechts |
+| 🖼️ **Eigene Räume** | Jede Seite hat ihren eigenen Hintergrund, ihr eigenes Fenster und ihre eigene Deko |
+| ⚙️ **Alles pro Topf** | Am Zahnrad kaufst du Licht, Topf, Dünger und Technik für genau diesen Topf |
+| 🌧️ **Regen** | Regnet nur auf deinen Topf, gießt ihn und lässt ihn ein halbes Stück wachsen |
+| 🌱 **6 Dünger** | Weniger Auswahl, dafür zählt jeder. Am Topf siehst du, was drin ist |
+| 🔒 **Freischalten** | Mit Herzen kommt Stufe für Stufe Neues dazu. Tippe oben auf ♥ |
+| 🙋 **Besucher** | Jeder möchte etwas anderes, meist aus deinem Vorrat |
+| 👆 **Kaufen** | Erst antippen, dann bestätigen. Kein Kauf aus Versehen |
+
+Dazu: überarbeitete Töne, Zeiten immer mit Minuten und **viel weniger Text**. Dein Garten bleibt erhalten. Gekaufte Lampen und Töpfe, die gerade nirgends hängen, gehören jetzt zu Topf 1.
 
 # ✨ Version 5.6 – Wischen, 6 Töpfe und Dünger mit Zeitanzeige
 
@@ -300,15 +343,4 @@ Your garden from 5.0 stays as it is.
 
 <img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v35-ios.jpg" width="100%" alt="Auf dem iPhone: Startseite, Kalender, Sperrbildschirm und Widgets">
 
-## 📥 Welche Datei brauche ich?
-
-| Gerät | Datei |
-|---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.7.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.7.exe` |
-| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
-| 🍏 **Mac** | die Datei mit `.dmg` |
-
-> Fehlt die Datei für iPhone oder Mac noch, wird sie gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
-
-<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
+</details>

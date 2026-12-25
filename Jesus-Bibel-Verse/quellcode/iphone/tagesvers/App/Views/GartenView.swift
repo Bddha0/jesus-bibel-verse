@@ -64,6 +64,7 @@ struct GartenWeb: UIViewRepresentable {
         v.backgroundColor = .clear
         v.scrollView.backgroundColor = .clear
         v.scrollView.bounces = false
+        v.scrollView.isScrollEnabled = false // die Seite selbst steht fest, nur die Listen im Spiel scrollen
         v.scrollView.contentInsetAdjustmentBehavior = .never
         context.coordinator.page = { page }
         v.navigationDelegate = context.coordinator
