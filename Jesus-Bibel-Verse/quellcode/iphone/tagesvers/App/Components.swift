@@ -24,7 +24,7 @@ struct FloatingTabBar: View {
                 item(.kalender, "calendar", t("Kalender", "Calendar", "التقويم"))
                 item(.beten, "heart", t("Beten", "Pray", "صلاة"))
                 item(.wachsen, "leaf", t("Wachsen", "Grow", "النمو"))
-                item(.tier, "pawprint", t("Tiere", "Pets", ""))
+                item(.tier, "camera.macro", t("Garten", "Garden", ""))
                 item(.mehr, "slider.horizontal.3", t("Mehr", "More", "المزيد"))
             }
         }

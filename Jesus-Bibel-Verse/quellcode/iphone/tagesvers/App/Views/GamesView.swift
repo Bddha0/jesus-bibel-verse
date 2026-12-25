@@ -28,7 +28,7 @@ struct GamesView: View {
                 Text(t("Spielerisch die Bibel kennenlernen. Je gewonnenem Spiel 1–2 Senfkörner (je nach Schwierigkeit), bis zu 10 am Tag.", "Get to know the Bible playfully. 1–2 seeds per win depending on difficulty, up to 10 a day."))
                     .font(.app(size: 13)).foregroundStyle(Theme.muted)
                 Button { state.tab = .tier } label: {
-                    MenuRow(icon: "🐑", title: t("Arche-Freunde", "Ark Friends"), sub: t("50 Freunde pflegen, anziehen und Jesus kennenlernen", "Care for 50 friends, dress them up and get to know Jesus"))
+                    MenuRow(icon: "🪴", title: t("Senfkorn-Garten", "Mustard Seed Garden"), sub: t("Säen, Licht einstellen, ernten und verschenken", "Sow, set the light, harvest and give"))
                 }
                 .buttonStyle(.plain)
                 link(t("Vers-Puzzle", "Verse puzzle"), t("Setze einen Bibelvers Wort für Wort zusammen", "Put a Bible verse together word by word"), "puzzlepiece.fill") { VersePuzzleView() }

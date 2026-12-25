@@ -100,7 +100,7 @@ struct RootView: View {
                 }
                 case .koran, .gebet, .weg: NavigationStack { HomeView().keyboardDone() }
                 case .toene: NavigationStack { TonesView() }
-                case .tier: NavigationStack { ArcheView() }
+                case .tier: NavigationStack { GartenView() }
                 case .mehr: NavigationStack(path: $state.settingsPath) { SettingsView().keyboardDone() }
                 }
             }

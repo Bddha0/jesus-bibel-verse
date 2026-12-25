@@ -2,18 +2,18 @@ import SwiftUI
 import UIKit
 import WebKit
 
-// MARK: - Arche-Freunde: Pflegespiel mit 50 Freunden
-// Das Spiel steckt in Resources/arche.js, Tierstimmen und Vorschaubilder in arche-daten.js. Beides ist auf allen Geräten dasselbe. Der Stand liegt nur auf dem iPhone.
+// MARK: - Senfkorn-Garten: kleines Pflanzspiel
+// Das Spiel steckt in Resources/garten.js, auf allen Geräten dieselbe Datei. Der Stand liegt nur auf dem iPhone. Der Stand des früheren Tierspiels bleibt unter „arche.state“ liegen.
 
-struct ArcheView: View {
+struct GartenView: View {
     @AppStorage("lang") private var lang = "de"
     @ObservedObject private var tones = TonePlayer.shared
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         GeometryReader { geo in
-            ArcheWeb(lang: lang == "de" ? "de" : "en", light: scheme == .light, calm: tones.playing)
-                .id(lang + (scheme == .light ? "l" : "d"))
+            GartenWeb(lang: lang == "de" ? "de" : "en")
+                .id(lang)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .padding(.horizontal, 8)
                 .padding(.top, 4)
                 // Platz für die schwebende Leiste, falls er nicht schon frei ist
@@ -26,12 +26,9 @@ struct ArcheView: View {
     }
 }
 
-struct ArcheWeb: UIViewRepresentable {
+struct GartenWeb: UIViewRepresentable {
     let lang: String
-    let light: Bool
-    /// Läuft schon ein Ton der App, schweigt die Umgebung im Spiel
-    let calm: Bool
-    static let key = "arche.state"
+    static let key = "garten.state"
 
     final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         var page: () -> String = { "" }
@@ -45,9 +42,9 @@ struct ArcheWeb: UIViewRepresentable {
             guard let m = message.body as? [String: Any], let type = m["type"] as? String else { return }
             switch type {
             case "save":
-                if let s = m["data"] as? String { UserDefaults.standard.set(s, forKey: ArcheWeb.key) }
+                if let s = m["data"] as? String { UserDefaults.standard.set(s, forKey: GartenWeb.key) }
             case "win":
-                GameStore.shared.win(m["n"] as? Int ?? 1)
+                GameStore.shared.winGarden()
             case "haptic":
                 let kind = m["data"] as? String ?? "light"
                 if kind == "success" { UINotificationFeedbackGenerator().notificationOccurred(.success) }
@@ -61,7 +58,7 @@ struct ArcheWeb: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
-        config.userContentController.add(context.coordinator, name: "arche")
+        config.userContentController.add(context.coordinator, name: "garten")
         let v = WKWebView(frame: .zero, configuration: config)
         v.isOpaque = false
         v.backgroundColor = .clear
@@ -74,12 +71,10 @@ struct ArcheWeb: UIViewRepresentable {
         return v
     }
 
-    func updateUIView(_ v: WKWebView, context: Context) {
-        v.evaluateJavaScript("window.spiel && spiel.calm(\(calm))", completionHandler: nil)
-    }
+    func updateUIView(_ v: WKWebView, context: Context) {}
 
     static func dismantleUIView(_ v: WKWebView, coordinator: Coordinator) {
-        v.configuration.userContentController.removeScriptMessageHandler(forName: "arche")
+        v.configuration.userContentController.removeScriptMessageHandler(forName: "garten")
     }
 
     /// Text sicher als JavaScript-Zeichenkette
@@ -93,23 +88,22 @@ struct ArcheWeb: UIViewRepresentable {
             guard let url = Bundle.main.url(forResource: name, withExtension: "js") else { return "" }
             return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
         }
-        let js = script("arche"), daten = script("arche-daten")
+        let js = script("garten")
         guard !js.isEmpty else { return "" }
         let saved = UserDefaults.standard.string(forKey: Self.key).map { Self.quoted($0) } ?? "null"
-        // Senfkörner für Spiele: höchstens 10 am Tag, wie bei allen anderen Spielen
-        let used = GameStore.shared.gamePointsToday
+        // Eigener Topf: 1 Senfkorn je Ernte, höchstens 30 am Tag
+        let used = GameStore.shared.gardenPointsToday
         return """
         <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
         <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}#a{height:100%}</style></head><body><div id="a"></div>
-        <script>\(daten)</script>
         <script>\(js)</script>
         <script>
         var used = \(used);
-        function post(m) { window.webkit.messageHandlers.arche.postMessage(m); }
-        window.spiel = Arche.mount(document.getElementById("a"), { lang: "\(lang)", light: \(light), fill: true, calm: \(calm),
+        function post(m) { window.webkit.messageHandlers.garten.postMessage(m); }
+        window.spiel = Garten.mount(document.getElementById("a"), { lang: "\(lang)",
           load: function () { return \(saved); },
           save: function (s) { post({ type: "save", data: s }); },
-          win: function (n) { post({ type: "win", n: n }); var ok = used < 10; used += n; return ok; },
+          win: function (n) { post({ type: "win", n: n }); var ok = used < \(GameStore.gardenLimit); used += 1; return ok; },
           haptic: function (k) { post({ type: "haptic", data: k }); } });
         </script></body></html>
         """
