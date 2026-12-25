@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: mac-build
@@ -24,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       need: ${{ steps.c.outputs.need }}
-      mac: ${{ steps.c.outputs.mac }}
+      ver: ${{ steps.c.outputs.ver }}
     steps:
       - uses: actions/checkout@v4
       - id: c
@@ -42,9 +43,7 @@ jobs:
           case "${{ github.event_name }}" in schedule|workflow_run) if echo "$A" | grep -qF "v$VER.dmg"; then need=false; fi ;; esac
           echo "Version $VER – bauen: $need"
           echo "need=$need" >> "$GITHUB_OUTPUT"
-          # Reihum drei Mac-Gruppen anfragen – ist die eine voll, hat die andere oft Platz
-          case $(( GITHUB_RUN_NUMBER % 3 )) in 0) m=macos-26 ;; 1) m=macos-15-intel ;; *) m=macos-15 ;; esac
-          echo "mac=$m" >> "$GITHUB_OUTPUT"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
 
   prepare:
     needs: check
@@ -100,15 +99,33 @@ jobs:
 
   mac:
     needs: [check, prepare]
-    # Apple-Silicon-Runner: die alten Intel-Macs bekommen kaum noch freie Plätze (Job blieb in der Warteschlange)
-    runs-on: ${{ needs.check.outputs.mac }}
+    # Vier Mac-Gruppen gleichzeitig anfragen: Wer zuerst frei ist, baut. Die anderen sehen die fertige DMG und hören sofort auf.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [ macos-26, macos-15, macos-26-intel, macos-15-intel ]
+    runs-on: ${{ matrix.mac }}
+    # Kein freier Mac ist kein Fehler im Projekt. Echte Fehler meldet der Schritt „ergebnis“.
+    continue-on-error: true
     timeout-minutes: 60
     steps:
+      - name: Hat ein anderer Mac die DMG schon gebaut?
+        id: da
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.check.outputs.ver }}
+        run: |
+          T=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json startedAt -q .startedAt)
+          A=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets -q ".assets[] | select(.name == \"Jesus-Bibel-Verse-macOS-v$V.dmg\" and .updatedAt >= \"$T\") | .name" 2>/dev/null || true)
+          if [ -n "$A" ]; then echo "Version $V ist schon fertig."; echo "fertig=true" >> "$GITHUB_OUTPUT"; else echo "Dieser Mac baut Version $V."; echo "fertig=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v4
+        if: steps.da.outputs.fertig != 'true'
         with: { name: mac-projekt, path: plattform }
       - uses: actions/setup-node@v4
+        if: steps.da.outputs.fertig != 'true'
         with: { node-version: 22 }
       - name: Mac-Programm bauen
+        if: steps.da.outputs.fertig != 'true'
         working-directory: plattform/desktop
         run: |
           VER=$(cat ../VERSION)
@@ -119,6 +136,7 @@ jobs:
           cp dist/*.dmg "$GITHUB_WORKSPACE/Jesus-Bibel-Verse-macOS-v$VER.dmg"
           ls -lh "$GITHUB_WORKSPACE"/*.dmg
       - name: DMG an die Version hängen
+        if: steps.da.outputs.fertig != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -128,3 +146,19 @@ jobs:
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
             case "$a" in *.dmg) case "$a" in *"-v$VER."*) ;; *) gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;; esac
           done
+
+  ergebnis:
+    needs: [check, prepare, mac]
+    if: ${{ always() && needs.check.outputs.need == 'true' && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ist die DMG da?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.check.outputs.ver }}
+        run: |
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qxF "Jesus-Bibel-Verse-macOS-v$V.dmg"; then echo "Die Mac-Datei $V ist da."; exit 0; fi
+          # Hat ein Mac wirklich gebaut und ist gescheitert, oder war nur keiner frei?
+          F=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=50" --jq '[.jobs[] | select(.name | startswith("mac")) | .steps[]? | select(.conclusion == "failure")] | length')
+          if [ "$F" -gt 0 ]; then echo "::error::Der Mac-Bau ist gescheitert, siehe Protokoll des Mac-Jobs."; exit 1; fi
+          echo "::warning::GitHub hatte keinen freien Mac. In einer Stunde kommt der nächste Versuch von selbst."

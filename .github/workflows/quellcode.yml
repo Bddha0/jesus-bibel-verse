@@ -33,6 +33,8 @@ jobs:
           find . -name 'Startseite*.zip' -not -path './.git/*' | sort -V | while read -r z; do
             echo "Packe aus: $z"
             unzip -q -o "$z" README.md 'Jesus-Bibel-Verse/README.en.md' 'Jesus-Bibel-Verse/bilder/*' -d .
+            # Text für die Release-Seite, falls einer dabei ist (wird nicht im Projekt gespeichert)
+            if unzip -q -o "$z" RELEASE_NOTES.md -d /tmp/release 2>/dev/null; then echo "$z" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/' > /tmp/release/version; fi
             rm -f "$z"
           done
 
@@ -40,6 +42,8 @@ jobs:
         run: |
           shopt -s nullglob
           H=Jesus-Bibel-Verse
+          # Aus Versehen auf der Startseite gelandete Kopien von Bau-Skripten entfernen (nur wenn genau dieselbe Datei am richtigen Ort liegt)
+          for f in *.yml; do if cmp -s "$f" ".github/workflows/$f"; then rm -f "$f"; fi; done
           mkdir -p "$H/zip/alt" "$H/bilder"
           for f in docs/*.* docs/screens/*.* *.jpg *.png *.svg; do mv -f "$f" "$H/bilder/"; done
           rm -rf docs
@@ -129,4 +133,26 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "Nichts zu tun"; exit 0; fi
           git commit -q -m "Quellcode aktualisiert & aufgeräumt [skip ci]"
-          git push
+          # Kam inzwischen ein neuer Upload dazu, die Änderungen darauf aufsetzen und noch einmal versuchen
+          for i in 1 2 3 4 5 6; do
+            if git push -q origin HEAD:main; then echo "Gespeichert"; exit 0; fi
+            echo "Neuer Upload dazwischen, Versuch $i"
+            sleep $(( i * 3 ))
+            git fetch -q origin main
+            if ! git rebase -q FETCH_HEAD; then
+              git rebase --abort || true
+              echo "::warning::Dieselbe Datei wurde gerade neu hochgeladen. Der nächste Lauf räumt auf."
+              exit 0
+            fi
+          done
+          echo "::error::Speichern hat nach 6 Versuchen nicht geklappt"; exit 1
+
+      - name: Text der Release-Seite erneuern und neueste Version markieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/release/RELEASE_NOTES.md ] || { echo "Kein neuer Release-Text dabei"; exit 0; }
+          V=$(cat /tmp/release/version)
+          if ! gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "::warning::Version $V gibt es unter Releases noch nicht."; exit 0; fi
+          gh release edit "v$V" --repo "$GITHUB_REPOSITORY" --notes-file /tmp/release/RELEASE_NOTES.md --latest
+          echo "Release-Seite v$V erneuert"
