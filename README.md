@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.3 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.5 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%205.3-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 5.3 ist da!
-> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.3 in Kürze, bis dahin gibt es dort 4.0.
+> ### 🎉 OUT NOW – Version 5.5 ist da!
+> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.5 in Kürze, bis dahin gibt es dort 5.3.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.3 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.apk) | [⬇️ 5.3 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-Windows-Setup-v5.3.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.5/Jesus-Bibel-Verse-v5.5.apk) | [⬇️ 5.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.5/Jesus-Bibel-Verse-Windows-Setup-v5.5.exe) | [⬇️ 5.3 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,6 +45,8 @@
 
 ## 📋 Inhalt
 
+- [Neu in 5.5](#-neu-in-55): Komplettanlage, Sofort-Dünger, passende Besucher
+- [Neu in 5.4](#-neu-in-54): Kirche, Samenwahl, mehr Münzen
 - [Neu in 5.3](#-neu-in-53): Tagesaufgaben
 - [Neu in 5.2](#-neu-in-52): Räume, Deko, Pflanzen, Klima, Automatik
 - [Neu in 5.1](#-neu-in-51): Lichter, Töpfe, Dünger, Samen
@@ -62,6 +64,40 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## 🏗️ Neu in 5.5
+
+<img src="Jesus-Bibel-Verse/bilder/v55-de-anlage.jpg" width="100%" alt="Der Senfkorn-Garten mit Komplettanlage, neuen Düngern und neuer Deko">
+
+| Stufe | Komplettanlage | Preis |
+|:---:|---|---:|
+| 1 | gießt alle Töpfe, nach 2 Pflanzen einmal nachfüllen | 3.000 |
+| 2 | Licht, Wärme und Luft stellen sich selbst ein | 5.000 |
+| 3 | erntet reife Pflanzen | 8.000 |
+| 4 | Kompost ist immer dabei | 12.000 |
+| 5 | eigene Quelle, nie wieder nachfüllen | 20.000 |
+| 6 bis 25 | je Stufe 5 % schneller und Ernte +1 | ab 25.000 |
+
+**Außerdem neu:** 5 Dünger, zwei davon machen Pflanzen sofort reif, 16 Dekosachen und 5 Extras. Jede gesammelte Deko bringt mehr Münzen von Besuchern.
+
+**Besucher wollen, was du hast.** Sie fragen nach Sachen aus deinem Lager, am häufigsten nach Weizen und Karotten, und nehmen mehr, wenn das Lager voll ist. Will jemand etwas, das du nicht hast, kommt nach kurzer Zeit jemand anderes.
+
+---
+
+## ⛪ Neu in 5.4
+
+<img src="Jesus-Bibel-Verse/bilder/v54-de-kirche.jpg" width="100%" alt="Kathedrale, Weiße Kapelle und Katakombe im Senfkorn-Garten, dazu die neue Samenwahl und die Fenster im Laden">
+
+| | |
+|---|---|
+| 🌱 Samen | bei jedem Säen eine Sorte antippen und bestätigen |
+| 🪙 Münzen | Ernten sind doppelt so viel wert, auch Verschenken bringt Münzen |
+| ⏱️ Tempo | Pflanzen wachsen schneller, Besucher kommen öfter |
+| ⛪ Fenster | 9 neue: Kreuz, Fisch, Kelch, Lamm, Engel, Weinstock, Alpha und Omega, Krippe, große Rosette |
+| 🖼️ Räume und Tapeten | 5 neue: Kathedrale, Weiße Kapelle, Katakombe, Goldene Kreuze, Fische |
+| ✝️ Deko | 19 neue, zum Beispiel Dornenkrone, Orgel, Altar und Bundeslade |
 
 ---
 
@@ -415,12 +451,12 @@ Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich?
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v5.3.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v5.5.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v5.3.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v5.5.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -461,6 +497,10 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**5.5** – Komplettanlage · Sofort-Dünger · 16 Dekosachen · Besucher fragen nach dem, was im Lager liegt
+
+**5.4** – Kirchenfenster, Räume und Deko · Samen wählen und bestätigen · mehr Münzen
 
 **5.3** – Tagesaufgaben im Garten
 

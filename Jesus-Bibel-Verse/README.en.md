@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.3 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.5 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%205.3-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 5.3 is here!
-> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.3 shortly; until then 4.0 is available there.
+> ### 🎉 OUT NOW – version 5.5 is here!
+> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.5 shortly; until then 5.3 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.3 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.apk) | [⬇️ 5.3 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-Windows-Setup-v5.3.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.5/Jesus-Bibel-Verse-v5.5.apk) | [⬇️ 5.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.5/Jesus-Bibel-Verse-Windows-Setup-v5.5.exe) | [⬇️ 5.3 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
@@ -45,6 +45,8 @@
 
 ## 📋 Contents
 
+- [What's new in 5.5](#-whats-new-in-55): complete system, instant feed, fitting visitors
+- [What's new in 5.4](#-whats-new-in-54): church, seed choice, more coins
 - [What's new in 5.3](#-whats-new-in-53): daily tasks
 - [What's new in 5.2](#-whats-new-in-52): rooms, decorations, plants, climate, automation
 - [What's new in 5.1](#-whats-new-in-51): lights, pots, fertiliser, seeds
@@ -62,6 +64,40 @@
 - [Privacy & sources](#-privacy--sources)
 - [Source code](#-source-code)
 - [Version history](#-version-history)
+
+---
+
+## 🏗️ What's new in 5.5
+
+<img src="bilder/v55-en-anlage.jpg" width="100%" alt="The Mustard Seed Garden with the complete system, new feeds and new decorations">
+
+| Level | Complete system | Price |
+|:---:|---|---:|
+| 1 | waters all pots, refill once every 2 plants | 3,000 |
+| 2 | light, heat and air set themselves | 5,000 |
+| 3 | harvests ripe plants | 8,000 |
+| 4 | compost always included | 12,000 |
+| 5 | own spring, never refill | 20,000 |
+| 6 to 25 | each level 5% faster and +1 harvest | from 25,000 |
+
+**Also new:** 5 feeds, two of which make plants ripe at once, 16 decorations and 5 extras. Every decoration you collect earns more coins from visitors.
+
+**Visitors want what you have.** They ask for things from your stock, most often wheat and carrots, and take more when your store is full. If someone wants something you do not have, somebody else comes after a short while.
+
+---
+
+## ⛪ What's new in 5.4
+
+<img src="bilder/v54-en-kirche.jpg" width="100%" alt="Cathedral, White chapel and Catacomb in the Mustard Seed Garden, the new seed choice and the windows in the shop">
+
+| | |
+|---|---|
+| 🌱 Seeds | tap a plant and confirm it, every time you sow |
+| 🪙 Coins | harvests are worth twice as much, giving earns coins too |
+| ⏱️ Pace | plants grow faster, visitors come more often |
+| ⛪ Windows | 9 new: cross, fish, chalice, lamb, angel, vine, Alpha and Omega, nativity, great rose |
+| 🖼️ Rooms and wallpapers | 5 new: Cathedral, White chapel, Catacomb, Golden crosses, Fish symbols |
+| ✝️ Decorations | 19 new, such as the crown of thorns, organ, altar and Ark of the Covenant |
 
 ---
 
@@ -415,12 +451,12 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v5.3.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v5.5.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.3.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.5.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -461,6 +497,10 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**5.5** – complete system · instant feed · 16 decorations · visitors ask for what is in stock
+
+**5.4** – church windows, rooms and decorations · choose and confirm seeds · more coins
 
 **5.3** – daily tasks in the garden
 

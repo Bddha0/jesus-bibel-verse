@@ -1,3 +1,63 @@
+# ✨ Version 5.5 – Komplettanlage, Sofort-Dünger und passende Besucher
+
+- 🏗️ **Komplettanlage ab 3.000 Münzen:** Sie gießt alle Töpfe. Mit jeder Stufe kann sie mehr: Licht und Klima, Ernten, Dünger, eigene Quelle, danach geht der Ausbau weiter bis Stufe 25
+- 🚀 **5 neue Dünger:** Turbo-Dünger, Himmelstau, Regen des Segens, Wunderdünger (sofort reif) und Erntefest (alle Töpfe sofort reif)
+- ✨ **16 neue Dekosachen,** darunter Krone des Lebens, Leuchtturm, Boot des Petrus, Jona und der Fisch und Engelsflügel. Jedes gesammelte Stück bringt dir 0,5 % mehr Münzen von Besuchern
+- 🎒 **5 neue Extras:** Samenbeutel, Lobpreis, Gästetisch, Lastesel und Marktstand
+- 🚪 **Passende Wünsche:** Hast du etwas im Lager, fragen Besucher genau danach, am häufigsten nach Weizen und Karotten
+- 🧺 **Mehr auf einmal:** Je voller dein Lager, desto mehr nehmen sie ab
+- 🔄 **Kein Warten:** Will jemand etwas, das du nicht hast, kommt nach kurzer Zeit jemand anderes
+
+Dein Garten bleibt erhalten.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🏗️ **Complete system from 3,000 coins:** it waters all pots. Each level adds more: light and climate, harvesting, feed, its own spring, and extensions up to level 25
+- 🚀 **5 new feeds:** turbo feed, dew of heaven, showers of blessing, miracle feed (ripe at once) and harvest feast (all pots ripe at once)
+- ✨ **16 new decorations,** including the crown of life, lighthouse, Peter’s boat, Jonah and the fish and angel wings. Each piece you collect earns 0.5% more coins from visitors
+- 🎒 **5 new extras:** seed pouch, praise music, guest table, pack donkey and market stall
+- 🚪 **Wishes that fit:** if you have something in stock, visitors ask for exactly that, most often wheat and carrots
+- 🧺 **More at once:** the fuller your store, the more they take
+- 🔄 **No waiting:** if someone wants something you do not have, somebody else comes after a short while
+
+Your garden stays as it is.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v55-de-anlage.jpg" width="100%" alt="Der Senfkorn-Garten mit Komplettanlage, neuen Düngern und neuer Deko">
+
+# ✨ Version 5.4 – Kirche, eigene Samenwahl und mehr Münzen
+
+- 🌱 **Samen selbst wählen:** Bei jedem Säen tippst du eine Sorte an und bestätigst sie. Nichts wird mehr aus Versehen gepflanzt
+- 🪙 **Mehr Münzen:** Ernten sind doppelt so viel wert, Tagesaufgaben bringen mehr, und auch Verschenken bringt jetzt ein paar Münzen
+- ⏱️ **Schneller:** Fast alle Pflanzen wachsen zügiger, Besucher kommen öfter
+- ⛪ **9 neue Fenster:** Kreuz, Fisch, Kelch, Lamm, Engel, Weinstock, Alpha und Omega, Krippe und eine große Rosette
+- 🖼️ **5 neue Räume und Tapeten:** Kathedrale, Weiße Kapelle, Katakombe, Goldene Kreuze und Fische
+- ✝️ **19 neue Dekosachen,** darunter Dornenkrone, Zehn Gebote, Ikone, Orgel, Altar, Taufbecken, Bundeslade und Kirchenleuchter, jede mit Bibelvers
+
+Dein Garten bleibt erhalten.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🌱 **Choose your seeds:** each time you sow, tap a plant and confirm it. Nothing gets planted by accident any more
+- 🪙 **More coins:** harvests are worth twice as much, daily tasks pay more, and giving now earns a few coins too
+- ⏱️ **Faster:** almost all plants grow more quickly and visitors come more often
+- ⛪ **9 new windows:** cross, fish, chalice, lamb, angel, vine, Alpha and Omega, nativity and a great rose window
+- 🖼️ **5 new rooms and wallpapers:** Cathedral, White chapel, Catacomb, Golden crosses and Fish symbols
+- ✝️ **19 new decorations,** including the crown of thorns, Ten Commandments, icon, organ, altar, baptismal font, Ark of the Covenant and church chandeliers, each with a Bible verse
+
+Your garden stays as it is.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v54-de-kirche.jpg" width="100%" alt="Kathedrale, Weiße Kapelle und Katakombe im Senfkorn-Garten, dazu die neue Samenwahl und die Fenster im Laden">
+
 # ✨ Version 5.3 – Tagesaufgaben im Garten
 
 - 📋 **Jeden Tag drei neue Aufgaben,** zum Beispiel „Ernte 6 × Karotten“ oder „Verschenke etwas an Daniel“
@@ -174,8 +234,8 @@ Your garden from 5.0 stays as it is.
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.3.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.3.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.5.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.5.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 
