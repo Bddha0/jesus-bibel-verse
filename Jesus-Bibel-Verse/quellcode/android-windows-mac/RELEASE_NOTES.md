@@ -1,3 +1,40 @@
+# ✨ Version 5.2 – Richte deinen Garten ein
+
+- 🖼️ **18 Räume und Tapeten:** Stall von Bethlehem, Alte Kirche, Gebetszimmer, Gaming-Zimmer, Reggae-Zimmer, Vintage-Zimmer, Weihnachtsstube, Ostermorgen, See Genezareth und mehr
+- 🪟 **12 Fenster** zum Tauschen, zum Beispiel Kirchenrosette, Taubenfenster oder Winterfenster
+- ✝️ **44 Dekosachen** für Wand, Regal und Decke, auch für Weihnachten und Ostern. Zu den meisten gibt es einen Bibelvers
+- 🥕 **11 neue Pflanzen:** Karotten, Tomaten, Erdbeeren, Mais, Sonnenblumen, Rosen, Kürbisse, Melonen, Mandeln, Äpfel und Granatäpfel, dazu 11 neue Besucher aus der Bibel
+- 💡 **11 neue Lichter,** darunter LED-Panel, RGB-LED, Natriumdampf- und Metalldampflampe. Das höchste ist der Stern von Bethlehem
+- 🪴 **14 neue Töpfe,** vom Körbchen des Mose bis zum Kristalltopf
+- 🌡️ **Wärme und Luft:** Jede Pflanze hat eine Lieblingstemperatur. Heizmatte und Lüfter helfen
+- 🚿 **Automatik:** Bewässerung in vier Stufen, Lampenlift, Klima-Automatik und Erntekorb
+- 🧪 **3 neue Dünger:** Regenwurm-Erde, Goldstaub und Manna
+- ⚡ **Flüssiger:** Das Bild wird viel sparsamer gezeichnet
+
+Dein Garten bleibt erhalten.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🖼️ **18 rooms and wallpapers:** Stable of Bethlehem, Old church, Prayer room, Gaming room, Reggae room, Vintage room, Christmas room, Easter morning, Sea of Galilee and more
+- 🪟 **12 windows** to swap, such as a rose window, dove window or winter window
+- ✝️ **44 decorations** for wall, shelf and ceiling, including Christmas and Easter. Most come with a Bible verse
+- 🥕 **11 new plants:** carrots, tomatoes, strawberries, sweetcorn, sunflowers, roses, pumpkins, melons, almonds, apples and pomegranates, plus 11 new visitors from the Bible
+- 💡 **11 new lights,** including LED panel, RGB LED, sodium vapour and metal halide lamps. The Star of Bethlehem is the highest
+- 🪴 **14 new pots,** from Moses’ basket to the crystal pot
+- 🌡️ **Heat and air:** every plant has a favourite temperature. A heat mat and a fan help
+- 🚿 **Automation:** watering in four levels, lamp lift, automatic climate and harvest basket
+- 🧪 **3 new feeds:** worm compost, gold dust and manna
+- ⚡ **Smoother:** the picture is drawn far more efficiently
+
+Your garden stays as it is.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v52-de-garten.jpg" width="100%" alt="Sechs Räume im Senfkorn-Garten, die Weihnachtsstube am PC und der Laden">
+
 # ✨ Version 5.1 – Lichter, Töpfe, Dünger und edle Samen
 
 - 💡 **Sieben Lichter,** jedes sieht anders aus: von der Öllampe über das Regenbogenlicht bis zum Stern von Bethlehem. Für jeden Topf einzeln wählbar
@@ -112,8 +149,8 @@ Your garden from 5.0 stays as it is.
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.1.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.1.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.2.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.2.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 
