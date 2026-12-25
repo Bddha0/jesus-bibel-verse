@@ -12,18 +12,18 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.0 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.1 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%205.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.1-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.1-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
-<img src="Jesus-Bibel-Verse/bilder/v50-de-pc.jpg" width="100%" alt="Vier Töpfe unter Pflanzenlicht im Senfkorn-Garten">
+<img src="Jesus-Bibel-Verse/bilder/v51-de-pc.jpg" width="100%" alt="Vier Töpfe unter Pflanzenlicht im Senfkorn-Garten">
 
 **🪴 Senfkorn-Garten  ·  📖 Bibel  ·  🙏 Gebete  ·  📅 Kalender  ·  🎧 29 Töne  ·  📌 Widgets**
 
@@ -32,12 +32,12 @@
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 5.0 ist da!
-> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.**
+> ### 🎉 OUT NOW – Version 5.1 ist da!
+> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.1 in Kürze, bis dahin gibt es dort 5.0.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.apk) | [⬇️ 5.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-Windows-Setup-v5.0.exe) | [⬇️ 5.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.1 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.1/Jesus-Bibel-Verse-v5.1.apk) | [⬇️ 5.1 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.1/Jesus-Bibel-Verse-Windows-Setup-v5.1.exe) | [⬇️ 5.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in 5.1](#-neu-in-51): Lichter, Töpfe, Dünger, Samen
 - [Neu in 5.0](#-neu-in-50): [der Senfkorn-Garten](#-der-senfkorn-garten) · [verschenken oder verkaufen](#-verschenken-oder-verkaufen)
 - [Ein Rundgang durch die App](#-ein-rundgang-durch-die-app)
 - [Neu in 3.6](#-neu-in-36)
@@ -59,6 +60,37 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## 💡 Neu in 5.1
+
+<img src="Jesus-Bibel-Verse/bilder/v51-de-auswahl.jpg" width="100%" alt="Vier Töpfe mit verschiedenen Lichtern, Auswahl der Lichter, Töpfe und Samen">
+
+Über das ⚙️ unter jedem Topf richtest du ihn ein. Einmal gekauft, für jeden Topf nutzbar.
+
+| 💡 Licht | Das bringt es |
+|---|---|
+| Öllampe | dein erstes Licht |
+| Pflanzenlampe · Sonnenlampe · Himmelslicht | wächst 1,35-, 1,8- oder 2,5-mal so schnell |
+| Siebenarmiger Leuchter | 1,6-mal so schnell, Ernte +1 |
+| Regenbogenlicht | doppelt so schnell, Ernte +2 |
+| Stern von Bethlehem | 3-mal so schnell, doppelt so oft golden |
+
+| 🪴 Topf | Das bringt er |
+|---|---|
+| Glasierter Topf | Wasser hält länger |
+| Holzfass | Ernte +1 |
+| Marmortopf | wächst schneller, Wasser hält länger |
+| Goldtopf | wächst schneller, Ernte +1, doppelt so oft golden |
+
+| ⭐ Samen | Dauer | Ernte |
+|---|:---:|:---:|
+| Einfach | normal | 3 |
+| Gut | doppelt | 7 |
+| Edel | vierfach | 16 |
+
+🌱 **Dünger** lässt eine Pflanze bis zur Ernte 1,5- oder 2,5-mal so schnell wachsen. 🧺 Was übrig ist, verkaufst du auf dem **Markt**.
 
 ---
 
@@ -337,12 +369,12 @@ Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich?
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v5.0.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v5.1.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v5.0.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v5.1.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -383,6 +415,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**5.1** – sieben Lichter · fünf Töpfe · Dünger · drei Sorten Samen · Markt
 
 **5.0** – Senfkorn-Garten: säen, Licht einstellen, gießen, ernten und verschenken · leichtere App · bis zu 2.500 Senfkörner am Tag · Quiz mit Bestätigen · Kalender-Sync
 

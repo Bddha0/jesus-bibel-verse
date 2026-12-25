@@ -1,3 +1,32 @@
+# ✨ Version 5.1 – Lichter, Töpfe, Dünger und edle Samen
+
+- 💡 **Sieben Lichter,** jedes sieht anders aus: von der Öllampe über das Regenbogenlicht bis zum Stern von Bethlehem. Für jeden Topf einzeln wählbar
+- 🪴 **Fünf Töpfe:** Ton, glasiert, Holzfass, Marmor und Gold. Sie halten Wasser länger, bringen mehr Ernte oder lassen die Pflanze schneller wachsen
+- 🌱 **Dünger:** Kompost und Kraftdünger beschleunigen bis zur Ernte
+- ⭐ **Drei Sorten Samen:** Einfach bringt 3, Gut 7 und Edel 16. Bessere Samen brauchen länger, und die Früchte haben eigene Farben
+- 🧺 **Markt:** Was übrig ist, kannst du im Vorrat verkaufen
+- 📱 **iPhone:** weiches Licht unter den Lampen
+
+Dein Garten aus 5.0 bleibt erhalten.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 💡 **Seven lights,** each with its own look: from the oil lamp to the rainbow light and the Star of Bethlehem. Choose one for every pot
+- 🪴 **Five pots:** clay, glazed, wooden barrel, marble and gold. They hold water longer, give a bigger harvest or speed up growth
+- 🌱 **Fertiliser:** compost and power fertiliser speed things up until harvest
+- ⭐ **Three kinds of seed:** Plain gives 3, Good 7 and Finest 16. Better seeds take longer, and their fruit has its own colours
+- 🧺 **Market:** sell what is left over from your stock
+- 📱 **iPhone:** soft light below the lamps
+
+Your garden from 5.0 stays as it is.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v51-de-auswahl.jpg" width="100%" alt="Vier Töpfe mit verschiedenen Lichtern, Auswahl der Lichter, Töpfe und Samen">
+
 # ✨ Version 5.0 – Der Senfkorn-Garten
 
 - 🪴 **Neues Spiel:** Zieh Pflanzen aus der Bibel groß, von Weizen und Senf bis zu Feige und Ölbaum. Es löst das frühere Tierspiel ab
@@ -83,8 +112,8 @@
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.0.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.0.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.1.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.1.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 
