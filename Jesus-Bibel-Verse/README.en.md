@@ -20,7 +20,7 @@
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%205.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%205.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%205.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
 <img src="bilder/v50-en-pc.jpg" width="100%" alt="Four pots under grow lights in the Mustard Seed Garden">
@@ -33,11 +33,11 @@
 
 > [!TIP]
 > ### 🎉 OUT NOW – version 5.0 is here!
-> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.0 shortly; until then 4.0 is available there.
+> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.**
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.apk) | [⬇️ 5.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-Windows-Setup-v5.0.exe) | [⬇️ 5.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
+> | [⬇️ 5.0 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.apk) | [⬇️ 5.0 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-Windows-Setup-v5.0.exe) | [⬇️ 5.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-v5.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
