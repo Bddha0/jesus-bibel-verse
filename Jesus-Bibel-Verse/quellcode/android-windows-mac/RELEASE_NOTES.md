@@ -1,3 +1,28 @@
+# ✨ Version 5.3 – Tagesaufgaben im Garten
+
+- 📋 **Jeden Tag drei neue Aufgaben,** zum Beispiel „Ernte 6 × Karotten“ oder „Verschenke etwas an Daniel“
+- 🪙 **Belohnung:** Münzen für jede Aufgabe. Wer alle drei schafft, bekommt dazu mehr Münzen, 5 Herzen und einen Bibelvers
+- 🌱 **Passend zu dir:** Es kommen nur Pflanzen und Besucher vor, die du schon freigeschaltet hast
+- 🕊️ **Ohne Druck:** Wer einen Tag auslässt, verliert nichts. Vergessene Belohnungen gibt es am nächsten Tag
+
+Dein Garten bleibt erhalten.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 📋 **Three new tasks every day,** such as “Harvest 6 × Carrots” or “Give something to Daniel”
+- 🪙 **Rewards:** coins for each task. Finish all three for more coins, 5 hearts and a Bible verse
+- 🌱 **Made for you:** only plants and visitors you have already unlocked
+- 🕊️ **No pressure:** skip a day and you lose nothing. Forgotten rewards arrive the next day
+
+Your garden stays as it is.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v53-de-aufgaben.jpg" width="100%" alt="Der Senfkorn-Garten mit den Tagesaufgaben">
+
 # ✨ Version 5.2 – Richte deinen Garten ein
 
 - 🖼️ **18 Räume und Tapeten:** Stall von Bethlehem, Alte Kirche, Gebetszimmer, Gaming-Zimmer, Reggae-Zimmer, Vintage-Zimmer, Weihnachtsstube, Ostermorgen, See Genezareth und mehr
@@ -149,8 +174,8 @@ Your garden from 5.0 stays as it is.
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.2.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.2.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.3.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.3.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 

@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.2 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.3 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.3-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.3-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Kostenlos, privat und offline nutzbar.** Die Bibeltexte sind gemeinfrei und in der App gespeichert. Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts (Deutsch oder Englisch) und lässt sich jederzeit unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 OUT NOW – Version 5.2 ist da!
-> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.2 in Kürze, bis dahin gibt es dort 4.0.
+> ### 🎉 OUT NOW – Version 5.3 ist da!
+> **Der Senfkorn-Garten: Pflanzen aus der Bibel großziehen, Licht einstellen, ernten und verschenken.** iPhone und Mac bekommen 5.3 in Kürze, bis dahin gibt es dort 4.0.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.2/Jesus-Bibel-Verse-v5.2.apk) | [⬇️ 5.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.2/Jesus-Bibel-Verse-Windows-Setup-v5.2.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.3 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.apk) | [⬇️ 5.3 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-Windows-Setup-v5.3.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Inhalt
 
+- [Neu in 5.3](#-neu-in-53): Tagesaufgaben
 - [Neu in 5.2](#-neu-in-52): Räume, Deko, Pflanzen, Klima, Automatik
 - [Neu in 5.1](#-neu-in-51): Lichter, Töpfe, Dünger, Samen
 - [Neu in 5.0](#-neu-in-50): [der Senfkorn-Garten](#-der-senfkorn-garten) · [verschenken oder verkaufen](#-verschenken-oder-verkaufen)
@@ -61,6 +62,21 @@
 - [Datenschutz & Quellen](#-datenschutz--quellen)
 - [Quellcode](#-quellcode)
 - [Versionen](#-versionen)
+
+---
+
+## 📋 Neu in 5.3
+
+<img src="Jesus-Bibel-Verse/bilder/v53-de-aufgaben.jpg" width="100%" alt="Der Senfkorn-Garten mit den Tagesaufgaben">
+
+**Jeden Tag drei neue Aufgaben** im Senfkorn-Garten, zum Beispiel „Ernte 6 × Karotten“ oder „Verschenke etwas an Daniel“.
+
+| | |
+|---|---|
+| 🪙 Jede Aufgabe | bringt Münzen |
+| 🎉 Alle drei | mehr Münzen, 5 Herzen und ein Bibelvers |
+| 🌱 Passend zu dir | nur Pflanzen und Besucher, die du freigeschaltet hast |
+| 🕊️ Ohne Druck | wer einen Tag auslässt, verliert nichts |
 
 ---
 
@@ -399,12 +415,12 @@ Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich?
 
 **Android**
 
-1. Unter **Releases** `Jesus-Bibel-Verse-v5.2.apk` herunterladen.
+1. Unter **Releases** `Jesus-Bibel-Verse-v5.3.apk` herunterladen.
 2. Öffnen und „Installation aus unbekannten Quellen“ erlauben. Fertig – kein Computer nötig.
 
 **Windows**
 
-1. `Jesus-Bibel-Verse-Windows-Setup-v5.2.exe` herunterladen und starten.
+1. `Jesus-Bibel-Verse-Windows-Setup-v5.3.exe` herunterladen und starten.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Das erscheint bei Programmen ohne kostenpflichtiges Zertifikat – der ganze Quellcode liegt offen hier.
 
 **Mac (Intel und Apple Silicon)**
@@ -445,6 +461,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 ---
 
 ## 🗂 Versionen
+
+**5.3** – Tagesaufgaben im Garten
 
 **5.2** – Räume, Fenster und Deko · 11 Pflanzen · Lichter und Töpfe · Wärme und Luft · Automatik · flüssiger
 
