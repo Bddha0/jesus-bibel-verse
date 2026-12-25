@@ -20,7 +20,7 @@
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%205.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%205.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%205.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%205.6-999999?style=for-the-badge&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%205.7-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
 <img src="bilder/v57-en-pc.jpg" width="100%" alt="Mustard Seed Garden in a cathedral with lilies, roses, sunflowers, a vine and strawberries">
@@ -37,7 +37,7 @@
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.7 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ 5.7 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ 5.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ 5.6 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.6.dmg) |
+> | [⬇️ 5.7 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ 5.7 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ 5.7 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ 5.7 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.7.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
