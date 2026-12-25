@@ -1,3 +1,44 @@
+# ✨ Version 5.7 – Aufgeräumt, freischalten und alles geprüft
+
+- 🌱 **Weniger Dünger, und jeder zählt:** Kompost, Kraftdünger, Regen, Goldstaub, Turbo-Dünger und Wunderdünger. Regen siehst du auch fallen. Ein stärkerer löst den schwächeren ab, du zahlst nur den Unterschied
+- 🏷️ **Am Topf steht, was drin ist:** Dünger und Sterne stehen klein über der Zeit
+- ⏱️ **Zeiten immer mit Minuten,** auch bei Samen mit 3 Sternen: 1 h 40 min statt 1,7 h
+- 🔒 **Freischalten mit Herzen:** Dünger, Lampen, Töpfe, Räume, Fenster und Deko kommen Stufe für Stufe dazu. Tippe oben auf ♥, dann siehst du alles
+- 🪴 **Bis zu 10 Töpfe:** Topf 7 bis 10 sind neu
+- ⚙️ **Jeder Topf hat seine eigene Ausstattung:** Über das Zahnrad kaufst du Licht, Topf, Dünger und Technik für genau diesen Topf, auch Bewässerung, Lampenlift und Erntekorb. Im Laden gibt es Räume, Deko und Extras. Was schon an deinen Töpfen hängt, bleibt dort
+- 🖼️ **Jede Seite ist ein eigener Raum:** Hintergrund, Fenster und Deko änderst du im Laden für den Raum, in dem du gerade bist. Einmal gekauft, überall nutzbar
+- 🙋 **Besucher wünschen sich Verschiedenes:** meist etwas aus deinem Vorrat, und nie zweimal nacheinander dasselbe
+- ⏩ **Pfeile springen ganz nach links oder rechts,** Wischen blättert einzeln
+- 👆 **Kein Kauf aus Versehen:** antippen, dann unten bestätigen
+- ✂️ **Viel weniger Text:** mehr spielen, weniger lesen
+- 🔊 **Töne überarbeitet:** Sie kommen nach einer Pause sicher wieder
+
+Dein Garten bleibt erhalten. Gekaufte Lampen und Töpfe, die gerade nirgends hängen, gehören jetzt zu Topf 1.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 🌱 **Fewer feeds, and each one matters:** compost, power fertiliser, rain, gold dust, turbo feed and miracle feed. You can see the rain fall. A stronger feed replaces the weaker one, you only pay the difference
+- 🏷️ **The pot shows what is in it:** feed and stars in small above the time
+- ⏱️ **Times always with minutes,** also for 3-star seeds: 1 h 40 min instead of 1.7 h
+- 🔒 **Unlock with hearts:** feed, lamps, pots, rooms, windows and decor arrive level by level. Tap ♥ at the top to see everything
+- 🪴 **Up to 10 pots:** pots 7 to 10 are new
+- ⚙️ **Every pot has its own equipment:** the gear sells light, pot, feed and tech for that pot only, including watering, lamp lift and harvest basket. The shop has rooms, decor and extras. What already hangs at your pots stays there
+- 🖼️ **Every page is its own room:** in the shop you change background, window and decor for the room you are in. Buy once, use in every room
+- 🙋 **Visitors ask for different things:** mostly from your stock, and never the same twice in a row
+- ⏩ **Arrows jump all the way left or right,** swiping moves one page
+- 👆 **No accidental purchases:** tap, then confirm below
+- ✂️ **Much less text:** play more, read less
+- 🔊 **Sounds reworked:** they reliably come back after a break
+
+Your garden stays as it is. Lamps and pots you bought that are not in use now belong to pot 1.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v57-de-laden.jpg" width="100%" alt="Der Senfkorn-Garten mit Dünger am Topf, Laden und Herzstufen">
+
 # ✨ Version 5.6 – Wischen, 6 Töpfe und Dünger mit Zeitanzeige
 
 - 👉 **Alle Töpfe auf einer Ebene:** Du siehst immer 2 Töpfe. Wische oder tippe auf den Pfeil, dann kommen die nächsten 2. Auf breiten Bildschirmen stehen mehr Töpfe nebeneinander
@@ -263,8 +304,8 @@ Your garden from 5.0 stays as it is.
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.6.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.6.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.7.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.7.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 
