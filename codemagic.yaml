@@ -167,6 +167,10 @@ workflows:
           # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
           neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
           f=$(neu 'Mac*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Android-Windows-Mac v[0-9]*.zip')
+          # Mac und Windows haben denselben Code: Ist das Android-Windows-Paket neuer, wird die Mac-App daraus gebaut
+          nr() { echo "$1" | sed -E 's/.*v([0-9.]+)\.zip$/\1/'; }
+          a=$(neu 'Android-Windows v[0-9]*.zip')
+          if [ -n "$a" ] && [ "$(printf '%s\n' "$(nr "$f")" "$(nr "$a")" | sort -V | tail -1)" != "$(nr "$f")" ]; then f="$a"; fi
           echo "Verwende: $f"
           unzip -q -o "$f"
           python3 Jesus-Bibel-Verse/zusatz/nachtrag.py .
