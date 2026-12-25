@@ -1,3 +1,32 @@
+# ✨ Version 5.6 – Wischen, 6 Töpfe und Dünger mit Zeitanzeige
+
+- 👉 **Alle Töpfe auf einer Ebene:** Du siehst immer 2 Töpfe. Wische oder tippe auf den Pfeil, dann kommen die nächsten 2. Auf breiten Bildschirmen stehen mehr Töpfe nebeneinander
+- 🪴 **Bis zu 6 Töpfe:** Topf 5 und Topf 6 sind neu
+- 🔔 **Der Pfeil sagt Bescheid,** wenn auf einer anderen Seite etwas reif ist oder Wasser fehlt
+- ⏱️ **Dünger, Töpfe und Lampen zeigen, was sie bringen:** Du siehst vor dem Kauf die Zeit vorher und nachher. Bremst etwas, zum Beispiel eine falsch eingestellte Lampe, steht es in Orange dabei
+- 💧 **Jeder Dünger gießt gleich mit**
+- 🛒 **Der Laden ist nach Preis sortiert:** Günstiges oben, das Beste ganz unten
+
+Dein Garten bleibt erhalten.
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+- 👉 **All pots on one level:** you always see 2 pots. Swipe or tap the arrow for the next 2. Wide screens show more pots side by side
+- 🪴 **Up to 6 pots:** pots 5 and 6 are new
+- 🔔 **The arrow tells you** when something is ripe or needs water on another page
+- ⏱️ **Feed, pots and lamps show what they do:** you see the time before and after, before you buy. If something slows the plant down, such as a badly placed lamp, it is shown in orange
+- 💧 **Every feed waters the plant too**
+- 🛒 **The shop is sorted by price:** cheap at the top, the best at the very bottom
+
+Your garden stays as it is.
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v56-de-wischen.jpg" width="100%" alt="Der Senfkorn-Garten mit drei Seiten zum Wischen und Zeitanzeige im Laden">
+
 # ✨ Version 5.5 – Komplettanlage, Sofort-Dünger und passende Besucher
 
 - 🏗️ **Komplettanlage ab 3.000 Münzen:** Sie gießt alle Töpfe. Mit jeder Stufe kann sie mehr: Licht und Klima, Ernten, Dünger, eigene Quelle, danach geht der Ausbau weiter bis Stufe 25
@@ -234,8 +263,8 @@ Your garden from 5.0 stays as it is.
 
 | Gerät | Datei |
 |---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.5.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.5.exe` |
+| 🤖 **Android** | `Jesus-Bibel-Verse-v5.6.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.6.exe` |
 | 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
 | 🍏 **Mac** | die Datei mit `.dmg` |
 

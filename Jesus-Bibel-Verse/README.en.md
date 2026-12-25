@@ -12,14 +12,14 @@
 
 # ✝ Jesus – Bible & Verses
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.5 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.6 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-Latest_release-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
 ![iPhone](https://img.shields.io/badge/iPhone-IPA%205.3-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-APK%205.5-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-Setup%205.5-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-APK%205.6-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Setup%205.6-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-DMG%205.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
@@ -32,12 +32,12 @@
 > **Free, private and offline-first.** The Bible texts are public domain and stored in the app. No account, no ads, no tracking. The app starts in your device's language (English or German) and can be switched any time under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 OUT NOW – version 5.5 is here!
-> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.5 shortly; until then 5.3 is available there.
+> ### 🎉 OUT NOW – version 5.6 is here!
+> **The Mustard Seed Garden: raise plants from the Bible, set the light, harvest and give.** iPhone and Mac get 5.6 shortly; until then 5.3 is available there.
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 5.5 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.5/Jesus-Bibel-Verse-v5.5.apk) | [⬇️ 5.5 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.5/Jesus-Bibel-Verse-Windows-Setup-v5.5.exe) | [⬇️ 5.3 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
+> | [⬇️ 5.6 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.6/Jesus-Bibel-Verse-v5.6.apk) | [⬇️ 5.6 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.6/Jesus-Bibel-Verse-Windows-Setup-v5.6.exe) | [⬇️ 5.3 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.3/Jesus-Bibel-Verse-v5.3.ipa) | [⬇️ 5.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.0/Jesus-Bibel-Verse-macOS-v5.0.dmg) |
 >
 > **Still on an older version?** Android: uninstall the old app first, then install the new APK. Windows and Mac: open the app → *More → Check for updates*. iPhone: download the IPA and install it with Sideloadly.
 
@@ -45,6 +45,7 @@
 
 ## 📋 Contents
 
+- [What's new in 5.6](#-whats-new-in-56): swipe, 6 pots, feed with times
 - [What's new in 5.5](#-whats-new-in-55): complete system, instant feed, fitting visitors
 - [What's new in 5.4](#-whats-new-in-54): church, seed choice, more coins
 - [What's new in 5.3](#-whats-new-in-53): daily tasks
@@ -64,6 +65,16 @@
 - [Privacy & sources](#-privacy--sources)
 - [Source code](#-source-code)
 - [Version history](#-version-history)
+
+---
+
+## 👉 What's new in 5.6
+
+<img src="bilder/v56-en-wischen.jpg" width="100%" alt="The Mustard Seed Garden with three pages to swipe and times in the shop">
+
+**All pots on one level.** You always see 2 pots; swipe or tap the arrow for the next 2. There are now up to 6 pots. The arrow tells you when something is ripe or needs water on another page.
+
+**See what it does.** For feed, pots and lamps the shop shows the time before and after. Every feed waters the plant too. The shop is sorted by price, with the best at the very bottom.
 
 ---
 
@@ -451,12 +462,12 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 
 **Android**
 
-1. Download `Jesus-Bibel-Verse-v5.5.apk` from **Releases**.
+1. Download `Jesus-Bibel-Verse-v5.6.apk` from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
 
 **Windows**
 
-1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.5.exe` and run it.
+1. Download `Jesus-Bibel-Verse-Windows-Setup-v5.6.exe` and run it.
 2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. This appears for apps without a paid code-signing certificate – the full source code is public here.
 
 **Mac (Intel and Apple silicon)**
@@ -497,6 +508,8 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 ---
 
 ## 🗂 Version history
+
+**5.6** – swipe between pots · 6 pots · times in the shop · sorted by price
 
 **5.5** – complete system · instant feed · 16 decorations · visitors ask for what is in stock
 
