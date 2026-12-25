@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths: [ '**/Android-Windows*.zip' ]
+    paths: [ '**/Android-Windows*.zip', '.github/workflows/platforms.yml' ]
 
 permissions:
   contents: write
@@ -87,9 +87,6 @@ jobs:
           [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: APK bauen
         working-directory: plattform/android
-        env:
-          # Ohne diese Angabe sucht Android den Schlüssel woanders und erfindet bei jedem Bau einen neuen
-          ANDROID_USER_HOME: /home/runner/.android
         run: |
           VER=$(cat ../VERSION)
           npm install --no-audit --no-fund
@@ -100,7 +97,17 @@ jobs:
           grep -c RECORD_AUDIO android/app/src/main/AndroidManifest.xml || echo "Hinweis: Mikrofon-Recht nicht gesetzt"
           sed -i -E "s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+          cd android && chmod +x gradlew
+          set -o pipefail
+          # Fester Schlüssel aus dem Speicher (Android sucht ihn sonst in ~/.config und erfindet bei jedem Bau einen neuen).
+          # Klappt es damit nicht, wird noch einmal wie früher gebaut, damit die APK auf jeden Fall kommt.
+          if keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey >/dev/null 2>&1 \
+            && ANDROID_USER_HOME="$HOME/.android" ./gradlew assembleDebug --no-daemon -q 2>&1 | tee /tmp/bau.log; then
+            echo "Mit festem Schlüssel gebaut"
+          else
+            echo "::warning::Bau mit festem Schlüssel ging nicht: $(grep -A3 'went wrong' /tmp/bau.log 2>/dev/null | tr '\n' ' ' | cut -c1-300)"
+            ./gradlew assembleDebug --no-daemon -q
+          fi
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Jesus-Bibel-Verse-v$VER.apk"
           ls -lh "$GITHUB_WORKSPACE"/*.apk
       - uses: actions/upload-artifact@v4
@@ -132,6 +139,8 @@ jobs:
 
   release:
     needs: [android, windows]
+    # Klappt nur eine der beiden Apps, wird diese trotzdem veröffentlicht
+    if: ${{ !cancelled() && (needs.android.result == 'success' || needs.windows.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -141,7 +150,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ls -lh out
-          VER=$(ls out/*.apk | sed -E 's/.*-v([0-9.]+)\.apk$/\1/')
+          VER=$(find out -name '*.apk' -o -name '*.exe' | sed -E 's/.*-v([0-9.]+)\.(apk|exe)$/\1/' | sort -V | tail -1)
+          [ -f out/RELEASE_NOTES.md ] || echo "Version $VER" > out/RELEASE_NOTES.md
           TAG="v$VER"
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             # Neue Version anlegen und die bisherigen iPhone- und Mac-Dateien mitnehmen, bis die neuen fertig sind
@@ -153,10 +163,10 @@ jobs:
           fi
           echo "Release: $TAG"
           echo "Neue Version: $VER"
-          gh release upload "$TAG" out/*.apk out/*.exe --clobber --repo "$GITHUB_REPOSITORY"
+          shopt -s nullglob; gh release upload "$TAG" out/*.apk out/*.exe --clobber --repo "$GITHUB_REPOSITORY"
           # alte APK/EXE/DMG aus diesem Release entfernen (die IPA bleibt)
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
             case "$a" in
-              *.apk|*.exe) case "$a" in *"-v$VER."*) ;; *) echo "Entferne alte Datei: $a"; gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;;
+              *.apk|*.exe) case "$a" in *"-v$VER."*|*"-v3.7."*) ;; *) echo "Entferne alte Datei: $a"; gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac ;;
             esac
           done
