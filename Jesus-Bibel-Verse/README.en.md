@@ -12,18 +12,18 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.7 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.9 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-GitHub-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases)
-![iPhone](https://img.shields.io/badge/iPhone-5.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-5.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-5.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-5.7-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-5.9-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-5.9-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-5.9-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-5.9-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v57-en-pc.jpg" width="100%" alt="Mustard Seed Garden in a cathedral with lilies, roses, sunflowers, a vine and strawberries">
+<img src="bilder/v59-en-pc.jpg" width="100%" alt="Mustard Seed Garden in a cathedral with lilies, roses, sunflowers, a vine and strawberries, Johann Sebastian Bach is visiting">
 
 **🪴 Mustard Seed Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  ✨ Bible AI  ·  🎧 29 sounds  ·  📌 Widgets**
 
@@ -32,39 +32,46 @@
 > **Free, private and usable offline.** No account, no ads, no tracking. The app starts in the language of your device, you can change it under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 Version 5.7 is here – and 5.8 is coming soon!
+> ### 🎉 Version 5.9 is here
 >
 > | Edition | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |---|:---:|:---:|:---:|:---:|
-> | 🎉 **5.7** · latest | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.7.dmg) |
-> | 3.7 · older, no garden | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
+> | 🎉 **5.9** · latest | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-Windows-Setup-v5.9.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
+> | **3.7** · without the garden game | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
-> See [Install](#-install) for what to do with each file.
+> Help with the files: [Install](#-install). Don’t like the game? [Go back to 3.7](#-rather-without-the-game-back-to-37)
 
 ---
 
 ## 📋 Contents
 
-[What's new in 5.7](#-whats-new-in-57) · [How the garden works](#-how-the-mustard-seed-garden-works) · [Highlights](#-more-highlights) · [Features](#-features) · [Pictures](#-pictures) · [Install](#-install) · [Privacy](#-privacy--sources) · [Source code](#-source-code) · [Versions](#-all-versions)
+[What’s new](#-new-in-59) · [Garden](#-how-the-mustard-seed-garden-works) · [Back to 3.7](#-rather-without-the-game-back-to-37) · [Features](#-features) · [Pictures](#-pictures) · [Install](#-install) · [Privacy](#-privacy--sources) · [Source code](#-source-code) · [Versions](#-all-versions)
 
 ---
 
-## 🪴 What's new in 5.7
+## 🪴 New in 5.9
 
-<img src="bilder/v57-en-raeume.jpg" width="100%" alt="Three rooms in the Mustard Seed Garden: cathedral, stable of Bethlehem with rain and the Sea of Galilee">
+<img src="bilder/v59-en-neu.jpg" width="100%" alt="Garden in landscape with mushrooms, fibre hemp and roses, plus Johann Sebastian Bach, the church mouse and the stock">
 
-| | What's new |
+| | What’s new |
 |---|---|
-| 🪴 **10 pots** | Always 2 per page. Swiping moves one page, the arrows jump all the way left or right |
-| 🖼️ **Your own rooms** | Every page has its own background, window and decor |
-| ⚙️ **Everything per pot** | The gear sells light, pot, feed and tech for that pot only |
-| 🌧️ **Rain** | Falls on your pot only, waters it and makes it grow half way |
-| 🌱 **6 feeds** | Fewer to choose from, and each one matters. The pot shows what is in it |
-| 🔒 **Unlocking** | Hearts bring new things level by level. Tap ♥ at the top |
-| 🙋 **Visitors** | Each one asks for something different, mostly from your stock |
-| 👆 **Buying** | Tap first, then confirm. No accidental purchases |
+| 📱 **Landscape** | Turn your phone sideways: the garden fills the screen, with more pots side by side |
+| 🙋 **27 new visitors** | Martin Luther, Bach, Grandma Gerda, Pastor Klaus and even the church mouse |
+| 🤝 **Offer something else** | Missing what someone wants? Offer something from your stock. Not everyone says yes |
+| 🍄 **Mushrooms** and 🌿 **fibre hemp** | Two new plants. Fibre hemp is made into ropes and fishing nets |
+| 🧺 **Stock** | Also shows what you are missing |
+| 🕯️ **Altar candles** | A new lamp with a golden cross |
 
-<img src="bilder/v57-en-laden.jpg" width="100%" alt="Pots with feed, buying feed for one pot and the heart levels">
+**Added in 5.8**
+
+<img src="bilder/v58-en-neu.jpg" width="100%" alt="Crossing plants, collection album and big order">
+
+| | |
+|---|---|
+| 🐝 **Crossing** | Two kinds become a rare one, such as golden grapes or blue roses. There are 12 |
+| 📖 **Collection album** | Every kind and color goes into the album, with a Bible verse |
+| 🍇 **Big orders** | For the wedding at Cana, for example. The reward is decor you cannot buy |
+| 🎄 **Feasts** | Christmas, Easter, Pentecost and harvest festival bring their own flowers and visitors |
 
 > Your garden stays when you update.
 
@@ -76,8 +83,9 @@ Sow, set the light, water, harvest and give. One round takes just a minute.
 
 | | |
 |---|---|
-| 🌱 **Sow** | 17 plants, most of them from the Bible, in three seed grades |
+| 🌱 **Sow** | 19 plants, most of them from the Bible, in three seed grades |
 | 💡 **Light** | Pull the lamp close until the ring turns green |
+| 🪴 **Pots** | Up to 10 pots. The gear sets light, pot, feed and tech for each one |
 | 💧 **Water** | Without water the plant takes a break. It never dies |
 | 📖 **Harvest** | Every harvest shows a verse and brings 1 mustard seed, up to 30 a day |
 | 🎁 **Give away** | Brings many hearts, and everything grows faster for 3 minutes |
@@ -85,25 +93,15 @@ Sow, set the light, water, harvest and give. One round takes just a minute.
 
 ---
 
-## ⚡ More highlights
+## 🔙 Rather without the game? Back to 3.7
 
-<img src="bilder/v35-en-handy.jpg" width="100%" alt="Home page, videos for the sounds, night mode and rank">
+Version 3.7 is the last one without the garden game. It has the Bible, prayers, calendar, quizzes, sounds and widgets too.
 
-<img src="bilder/v35-ios.jpg" width="100%" alt="On the iPhone: home page, calendar, lock screen and widgets">
+1. **Save your progress** (Android, Windows, Mac): *More → How everything works* → copy it and keep it in a note.
+2. **Get 3.7:** from the table at the top or [here](https://github.com/Bddha0/jesus-bibel-verse/releases/tag/v3.7).
+3. **Install it:** on Android, uninstall the newer app first. Then paste your progress back in the same place.
 
-- 🎬 **Videos for the sounds:** fireplace, campfire by the lake, rain in the city, waves, forest creek, coral reef and more play full screen in an endless loop, always fully visible upright and sideways, offline too. Tap once (or wait 10 seconds) to see only the video, tap again to bring everything back
-- 🐢 **Three new sounds:** Aquarium, Under water and Rain in the city, 29 in total
-- 🌙 **Night mode:** put the phone sideways next to your bed, dim clock, one tap brightens it for a moment
-- 🌱 **Total mustard seeds** are now shown next to your rank, and the bar moves correctly again
-- 📖 **Reading pays off:** if you read the Bible for longer and turn pages, you collect seeds along the way
-- 🕯 **Light of the world:** 1 seed per 10 candles, up to 10 a day
-- 🎄 **Feasts on the home page:** moving pictures for Advent, Christmas, New Year, Good Friday, Easter and Pentecost
-- 💡 **How everything works** and 🗂 **Contents:** two new pages under *More*, everything explained and in one place
-- ✅ **Finished tasks** can be viewed as often as you like until the next day
-- 📱 **iPhone:** search right at the top of the Bible, church year in the calendar, bigger word search, no more edge at the core prayers, widget connection status
-- 📋 **Take your progress with you** (Android, Windows, Mac): copy it and paste it on another device or after reinstalling
-- ✅ **Quiz with confirm:** tap an answer, then “Confirm”, only then is it revealed
-- 📅 **Feasts in your own calendar:** subscribe to church feasts and memorial days with one tap
+> The app will still tell you about new versions. To stay on 3.7, just close the message. 3.7 no longer gets improvements.
 
 ---
 
@@ -116,9 +114,11 @@ Sow, set the light, water, harvest and give. One round takes just a minute.
 | ✨ | **Bible AI** | Ask about the Bible, faith or your worries – type or speak, answers with Bible references |
 | 〰 | **Talk** | Hands-free conversation with the Bible AI, like a phone call |
 | 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏*, 10 a day earn mustard seeds |
-| 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history – each with its own color |
+| 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history. Subscribe to the feasts in your own calendar |
 | 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 10 games, rewards |
 | 🪴 | **Garden** | Mustard Seed Garden: sow plants from the Bible, set the light, water, harvest and give |
+| 🎧 | **Sounds** | 29 real sounds with sleep timer, mixing and alarm, plus full-screen videos, offline too |
+| 🌙 | **Night mode** | Put the phone sideways next to your bed: dim clock, one tap brightens it for a moment |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
 | 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
@@ -146,7 +146,20 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 
 ## 📸 Pictures
 
-**29 real sounds for sleep and prayer**
+**Home page, videos, night mode and rank**
+
+<img src="bilder/v35-en-handy.jpg" width="100%" alt="Home page, videos for the sounds, night mode and rank">
+
+**On the iPhone**
+
+<img src="bilder/v35-ios.jpg" width="100%" alt="Home page, calendar, lock screen and widgets">
+
+<details>
+<summary><b>📷 More pictures: sounds, widgets, calendar, prayers, studio</b></summary>
+
+<br>
+
+**Sounds**
 
 <img src="bilder/v34-en-toene.jpg" width="100%" alt="Sounds on the PC">
 
@@ -164,6 +177,8 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 | **Wallpaper studio** | **Bible AI & voice** |
 | ![](bilder/v30-en-studio.jpg) | ![](bilder/v30-en-stimme.jpg) |
 
+</details>
+
 <details>
 <summary><b>🖼 See some of the 109 paintings</b></summary>
 
@@ -175,7 +190,7 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 
 </details>
 
-<sub>Pictures from the Windows and iPhone versions. Weather values and places are examples.</sub>
+<sub>Weather values, places and garden progress are examples.</sub>
 
 ---
 
@@ -195,6 +210,7 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 
 1. Download the **.apk** file from **Releases**.
 2. Open it and allow “Install from unknown sources”. Done – no computer needed.
+3. If Android says “App not installed”: copy your progress (*More → How everything works*), uninstall the old app, install the new one and paste your progress back.
 
 **Windows**
 
@@ -206,7 +222,7 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 1. Download the `.dmg` file, open it and drag the app into **Applications**.
 2. On first launch: *System Settings → Privacy & Security* → **Open Anyway** (only once).
 
-> 🔄 **Updates:** Android, Windows and Mac look for new versions on their own. Windows and Mac install them directly, on Android you have to uninstall the old app first (*More → Check for updates*). From version 2.6 on, the iPhone app shows a notification.
+> 🔄 **Updates:** The app tells you about new versions (*More → Check for updates*). Windows starts the setup directly, on the Mac the DMG opens, on Android the browser downloads the APK. On the iPhone you get a notification and install with Sideloadly.
 
 ---
 
@@ -243,41 +259,25 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 <details>
 <summary><b>All versions at a glance</b></summary>
 
-**5.7** – 10 pots · your own rooms · everything per pot · rain · unlocking with hearts · less text
+**5.9** – landscape · 27 new visitors · offer something else · mushrooms and fibre hemp · altar candles
 
-**5.6** – swipe between pots · 6 pots · times in the shop · sorted by price
+**5.8** – crossing plants · collection album · big orders · feasts in the garden · stock right in the garden
 
-**5.5** – complete system · instant feed · 16 decorations · visitors ask for what is in stock
+**5.7** – 10 pots · your own rooms · everything per pot · rain · unlocking with hearts
 
-**5.4** – church windows, rooms and decorations · choose and confirm seeds · more coins
+**5.1 to 5.6** – lights, pots and feed · rooms, church windows and decor · daily tasks · complete system
 
-**5.3** – daily tasks in the garden
+**5.0** – Mustard Seed Garden: sow, set the light, water, harvest and give · lighter app
 
-**5.2** – rooms, windows and decorations · 11 plants · lights and pots · heat and air · automation · smoother
+**3.7** – *last version without the garden game* · up to 2,500 mustard seeds a day · quiz with confirm · feasts in your own calendar
 
-**5.1** – seven lights · five pots · fertiliser · three kinds of seed · market
+**3.5 and 3.6** – videos for the sounds · night mode · take your progress with you · more complete English
 
-**5.0** – Mustard Seed Garden: sow, set the light, water, harvest and give · lighter app · up to 2,500 mustard seeds a day · quiz with confirm · calendar sync
+**3.3 and 3.4** – sounds with sleep timer, mixing and alarm · Luther 2017 and Schlachter 2000 online · prophet quiz with 462 questions
 
-**3.7** – up to 2,500 seeds a day · quiz with confirm · feasts in your own calendar
+**3.0 to 3.2** – widgets on every platform · Apple Watch app · wallpaper studio · 40 ranks · 504 quotes · weather
 
-**3.6** – more complete English, above all on the iPhone
-
-**3.5** – videos for the sounds · 29 sounds · night mode · total seeds and fixed bar · seeds for reading · feasts on the home page · contents and guide
-
-**3.4** – 26 new sounds from real recordings, with thunder and storm · big player · small player stays open when paused · Bible AI at the top of *More* · prophet quiz with 462 questions · final test on every platform · clicker game as a widget · widgets always up to date · note after ten prayers · hidden buttons on iPhone fixed
-
-**3.3** – 21 sounds with sleep timer, mixing and alarm · more than 120 new days of death · Luther 2017 and Schlachter 2000 online · window size on PC fixed · smooth scrolling on phones · calendar with fixed colors and a cross for days of death · press and hold Amen · Bible AI and quiet time tidied up on phones
-
-**3.2** – Small fixes to the weather widget and one verse
-
-**3.1** – Weather widget · clock with verse · day sheet · every widget redrawn · iPhone widgets in German · week numbers · 10 prayers a day count · update check repaired
-
-**3.0** – Widgets on every platform · Apple Watch app · wallpaper studio · 731 quiz questions · 40 ranks · 504 quotes · three new English Bibles · faster Bible AI · less memory on PC (includes 2.7 to 2.9)
-
-**2.6** – Talk like a call · 100 paintings · 20 new colors, 12 icons, 12 candles · *Amen 🙏* to finish prayers · tappable sources · copy quotes · new rewards for games and the prophet quiz · slower ranks · system language · iPhone update notification · voice via Azure Speech only
-
-**2.5** – Natural Azure voices · new conversation design · *Appearance* and *Bible AI & voice* as separate pages · calendar with church history · prophet quiz with 253 questions · new daily quiz every day · 2 new games · fully English
+**2.5 and 2.6** – talk like a call · natural voices · paintings · fully English
 
 </details>
 
