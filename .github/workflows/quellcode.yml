@@ -34,7 +34,7 @@ jobs:
             echo "Packe aus: $z"
             unzip -q -o "$z" README.md 'Jesus-Bibel-Verse/README.en.md' 'Jesus-Bibel-Verse/bilder/*' -d .
             # Text für die Release-Seite, falls einer dabei ist (wird nicht im Projekt gespeichert)
-            if unzip -q -o "$z" RELEASE_NOTES.md -d /tmp/release 2>/dev/null; then echo "$z" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/' > /tmp/release/version; fi
+            if unzip -q -o "$z" RELEASE_NOTES.md -d /tmp/release 2>/dev/null; then basename "$z" | grep -oE 'v[0-9]+([.][0-9]+)+' | tail -1 | tr -d v > /tmp/release/version; fi
             rm -f "$z"
           done
 
