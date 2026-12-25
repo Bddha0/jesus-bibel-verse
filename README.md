@@ -17,10 +17,10 @@
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-Neueste_Version-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases/latest)
-![iPhone](https://img.shields.io/badge/iPhone-IPA%204.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-IPA%204.2-2A3554?style=for-the-badge&logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK%204.2-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-Setup%204.2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-DMG%204.0-999999?style=for-the-badge&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-DMG%204.2-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 <img src="Jesus-Bibel-Verse/bilder/v42-titel.jpg" width="100%" alt="Löwe, Zottel, Katze, Senfi, Robo, Einhorn und Panda, verkleidet vor der Arche">
@@ -33,11 +33,11 @@
 
 > [!TIP]
 > ### 🎉 OUT NOW – Version 4.2 ist da!
-> **50 Freunde, ein Kleiderschrank mit 97 Teilen und fünf Zimmer zum Einrichten.** iPhone und Mac bekommen 4.2 in Kürze, bis dahin gibt es dort 4.0.
+> **50 Freunde, ein Kleiderschrank mit 97 Teilen und fünf Zimmer zum Einrichten.**
 >
 > | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |:---:|:---:|:---:|:---:|
-> | [⬇️ 4.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.apk) | [⬇️ 4.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-Windows-Setup-v4.2.exe) | [⬇️ 4.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-v4.0.ipa) | [⬇️ 4.0 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.0/Jesus-Bibel-Verse-macOS-v4.0.dmg) |
+> | [⬇️ 4.2 (APK)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.apk) | [⬇️ 4.2 (Setup)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-Windows-Setup-v4.2.exe) | [⬇️ 4.2 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-v4.2.ipa) | [⬇️ 4.2 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v4.2/Jesus-Bibel-Verse-macOS-v4.2.dmg) |
 >
 > **Du hast noch eine ältere Version?** Android: alte App löschen, dann neue APK installieren. Windows und Mac: App öffnen → *Mehr → Nach Updates suchen*. iPhone: IPA laden und mit Sideloadly installieren.
 
