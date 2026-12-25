@@ -12,44 +12,82 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.7 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-GitHub-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases)
-![iPhone](https://img.shields.io/badge/iPhone-3.7_%7C_5.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3.7_%7C_5.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-3.7_%7C_5.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-3.7_%7C_5.7-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-5.7-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-5.7-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-5.7-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-5.7-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
-<img src="bilder/v35-en-handy.jpg" width="100%" alt="Christmas home page, campfire and aquarium full screen, night mode and rank">
+<img src="bilder/v57-en-pc.jpg" width="100%" alt="Mustard Seed Garden in a cathedral with lilies, roses, sunflowers, a vine and strawberries">
 
-**📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  ✨ Bible AI  ·  🎧 29 sounds  ·  📌 Widgets**
+**🪴 Mustard Seed Garden  ·  📖 Bible  ·  🙏 Prayers  ·  📅 Calendar  ·  ✨ Bible AI  ·  🎧 29 sounds  ·  📌 Widgets**
 
 </div>
 
 > **Free, private and usable offline.** No account, no ads, no tracking. The app starts in the language of your device, you can change it under *More → Appearance*.
 
 > [!TIP]
-> ### ⬇️ Download – pick your edition
+> ### 🎉 Version 5.7 is here – and 5.8 is coming soon!
 >
 > | Edition | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |---|:---:|:---:|:---:|:---:|
-> | 🪴 **5.7** with the garden game | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.7.dmg) |
-> | 📖 **3.7** without the garden game | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
+> | 🎉 **5.7** · latest | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-Windows-Setup-v5.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-v5.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.7/Jesus-Bibel-Verse-macOS-v5.7.dmg) |
+> | 3.7 · older, no garden | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
-> 🔜 **Version 3.8 is in the works.** See [Install](#-install) for what to do with each file.
+> See [Install](#-install) for what to do with each file.
 
 ---
 
 ## 📋 Contents
 
-[Highlights](#-highlights) · [Features](#-features) · [Pictures](#-pictures) · [Mustard Seed Garden](#-mustard-seed-garden-in-57) · [Install](#-install) · [Privacy](#-privacy--sources) · [Source code](#-source-code) · [Versions](#-all-versions)
+[What's new in 5.7](#-whats-new-in-57) · [How the garden works](#-how-the-mustard-seed-garden-works) · [Highlights](#-more-highlights) · [Features](#-features) · [Pictures](#-pictures) · [Install](#-install) · [Privacy](#-privacy--sources) · [Source code](#-source-code) · [Versions](#-all-versions)
 
 ---
 
-## ⚡ Highlights
+## 🪴 What's new in 5.7
+
+<img src="bilder/v57-en-raeume.jpg" width="100%" alt="Three rooms in the Mustard Seed Garden: cathedral, stable of Bethlehem with rain and the Sea of Galilee">
+
+| | What's new |
+|---|---|
+| 🪴 **10 pots** | Always 2 per page. Swiping moves one page, the arrows jump all the way left or right |
+| 🖼️ **Your own rooms** | Every page has its own background, window and decor |
+| ⚙️ **Everything per pot** | The gear sells light, pot, feed and tech for that pot only |
+| 🌧️ **Rain** | Falls on your pot only, waters it and makes it grow half way |
+| 🌱 **6 feeds** | Fewer to choose from, and each one matters. The pot shows what is in it |
+| 🔒 **Unlocking** | Hearts bring new things level by level. Tap ♥ at the top |
+| 🙋 **Visitors** | Each one asks for something different, mostly from your stock |
+| 👆 **Buying** | Tap first, then confirm. No accidental purchases |
+
+<img src="bilder/v57-en-laden.jpg" width="100%" alt="Pots with feed, buying feed for one pot and the heart levels">
+
+> Your garden stays when you update.
+
+---
+
+## 🌾 How the Mustard Seed Garden works
+
+Sow, set the light, water, harvest and give. One round takes just a minute.
+
+| | |
+|---|---|
+| 🌱 **Sow** | 17 plants, most of them from the Bible, in three seed grades |
+| 💡 **Light** | Pull the lamp close until the ring turns green |
+| 💧 **Water** | Without water the plant takes a break. It never dies |
+| 📖 **Harvest** | Every harvest shows a verse and brings 1 mustard seed, up to 30 a day |
+| 🎁 **Give away** | Brings many hearts, and everything grows faster for 3 minutes |
+| 🪙 **Sell** | Brings coins for lamps, rooms and decor. **It never costs real money** |
+
+---
+
+## ⚡ More highlights
+
+<img src="bilder/v35-en-handy.jpg" width="100%" alt="Home page, videos for the sounds, night mode and rank">
 
 <img src="bilder/v35-ios.jpg" width="100%" alt="On the iPhone: home page, calendar, lock screen and widgets">
 
@@ -79,7 +117,8 @@
 | 〰 | **Talk** | Hands-free conversation with the Bible AI, like a phone call |
 | 🙏 | **Pray** | 88 real prayers with sources, by time of day and concern – finish with *Amen 🙏*, 10 a day earn mustard seeds |
 | 📅 | **Calendar** | Week numbers, feasts, memorial days, church year and 55 days of church history – each with its own color |
-| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 9 games, rewards |
+| 🌱 | **Grow** | 40 ranks, 3 tasks a day, daily quiz (5 new questions every day), prophet quiz with 462 questions, Bible quiz with 398 questions, 10 games, rewards |
+| 🪴 | **Garden** | Mustard Seed Garden: sow plants from the Bible, set the light, water, harvest and give |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
 | 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
@@ -99,11 +138,9 @@
 | Schlachter 1951 | German | ✅ |
 | Schlachter 2000 · Luther 2017 | German | 🌐 online |
 
-### 🎮 9 games
+### 🎮 10 games
 
-Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
-
-*Version 5.7 adds the Mustard Seed Garden as the tenth game.*
+Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · True or false? · Light of the world · Bible word search · Who said that?
 
 ---
 
@@ -139,16 +176,6 @@ Verse puzzle · Order the books · Bible memory · Who am I? · Fill the gap · 
 </details>
 
 <sub>Pictures from the Windows and iPhone versions. Weather values and places are examples.</sub>
-
----
-
-## 🪴 Mustard Seed Garden in 5.7
-
-Sow plants from the Bible, set the light, water, harvest and give away. Up to 10 pots, every page with its own room. **It never costs real money.**
-
-<img src="bilder/v57-en-raeume.jpg" width="100%" alt="Three rooms in the Mustard Seed Garden">
-
-<img src="bilder/v57-en-laden.jpg" width="100%" alt="Pots, feed and heart levels">
 
 ---
 
