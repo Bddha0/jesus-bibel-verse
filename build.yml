@@ -1,0 +1,265 @@
+name: iPhone-App bauen
+
+on:
+  workflow_dispatch:
+  # Jede Stunde neu versuchen, solange die IPA der neuesten Version noch fehlt (GitHub hat oft keinen freien Mac)
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [ main ]
+    paths: [ '**/iPhone*.zip', '.github/workflows/build.yml' ]
+
+permissions:
+  contents: write
+  actions: write
+
+# Neues Paket oder Start von Hand löst den alten Lauf ab. Der stündliche Versuch wartet, damit der Platz in der Schlange erhalten bleibt.
+concurrency:
+  group: iphone-build
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      need: ${{ steps.c.outputs.need }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'iPhone*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Apple*v[0-9]*.zip')
+          VER=$(echo "$f" | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/')
+          need=true
+          A=$(gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
+          case "${{ github.event_name }}" in schedule|workflow_run) if echo "$A" | grep -qF "v$VER.ipa"; then need=false; fi ;; esac
+          echo "Version $VER – bauen: $need"
+          echo "need=$need" >> "$GITHUB_OUTPUT"
+      # Hält den gespeicherten Android-Schlüssel frisch (GitHub löscht ihn sonst nach 7 Tagen)
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        with: { path: ~/.android/debug.keystore, key: android-debug-key-v1 }
+
+  build:
+    needs: check
+    if: ${{ needs.check.outputs.need == 'true' }}
+    # Vier Mac-Gruppen gleichzeitig anfragen: Wer zuerst frei ist, baut. Die anderen sehen die fertige IPA und hören sofort auf.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [ macos-26, macos-15, macos-26-intel, macos-15-intel ]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tagesvers
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Hat ein anderer Mac die IPA schon gebaut?
+        id: da
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(find . -name 'iPhone*v[0-9]*.zip' -not -path '*/alt/*' | sed -E 's/^.*v([0-9.]+)[.]zip$/\1/' | sort -V | tail -1)
+          # Nur IPAs zählen, die seit dem Start dieses Laufs entstanden sind (so geht auch ein neuer Bau von Hand)
+          T=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json startedAt -q .startedAt)
+          A=$(gh release view "v$f" --repo "$GITHUB_REPOSITORY" --json assets -q ".assets[] | select(.name == \"Jesus-Bibel-Verse-v$f.ipa\" and .updatedAt >= \"$T\") | .name" 2>/dev/null || true)
+          if [ -n "$A" ]; then echo "Version $f ist schon fertig, dieser Mac hat nichts zu tun."; echo "fertig=true" >> "$GITHUB_OUTPUT"; else echo "Dieser Mac baut Version $f."; echo "fertig=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Projekt entpacken
+        if: steps.da.outputs.fertig != 'true'
+        working-directory: .
+        run: |
+          # Neueste Version nach Versionsnummer (Jesus - Bibel & Verse vX.Y.zip)
+          # Neuestes Paket; bei gleicher Version gewinnt das frisch hochgeladene auf der Startseite
+          neu() { find . -name "$1" -not -path '*/alt/*' | awk '{v=$0; sub(/^.*v/,"",v); sub(/[.]zip$/,"",v); print v "\t" (1000-length($0)) "\t" $0}' | sort -t "$(printf '\t')" -k1,1V -k2,2n | tail -1 | cut -f3; }
+          f=$(neu 'iPhone*v[0-9]*.zip'); [ -n "$f" ] || f=$(neu 'Apple*v[0-9]*.zip')
+          echo "Verwende: $f"
+          unzip -q -o "$f"
+          python3 Jesus-Bibel-Verse/zusatz/nachtrag.py . videos
+          # Große Bibeltexte liegen nur einmal auf GitHub, im Mac-Paket (hält das iPhone-Paket unter 25 MB)
+          m=$(neu 'Mac*v[0-9]*.zip')
+          if [ -n "$m" ]; then
+            mkdir -p /tmp/bibel && unzip -q -o -j "$m" 'plattform/web/data/bible_*.json' -d /tmp/bibel || true
+            for b in /tmp/bibel/bible_*.json; do n="tagesvers/App/Resources/$(basename "$b")"; [ -f "$n" ] || { cp "$b" "$n"; echo "aus dem Mac-Paket: $(basename "$b")"; }; done
+          fi
+
+      - name: KI-Schlüssel einbauen und KI-Chat korrigieren
+        if: steps.da.outputs.fertig != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          BUNDLE_PREFIX: ${{ secrets.BUNDLE_PREFIX }}
+        run: |
+          # Eigene App-Kennung aus dem Secret einsetzen (Fortschritt auf dem iPhone bleibt erhalten)
+          if [ -n "$BUNDLE_PREFIX" ]; then grep -rlF 'org.jesusbibelverse' project.yml App Widget Shared 2>/dev/null | while read -r x; do perl -pi -e 's/org\.jesusbibelverse/$ENV{BUNDLE_PREFIX}/g' "$x"; done; fi
+          perl -pi -e 's/guard let key = KeychainStore\.load\(\) else/guard let key = KeychainStore.load() ?? BuiltInKey.value else/; s/if KeychainStore\.load\(\) == nil \{/if KeychainStore.load() == nil && BuiltInKey.value == nil {/; s/parts\.compactMap \{ \$0\["text"\] as\? String \}/parts.filter { (\$0["thought"] as? Bool) != true }.compactMap { \$0["text"] as? String }/; s/"maxOutputTokens": 1024/"maxOutputTokens": 2048/' App/AIChat.swift
+          grep -c "BuiltInKey" App/AIChat.swift
+          python3 - <<'PY'
+          import os, random
+          k = os.environ.get("GEMINI_API_KEY", "").strip()
+          if k:
+              mask = [random.randrange(1, 255) for _ in k]
+              enc = [ord(c) ^ m for c, m in zip(k, mask)]
+              src = ("import Foundation\n\nenum BuiltInKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n}\n")
+              open("App/BuiltInKey.swift", "w").write(src)
+              print("KI-Schluessel eingebaut")
+          else:
+              print("Kein GEMINI_API_KEY gesetzt - Schluessel muss in der App eingetragen werden")
+          e = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          if e:
+              mask = [random.randrange(1, 255) for _ in e]
+              enc = [ord(c) ^ m for c, m in zip(e, mask)]
+              src = ("import Foundation\n\nenum ElevenKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n}\n")
+              open("App/ElevenKey.swift", "w").write(src)
+              print("Stimmen-Schluessel eingebaut")
+          else:
+              print("Kein ELEVENLABS_API_KEY gesetzt - iPhone-Stimme wird benutzt")
+          z = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+          zr = os.environ.get("AZURE_SPEECH_REGION", "").strip() or "germanywestcentral"
+          if z and os.path.exists("App/Azure.swift"):
+              mask = [random.randrange(1, 255) for _ in z]
+              enc = [ord(c) ^ m for c, m in zip(z, mask)]
+              old = "enum AzureKey {\n    static var value: String? { nil }\n    static var region: String? { nil }\n}"
+              new = ("enum AzureKey {\n    static var value: String? {\n"
+                     f"        let a: [UInt8] = {enc}\n        let b: [UInt8] = {mask}\n"
+                     "        return String(decoding: zip(a, b).map { $0 ^ $1 }, as: UTF8.self)\n    }\n"
+                     f"    static var region: String? {{ \"{zr}\" }}\n}}")
+              src = open("App/Azure.swift").read()
+              assert old in src, "AzureKey-Block nicht gefunden"
+              open("App/Azure.swift", "w").write(src.replace(old, new))
+              print("Azure-Schluessel eingebaut")
+          else:
+              print("Kein AZURE_SPEECH_KEY gesetzt")
+          PY
+
+      - name: Xcode auswählen
+        if: steps.da.outputs.fertig != 'true'
+        run: |
+          # Wie bei Codemagic: das neueste Xcode 26, sonst 16
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: XcodeGen installieren
+        if: steps.da.outputs.fertig != 'true'
+        run: |
+          curl -sL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen
+          echo "/tmp/xcodegen/xcodegen/bin" >> "$GITHUB_PATH"
+          /tmp/xcodegen/xcodegen/bin/xcodegen --version
+
+      - name: Bibeltexte laden (Luther 1912 + King James, gemeinfrei)
+        if: steps.da.outputs.fertig != 'true'
+        run: python3 -u scripts/fetch_bible.py
+
+      - name: Xcode-Projekt erzeugen
+        if: steps.da.outputs.fertig != 'true'
+        run: xcodegen generate
+
+      - name: App bauen (ohne Signatur)
+        if: steps.da.outputs.fertig != 'true'
+        run: |
+          set -o pipefail
+          xcodebuild -project Tagesvers.xcodeproj -scheme Tagesvers -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | grep -E "error:|warning: unre|BUILD" | tail -n 60
+
+      - name: IPA-Datei packen
+        if: steps.da.outputs.fertig != 'true'
+        run: |
+          VER=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "Version: $VER ($BUILD)"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Tagesvers.app Payload/
+          ls Payload/Tagesvers.app/PlugIns || echo "Hinweis: kein Widget gefunden"
+          # Gemeinsame Ablage für App und Widgets anmelden – Sideloadly übernimmt das beim Signieren
+          G="group.$(grep -m1 'static let base' Shared/Bridge.swift | sed -E 's/.*"([^"]+)".*/\1/')"
+          printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>com.apple.security.application-groups</key><array><string>%s</string></array></dict></plist>' "$G" > /tmp/gruppe.plist
+          for x in Payload/Tagesvers.app/PlugIns/*.appex Payload/Tagesvers.app; do codesign -f -s - --entitlements /tmp/gruppe.plist "$x"; done
+          zip -qry app_build.ipa Payload
+          ls -la
+          cp app_build.ipa "Jesus-Bibel-Verse-v$VER.ipa"
+          cp app_build.ipa "Jesus - Bibel und Verse v$VER.ipa"
+          ls -lh *.ipa
+
+      - name: IPA zum Herunterladen bereitstellen
+        if: steps.da.outputs.fertig != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jesus-Bibel-Verse-v${{ env.VER }}-${{ matrix.mac }}
+          path: tagesvers/Jesus-Bibel-Verse-v${{ env.VER }}.ipa
+          retention-days: 30
+
+      - name: Release bei GitHub veröffentlichen
+        if: steps.da.outputs.fertig != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$VER"
+          [ -f RELEASE_NOTES.md ] || echo "Neue Version $VER" > RELEASE_NOTES.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+            # alte IPA aus dieser Version entfernen
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r a; do
+              case "$a" in *"-v$VER"[.-]*) ;; *.ipa) gh release delete-asset "$TAG" "$a" -y --repo "$GITHUB_REPOSITORY" ;; esac
+            done
+          else
+            # Android-, Windows- und Mac-Dateien aus der bisherigen Version mitnehmen, damit nichts verloren geht
+            OLD=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true)
+            shopt -s nullglob; mkdir -p mit
+            if [ -n "$OLD" ] && gh release view "$OLD" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qE '[.](apk|exe|dmg)$'; then
+              gh release download "$OLD" --repo "$GITHUB_REPOSITORY" -D mit -p '*.apk' -p '*.exe' -p '*.dmg'
+            fi
+            gh release create "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" mit/* --repo "$GITHUB_REPOSITORY" \
+              --title "Jesus – Bibel & Verse v$VER" --notes-file RELEASE_NOTES.md --latest \
+              || gh release upload "$TAG" "Jesus-Bibel-Verse-v$VER.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+          fi
+
+      # Zusätzliche IPA mit Apple-Watch-App – ein Fehler hier hält die normale iPhone-App nie auf
+      - name: Apple-Watch-App bauen und zweite IPA veröffentlichen
+        if: steps.da.outputs.fertig != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -q 'JesusWatch:' project.yml || { echo "Keine Watch-App in dieser Version"; exit 0; }
+          set -o pipefail
+          xcodebuild -project Tagesvers.xcodeproj -scheme JesusWatch -configuration Release \
+            -sdk watchos -destination 'generic/platform=watchOS' -derivedDataPath build_watch \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | grep -E "error:|BUILD" | tail -n 40
+          mkdir -p Payload/Tagesvers.app/Watch
+          cp -R build_watch/Build/Products/Release-watchos/JesusWatch.app Payload/Tagesvers.app/Watch/
+          W="Jesus-Bibel-Verse-v$VER-mit-Apple-Watch.ipa"
+          zip -qry "$W" Payload
+          gh release upload "v$VER" "$W" --clobber --repo "$GITHUB_REPOSITORY"
+
+      - name: Alte Läufe aufräumen
+        if: steps.da.outputs.fertig != 'true'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          # Alte Versionen bleiben stehen: Dort kann noch die letzte Mac-Datei liegen.
+          for id in $(gh run list --repo "$R" --workflow build.yml --status completed --limit 200 --json databaseId -q '.[].databaseId'); do
+            [ "$id" != "$GITHUB_RUN_ID" ] && gh run delete "$id" --repo "$R" >/dev/null 2>&1 || true
+          done
