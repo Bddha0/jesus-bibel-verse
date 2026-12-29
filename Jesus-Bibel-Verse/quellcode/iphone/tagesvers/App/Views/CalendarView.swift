@@ -140,16 +140,6 @@ struct CalendarView: View {
                 .card(radius: 24)
                 .riseIn(0)
 
-                // Feste und Gedenktage im Apple-Kalender abonnieren
-                if let url = CalendarSync.url(en: en) {
-                    Link(destination: url) {
-                        Label(t("In meinen Kalender", "Add to my calendar"), systemImage: "calendar.badge.plus")
-                            .font(.app(size: 14, weight: .semibold)).foregroundStyle(Theme.gold)
-                            .frame(maxWidth: .infinity).padding(.vertical, 12)
-                            .background(Theme.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
-                    }
-                }
-
                 heroCard(selEvents.first, season).riseIn(0.05)
 
                 if selEvents.count > 1 {

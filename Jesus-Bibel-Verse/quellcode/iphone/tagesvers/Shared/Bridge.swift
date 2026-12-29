@@ -2,6 +2,7 @@ import Foundation
 import Security
 #if os(iOS)
 import UIKit
+import Network
 #endif
 
 /// Was die Widgets von der App wissen müssen
@@ -34,12 +35,13 @@ enum Bridge {
         return p["Entitlements"] as? [String: Any] ?? [:]
     }()
 
-    private static let file: URL? = {
+    /// Alle erlaubten gemeinsamen Ablagen. App und Widget können verschiedene Namen bekommen, deshalb wird in alle geschrieben.
+    private static let files: [URL] = {
         let g = ((entitlements["com.apple.security.application-groups"] as? [String] ?? []) + (Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String] ?? [])).sorted()
-        for n in g.filter({ $0.contains(base) }) + g + ["group." + base] {
-            if let u = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: n) { return u.appendingPathComponent("widgets.json") }
-        }
-        return nil
+        var names = g + ["group." + base]
+        if let id = entitlements["application-identifier"] as? String, let team = id.split(separator: ".").first { names += ["group.\(base).\(team)", "group.\(team).\(base)"] }
+        var seen = Set<URL>()
+        return names.compactMap { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0)?.appendingPathComponent("widgets.json") }.filter { seen.insert($0).inserted }
     }()
 
     /// Mögliche gemeinsame Fächer im Schlüsselbund. Welches erlaubt ist, hängt vom Installationsprofil ab – es werden alle versucht.
@@ -94,23 +96,44 @@ enum Bridge {
     /// Wann hat zuletzt ein Widget den Stand der App bekommen? (nil = noch nie)
     static var lastSeen: Date? {
         var all: [Data] = keyGroups.compactMap { keyRead($0, "gesehen") }
-        if let f = file, let d = try? Data(contentsOf: f.deletingLastPathComponent().appendingPathComponent("gesehen.json")) { all.append(d) }
+        for f in files { if let d = try? Data(contentsOf: f.deletingLastPathComponent().appendingPathComponent("gesehen.json")) { all.append(d) } }
         if let d = boardRead("gesehen") { all.append(d) }
-        return all.compactMap { try? JSONDecoder().decode(Date.self, from: $0) }.max()
+        var dates = all.compactMap { try? JSONDecoder().decode(Date.self, from: $0) }
+        #if os(iOS)
+        if let s = LocalLink.served { dates.append(s) }
+        #endif
+        return dates.max()
     }
     private static func confirm() {
         guard isWidget, let d = try? JSONEncoder().encode(Date()) else { return }
-        if let f = file { try? d.write(to: f.deletingLastPathComponent().appendingPathComponent("gesehen.json"), options: .atomic) }
+        for f in files { try? d.write(to: f.deletingLastPathComponent().appendingPathComponent("gesehen.json"), options: .atomic) }
         for g in keyGroups { keyWrite(d, g, "gesehen") }
         boardWrite(d, "gesehen")
     }
-    /// Kurzzeichen für die Fehlersuche: gemeinsame Ablage, Schlüsselbund
-    static var ways: String { "A\(file == nil ? "–" : "+") S\(keyGroups.filter { keyRead($0, "stand") != nil }.count)/\(keyGroups.count)" }
+    /// Kurzzeichen für die Fehlersuche: gemeinsame Ablagen, Schlüsselbund, direkter Weg
+    static var ways: String {
+        var s = "A\(files.count) S\(keyGroups.filter { keyRead($0, "stand") != nil }.count)/\(keyGroups.count)"
+        #if os(iOS)
+        s += LocalLink.served == nil ? " D–" : " D+"
+        #endif
+        return s
+    }
+
+    /// Das Widget fragt die geöffnete App direkt und merkt sich die Antwort. Klappt auch ohne gemeinsame Ablage.
+    static func pull() async {
+        #if os(iOS)
+        guard isWidget, let d = await LocalLink.fetch(), var v = try? JSONDecoder().decode(AppData.self, from: d) else { return }
+        let old = load()
+        if let old, old.at > v.at { return }
+        v.candles = max(v.candles, old?.candles ?? UserDefaults.standard.integer(forKey: "kerzen"))
+        if let n = try? JSONEncoder().encode(v) { UserDefaults.standard.set(n, forKey: "stand") }
+        #endif
+    }
 
     /// Neuester Stand – nil, wenn das iPhone keinen gemeinsamen Speicher erlaubt
     static func load() -> AppData? {
         var raw: [Data] = keyGroups.compactMap { keyRead($0, "stand") }
-        if let f = file, let d = try? Data(contentsOf: f) { raw.append(d) }
+        for f in files { if let d = try? Data(contentsOf: f) { raw.append(d) } }
         if let d = boardRead("stand") { raw.append(d) }
         if isWidget, let d = UserDefaults.standard.data(forKey: "stand") { raw.append(d) }
         let best = raw.compactMap { d in (try? JSONDecoder().decode(AppData.self, from: d)).map { ($0, d) } }.max { $0.0.at < $1.0.at }
@@ -121,10 +144,13 @@ enum Bridge {
     static func save(_ data: AppData) {
         var v = data; v.at = Date()
         guard let d = try? JSONEncoder().encode(v) else { return }
-        if let f = file { try? d.write(to: f, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
+        for f in files { try? d.write(to: f, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
         for g in keyGroups { keyWrite(d, g, "stand") }
         boardWrite(d, "stand")
         if isWidget { UserDefaults.standard.set(d, forKey: "stand") }
+        #if os(iOS)
+        if !isWidget { LocalLink.offer(d) }
+        #endif
     }
 
     /// Kerzen im Klickspiel-Widget; ohne gemeinsamen Speicher zählt das Widget für sich
@@ -134,3 +160,76 @@ enum Bridge {
         else { UserDefaults.standard.set(UserDefaults.standard.integer(forKey: "kerzen") + 1, forKey: "kerzen") }
     }
 }
+
+#if os(iOS)
+/// Direkter Weg zwischen App und Widget, nur innerhalb des iPhones (127.0.0.1, von außen nicht erreichbar).
+/// Solange die App offen ist, gibt sie Rang, Senfkörner und Aufgaben heraus. Annehmen tut sie nichts.
+enum LocalLink {
+    private static let ports: [UInt16] = [47811, 47812, 47813]
+    private static let queue = DispatchQueue(label: "jesus.widgets.link")
+    private static var listener: NWListener?
+    private static var payload = Data()
+    /// Wann hat zuletzt ein Widget auf diesem Weg etwas geholt?
+    private(set) static var served: Date?
+
+    /// Zwischenstand einer Abfrage, läuft nur auf `queue`
+    private final class Box: @unchecked Sendable { var open = true; var all = Data() }
+
+    static func offer(_ d: Data) { queue.async { payload = d; if listener == nil { open(0) } } }
+    /// Nach einer Pause der App ist die alte Verbindung tot, deshalb neu öffnen
+    static func restart() { queue.async { listener?.cancel(); listener = nil } }
+
+    private static func open(_ i: Int) {
+        guard i < ports.count, let port = NWEndpoint.Port(rawValue: ports[i]) else { return }
+        let p = NWParameters.tcp
+        p.allowLocalEndpointReuse = true
+        p.requiredLocalEndpoint = NWEndpoint.hostPort(host: NWEndpoint.Host("127.0.0.1"), port: port)
+        guard let l = try? NWListener(using: p) else { open(i + 1); return }
+        l.newConnectionHandler = { c in
+            c.start(queue: queue)
+            c.send(content: payload, contentContext: .finalMessage, isComplete: true, completion: .contentProcessed { e in
+                if e == nil { served = Date() }
+                queue.asyncAfter(deadline: .now() + 1) { c.cancel() }
+            })
+        }
+        l.stateUpdateHandler = { [weak l] s in
+            guard case .failed = s, let l, listener === l else { return }
+            l.cancel(); listener = nil; open(i + 1)
+        }
+        listener = l
+        l.start(queue: queue)
+    }
+
+    /// Fragt die App. Ist sie zu, kommt sofort eine Absage und das Widget nimmt seinen gemerkten Stand.
+    static func fetch() async -> Data? {
+        for round in 0..<2 {
+            for p in ports { if let d = await get(p), (try? JSONDecoder().decode(AppData.self, from: d)) != nil { return d } }
+            if round == 0 { try? await Task.sleep(nanoseconds: 500_000_000) }
+        }
+        return nil
+    }
+    private static func get(_ p: UInt16) async -> Data? {
+        guard let port = NWEndpoint.Port(rawValue: p) else { return nil }
+        return await withCheckedContinuation { (done: CheckedContinuation<Data?, Never>) in
+            let c = NWConnection(host: NWEndpoint.Host("127.0.0.1"), port: port, using: .tcp)
+            let box = Box()
+            @Sendable func finish(_ d: Data?) { guard box.open else { return }; box.open = false; c.cancel(); done.resume(returning: d) }
+            @Sendable func read() {
+                c.receive(minimumIncompleteLength: 1, maximumLength: 65_536) { d, _, end, e in
+                    if let d { box.all.append(d) }
+                    if end || e != nil || box.all.count > 200_000 { finish(box.all.isEmpty ? nil : box.all) } else { read() }
+                }
+            }
+            c.stateUpdateHandler = { s in
+                switch s {
+                case .ready: read()
+                case .waiting, .failed: finish(nil)
+                default: break
+                }
+            }
+            c.start(queue: queue)
+            queue.asyncAfter(deadline: .now() + 1) { finish(nil) }
+        }
+    }
+}
+#endif

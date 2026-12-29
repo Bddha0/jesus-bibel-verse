@@ -758,7 +758,7 @@ struct WallpaperView: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
                         Chip(title: t("Alle", "All"), selected: filter == "alle") { filter = "alle" }
-                        Chip(title: t("100 Gemälde", "100 paintings"), selected: filter == "gemaelde") { filter = "gemaelde" }
+                        Chip(title: t("\(PaintingItem.all.count) Gemälde", "\(PaintingItem.all.count) paintings"), selected: filter == "gemaelde") { filter = "gemaelde" }
                         Chip(title: t("Bilder", "Pictures"), selected: filter == "bilder") { filter = "bilder" }
                         Chip(title: t("Jesus & Kreuz", "Jesus & cross"), selected: filter == "jesus") { filter = "jesus" }
                         Chip(title: t("Biblisch", "Biblical"), selected: filter == "bibel") { filter = "bibel" }
@@ -1091,7 +1091,7 @@ struct MyPicturesStrip: View {
 }
 
 
-// MARK: - 100 gemeinfreie Gemälde (Wikimedia Commons), werden erst beim Anschauen geladen
+// MARK: - 350 gemeinfreie Gemälde (Wikimedia Commons), werden erst beim Anschauen geladen
 
 struct PaintingItem: Decodable, Identifiable, Hashable {
     let id: String
@@ -1100,6 +1100,8 @@ struct PaintingItem: Decodable, Identifiable, Hashable {
     let a: String
     let u: String
     let w: Int?
+    /// Themen: w Weihnachten, o Ostern, m Maria
+    let k: String?
     /// Groß genug für jedes Handy, aber nie das riesige Original (spart Zeit und Speicher)
     var full: URL? {
         guard (w ?? 0) > 1920, let r = u.range(of: "/commons/") else { return URL(string: u) }
@@ -1130,16 +1132,16 @@ struct PaintingGallery: View {
 
     var body: some View {
         let t = Loc(lang)
-        let list = PaintingItem.all.filter { artist == "alle" || $0.a == artist || (artist == "meister" && !["James Tissot", "Carl Bloch", "Gustave Doré"].contains($0.a)) }
+        let list = PaintingItem.all.filter { artist == "alle" || $0.a == artist || (artist.count == 1 && ($0.k ?? "").contains(artist)) || (artist == "meister" && !["James Tissot", "Carl Bloch", "Gustave Doré"].contains($0.a)) }
         VStack(alignment: .leading, spacing: 12) {
             Text(t("\(PaintingItem.all.count) echte Gemälde – gemeinfrei über Wikimedia Commons. Antippen, Vers dazu, speichern. Braucht Internet.",
                    "\(PaintingItem.all.count) real paintings – public domain via Wikimedia Commons. Tap, add a verse, save. Needs internet."))
                 .font(.app(size: 12.5)).foregroundStyle(Theme.muted)
-            HStack(spacing: 8) {
-                ForEach([("alle", t("Alle", "All")), ("James Tissot", "Tissot"), ("Carl Bloch", "Bloch"), ("Gustave Doré", "Doré"), ("meister", t("Alte Meister", "Old masters"))], id: \.0) { k, title in
+            ScrollView(.horizontal) { HStack(spacing: 8) {
+                ForEach([("alle", t("Alle", "All")), ("w", t("Weihnachten", "Christmas")), ("o", t("Ostern", "Easter")), ("m", t("Maria", "Mary")), ("James Tissot", "Tissot"), ("Carl Bloch", "Bloch"), ("Gustave Doré", "Doré"), ("meister", t("Alte Meister", "Old masters"))], id: \.0) { k, title in
                     Chip(title: title, selected: artist == k) { artist = k }
                 }
-            }
+            } }.scrollIndicators(.hidden)
             if failed {
                 Label(t("Bild konnte nicht geladen werden – bitte Internet prüfen.", "Could not load the picture – please check your internet."), systemImage: "wifi.exclamationmark")
                     .font(.app(size: 13)).foregroundStyle(Theme.rose)

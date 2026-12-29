@@ -112,7 +112,7 @@ struct RootView: View {
             .id(accent + faith + lang + styleKey)
             VStack(spacing: 8) {
                 if mini { MiniTonePlayer { tones.big = true }.transition(.move(edge: .bottom).combined(with: .opacity)) }
-                FloatingTabBar(tab: $state.tab) { if state.tab == .mehr { state.settingsPath = [] } }
+                FloatingTabBar(tab: Binding(get: { state.tab }, set: { if $0 == .ki { state.openKI() } else { state.tab = $0 } })) { if state.tab == .mehr { state.settingsPath = [] } }
             }
                 .fullScreenCover(isPresented: $tones.big) { TonePlayerFull() }
                 .padding(.horizontal, 12)

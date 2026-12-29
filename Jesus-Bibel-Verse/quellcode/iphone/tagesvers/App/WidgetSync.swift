@@ -17,6 +17,7 @@ enum WidgetSync {
         v.candles = d.integer(forKey: "game.candles")
         v.doneDay = Bridge.day(Date())
         v.done = GrowTasks.decode(d.string(forKey: "doneTasks") ?? "{}")[v.doneDay] ?? []
+        if all { LocalLink.restart() }
         Bridge.save(v)
         if all { WidgetCenter.shared.reloadAllTimelines() }
         else { for k in ["RangWidget", "AufgabenWidget", "KerzenWidget"] { WidgetCenter.shared.reloadTimelines(ofKind: k) } }

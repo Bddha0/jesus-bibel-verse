@@ -109,6 +109,7 @@ struct StyleProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> DayEntry { DayEntry(date: Date()) }
     func snapshot(for c: StyleConfig, in context: Context) async -> DayEntry { DayEntry(date: Date(), style: c.style.colors, en: c.language == .en) }
     func timeline(for c: StyleConfig, in context: Context) async -> Timeline<DayEntry> {
+        await Bridge.pull()
         var dates = dayDates()
         if hourly {
             let now = Date(), hour = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 3600).rounded(.down) * 3600)
@@ -120,8 +121,8 @@ struct StyleProvider: AppIntentTimelineProvider {
 struct RankProvider: AppIntentTimelineProvider {
     private func entry(_ c: RankConfig) -> DayEntry { let a = c.auto ? Bridge.load() : nil; return DayEntry(date: Date(), style: c.style.colors, en: c.language == .en, rank: min(40, max(1, a?.level ?? c.rank)), app: a, waiting: c.auto && a == nil) }
     func placeholder(in context: Context) -> DayEntry { DayEntry(date: Date(), style: .gold) }
-    func snapshot(for c: RankConfig, in context: Context) async -> DayEntry { entry(c) }
-    func timeline(for c: RankConfig, in context: Context) async -> Timeline<DayEntry> { Timeline(entries: [entry(c)], policy: .after(Date().addingTimeInterval(1800))) }
+    func snapshot(for c: RankConfig, in context: Context) async -> DayEntry { if c.auto { await Bridge.pull() }; return entry(c) }
+    func timeline(for c: RankConfig, in context: Context) async -> Timeline<DayEntry> { if c.auto { await Bridge.pull() }; return Timeline(entries: [entry(c)], policy: .after(Date().addingTimeInterval(1800))) }
 }
 struct FavProvider: AppIntentTimelineProvider {
     private func entry(_ c: FavConfig, _ d: Date) -> DayEntry {
@@ -321,26 +322,31 @@ struct RankWidgetView: View {
     let entry: DayEntry
     @Environment(\.widgetFamily) private var family
     var body: some View {
-        let en = entry.en, r = RankNames.get(entry.rank, en), next = RankNames.get(entry.rank + 1, en).0
+        // Noch nichts von der App bekommen: ehrlich sagen statt „Rang 1“ zeigen
+        let en = entry.en, wait = entry.waiting, next = RankNames.get(entry.rank + 1, en).0
+        let open: (String, String) = en ? ("Open the app", "Your rank then appears here by itself.") : ("App öffnen", "Dann erscheint hier dein Rang von allein.")
+        let r: (String, String) = wait ? open : RankNames.get(entry.rank, en)
+        let count: String = en ? "Rank \(entry.rank) of 40" : "Rang \(entry.rank) von 40"
+        let head: String = wait ? (en ? "My rank" : "Mein Rang") : count
         Group {
             switch family {
             case .accessoryCircular:
-                Gauge(value: Double(entry.rank), in: 0...40) { CrossIcon(size: 12) } currentValueLabel: { Text("\(entry.rank)") }
+                Gauge(value: wait ? 0 : Double(entry.rank), in: 0...40) { CrossIcon(size: 12) } currentValueLabel: { Text(wait ? "?" : "\(entry.rank)") }
                     .gaugeStyle(.accessoryCircular).containerBackground(for: .widget) { Color.clear }
             case .accessoryRectangular:
-                VStack(alignment: .leading, spacing: 1) { Text(en ? "Rank \(entry.rank) of 40" : "Rang \(entry.rank) von 40").font(.system(size: 11)).opacity(0.75); Text(r.0).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7); ProgressView(value: Double(entry.rank), total: 40) }
+                VStack(alignment: .leading, spacing: 1) { Text(head).font(.system(size: 11)).opacity(0.75); Text(r.0).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7); ProgressView(value: wait ? 0 : Double(entry.rank), total: 40) }
                     .containerBackground(for: .widget) { Color.clear }
             default:
-                Frame(style: entry.style, title: en ? "Rank \(entry.rank) of 40" : "Rang \(entry.rank) von 40") {
+                Frame(style: entry.style, title: head) {
                     Text(r.0).font(.system(size: family == .systemSmall ? 21 : family == .systemLarge ? 40 : 27, weight: .semibold, design: .serif)).lineLimit(2).minimumScaleFactor(0.6)
                     Text(r.1).font(.system(size: family == .systemLarge ? 18 : 13)).opacity(0.8).lineLimit(family == .systemLarge ? 4 : 2)
                     Spacer(minLength: 0)
-                    ProgressView(value: entry.app.map { min(1, max(0, $0.progress)) } ?? Double(entry.rank) / 40).tint(entry.style.accent)
+                    ProgressView(value: entry.app.map { min(1, max(0, $0.progress)) } ?? (wait ? 0 : Double(entry.rank) / 40)).tint(entry.style.accent)
                     if let a = entry.app {
                         let live = [Bridge.day(Date()), Bridge.day(Date().addingTimeInterval(-86_400))].contains(a.streakDay)
                         HStack { Text("🌱 " + a.xp.formatted(.number.locale(Locale(identifier: en ? "en_US" : "de_DE"))) + (family == .systemSmall ? "" : en ? " seeds in total" : " Senfkörner insgesamt")); Spacer(minLength: 4); Text("🔥 \(live ? a.streak : 0)") }.font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
-                    } else if entry.waiting { Text(en ? "Open the app once" : "App einmal öffnen").font(.system(size: 11)).opacity(0.75).lineLimit(1) }
-                    else if entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
+                    }
+                    else if !wait && entry.rank < 40 && family != .systemSmall { Text((en ? "Next: " : "Als Nächstes: ") + next).font(.system(size: 11)).opacity(0.75).lineLimit(1) }
                 }
             }
         }

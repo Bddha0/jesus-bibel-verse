@@ -53,7 +53,7 @@ struct SettingsView: View {
                     .padding(.top, 12)
 
                 BibleAICard()
-                NavigationLink { ContentsView() } label: { MenuRow(icon: "🗂", title: t("Inhalte", "Contents"), sub: t("Quizze, Spiele, Töne, Sprüche, Wallpaper – alles auf einen Blick", "Quizzes, games, sounds, quotes, wallpapers – all in one place")) }.buttonStyle(.plain)
+                NavigationLink { ContentsView() } label: { MenuRow(icon: "🗂", title: t("Inhalte", "Contents"), sub: t("Garten, Quizze, Spiele, Töne, Sprüche, Wallpaper – alles auf einen Blick", "Garden, quizzes, games, sounds, quotes, wallpapers – all in one place")) }.buttonStyle(.plain)
                 moreLink("waveform", t("Bibel-KI & Stimme", "Bible AI & voice"), t("KI-Icon, Stimmen, Vorlesen", "AI icon, voices, read aloud"), Theme.gold, .voice)
 
                 Button { state.tab = .toene } label: {
@@ -72,7 +72,7 @@ struct SettingsView: View {
                     NavigationLink { GuideView() } label: { MenuRow(icon: "💡", title: t("So funktioniert alles", "How everything works"), sub: t("Senfkörner, Ränge, Lesezeit, Nachtmodus", "Seeds, ranks, reading time, night mode")) }.buttonStyle(.plain)
                     moreLink("square.grid.2x2", "Widgets", t("Vers, Kalender, Aufgaben, Rang, Sprüche, Bild", "Verse, calendar, tasks, rank, quotes, picture"), Theme.sage, .widgets)
                     moreLink("paintpalette", t("Wallpaper-Studio", "Wallpaper studio"), t("Eigene Bilder mit Versen, Schriften, Emojis", "Your own pictures with verses, fonts, emojis"), Theme.gold, .studio)
-                    moreLink("photo.on.rectangle", "Wallpaper", t("Über 70 Motive", "More than 70 designs"), Theme.rose, .wallpaper)
+                    moreLink("photo.on.rectangle", "Wallpaper", t("350 Gemälde und über 70 Motive", "350 paintings and more than 70 designs"), Theme.rose, .wallpaper)
                 }
                 segmented(t("Modus", "Mode"),
                           [("light", t("Hell", "Light")), ("dark", t("Dunkel", "Dark")), ("system", "System")], $appearance)
