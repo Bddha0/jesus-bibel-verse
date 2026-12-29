@@ -12,15 +12,15 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 5.9 · Deutsch & Englisch
+**Christliche Begleit-App für iPhone, Android, Windows und Mac** · Version 6.0 · Deutsch & Englisch
 
 *„Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“ – Psalm 119,105*
 
 [![Download](https://img.shields.io/badge/Download-GitHub-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases)
-![iPhone](https://img.shields.io/badge/iPhone-5.9-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-5.9-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-5.9-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-5.9-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-6.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-6.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-6.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-6.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bibel-offline-3B5A50?style=for-the-badge)
 
 <img src="Jesus-Bibel-Verse/bilder/v59-de-pc.jpg" width="100%" alt="Senfkorn-Garten in einer Kathedrale mit Lilien, Rosen, Sonnenblumen, Wein und Erdbeeren, Johann Sebastian Bach ist zu Besuch">
@@ -32,11 +32,11 @@
 > **Kostenlos, privat und offline nutzbar.** Kein Konto, keine Werbung, kein Tracking. Die App startet in der Sprache deines Geräts und lässt sich unter *Mehr → Darstellung* umstellen.
 
 > [!TIP]
-> ### 🎉 Version 5.9 ist da
+> ### 🎉 Version 6.0 ist da
 >
 > | Ausgabe | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |---|:---:|:---:|:---:|:---:|
-> | 🎉 **5.9** · neueste | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-Windows-Setup-v5.9.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
+> | 🎉 **6.0** · neueste | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-v6.0.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-Windows-Setup-v6.0.exe) | [⬇️ 5.9 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.ipa) | [⬇️ 5.9 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
 > | **3.7** · ohne Garten-Spiel | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
 > Hilfe zu den Dateien: [Installieren](#-installieren). Magst du das Spiel nicht? [Zurück auf 3.7](#-lieber-ohne-spiel-zurück-auf-37)
@@ -45,7 +45,21 @@
 
 ## 📋 Inhalt
 
-[Neu](#-neu-in-59) · [Garten](#-so-geht-der-senfkorn-garten) · [Zurück auf 3.7](#-lieber-ohne-spiel-zurück-auf-37) · [Was die App kann](#-was-die-app-kann) · [Bilder](#-bilder) · [Installieren](#-installieren) · [Datenschutz](#-datenschutz--quellen) · [Quellcode](#-quellcode) · [Versionen](#-alle-versionen)
+[Neu](#-neu-in-60) · [Garten](#-so-geht-der-senfkorn-garten) · [Zurück auf 3.7](#-lieber-ohne-spiel-zurück-auf-37) · [Was die App kann](#-was-die-app-kann) · [Bilder](#-bilder) · [Installieren](#-installieren) · [Datenschutz](#-datenschutz--quellen) · [Quellcode](#-quellcode) · [Versionen](#-alle-versionen)
+
+---
+
+## ✨ Neu in 6.0
+
+<img src="Jesus-Bibel-Verse/bilder/v60-de-neu.jpg" width="100%" alt="Garten unter Mehr und Inhalte, Bibel-KI mit eigenem Reiter unten">
+
+| | Das ist neu |
+|---|---|
+| ✨ **Bibel-KI unten** | Sie hat wieder ihren eigenen Reiter in der Leiste |
+| 🪴 **Garten** | Liegt jetzt unter *Mehr → Inhalte*, ganz oben |
+| 🖼 **250 neue Gemälde** | Als Wallpaper mit Vers, zum Beispiel von Rembrandt, Raffael, Botticelli und Caravaggio. Dazu Filter für Weihnachten, Ostern und Maria |
+| 📅 **Kalender aufgeräumt** | Feste im eigenen Kalender abonnierst du nur noch unter *Mehr* |
+| 📱 **iPhone-Widget „Mein Rang“** | Hat jetzt einen zusätzlichen Weg, deinen Rang aus der App zu holen |
 
 ---
 
@@ -120,7 +134,7 @@ Version 3.7 ist die letzte ohne Garten-Spiel. Bibel, Gebete, Kalender, Quiz, Tö
 | 🎧 | **Töne** | 29 echte Klänge mit Schlaf-Timer, Mischen und Wecker, dazu Videos im ganzen Bildschirm, auch offline |
 | 🌙 | **Nachtmodus** | Handy quer neben das Bett legen: dunkle Uhr, einmal antippen macht kurz hell |
 | 💬 | **Sprüche** | 504 echte Zitate und Bibelverse mit Quelle – kopieren oder als Bild teilen |
-| 🖼 | **Wallpaper** | 109 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
+| 🖼 | **Wallpaper** | 359 Gemälde und Farbverläufe – mit Vers als Hintergrundbild speichern |
 | 🎨 | **Darstellung** | Hell/Dunkel, Glas-Optik, über 30 Farben, Schriften, Bibel-Schrift, Schrift-, Bild- und Knopfgröße |
 | 🎨 | **Studio** | Eigene Wallpaper mit Vers, Schriften, Farben, Emojis und eigenem Foto |
 | 📌 | **Widgets** | Uhr mit Vers, Wetter, Tagesblatt, Kalender, Vers, Aufgaben, Rang, Sprüche, Bibel, Bild · iPhone: Sperr- und Home-Bildschirm · Android: Startbildschirm · Windows/Mac: eigene Fenster · Apple Watch: Zifferblatt |
@@ -180,7 +194,7 @@ Senfkorn-Garten · Vers-Puzzle · Bücher ordnen · Bibel-Memory · Wer bin ich?
 </details>
 
 <details>
-<summary><b>🖼 Einige der 109 Gemälde ansehen</b></summary>
+<summary><b>🖼 Einige der 359 Gemälde ansehen</b></summary>
 
 <br>
 
@@ -258,6 +272,8 @@ Alle Apps werden automatisch mit GitHub Actions gebaut – iPhone (IPA), Android
 
 <details>
 <summary><b>Alle Versionen auf einen Blick</b></summary>
+
+**6.0** – 250 neue Gemälde · Bibel-KI wieder unten · Garten unter Mehr → Inhalte · Kalender aufgeräumt
 
 **5.9** – Querformat · 27 neue Besucher · etwas anderes anbieten · Speisepilze und Nutzhanf · Altarkerzen
 

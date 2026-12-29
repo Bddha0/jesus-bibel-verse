@@ -12,15 +12,15 @@
 
 # ✝ Jesus – Bibel & Verse
 
-**A Christian companion app for iPhone, Android, Windows and Mac** · Version 5.9 · English & German
+**A Christian companion app for iPhone, Android, Windows and Mac** · Version 6.0 · English & German
 
 *“Thy word is a lamp unto my feet, and a light unto my path.” – Psalm 119:105*
 
 [![Download](https://img.shields.io/badge/Download-GitHub-E6BE85?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Bddha0/jesus-bibel-verse/releases)
-![iPhone](https://img.shields.io/badge/iPhone-5.9-2A3554?style=for-the-badge&logo=apple&logoColor=white)
-![Android](https://img.shields.io/badge/Android-5.9-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-5.9-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-5.9-999999?style=for-the-badge&logo=apple&logoColor=white)
+![iPhone](https://img.shields.io/badge/iPhone-6.0-2A3554?style=for-the-badge&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-6.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-6.0-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-6.0-999999?style=for-the-badge&logo=apple&logoColor=white)
 ![Offline](https://img.shields.io/badge/Bible-offline-3B5A50?style=for-the-badge)
 
 <img src="bilder/v59-en-pc.jpg" width="100%" alt="Mustard Seed Garden in a cathedral with lilies, roses, sunflowers, a vine and strawberries, Johann Sebastian Bach is visiting">
@@ -32,11 +32,11 @@
 > **Free, private and usable offline.** No account, no ads, no tracking. The app starts in the language of your device, you can change it under *More → Appearance*.
 
 > [!TIP]
-> ### 🎉 Version 5.9 is here
+> ### 🎉 Version 6.0 is here
 >
 > | Edition | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |---|:---:|:---:|:---:|:---:|
-> | 🎉 **5.9** · latest | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-Windows-Setup-v5.9.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
+> | 🎉 **6.0** · latest | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-v6.0.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-Windows-Setup-v6.0.exe) | [⬇️ 5.9 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.ipa) | [⬇️ 5.9 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
 > | **3.7** · without the garden game | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
 > Help with the files: [Install](#-install). Don’t like the game? [Go back to 3.7](#-rather-without-the-game-back-to-37)
@@ -45,7 +45,21 @@
 
 ## 📋 Contents
 
-[What’s new](#-new-in-59) · [Garden](#-how-the-mustard-seed-garden-works) · [Back to 3.7](#-rather-without-the-game-back-to-37) · [Features](#-features) · [Pictures](#-pictures) · [Install](#-install) · [Privacy](#-privacy--sources) · [Source code](#-source-code) · [Versions](#-all-versions)
+[What’s new](#-new-in-60) · [Garden](#-how-the-mustard-seed-garden-works) · [Back to 3.7](#-rather-without-the-game-back-to-37) · [Features](#-features) · [Pictures](#-pictures) · [Install](#-install) · [Privacy](#-privacy--sources) · [Source code](#-source-code) · [Versions](#-all-versions)
+
+---
+
+## ✨ New in 6.0
+
+<img src="bilder/v60-en-neu.jpg" width="100%" alt="Garden under More and Contents, Bible AI with its own tab at the bottom">
+
+| | What's new |
+|---|---|
+| ✨ **Bible AI in the bar** | It has its own tab at the bottom again |
+| 🪴 **Garden** | Now under *More → Contents*, right at the top |
+| 🖼 **250 new paintings** | As wallpapers with a verse, for example by Rembrandt, Raphael, Botticelli and Caravaggio. Plus filters for Christmas, Easter and Mary |
+| 📅 **Tidier calendar** | You now subscribe to the feast days only under *More* |
+| 📱 **iPhone widget “My rank”** | Now has an extra way to get your rank from the app |
 
 ---
 
@@ -120,7 +134,7 @@ Version 3.7 is the last one without the garden game. It has the Bible, prayers, 
 | 🎧 | **Sounds** | 29 real sounds with sleep timer, mixing and alarm, plus full-screen videos, offline too |
 | 🌙 | **Night mode** | Put the phone sideways next to your bed: dim clock, one tap brightens it for a moment |
 | 💬 | **Quotes** | 504 real quotes and Bible verses with sources – copy or share as an image |
-| 🖼 | **Wallpapers** | 109 paintings and color gradients – save with a verse as wallpaper |
+| 🖼 | **Wallpapers** | 359 paintings and color gradients – save with a verse as wallpaper |
 | 🎨 | **Appearance** | Light/dark, glass look, 30+ colors, fonts, Bible font, text size, picture size, button size |
 | 🎨 | **Studio** | Your own wallpapers with verses, fonts, colors, emojis and photos |
 | 📌 | **Widgets** | Clock with verse, weather, day sheet, calendar, verse, tasks, rank, quotes, Bible, picture · iPhone: lock and home screen · Android: home screen · Windows/Mac: separate windows · Apple Watch: watch face |
@@ -180,7 +194,7 @@ Mustard Seed Garden · Verse puzzle · Order the books · Bible memory · Who am
 </details>
 
 <details>
-<summary><b>🖼 See some of the 109 paintings</b></summary>
+<summary><b>🖼 See some of the 359 paintings</b></summary>
 
 <br>
 
@@ -258,6 +272,8 @@ All apps are built automatically with GitHub Actions – iPhone (IPA), Android (
 
 <details>
 <summary><b>All versions at a glance</b></summary>
+
+**6.0** – 250 new paintings · Bible AI back in the bar · garden under More → Contents · tidier calendar
 
 **5.9** – landscape · 27 new visitors · offer something else · mushrooms and fibre hemp · altar candles
 
