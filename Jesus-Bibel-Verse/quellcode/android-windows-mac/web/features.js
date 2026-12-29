@@ -253,11 +253,9 @@ PAGES.kalender = async () => {
         ${dt && dt.b ? readButton(`${BOOKS[dt.b - 1]} ${dt.c}`) : ''}
         <button class="btn full" style="margin-top:10px" data-ask="${i}">✨ Von der Bibel-KI genauer erklären lassen</button></div>`; }).join('')
       : '<div class="card muted">Kein besonderes Fest an diesem Tag. Wähle einen Tag mit Punkt oder Kreuz.</div>'}
-    <button class="btn full" id="calSub" style="margin-top:12px">📅 ${EN_MODE ? 'Add to my calendar' : 'In meinen Kalender'}</button>
     <h2>Als Nächstes</h2>
     <div class="card">${upcoming.map(x => `<button class="list-item" data-go="${+x.d}">${markHtml(markOf(x), 'lg')}<div class="grow"><b>${esc(x.t)}</b><small>${x.d.toLocaleDateString(LOCALE(), { weekday: 'short', day: 'numeric', month: 'long' })}</small></div><span class="chev">›</span></button>`).join('')}</div>
   </div>`;
-  $('#calSub').onclick = calSubscribe;
   $('#prevM').onclick = () => { calState.m--; if (calState.m < 0) { calState.m = 11; calState.y--; } PAGES.kalender(); };
   $('#nextM').onclick = () => { calState.m++; if (calState.m > 11) { calState.m = 0; calState.y++; } PAGES.kalender(); };
   document.querySelectorAll('.cal-day').forEach(b => b.onclick = () => { calState.sel = new Date(y, m, +b.dataset.d); PAGES.kalender(); });

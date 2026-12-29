@@ -36,7 +36,7 @@
 >
 > | Ausgabe | 🤖 Android | 💻 Windows | 📱 iPhone | 🍏 Mac |
 > |---|:---:|:---:|:---:|:---:|
-> | 🎉 **6.0** · neueste | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-v6.0.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-Windows-Setup-v6.0.exe) | [⬇️ 5.9 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-v5.9.ipa) | [⬇️ 5.9 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
+> | 🎉 **6.0** · neueste | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-v6.0.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-Windows-Setup-v6.0.exe) | [⬇️ 6.0 (IPA)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v6.0/Jesus-Bibel-Verse-v6.0.ipa) | [⬇️ 5.9 (DMG)](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v5.9/Jesus-Bibel-Verse-macOS-v5.9.dmg) |
 > | **3.7** · ohne Garten-Spiel | [⬇️ APK](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.apk) | [⬇️ Setup](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-Windows-Setup-v3.7.exe) | [⬇️ IPA](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-v3.7.ipa) | [⬇️ DMG](https://github.com/Bddha0/jesus-bibel-verse/releases/download/v3.7/Jesus-Bibel-Verse-macOS-v3.7.dmg) |
 >
 > Hilfe zu den Dateien: [Installieren](#-installieren). Magst du das Spiel nicht? [Zurück auf 3.7](#-lieber-ohne-spiel-zurück-auf-37)

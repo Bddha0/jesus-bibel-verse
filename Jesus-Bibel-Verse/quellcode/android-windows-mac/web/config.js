@@ -1,1 +1,1 @@
-window.APP_VERSION='5.9';window.BUILT_IN_KEY='';
+window.APP_VERSION='6.0';window.BUILT_IN_KEY='';

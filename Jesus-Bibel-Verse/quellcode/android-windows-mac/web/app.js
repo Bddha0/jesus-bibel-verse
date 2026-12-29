@@ -172,9 +172,9 @@ function shade(hex, p) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
 
 // ---------- Navigation ----------
-const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['tier', 'Garten'], ['mehr', 'Mehr']];
-const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'tier', 'mehr'];
-const MORE_TABS = ['ki', 'sprueche', 'wallpaper', 'widgets', 'studio', 'symbole', 'toene'];
+const TABS = [['heute', 'Heute'], ['bibel', 'Bibel'], ['kalender', 'Kalender'], ['beten', 'Beten'], ['wachsen', 'Wachsen'], ['ki', 'Bibel-KI'], ['mehr', 'Mehr']];
+const MOBILE_TABS = ['heute', 'bibel', 'kalender', 'beten', 'wachsen', 'ki', 'mehr'];
+const MORE_TABS = ['tier', 'sprueche', 'wallpaper', 'widgets', 'studio', 'symbole', 'toene', 'inhalte', 'anleitung'];
 let tab = 'heute';
 const wide = () => window.matchMedia('(min-width: 900px)').matches;
 function renderNav() {
@@ -194,14 +194,14 @@ function go(t, opts, fromBack) {
   Promise.resolve((PAGES[t] || PAGES.heute)(opts)).then(() => { if (no !== navNo && tab !== t) return (PAGES[tab] || PAGES.heute)(navOpts); if (no !== navNo) return; const b = document.querySelector('#main #back'), prev = navHist[navHist.length - 1];
     if (b && prev && t !== 'mehr') { b.dataset.root = '1'; const n = (TABS.find(x => x[0] === prev) || MORE_NAMES.find(x => x[0] === prev) || [])[1]; if (n) b.textContent = '‹ ' + n; }
     if (fromBack && navTop[t]) $('#main').scrollTop = navTop[t]; }); }
-const MORE_NAMES = [['sprueche', 'Sprüche'], ['wallpaper', 'Wallpaper']];
+const MORE_NAMES = [['sprueche', 'Sprüche'], ['wallpaper', 'Wallpaper'], ['tier', 'Garten']];
 // Zurück führt immer dorthin, woher man kam (zum Beispiel in die Einstellungen), nicht auf die Startseite
 document.addEventListener('click', e => { const b = e.target.closest('#main #back'); if (!b) return; if (b.dataset.root && navHist.length) { e.preventDefault(); e.stopImmediatePropagation(); go(navHist.pop(), undefined, true); return; } backing = true; setTimeout(() => backing = false, 0); }, true);
 // Zurück-Taste am Android-Handy (true = in der App erledigt)
 window.appBack = () => { const s = document.querySelector('#wkScreen'); if (s) return true; if (document.querySelector('#kiPanel.open')) { closeKiPanel(); return true; } if (goBack()) return true; if (tab !== 'heute') { go('heute', undefined, true); return true; } return false; };
 var navNo = 0, navOpts;
 document.addEventListener('click', e => {
-  const n = e.target.closest('[data-tab]'); if (n) { go(n.dataset.tab); return; }
+  const n = e.target.closest('[data-tab]'); if (n) { const k = n.dataset.tab; go(k, k === 'ki' && n.closest('#nav') ? { page: true } : undefined); return; }
   const a = e.target.closest('a[href^="http"]');
   if (a) {
     e.preventDefault();

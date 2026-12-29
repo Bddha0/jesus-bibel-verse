@@ -1,3 +1,54 @@
+# ✨ Version 6.0 – 250 neue Gemälde und Bibel-KI wieder unten
+
+<img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v60-de-neu.jpg" width="100%" alt="Garten unter Mehr und Inhalte, Bibel-KI mit eigenem Reiter unten">
+
+| | Das ist neu |
+|---|---|
+| ✨ **Bibel-KI unten** | Sie hat wieder ihren eigenen Reiter in der Leiste |
+| 🪴 **Garten** | Liegt jetzt unter *Mehr → Inhalte*, ganz oben |
+| 🖼 **250 neue Gemälde** | Als Wallpaper mit Vers, zum Beispiel von Rembrandt, Raffael, Botticelli und Caravaggio. Dazu Filter für Weihnachten, Ostern und Maria |
+| 📅 **Kalender aufgeräumt** | Feste im eigenen Kalender abonnierst du nur noch unter *Mehr* |
+| 📱 **iPhone-Widget „Mein Rang“** | Hat jetzt einen zusätzlichen Weg, deinen Rang aus der App zu holen |
+
+Dein Fortschritt und dein Garten bleiben erhalten.
+
+## 📥 Welche Datei brauche ich?
+
+| Gerät | Datei |
+|---|---|
+| 🤖 **Android** | `Jesus-Bibel-Verse-v6.0.apk` |
+| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v6.0.exe` |
+| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
+| 🍏 **Mac** | die Datei mit `.dmg` |
+
+> Fehlt eine Datei noch oder steht dort eine ältere Nummer, wird die neue gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
+
+<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
+
+<details>
+<summary>🇬🇧 <b>English</b></summary>
+
+<br>
+
+| | What's new |
+|---|---|
+| ✨ **Bible AI in the bar** | It has its own tab at the bottom again |
+| 🪴 **Garden** | Now under *More → Contents*, right at the top |
+| 🖼 **250 new paintings** | As wallpapers with a verse, for example by Rembrandt, Raphael, Botticelli and Caravaggio. Plus filters for Christmas, Easter and Mary |
+| 📅 **Tidier calendar** | You now subscribe to the feast days only under *More* |
+| 📱 **iPhone widget “My rank”** | Now has an extra way to get your rank from the app |
+
+Your progress and your garden stay as they are.
+
+**Which file?** Android: `.apk` · Windows: `Setup .exe` · iPhone: `.ipa` with Sideloadly · Mac: `.dmg`. [How to install](https://github.com/Bddha0/jesus-bibel-verse/blob/main/Jesus-Bibel-Verse/README.en.md#-install)
+
+</details>
+
+<details>
+<summary>🗂 <b>Frühere Versionen · Earlier versions</b></summary>
+
+<br>
+
 # ✨ Version 5.9 – Querformat und neue Besucher
 
 <img src="https://raw.githubusercontent.com/Bddha0/jesus-bibel-verse/main/Jesus-Bibel-Verse/bilder/v59-de-neu.jpg" width="100%" alt="Senfkorn-Garten im Querformat mit Speisepilzen, Nutzhanf und Rosen, dazu neue Besucher und der Vorrat">
@@ -13,45 +64,6 @@
 | 🕯️ **Altarkerzen** | Neue Lampe mit goldenem Kreuz, statt des siebenarmigen Leuchters |
 
 Dein Garten bleibt erhalten.
-
-## 📥 Welche Datei brauche ich?
-
-| Gerät | Datei |
-|---|---|
-| 🤖 **Android** | `Jesus-Bibel-Verse-v5.9.apk` |
-| 💻 **Windows** | `Jesus-Bibel-Verse-Windows-Setup-v5.9.exe` |
-| 📱 **iPhone** | die Datei mit `.ipa` – mit Sideloadly installieren |
-| 🍏 **Mac** | die Datei mit `.dmg` |
-
-> Fehlt eine Datei noch oder steht dort eine ältere Nummer, wird die neue gerade gebaut. [So installierst du die App](https://github.com/Bddha0/jesus-bibel-verse#-installieren)
-
-<sub>Wetterdaten: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Es werden nur der gewählte Ort und deine IP-Adresse übertragen, nie dein Standort.</sub>
-
-<details>
-<summary>🇬🇧 <b>English</b></summary>
-
-<br>
-
-| | What's new |
-|---|---|
-| 📱 **Landscape** | Turn your phone sideways and the garden fills the whole screen, with more pots side by side |
-| 🙋 **27 new visitors** | Martin Luther, Bach, Grandma Gerda, Pastor Klaus and even the church mouse. Each has their own face and a line to say |
-| 🤝 **Offer something else** | You don't have what someone wants? Offer something from your stock. Not everyone says yes |
-| 🍄 **Mushrooms** | In brown, yellow and purple |
-| 🌿 **Fibre hemp** | For ropes and fishing nets. Andrew is already waiting for it |
-| 🧺 **Stock** | Now also shows what you are missing, greyed out with a 0 |
-| 🕯️ **Altar candles** | A new lamp with a golden cross, instead of the seven-branched lampstand |
-
-Your garden stays as it is.
-
-**Which file?** Android: `.apk` · Windows: `Setup .exe` · iPhone: `.ipa` with Sideloadly · Mac: `.dmg`. [How to install](https://github.com/Bddha0/jesus-bibel-verse/blob/main/Jesus-Bibel-Verse/README.en.md#-install)
-
-</details>
-
-<details>
-<summary>🗂 <b>Frühere Versionen · Earlier versions</b></summary>
-
-<br>
 
 # ✨ Version 5.8 – Kreuzen, Sammeln und Feste
 

@@ -13,7 +13,7 @@
   if (typeof applyLook === 'function') try { applyLook(); } catch (e) {}
 })();
 
-// v2.6 (Instanz A): 100 gemeinfreie Gemälde (Wikimedia Commons) – werden erst beim Anschauen geladen
+// 350 gemeinfreie Gemälde (Wikimedia Commons) – werden erst beim Anschauen geladen
 const WPX = [];
 const wpxReady = fetch('data/paintings_extra.json').then(r => r.json()).then(d => { WPX.push(...d); }).catch(() => {});
 const wpBig = x => (x.w > 1920 ? wpThumb(x.u, 1920) : x.u); // nie das riesige Original laden
@@ -28,10 +28,10 @@ PAGES.wallpaper = async (opts = {}) => {
   const filt = opts.f || 'alle';
   const L2 = (de, en) => (EN_MODE ? en : de);
   const classic = PAINTINGS.map(([id, n, a]) => ({ type: 'img', id, n, a }));
-  const extra = WPX.map(x => ({ type: 'img', n: L2(x.de, x.en), a: x.a, src: wpBig(x), thumb: wpThumb(x.u, 330) }));
+  const extra = WPX.map(x => ({ type: 'img', n: L2(x.de, x.en), a: x.a, k: x.k || '', src: wpBig(x), thumb: wpThumb(x.u, 330) }));
   const grads = GRADIENTS.map(([n, a, b]) => ({ type: 'grad', n, a, b, light: n === 'Pergament' }));
-  const FILTERS = [['alle', L2('Alle', 'All')], ['jesus', L2('Leben Jesu', 'Life of Jesus')], ['bloch', 'Carl Bloch'], ['dore', L2('Altes & Neues Testament', 'Old & New Testament')], ['meister', L2('Alte Meister', 'Old masters')], ['farben', L2('Farben', 'Colors')]];
-  const pick = filt === 'jesus' ? extra.filter(x => x.a === 'James Tissot') : filt === 'bloch' ? [...classic.filter(x => x.a === 'Carl Bloch'), ...extra.filter(x => x.a === 'Carl Bloch')]
+  const FILTERS = [['alle', L2('Alle', 'All')], ['w', L2('Weihnachten', 'Christmas')], ['o', L2('Ostern', 'Easter')], ['m', L2('Maria', 'Mary')], ['jesus', L2('Leben Jesu', 'Life of Jesus')], ['bloch', 'Carl Bloch'], ['dore', L2('Altes & Neues Testament', 'Old & New Testament')], ['meister', L2('Alte Meister', 'Old masters')], ['farben', L2('Farben', 'Colors')]];
+  const pick = 'wom'.includes(filt) ? extra.filter(x => x.k.includes(filt)) : filt === 'jesus' ? extra.filter(x => x.a === 'James Tissot') : filt === 'bloch' ? [...classic.filter(x => x.a === 'Carl Bloch'), ...extra.filter(x => x.a === 'Carl Bloch')]
     : filt === 'dore' ? extra.filter(x => x.a === 'Gustave Doré') : filt === 'meister' ? [...classic, ...extra].filter(x => !/Tissot|Bloch|Doré/.test(x.a)) : filt === 'farben' ? grads : [...classic, ...extra, ...grads];
   const total = classic.length + extra.length;
   $('#main').innerHTML = `<div class="page"><h1>${L2('Wallpaper', 'Wallpapers')}</h1>

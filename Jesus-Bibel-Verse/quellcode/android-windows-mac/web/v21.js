@@ -61,9 +61,8 @@ async function azSTT(blob) {
 S.voiceActive = store.get('voiceActive', 'auto');
 const curVoice = () => ((S.voiceActive === 'auto' ? EN_MODE : S.voiceActive === 'en') ? S.voiceEn : S.voiceDe);
 
-// ---------- Die Bibel-KI steht ganz oben unter „Mehr“, nicht mehr in der Leiste ----------
+// ---------- Die Bibel-KI hat einen eigenen Reiter in der Leiste, der Garten liegt unter „Mehr“ → „Inhalte“ ----------
 function syncKiTab() {
-  const i = TABS.findIndex(t => t[0] === 'ki'); if (i >= 0) TABS.splice(i, 1);
   renderNav();
 }
 
